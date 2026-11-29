@@ -15,6 +15,47 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## November 2026
 
+### CLI v4.13.3 (2026-11-29) {/* #v4.13.3 */}
+
+_Based on [OpenRewrite 8.120.0](https://github.com/openrewrite/rewrite/releases/tag/v8.120.0)_
+
+#### What's Changed
+* Report latest .NET SDK version in mod doctor instead of host version
+* Build fact tables of the repository's own source sets only, record each source set's class path, and remove the bundled JDK fact tables
+* Read a source set's fact class path back from a V3 LST, for the fact source client
+* Index data files over 2 MiB by name only
+* Suggest artifactory/maven add instead of deprecated edit in error hints
+* Resolve .NET build and test commands for `mod exec` by asking MSBuild
+* Resolve a CICS program's map COPY against the repository's BMS map sets
+* Keep the value types of JSON, TOML, HCL and Protobuf literals in V3 LSTs
+* Generate class files from dependency type tables
+* Chain a reactor sibling's test-jar against its test source set
+* Record the code a build parses as a graph, behind a hidden --code-graph
+* Record the dated build of each snapshot dependency, so navigation opens the version a build used
+* Make the traces `copyToGlobal` operation atomic
+* Stop sending `X-Moderne-Platform-Version` to the tenant MCP server
+* Read class-file constructors as \<constructor>, and look up either name
+* Add a hidden, experimental mod verify
+* Answer CORRUPT for a class data section with a corrupt length or count
+* Correct a dependency table's entries whatever the free heap
+* Parse leftover Kotlin and Scala sources through the shared type factory
+* Clean up mod verify's method list, verdict lines and help
+* Keep the class path known when a recipe changes a Groovy, Kotlin or Scala source
+* Write a source set's type table in the class-file form, with class data for its compiled classes
+* Read legacy attributes as javac does, and refuse classes whose encoding javac reads differently
+* Give each source set a time limit in mod verify
+* Compile apart a source set that redeclares a class of one on its class path
+* Read a source set's generated classes from its own type table in mod verify
+* Name the declaration that holds a source set back in mod verify
+* Give a multi-release jar's classes as javac reads them at each release
+* Keep mod verify's report records and every JDK module in view of ProGuard
+* Test what class data relies on that no fixture exercised
+* Download a pinned Z3 for mod verify, and find its library facts without environment variables
+* Key a classified jar's type table by its classifier
+* Keep diffs readable on any terminal background, and show mod verify's verdicts as badges
+* Keep JavaScript module names, placeholders and class flags intact in V3 type tables
+* Let Codex read the whole AGENTS.md, not only its first 32 KiB
+
 ### CLI v4.13.2 (2026-11-25) {/* #v4.13.2 */}
 
 _Based on [OpenRewrite 8.117.0](https://github.com/openrewrite/rewrite/releases/tag/v8.117.0)_
