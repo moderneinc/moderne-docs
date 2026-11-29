@@ -509,6 +509,16 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config secrets store show**](#mod-config-secrets-store-show)
 * [**mod config telemetry**](#mod-config-telemetry)
 * [**mod config telemetry wait-for-upload**](#mod-config-telemetry-wait-for-upload)
+* [**mod config verify**](#mod-config-verify)
+* [**mod config verify facts**](#mod-config-verify-facts)
+* [**mod config verify facts edit**](#mod-config-verify-facts-edit)
+* [**mod config verify facts delete**](#mod-config-verify-facts-delete)
+* [**mod config verify facts show**](#mod-config-verify-facts-show)
+* [**mod config verify z3**](#mod-config-verify-z3)
+* [**mod config verify z3 distribution**](#mod-config-verify-z3-distribution)
+* [**mod config verify z3 distribution edit**](#mod-config-verify-z3-distribution-edit)
+* [**mod config verify z3 distribution delete**](#mod-config-verify-z3-distribution-delete)
+* [**mod config verify z3 distribution show**](#mod-config-verify-z3-distribution-show)
 * [**mod copilot**](#mod-copilot)
 * [**mod copilot chat**](#mod-copilot-chat)
 * [**mod cursor**](#mod-cursor)
@@ -577,6 +587,7 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod trace syncs**](#mod-trace-syncs)
 * [**mod trace syncs analyze**](#mod-trace-syncs-analyze)
 * [**mod upgrade**](#mod-upgrade)
+* [**mod verify**](#mod-verify)
 * [**mod vscode**](#mod-vscode)
 * [**mod vscode chat**](#mod-vscode-chat)
 * [**mod wrapper**](#mod-wrapper)
@@ -644,6 +655,7 @@ mod [subcommands]
 * `telemetry`: Manage CLI telemetry pushed to the configured Moderne tenant.
 * `trace`: Manages trace analysis tools.
 * `upgrade`: Install the Moderne CLI version the wrapper is set to use.
+* `verify`: (INCUBATING) Verifies the changes of a recipe run.
 * `vscode`: (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
 * `wrapper`: Create or configure a Moderne wrapper.
 
@@ -1331,6 +1343,7 @@ mod config moderne edit --api <tenant-api-gateway> --token <token>
 * `scm`: (DEPRECATED) Configures source code management.
 * `secrets`: Configures how secrets in the configuration are kept.
 * `telemetry`: Configures CLI telemetry.
+* `verify`: (INCUBATING) Configures how mod verify verifies a recipe run.
 
 ## mod config agents
 
@@ -11590,6 +11603,200 @@ mod config telemetry wait-for-upload
 | `--enabled` |  |
 
 
+## mod config verify
+
+(INCUBATING) Configures how mod verify verifies a recipe run.
+
+
+Settings for the incubating mod verify command.
+
+### Usage
+
+```
+mod config verify [subcommands]
+```
+
+
+### Subcommands
+
+* `facts`: (INCUBATING) Configures where mod verify asks for library facts.
+* `z3`: (INCUBATING) Configures where mod verify gets Z3.
+
+## mod config verify facts
+
+(INCUBATING) Configures where mod verify asks for library facts.
+
+
+Library facts let more changes be proved. Without this setting, mod verify asks the configured Moderne tenant, and with no tenant it verifies without facts; verification.json says which.
+
+### Usage
+
+```
+mod config verify facts [subcommands]
+```
+
+
+### Subcommands
+
+* `edit`: (INCUBATING) Names the fact source mod verify asks.
+* `delete`: (INCUBATING) Reverts to asking the configured tenant for library facts.
+* `show`: (INCUBATING) Displays where mod verify asks for library facts.
+
+## mod config verify facts edit
+
+(INCUBATING) Names the fact source mod verify asks.
+
+
+Give a fact source's URL, with --token when it needs one; code-genome-project for the Code Genome Project, with the username and token of mod config recipes code-genome-project; or none to verify without facts, even with a tenant. A request names the classes the source set compiles.
+
+### Usage
+
+```
+mod config verify facts edit [parameters]
+```
+
+### Examples
+
+```
+mod config verify facts edit code-genome-project
+
+mod config verify facts edit https://facts.example.com/facts --token
+
+mod config verify facts edit none
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `source` |  A URL, code-genome-project or none. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--token` |  The bearer token of a fact source named by URL. Given no value, the CLI asks for it. |
+
+
+## mod config verify facts delete
+
+(INCUBATING) Reverts to asking the configured tenant for library facts.
+
+
+### Usage
+
+```
+mod config verify facts delete
+```
+
+
+
+## mod config verify facts show
+
+(INCUBATING) Displays where mod verify asks for library facts.
+
+
+### Usage
+
+```
+mod config verify facts show
+```
+
+
+
+## mod config verify z3
+
+(INCUBATING) Configures where mod verify gets Z3.
+
+
+mod verify downloads Z3 4.13.4, the version verification is tested with, unless MODERNE\_VERIFY\_Z3 or -Dmoderne.verify.z3 names a Z3 of your own.
+
+### Usage
+
+```
+mod config verify z3 [subcommands]
+```
+
+
+### Subcommands
+
+* `distribution`: (INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+
+## mod config verify z3 distribution
+
+(INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+
+
+mod verify downloads Z3 4.13.4 from https://github.com/Z3Prover/z3/releases/download unless a mirror of it is configured here, and checks what it downloads against pinned SHA-256 digests either way.
+
+### Usage
+
+```
+mod config verify z3 distribution [subcommands]
+```
+
+
+### Subcommands
+
+* `edit`: (INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+* `delete`: (INCUBATING) Reverts to downloading Z3 from Z3's GitHub release.
+* `show`: (INCUBATING) Displays where mod verify downloads Z3 from.
+
+## mod config verify z3 distribution edit
+
+(INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+
+
+The mirror must lay files out as the release does, as in \<url>/z3-4.13.4/z3\_solver-4.13.4.0-py3-none-win\_amd64.whl: the release's Python wheels, which hold Z3's executable. Give skip in place of a URL to turn Z3 downloads off; mod verify then uses z3 on the PATH.
+
+### Usage
+
+```
+mod config verify z3 distribution edit [parameters]
+```
+
+### Examples
+
+```
+mod config verify z3 distribution edit https://artifactory.example.com/artifactory/z3-releases
+
+mod config verify z3 distribution edit skip
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `url` |  The URL of the mirror. Give skip to turn Z3 downloads off. |
+
+
+
+## mod config verify z3 distribution delete
+
+(INCUBATING) Reverts to downloading Z3 from Z3's GitHub release.
+
+
+### Usage
+
+```
+mod config verify z3 distribution delete
+```
+
+
+
+## mod config verify z3 distribution show
+
+(INCUBATING) Displays where mod verify downloads Z3 from.
+
+
+### Usage
+
+```
+mod config verify z3 distribution show
+```
+
+
+
 ## mod copilot
 
 (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
@@ -11842,9 +12049,9 @@ Execute an arbitrary shell command on selected repositories and partitions.
 
 If you want to execute a command that contains positional parameters, please ensure that you use the end-of-options POSIX delimiter (**--**) before your command.
 
-When a repository has a detected build tool (Maven, Gradle, Bazel, npm, Yarn, pnpm, Bun or uv), the command is executed from the build tool's project directory. For partitioned repositories, the command runs once per partition in each partition's build tool directory. Partitions without a detected build tool are skipped in multi-partition repositories, they lack an execution directory.
+When a repository has a detected build tool (Maven, Gradle, Bazel, npm, Yarn, pnpm, Bun, uv or .NET), the command is executed from the build tool's project directory. For partitioned repositories, the command runs once per partition in each partition's build tool directory. Partitions without a detected build tool are skipped in multi-partition repositories, they lack an execution directory.
 
-Commands can use a set of precomputed environment variables specific to each repository or partition: **JAVA\_HOME**, **MODERNE\_JAVA\_HOME**, **MODERNE\_JAVA\_VERSION**, **MODERNE\_JAVA\_JDK**, **MODERNE\_BUILD\_TOOL**, **MODERNE\_BUILD\_TOOL\_COMPILE**, **MODERNE\_BUILD\_TOOL\_CHECK**, **MODERNE\_BUILD\_TOOL\_DIR** and **MODERNE\_BUILD\_TOOL\_EXECUTABLE**.These variables can be used as literal command arguments (they will be substituted) or as standalone commands that expand to a full build tool invocation. For Maven and Gradle that invocation is the one the build makes, with style, license and static analysis checks turned off, and it runs in each build root of the repository in turn. A JavaScript project's dependencies are installed before its test or build script runs, and a Python project's tests run with pytest in an environment uv provisions.
+Commands can use a set of precomputed environment variables specific to each repository or partition: **JAVA\_HOME**, **MODERNE\_JAVA\_HOME**, **MODERNE\_JAVA\_VERSION**, **MODERNE\_JAVA\_JDK**, **MODERNE\_BUILD\_TOOL**, **MODERNE\_BUILD\_TOOL\_COMPILE**, **MODERNE\_BUILD\_TOOL\_CHECK**, **MODERNE\_BUILD\_TOOL\_DIR** and **MODERNE\_BUILD\_TOOL\_EXECUTABLE**.These variables can be used as literal command arguments (they will be substituted) or as standalone commands that expand to a full build tool invocation. For Maven and Gradle that invocation is the one the build makes, with style, license and static analysis checks turned off, and it runs in each build root of the repository in turn. A JavaScript project's dependencies are installed before its test or build script runs, and a Python project's tests run with pytest in an environment uv provisions. The test projects of a .NET repository are restored and evaluated to find them, and each is tested on the highest of its target frameworks that a .NET runtime is installed for, passing over .NET Framework.
 
 Open a GitHub Pull Request
 
@@ -14449,6 +14656,45 @@ mod upgrade
 | `--dry-run` |  Print the version that would be installed, without installing it. |
 | `--force` |  Download and install the version again, even when it is installed. |
 | `--version` |  Install this version instead: RELEASE, LATEST, a version or a -SNAPSHOT version. The wrapper's next check returns to the version moderne-wrapper.properties names. |
+
+
+## mod verify
+
+(INCUBATING) Verifies the changes of a recipe run.
+
+
+For each repository of a finished recipe run, compiles both revisions of each changed source set from the LST the run read and the run's patch, against class files generated from the LST's dependency type tables (no jars and no build tool), and decides whether each changed file behaves as before.
+
+Each repository prints a line for each state its changed files have: PASS (the whole source set is proved to behave as before), FAIL (a change behaves differently on some input, or the recipe's output does not compile), UNDECIDED (no difference found and no proof completed) or NOT VERIFIED (nothing compared, with the reason). A FAIL prints the diff with the reason under it.
+
+verification.json in each repository's run directory, beside changes.json, holds every changed file's state, the reasons, javac's errors, counterexamples and the assumptions the verdicts rest on.
+
+The command exits non-zero when any change fails or verification itself hits an internal error, and zero otherwise.
+
+Verdicts need Z3. The first run downloads Z3 4.13.4, the version verification is tested with, from Z3's GitHub release into the CLI's tools directory, and checks it against pinned SHA-256 digests. To download it from a mirror instead, run mod config verify z3 distribution edit \<url>. To use a Z3 of your own, name it with MODERNE\_VERIFY\_Z3=\<path> or -Dmoderne.verify.z3=\<path>. With downloads turned off (... distribution edit skip), z3 on the PATH is used.
+
+Library facts let more changes be proved. They come from the configured Moderne tenant, or from the fact source mod config verify facts names; with neither, verification goes on without them. verification.json says which.
+
+### Usage
+
+```
+mod verify [parameters]
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Print what happened in every repository and source set as JSON. |
+| `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
+| `--recipe-run` |  A recipe run ID listed by **mod run-history** |
+| `--time-limit` |  The longest one source set may take to compile and verify, such as 90s, 5m or 1h. A source set that takes longer is NOT VERIFIED and the run goes on. Default: 5m. |
 
 
 ## mod vscode
