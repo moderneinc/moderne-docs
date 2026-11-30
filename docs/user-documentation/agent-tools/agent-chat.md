@@ -85,6 +85,14 @@ mod devin chat ./work --org "Legacy Java Apps" \
 ```
 
 </TabItem>
+<TabItem value="grok" label="Grok Build">
+
+```bash
+mod grok chat ./work --org "Legacy Java Apps" \
+  --prompt "Upgrade all of these repositories to Java 25."
+```
+
+</TabItem>
 <TabItem value="kiro" label="Kiro">
 
 ```bash
@@ -220,6 +228,7 @@ If you already publish LSTs to an artifact repository, sync from a `repos-lock.c
 | GitHub Copilot          | `mod copilot chat`  | `copilot`       |
 | Cursor                  | `mod cursor chat`   | `cursor-agent`  |
 | Devin                   | `mod devin chat`    | `devin`         |
+| Grok Build              | `mod grok chat`     | `grok`          |
 | Kiro                    | `mod kiro chat`     | `kiro-cli chat` |
 | Sourcegraph Amp         | `mod amp chat`      | `amp`           |
 | OpenCode                | `mod opencode chat` | `opencode`      |

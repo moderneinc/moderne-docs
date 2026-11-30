@@ -170,6 +170,14 @@ mod devin chat legacy-java-apps --org "Legacy Java Apps" \
 ```
 
 </TabItem>
+<TabItem value="grok" label="Grok Build">
+
+```bash
+mod grok chat legacy-java-apps --org "Legacy Java Apps" \
+  --prompt "Upgrade all of these repositories to Java 25. Compiling on Java 25 is the floor, not the goal. When you are done, a reviewer should see code written for Java 25 - not older code with a newer compiler flag. Every repository must still build."
+```
+
+</TabItem>
 <TabItem value="kiro" label="Kiro">
 
 ```bash
