@@ -128,6 +128,8 @@ Agent Commands:
                  deterministic multi-repository work.
   devin        (INCUBATING) Launches a Devin CLI session configured to use mod
                  for deterministic multi-repository work.
+  grok         (INCUBATING) Launches a Grok Build session configured to use
+                 mod for deterministic multi-repository work.
   kiro         (INCUBATING) Launches a Kiro session configured to use mod for
                  deterministic multi-repository work.
   opencode     (INCUBATING) Launches an opencode session configured to use mod
