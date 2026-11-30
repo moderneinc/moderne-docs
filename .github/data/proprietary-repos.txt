@@ -10,7 +10,6 @@ rewrite-android
 rewrite-android-studio
 rewrite-angular
 rewrite-apollo-client
-rewrite-astgrep
 rewrite-bazel
 rewrite-circleci
 rewrite-compiled-analysis
@@ -33,7 +32,6 @@ rewrite-migrate-kotlin
 rewrite-migrate-python
 rewrite-nodejs
 rewrite-nullability
-rewrite-poolside
 rewrite-prethink
 rewrite-primefaces
 rewrite-program-analysis
