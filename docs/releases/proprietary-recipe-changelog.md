@@ -10,6 +10,12 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## November 30, 2026
+
+#### rewrite-dropwizard - 0.37.0
+
+* Use AssertJ assertions and return actual() instead of Pattern/Matcher in after specs
+
 ## November 28, 2026
 
 #### recipes-javascript - 0.30.0
