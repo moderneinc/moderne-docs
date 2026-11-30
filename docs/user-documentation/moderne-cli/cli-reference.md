@@ -8511,6 +8511,8 @@ mod config moderne edit [parameters]
 
 ```
 mod config moderne edit <host> --token <token>
+
+mod config moderne edit <host> --app <client-id> --key-file <path>
 ```
 
 ### Parameters
@@ -8524,6 +8526,8 @@ mod config moderne edit <host> --token <token>
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
 | `--api` |  The URL of the tenant API gateway. | `https://api.app.moderne.io` |
+| `--app` |  The client ID of the Moderne App the CLI acts as. |  |
+| `--key-file` |  The app's private key in PEM format. Give **-** to read it from standard input. The CLI then keeps a copy that only you can read. |  |
 | `--password` |  (DEPRECATED) The password to authenticate with. Use the web-based flow or with-token with the login sub-command instead. |  |
 | `--skip-ssl` |  If this parameter is included, SSL verification will be skipped. |  |
 | `--token` |  (DEPRECATED) The Moderne personal access token to use. Use 'login --with-token' instead. |  |
@@ -8555,6 +8559,8 @@ The default authorization mode is a web-based browser flow. After login and cons
 On a machine without a browser, use **--device-code** to complete the login from a browser on another device.
 
 Alternatively, use **--with-token** to pass in an existing token on standard input.
+
+For a Moderne App, login mints one token to check the app's key.
 
 After a successful login, the local CLI recipe marketplace is synchronized from Moderne.
 
@@ -13089,6 +13095,8 @@ On a machine without a browser, use **--device-code** to complete the login from
 
 Alternatively, use **--with-token** to pass in an existing token on standard input.
 
+For a Moderne App, login mints one token to check the app's key.
+
 After a successful login, the local CLI recipe marketplace is synchronized from Moderne.
 
 ### Usage
@@ -13152,7 +13160,7 @@ mod navigate [subcommands]
 Where a symbol is declared.
 
 
-Prints where a symbol is declared, and the declaration from its doc comment to its end. Moderne looks in the repository the symbol is used in, then in the dependency that repository resolves, whose sources the Code Genome Project holds, then in the language's SDK, then anywhere in the organization.
+Prints where a symbol is declared, and the declaration from its doc comment to its end. Moderne looks in the repository the symbol is used in, then in the sources of the dependency that repository resolves, then in the language's SDK, then anywhere in the organization.
 
 The symbol is named as search results and **mod navigate symbols** print it. With **--at** it is a name as a line of a file writes it, and the symbol the name resolves to is printed first. With **--at** alone it is the declaration that holds the line.
 
@@ -13205,7 +13213,7 @@ mod navigate definition . addAttribute --at spring-projects/spring-petclinic/src
 Read a file.
 
 
-Prints numbered lines of a file as Moderne holds it: a file of a repository of the organization, or a file of a package whose sources the Code Genome Project holds. In a working set, the file is read from disk.
+Prints numbered lines of a file as Moderne holds it: a file of a repository of the organization, or a file of a package whose sources Moderne holds. In a working set, the file is read from disk.
 
 ### Usage
 
