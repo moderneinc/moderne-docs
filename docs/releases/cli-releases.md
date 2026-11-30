@@ -15,6 +15,16 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## November 2026
 
+### CLI v4.14.0 (2026-11-30) {/* #v4.14.0 */}
+
+_Based on [OpenRewrite 8.121.0](https://github.com/openrewrite/rewrite/releases/tag/v8.121.0)_
+
+#### What's Changed
+* Speak for Moderne in mod navigate, not for the Code Genome Project behind it
+* Let a build's compiler level outrank the JAXB plugin's Java 8 cap
+* Act as a Moderne App, and refuse a chat that lacks the scopes it needs
+* Fix `PythonBuildStepIntegTest`
+
 ### CLI v4.13.3 (2026-11-29) {/* #v4.13.3 */}
 
 _Based on [OpenRewrite 8.120.0](https://github.com/openrewrite/rewrite/releases/tag/v8.120.0)_
