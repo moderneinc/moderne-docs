@@ -34,7 +34,7 @@ Moderne's value lies in working horizontally across all of your repositories sim
 
 This is why the POV focuses on making changes across many repositories at once. We won't try to get any single repository to 100%.
 
-During the POV, we will also teach you how to use building block recipes and how to write your own. Those are what will start to close that last 20%. After the POV, we will keep working with you on the rest.
+During the POV, you will also use the agent to write custom recipes for the changes that are specific to your code. Those are what will start to close that last 20%. After the POV, we will keep working with you on the rest.
 
 ## Proof of value steps
 
@@ -115,7 +115,7 @@ The commands in this guide use Claude Code. If you use a different agent, replac
 :::warning
 Agent chat lets the agent work without asking for your approval first. It will run commands and edit files on its own.
 
-To keep it from going further than you want, each prompt that changes code ends with "don't commit anything or open pull requests". We recommend leaving that in until you're ready for the agent to commit its changes.
+For the prompts that change code, the agent will download the affected repositories, build them, and fix what the recipe couldn't. It saves its work to a [changeset](../references/changesets.md) in Moderne. Nothing will reach your own repositories until you deliver that changeset.
 :::
 
 ## Code quality recipes
@@ -128,10 +128,10 @@ To keep it from going further than you want, each prompt that changes code ends 
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Fix the common static analysis issues across these repositories. Show me what would change and how much time it saves, but don't commit anything or open pull requests."
+  --prompt "Fix the common static analysis issues across these repositories. Tell me how much time the fixes save."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Code diff showing static analysis fixes adding curly braces to if statements](./assets/code-quality-saas.png)
@@ -156,12 +156,7 @@ Imagine you wanted to find every place you used `StringUtils.isEmpty`. A text se
 
 A better way to search for code is with Moderne [Code Search](./code-search.md). Since it's built on an index of your LSTs, it knows which `isEmpty` is which - and it can answer questions about dependencies, inheritance, and annotations that text search can't.
 
-To explore Code Search further, select which product you're evaluating and then follow the instructions below:
-
-<Tabs>
-<TabItem value="platform" label="Moderne Platform">
-
-Navigate to your Moderne tenant and click on **Code search** in the left nav bar. Ensure you've selected the organization you want to search and type in a query (or select one of the examples).
+To try it in the Moderne Platform, navigate to your tenant and click on **Code search** in the left nav bar. Ensure you've selected the organization you want to search and type in a query (or select one of the examples).
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Navigating to Code Search and searching for code](./assets/FullCodeSearch.gif)
@@ -178,19 +173,6 @@ You can also ask an agent a question about your code. The agent will use Code Se
 mod claude chat . --org "<your organization>" \
   --prompt "Which of these repositories still depend on JUnit 4?"
 ```
-
-</TabItem>
-<TabItem value="cli" label="Moderne CLI/DX">
-
-Open up a terminal and navigate to the root directory of your repositories. Then start an agent chat with a question about your code. The agent will use Code Search to answer it:
-
-```bash
-mod claude chat . \
-  --prompt "Which of these repositories still depend on JUnit 4?"
-```
-
-</TabItem>
-</Tabs>
 
 Here are some ideas for how you might use Code Search to gain insights about your code. You can type each query into the Platform, or ask the agent the question:
 
@@ -217,7 +199,7 @@ mod claude chat . --org "<your organization>" \
   --prompt "Please identify what languages exist across these repositories and tell me how many lines of code there are for each language."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Language composition visualization showing the breakdown of programming languages and data file formats across repositories](./assets/language-composition-example.png)
@@ -235,7 +217,7 @@ mod claude chat . --org "<your organization>" \
   --prompt "Which REST API endpoints in these repositories handle personal data such as names and email addresses?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Spring controller with highlighted Owner return type on findOwner endpoint](./assets/find-sensitive-api-endpoints-1.png)
@@ -258,7 +240,7 @@ mod claude chat . --org "<your organization>" \
   --prompt "Find every SQL statement in these repositories and tell me which tables and columns they use."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Java code with highlighted SQL SELECT statements in JPA named query annotations](./assets/find-sql-example.png)
@@ -276,7 +258,7 @@ mod claude chat . --org "<your organization>" \
   --prompt "Which methods in these repositories are called from the most places?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![JSON call graph data table showing caller and callee method relationships](./assets/call-graph.png)
@@ -294,7 +276,7 @@ mod claude chat . --org "<your organization>" \
   --prompt "What HTTP endpoints do the Spring applications in these repositories expose?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Spring controller with highlighted GetMapping and PostMapping endpoint annotations](./assets/spring-api-endpoints.png)
@@ -309,10 +291,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Produce a software bill of materials for each of these repositories. Don't commit anything or open pull requests."
+  --prompt "Produce a software bill of materials for each of these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Generated CycloneDX XML SBOM file showing component metadata and dependencies](./assets/sbom-example.png)
@@ -330,7 +312,7 @@ mod claude chat . --org "<your organization>" \
   --prompt "Are these repositories ready for post-quantum cryptography?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Java code with highlighted cryptographic usage patterns flagged for post-quantum review](./assets/post-quantum.png)
@@ -348,7 +330,9 @@ mod claude chat . --org "<your organization>" \
   --prompt "Which versions of the Jackson libraries do these repositories use? Include transitive dependencies."
 ```
 
-#### Recipe results
+This prompt asks about Jackson as an example. You can replace it with any library you want to check.
+
+#### Results
 
 <figure>
   ![DependenciesInUse data table with repository, group, artifact, version, and depth columns](./assets/dependency-insight-dt.png)
@@ -370,10 +354,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Change the SLF4J log statements in these repositories to use parameterized logging. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Change the SLF4J log statements in these repositories to use parameterized logging."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Code diff replacing string concatenation in logger.debug with parameterized placeholders](./assets/parameterized-logging-saas.png)
@@ -388,10 +372,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Fix the places in these repositories where an exception is logged without its stack trace. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Fix the places in these repositories where an exception is logged without its stack trace."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Code diff adding ioException parameter to log.warn for complete stack trace logging](./assets/complete-exception-saas.png)
@@ -406,7 +390,7 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Apply SLF4J logging best practices across these repositories. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Apply SLF4J logging best practices across these repositories."
 ```
 
 ## DevCenter
@@ -426,10 +410,10 @@ There are two ways to view a DevCenter:
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Run the DevCenter starter recipe on this organization and tell me what it shows."
+  --prompt "What's the status of Java versions, Spring versions, and JUnit versions across these repositories?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '800px', margin: '0 auto'}}>
   ![DevCenter dashboard showing organizational ownership, change campaigns, and security sections](./assets/large-devcenter.png)
@@ -450,10 +434,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Update the Gradle wrapper in these repositories to the latest version. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Update the Gradle wrapper in these repositories to the latest version."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Diff updating Gradle wrapper distributionUrl from 8.5 to 9.0.0 with new SHA-256 hash](./assets/gradle-wrapper-update-saas.png)
@@ -468,10 +452,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Upgrade the Spring Boot Gradle plugin in these repositories to the latest 4.1 release. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Upgrade the Spring Boot Gradle plugin in these repositories to the latest 4.1 release."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Diff updating Spring Boot Gradle plugin version from 3.3.0 to 3.4.9](./assets/gradle-plugin-update.png)
@@ -486,10 +470,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Update the Maven wrapper in these repositories to the latest version. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Update the Maven wrapper in these repositories to the latest version."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Diff updating Maven wrapper properties with new distribution URL and SHA-256 hash](./assets/maven-wrapper-update.png)
@@ -504,7 +488,7 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Upgrade the Spring Boot Maven plugin in these repositories to the latest 4.1 release. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Upgrade the Spring Boot Maven plugin in these repositories to the latest 4.1 release."
 ```
 
 ## Security
@@ -520,7 +504,7 @@ mod claude chat . --org "<your organization>" \
   --prompt "Find any passwords, API keys, or tokens committed to these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Java test file with highlighted hardcoded JWT token string flagged as a secret](./assets/find-secrets-example.png)
@@ -535,10 +519,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Replace java.util.Random with java.security.SecureRandom across these repositories. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Replace java.util.Random with java.security.SecureRandom across these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Code diff replacing new Random with new SecureRandom and adding import](./assets/secure-random-example.png)
@@ -553,10 +537,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Fix the common Java security weaknesses in these repositories. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Fix the common Java security weaknesses in these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Code diff adding Zip slip path traversal check before extracting zip entries](./assets/java-security-example.png)
@@ -571,10 +555,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Fix the OWASP Top Ten issues in these repositories. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Fix the OWASP Top Ten issues in these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <div style={{display: 'flex'}}>
   <figure style={{maxWidth: '400px'}}>
@@ -601,10 +585,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Use patch-level upgrades to fix the vulnerable direct and transitive dependencies in these repositories. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Use patch-level upgrades to fix the vulnerable direct and transitive dependencies in these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <div style={{display: 'flex'}}>
   <figure style={{maxWidth: '400px'}}>
@@ -633,10 +617,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Migrate the tests in these repositories to JUnit 6 and apply JUnit best practices. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Migrate the tests in these repositories to JUnit 6 and apply JUnit best practices."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '600px', margin: '0 auto'}}>
   ![Code diff removing unused imports, dropping the test prefix from a method name, and replacing assertEquals with assertTrue and assertFalse](./assets/junit-best-practices-example.png)
@@ -651,10 +635,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Migrate the test assertions in these repositories to AssertJ. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Migrate the test assertions in these repositories to AssertJ."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '600px', margin: '0 auto'}}>
   ![Code diff migrating from JUnit assertions to AssertJ assertThatThrownBy pattern](./assets/assertj-best-practices-example.png)
@@ -673,10 +657,10 @@ Major migrations are complex transformations that typically automate 80-90% of t
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Upgrade these repositories to Java 25. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Upgrade these repositories to Java 25."
 ```
 
-#### Recipe results
+#### Results
 
 <div style={{display: 'flex'}}>
   <figure style={{maxWidth: '400px'}}>
@@ -698,7 +682,7 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Apply Java best practices across these repositories. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Apply Java best practices across these repositories."
 ```
 
 ### [Spring Boot 4 best practices](https://codegenomeproject.org/recipes/io.moderne.java.spring.boot4.SpringBoot4BestPractices)
@@ -709,10 +693,10 @@ mod claude chat . --org "<your organization>" \
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Migrate these repositories to Spring Boot 4 and apply Spring Boot best practices. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Migrate these repositories to Spring Boot 4 and apply Spring Boot best practices."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '600px', margin: '0 auto'}}>
   ![Code diff migrating javax to jakarta imports and updating Spring annotations](./assets/spring-boot-best-practice-example.png)
@@ -731,10 +715,10 @@ AI coding agents like Claude Code, Cursor, and GitHub Copilot work better when t
 
 ```bash
 mod claude chat . --org "<your organization>" \
-  --prompt "Generate Moderne Prethink context for these repositories. Show me what would change, but don't commit anything or open pull requests."
+  --prompt "Generate Moderne Prethink context for these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Recipe results listing generated .moderne/context files for architecture and conventions](./assets/prethink-noai-results.png)
