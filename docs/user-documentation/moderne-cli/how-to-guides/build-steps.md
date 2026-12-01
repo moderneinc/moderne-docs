@@ -185,7 +185,7 @@ build:
         **/*
 ```
 
-Gradle no longer runs in the `deploy` folder. The trailing `resource` step still parses the files in that folder, without type attribution.
+If your `moderne.yml` file looked like the above, Gradle would no longer run in the `deploy` folder. The trailing `resource` step _would_ still parse the files in that folder (without type attribution).
 
 :::warning
 Do not skip a folder by putting a `resource` step for it before the `gradle` or `maven` step. The build tool still runs in that folder. If the project there fails, the build still fails.
