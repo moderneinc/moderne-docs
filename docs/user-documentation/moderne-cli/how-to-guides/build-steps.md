@@ -164,26 +164,34 @@ An explicit `build.steps` list fully replaces the default pipeline rather than e
 When you add a step, start from the default list above and add to it rather than listing only the steps you want. An explicit configuration written for an older CLI can also disable steps that newer versions run by default, such as `javascript`, `python`, `dotnet`, `go`, and `ruby`, so revisit your explicit configurations when you upgrade.
 :::
 
-### Add a resource step to cause files/folders to be skipped by external build tools
+### Excluding folders from a step
 
-In some cases, we have found that the CLI's recursive file walking of the repository to discover top level external build tool files will discover build tool files (e.g., `build.gradle`) that we do not desire to parse as a Gradle project.
+The CLI runs the build tool for every project it finds in a repository. Sometimes that includes a project you don't want built. For example, a `deploy` folder might hold a Gradle build that only works during a deployment. If that build fails, the whole LST build fails.
 
-As an example, one Moderne customer organizes its microservice repositories to have a top level folder called `/deploy` in every repository, which in turn contains a `build.gradle` which they are fine being parsed as plain Groovy but do not wish to be interpreted as a Gradle file at parsing time because it contains references to properties that are only available while in the act of deploying (i.e. the Gradle project fails to configure in its at-rest state in the codebase). Because the convention holds across all of this customer's microservice repositories, the following configuration in the global `~/.moderne/cli/moderne.yml` file skips `deploy/build.gradle` as a Gradle project in every one of them:
+To skip a folder, add a line starting with `!` to the step's `inclusion` pattern. The pattern works like a `.gitignore` file in reverse. It lists the files the step should parse. Later lines override earlier ones. Put `**/*` first and your exclusions after it.
+
+If every repository you build has the same `deploy` folder, you can skip it in the global `~/.moderne/cli/moderne.yml` file:
 
 ```yaml
 specs: specs.moderne.ai/v1/cli
 build:
   steps:
-    - type: resource
-      inclusion: |-
-        deploy/*
     - type: gradle
+      inclusion: |-
+        **/*
+        !deploy/**
     - type: resource
       inclusion: |-
         **/*
 ```
 
-When configuring resource steps with inclusion patterns, it's important to understand how glob patterns work:
+Gradle no longer runs in the `deploy` folder. The trailing `resource` step still parses the files in that folder, without type attribution.
+
+:::warning
+Do not skip a folder by putting a `resource` step for it before the `gradle` or `maven` step. The build tool still runs in that folder. If the project there fails, the build still fails.
+:::
+
+A `*` and a `**` match to different depths:
 
 * `dir/subdir/*` - Matches only files directly within `dir/subdir/`, but not in its subdirectories
 * `dir/subdir/**` - Matches all files and folders recursively under `dir/subdir/`
@@ -208,7 +216,7 @@ repo/
         src/
 ```
 
-Using `dir/subdir/*` would only match files directly in `subdir/` and would not include the Gradle projects in `project1/`, `project2/`, and `project3/`. To include all files in those subdirectories as resources, use `dir/subdir/**`:
+Excluding `dir/subdir/*` only excludes the files directly in `subdir/`. The Gradle projects in `project1/`, `project2/`, and `project3/` would still be built. To exclude them, use `dir/subdir/**`.
 
 Because this layout is specific to one repository, put the configuration in that repository's `.moderne/moderne.yml` file:
 
@@ -216,14 +224,18 @@ Because this layout is specific to one repository, put the configuration in that
 specs: specs.moderne.ai/v1/cli
 build:
   steps:
-    - type: resource
-      inclusion: |-
-        dir/subdir/**
     - type: gradle
+      inclusion: |-
+        **/*
+        !dir/subdir/**
     - type: resource
       inclusion: |-
         **/*
 ```
+
+:::note
+Excluding a folder has no effect when it sits under a top-level `pom.xml` or Gradle build file. That folder is part of the top-level project. Its `pom.xml` files also still count toward the Java version the CLI picks. If those versions conflict, [select a Java version](./java.md#selecting-a-java-version) for the repository instead.
+:::
 
 ### Continuing the build when a step fails
 
