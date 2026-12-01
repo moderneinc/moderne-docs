@@ -12,7 +12,7 @@ describe('whatsNewMonths', () => {
   });
 
   it('builds a table of contents entry for each month heading', () => {
-    expect(whatsNewToc[0]).toEqual({ value: 'November 2026', id: 'november-2026', level: 2 });
+    expect(whatsNewToc[0]).toEqual({ value: 'December 2026', id: 'december-2026', level: 2 });
     expect(whatsNewToc).toHaveLength(whatsNewMonths.length);
   });
 });

@@ -15,6 +15,30 @@ Monthly roundup of changes across Moderne, newest first. Version-level detail is
 
 <WhatsNewFeed>
 
+<WhatsNewMonth label="December 2026">
+
+<WhatsNewEntry
+  product="platform"
+  kind="Feature"
+  title="Control who can do what with scopes and Moderne Apps"
+  links={[{ label: 'Guide to scopes and Moderne Apps', to: 'https://info.moderne.ai/l/1098802/2026-12-01/m32fmy/1098802/1796144222OsTm2zNj/moderne_apps_guide.pdf' }]}
+>
+
+Admins can now choose which permissions admins and non-admin users have in Moderne. Each permission is a scope, such as running recipes, reading changesets, querying [Code Search](https://www.moderne.ai/blog/moderne-code-search-launch), or exporting the audit log. Both roles start with a default set of scopes, and admins can add or remove scopes for either role.
+
+Scopes also apply to automation. Admins can create Moderne Apps, which are non-human accounts for things like a CI pipeline or a coding agent running on a remote machine, and give each one only the scopes and organizations it needs.
+
+* A Moderne App signs in with its own private key instead of a person's token.
+* Everything it does shows up in the audit log under the app's name.
+* Admins can revoke its tokens or disable it altogether.
+* As of v4.14.0, the Moderne CLI can act as a Moderne App, so a `mod <agent> chat` session runs with only the app's scopes, not yours.
+
+For now, admins manage scopes and apps through the GraphQL API with `mod graphql`. An admin UI is coming soon.
+
+</WhatsNewEntry>
+
+</WhatsNewMonth>
+
 <WhatsNewMonth label="November 2026">
 
 <WhatsNewEntry
