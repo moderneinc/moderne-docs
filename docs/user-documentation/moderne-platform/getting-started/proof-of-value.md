@@ -11,28 +11,21 @@ import TabItem from '@theme/TabItem';
 # Proof of value (POV) process
 
 :::info
-Before starting the PoV process, make sure your team has completed the [prerequisites checklist](./proof-of-value-prerequisites.md).
+Before starting the POV process, make sure your team has completed the [prerequisites checklist](./proof-of-value-prerequisites.md).
 :::
 
-Moderne automates code maintenance tasks like framework migrations, security vulnerability fixes, and code quality improvements. Work that traditionally takes months can be completed in minutes, freeing developers to focus on delivering business value.
+A POV is your chance to see what Moderne can do across all of your repositories. In this guide, we will start by getting you set up with Moderne's tools. We'll then give you a series of prompts that you can run with a coding agent to try Moderne out.
 
-This guide walks through a typical proof of value (POV) process to help you evaluate Moderne's capabilities. To demonstrate Moderne's value, we start with lower-complexity tasks like code quality improvements and then explore what happens with more complex migrations. It's important to note that we won't try to complete an entire migration during the proof of value phase. The goal is to demonstrate to you and your leadership that your developers, armed with the Moderne toolset (the CLI and Platform), _can_ get you all the way over the line. This applies not just to a specific migration, but to all future security and modernization efforts.
+If you already use a coding agent, you might be wondering what Moderne adds to it. To answer that, imagine a critical new vulnerability has been found, and you need to update thousands of repositories to address it. If you asked your agent to do that on its own, it would work through them one at a time - reading the code, making the change, running the build, and fixing whatever breaks. While it may eventually be able to get through them, it would be extremely slow and expensive. Furthermore, there's no guarantee that the repositories would even come out the same way with the same fix.
 
-Moderne's value lies in working horizontally across all of your repositories simultaneously. Consider a modernization task that needs to happen across 125 repositories:
-
-<figure>
-  ![Grid showing 80% modernized with 100 of 125 repositories completed horizontally](./assets/horizontal-moderne-way.png)
-  <figcaption>**The Moderne approach**: Even if you only complete 80% of the work on each repository, that's 80% progress business-wide (100 of 125 tasks done).</figcaption>
-</figure>
+With Moderne, the agent doesn't have to work like that. Instead of changing each repository by hand, the agent will find a recipe to make the change (or write a new one if one doesn't exist) and then run it across all of your repositories at once. If a repository doesn't build afterwards, the agent will fix the recipe and run it again. Because of that, a problem the agent finds in one repository will naturally get fixed in all of them.
 
 <figure>
-  ![Grid showing 4% modernized with only 5 of 125 repositories completed sequentially](./assets/horizontal-traditional-way.png)
-  <figcaption>**The traditional approach**: If you fully complete one repository before moving to the next, you achieve 100% on that single repo, but that's only 4% progress across the organization (5 of 125 tasks).</figcaption>
+  ![Diagram of an agent synthesizing or selecting a recipe, which is covered by unit tests, and the recipe then changing many repositories at once](./assets/agent-recipe-loop.png)
+  <figcaption>_The agent selects or writes a recipe, tests it, and then uses it to change every repository._</figcaption>
 </figure>
 
-This is why we focus on Moderne's multi-repo capabilities during the proof of value process. Rather than trying to get any single repository perfectly over the line, we demonstrate the power of applying changes across your entire codebase at once.
-
-During the proof of value process, we will teach you how to use building block recipes as well as how to develop your own custom recipes that will start to bridge the remaining 20% gap. After the proof of value process, we will continue to work with you to get that last 20% over the line.
+During the POV, you'll get to see this for yourself, with your own agent and your own repositories. You'll pick the kinds of work that matter most to you and give your agent prompts for them.
 
 ## Proof of value steps
 
@@ -45,15 +38,11 @@ During the proof of value process, we will teach you how to use building block r
 
 3. **Connector setup** - Your team sets up the Moderne Connector following our [Connector configuration doc](../../../administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-config.md). The Connector runs as a Docker image or JAR and connects to your source code manager (SCM) and artifact repository using read-only service accounts (takes less than 1 hour with accounts ready).
 
-4. **Search your code** - With everything set up, start by running a few [code search](./code-search.md) queries against the repositories you ingested. The [Code Search section](#code-search) below has queries worth trying.
+4. **Install the Moderne CLI** - Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) to install the CLI and log in to your tenant. You'll need the CLI to start the agent chats in the rest of this guide.
 
-5. **Run recipes** - Next, run recipes against your code. We strongly recommend starting with simple code quality improvement recipes before progressing to complex migrations. You can find our recommended recipes to run and examples of what they do in the next section of this doc.
+5. **Set up your coding agent** - Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
-6. **Study results** - After you've run a recipe, you should generate [data tables](./data-tables.md) and [visualizations](./visualizations.md) to learn more about what happened.
-
-:::note
-The recipes below progress from simple to complex. Each one links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can review what it does and see how to run it. You can run these recipes using the CLI commands provided in each section, or try them on the [public Moderne Platform](https://app.moderne.io) against open-source repositories.
-:::
+6. **Try the prompts** - Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you. Create an empty directory, copy the command into a terminal there, and replace `<your organization>` with the name of your organization in Moderne. The agent will then find the recipes it needs, or write new ones if none fit. Once it has them, it will run them against every repository in that organization.
 
 </TabItem>
 <TabItem value="cli" label="Moderne CLI">
@@ -87,7 +76,7 @@ The recipes below progress from simple to complex. Each one links to its page in
         * Non-standard locations for Maven's `settings.xml` or local repository
         * Unusual Maven profile activation conditions
 
-4. **Add your CLI key** – By now, you should have received a CLI key for the purposes of this PoC. Run the following command to add the key, which will allow you to download and run recipes:
+4. **Add your CLI key** – By now, you should have received a CLI key for the purposes of this POV. Run the following command to add the key, which will allow you to download and run recipes:
 
     ```bash
     mod config license edit <insert provided key here>
@@ -101,20 +90,28 @@ The recipes below progress from simple to complex. Each one links to its page in
 
     * **Note**: This installs only the modules needed for the proof of value recipes. To install every available recipe module instead, copy and run the [Moderne CLI command under CLI installation](../../recipes/lists/latest-versions-of-every-openrewrite-module.md#cli-installation).
 
-6. **Try your first recipe** – Try a simple recipe to test that you can execute successfully against the LSTs you built in step 3. We recommend the "Find empty classes" recipe, which will search through your repos to find empty classes that do not implement an interface or extend a class. To run this recipe, run the following command:
+6. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
-      ```bash
-      mod run . --recipe org.openrewrite.java.search.FindEmptyClasses
-      ```
-
-7. **Try your first search** – Search the LSTs you built in step 3. The first search over each repository writes its index and takes a while. Every search after that comes back in about a second.
-
-      ```bash
-      mod search . "System.out.println"
-      ```
+7. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. Before you run each command, remove `--org "<your organization>"` from it. Without that option, the agent will [work on the LSTs you built in step 3](../../agent-tools/agent-chat.md#without-a-moderne-platform-organization).
 
 </TabItem>
 </Tabs>
+
+## Choosing which prompts to run
+
+The prompts below are grouped by the kind of work they do, such as security fixes or migrations. You don't need to run all of them (doing so would take days). Instead, we recommend picking the ones that matter most to you. Please feel free to change the prompts to fit what you care about (or write your own from scratch).
+
+Some prompts will finish in a few minutes. Others will take hours, because the agent will download your repositories, build them on your machine, and fix what breaks.
+
+If you're working through the POV with teammates, it's a good idea for each of you to pick different prompts. That way, you'll see more of what Moderne can do, and you can compare what each of you found.
+
+Each recipe below links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can read what it does. The commands use Claude Code. If you use a [different agent](../../agent-tools/agent-chat.md#supported-agents), replace `claude` with its name. For example, `mod copilot chat` will start GitHub Copilot, and `mod codex chat` will start OpenAI Codex.
+
+:::warning
+Agent chat lets the agent work without asking for your approval first. It will run commands and edit files on its own.
+
+That being said, the agent _won't_ change your repositories unless you ask it to. If you're using the Moderne Platform, the agent will save its changes to a [changeset](../references/changesets.md). It will only open pull requests from that changeset if you tell it to. If you're only using the CLI, the changes will stay in the copies of your repositories on your machine.
+:::
 
 ## Code quality recipes
 
@@ -122,14 +119,14 @@ The recipes below progress from simple to complex. Each one links to its page in
 
 > Resolves common static analysis issues (SAST issues) to improve code quality, fix mistakes, eliminate legacy patterns, and resolve performance issues.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.staticanalysis.CommonStaticAnalysis
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Fix the common static analysis issues across these repositories. Tell me how much time the fixes save."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Code diff showing static analysis fixes adding curly braces to if statements](./assets/code-quality-saas.png)
@@ -154,12 +151,7 @@ Imagine you wanted to find every place you used `StringUtils.isEmpty`. A text se
 
 A better way to search for code is with Moderne [Code Search](./code-search.md). Since it's built on an index of your LSTs, it knows which `isEmpty` is which - and it can answer questions about dependencies, inheritance, and annotations that text search can't.
 
-To explore Code Search further, select which product you're evaluating and then follow the instructions below:
-
-<Tabs>
-<TabItem value="platform" label="Moderne Platform">
-
-Navigate to your Moderne tenant and click on **Code search** in the left nav bar. Ensure you've selected the organization you want to search and type in a query (or select one of the examples).
+To try it in the Moderne Platform, navigate to your tenant and click on **Code search** in the left nav bar. Ensure you've selected the organization you want to search and type in a query (or select one of the examples).
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Navigating to Code Search and searching for code](./assets/FullCodeSearch.gif)
@@ -170,21 +162,14 @@ By default, searches disappear once you leave the page. If you find something wo
 
 Since a saved search is also a changeset, you can use the CLI to [pull down exactly the repositories that matched](../../moderne-cli/cli-reference.md#mod-git-sync-moderne) when you're ready to make changes.
 
-</TabItem>
-<TabItem value="cli" label="Moderne CLI/DX">
-
-Open up a terminal and navigate to the root directory of your repositories. Once you've built the LSTs, you can use `mod search` to run Code Search across all of them:
+You can also ask an agent a question about your code. The agent will use Code Search to answer it:
 
 ```bash
-mod search . "dependency:junit:junit:4.x select:file"
+mod claude chat . --org "<your organization>" \
+  --prompt "Which of these repositories still depend on JUnit 4?"
 ```
 
-If you'd rather see counts than every matching line, add `--output=summary`. The [CLI reference](../../moderne-cli/cli-reference.md#mod-search) has the full set of options.
-
-</TabItem>
-</Tabs>
-
-Here are some ideas for how you might use Code Search to gain insights about your code:
+Here are some ideas for how you might use Code Search to gain insights about your code. You can type each query into the Platform, or ask the agent the question:
 
 | Question                                         | Query                                                              |
 |--------------------------------------------------|--------------------------------------------------------------------|
@@ -202,15 +187,14 @@ Code Search isn't the answer to everything, though. It can't count lines or prod
 
 > Counts the lines of source code and data formats parsed across your repositories, broken down per repository, per folder, and per file. It makes no changes to your code, making it the fastest way to judge up front what kinds of projects you're dealing with — which languages and frameworks are present, and at what scale — before planning any deeper work.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.LanguageComposition
-
-mod study . --last-recipe-run --data-table LanguageCompositionPerRepository
+mod claude chat . --org "<your organization>" \
+  --prompt "Please identify what languages exist across these repositories and tell me how many lines of code there are for each language."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Language composition visualization showing the breakdown of programming languages and data file formats across repositories](./assets/language-composition-example.png)
@@ -221,18 +205,14 @@ mod study . --last-recipe-run --data-table LanguageCompositionPerRepository
 
 > Discovers REST API endpoints that handle sensitive data. Essential for security audits, understanding data exposure, and planning privacy improvements.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Find endpoints handling personal data fields like names and emails
-mod run . --recipe org.openrewrite.java.security.search.FindSensitiveApiEndpoints \
-    -P "fieldNames=firstName,lastName,email,emailAddress" \
-    -P "transitive=true"
-
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Which REST API endpoints in these repositories handle personal data such as names and email addresses?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Spring controller with highlighted Owner return type on findOwner endpoint](./assets/find-sensitive-api-endpoints-1.png)
@@ -248,16 +228,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Identifies SQL statements in your codebase, including those constructed through string concatenation. Useful for understanding database dependencies, finding potential SQL injection vulnerabilities, and planning schema changes.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Find all SQL statements, particularly useful for identifying dynamic SQL construction
-mod run . --recipe org.openrewrite.sql.FindSql
-
-mod study . --last-recipe-run --data-table DatabaseColumnsUsed
+mod claude chat . --org "<your organization>" \
+  --prompt "Find every SQL statement in these repositories and tell me which tables and columns they use."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Java code with highlighted SQL SELECT statements in JPA named query annotations](./assets/find-sql-example.png)
@@ -268,16 +246,14 @@ mod study . --last-recipe-run --data-table DatabaseColumnsUsed
 
 > Produces a data table where each row represents a method call.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Generates a data table where each row represents a method call.
-mod run . --recipe org.openrewrite.FindCallGraph
-
-mod study . --last-recipe-run --data-table CallGraph
+mod claude chat . --org "<your organization>" \
+  --prompt "Which methods in these repositories are called from the most places?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![JSON call graph data table showing caller and callee method relationships](./assets/call-graph.png)
@@ -288,16 +264,14 @@ mod study . --last-recipe-run --data-table CallGraph
 
 > Find all HTTP API endpoints exposed by Spring applications. More specifically, this marks method declarations annotated with `@RequestMapping`, `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`, and `@PatchMapping` as search results.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Finds all HTTP API endpoints exposed by Spring applications.
-mod run . --recipe org.openrewrite.java.spring.search.FindApiEndpoints
-
-mod study . --last-recipe-run --data-table ApiEndpoints
+mod claude chat . --org "<your organization>" \
+  --prompt "What HTTP endpoints do the Spring applications in these repositories expose?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Spring controller with highlighted GetMapping and PostMapping endpoint annotations](./assets/spring-api-endpoints.png)
@@ -308,16 +282,14 @@ mod study . --last-recipe-run --data-table ApiEndpoints
 
 > Produces a software bill of materials (SBOM) for a project. An SBOM is a complete list of all dependencies used in a project, including transitive dependencies. The produced SBOM is in the CycloneDX XML format. Supports Gradle and Maven. Places a file named `sbom.xml` adjacent to the Gradle or Maven build file.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Produces a SBOM for the project
-mod run . --recipe org.openrewrite.java.dependencies.SoftwareBillOfMaterials
-
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Produce a software bill of materials for each of these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Generated CycloneDX XML SBOM file showing component metadata and dependencies](./assets/sbom-example.png)
@@ -328,17 +300,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > This recipe searches for instances in code that may be impacted by post quantum cryptography. Applications may need to support larger key sizes, different algorithms, or use crypto agility to handle the migration. The recipe includes detection of hardcoded values that affect behavior in a post-quantum world, programmatic configuration that may prevent algorithm changes, and general cryptographic usage patterns that should be reviewed.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Searches for code that may be impacted by post quantum cryptography.
-mod run . --recipe io.moderne.cryptography.PostQuantumCryptography
-
-mod study . --last-recipe-run --data-table SecurityIssues
-mod study . --last-recipe-run --data-table TaintFlowTable
+mod claude chat . --org "<your organization>" \
+  --prompt "Are these repositories ready for post-quantum cryptography?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '700px', margin: '0 auto'}}>
   ![Java code with highlighted cryptographic usage patterns flagged for post-quantum review](./assets/post-quantum.png)
@@ -349,19 +318,16 @@ mod study . --last-recipe-run --data-table TaintFlowTable
 
 > Finds all dependencies (including transitive) across Gradle and Maven projects. Useful for identifying version inconsistencies that can cause runtime issues.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Example: Find all Jackson library versions
-mod run . --recipe org.openrewrite.java.dependencies.DependencyInsight \
-  -P "groupIdPattern=*" \
-  -P "artifactIdPattern=jackson*" \
-  -P "scope=runtime"
-
-mod study . --last-recipe-run --data-table org.openrewrite.maven.table.DependenciesInUse
+mod claude chat . --org "<your organization>" \
+  --prompt "Which versions of the Jackson libraries do these repositories use? Include transitive dependencies."
 ```
 
-#### Recipe results
+This prompt asks about Jackson as an example. You can replace it with any library you want to check.
+
+#### Results
 
 <figure>
   ![DependenciesInUse data table with repository, group, artifact, version, and depth columns](./assets/dependency-insight-dt.png)
@@ -379,14 +345,14 @@ mod study . --last-recipe-run --data-table org.openrewrite.maven.table.Dependenc
 
 > Converts string concatenation in log statements to parameterized logging for significant performance boosts, especially when log levels are disabled.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.logging.slf4j.ParameterizedLogging
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Change the SLF4J log statements in these repositories to use parameterized logging."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Code diff replacing string concatenation in logger.debug with parameterized placeholders](./assets/parameterized-logging-saas.png)
@@ -397,14 +363,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Ensures exceptions are logged with full stack traces rather than just messages. Many exception types lack useful messages, and stack traces are critical for debugging.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.logging.slf4j.CompleteExceptionLogging
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Fix the places in these repositories where an exception is logged without its stack trace."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Code diff adding ioException parameter to log.warn for complete stack trace logging](./assets/complete-exception-saas.png)
@@ -415,11 +381,11 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Applies a comprehensive set of SLF4J logging best practices in a single recipe. Bundles both recipes above and adds more, including naming loggers for their enclosing class, making logger fields `private`, parameterizing `String.format()` and `MessageFormat.format()` calls, unpacking object arrays into varargs, guarding expensive log statements, stripping unnecessary `toString()` calls, and removing redundant log level guards. Because it captures more improvements in a single run, it surfaces greater estimated time savings during a proof of value.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.logging.slf4j.Slf4jBestPractices
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Apply SLF4J logging best practices across these repositories."
 ```
 
 ## DevCenter
@@ -435,20 +401,14 @@ There are two ways to view a DevCenter:
 
 > Generates the data tables needed to build a DevCenter dashboard that tracks Spring Boot, Java, and JUnit upgrade progress, security issues, and organization statistics.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Install the DevCenter starter recipes
-mod config recipes jar install io.moderne.recipe:rewrite-devcenter:LATEST
-
-# Run the DevCenterStarter recipe to produce the required data tables
-mod run . --recipe io.moderne.devcenter.DevCenterStarter
-
-# Generate the HTML DevCenter dashboard
-mod devcenter . --last-recipe-run
+mod claude chat . --org "<your organization>" \
+  --prompt "What's the status of Java versions, Spring versions, and JUnit versions across these repositories?"
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '800px', margin: '0 auto'}}>
   ![DevCenter dashboard showing organizational ownership, change campaigns, and security sections](./assets/large-devcenter.png)
@@ -465,14 +425,14 @@ mod devcenter . --last-recipe-run
 
 > Updates Gradle wrapper to the latest version, querying `services.gradle.org` for available releases while respecting your artifact repository configuration.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.gradle.UpdateGradleWrapper
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Update the Gradle wrapper in these repositories to the latest version."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Diff updating Gradle wrapper distributionUrl from 8.5 to 9.0.0 with new SHA-256 hash](./assets/gradle-wrapper-update-saas.png)
@@ -483,18 +443,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Updates Gradle plugins by ID to newer versions.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Update specific plugin - adjust parameters for your plugins
-mod run . --recipe org.openrewrite.gradle.plugins.UpgradePluginVersion \
-  --recipe-option "pluginIdPattern=org.springframework.boot" \
-  --recipe-option "newVersion=4.1.x"
-
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Upgrade the Spring Boot Gradle plugin in these repositories to the latest 4.1 release."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Diff updating Spring Boot Gradle plugin version from 3.3.0 to 3.4.9](./assets/gradle-plugin-update.png)
@@ -505,14 +461,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Update the version of Maven used in an existing Maven wrapper.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.maven.UpdateMavenWrapper
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Update the Maven wrapper in these repositories to the latest version."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Diff updating Maven wrapper properties with new distribution URL and SHA-256 hash](./assets/maven-wrapper-update.png)
@@ -523,16 +479,11 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Upgrade the version of a plugin using Node Semver advanced range selectors, allowing more precise control over version updates to patch or minor releases.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-# Update specific plugin - adjust parameters for your plugins
-mod run . --recipe org.openrewrite.maven.UpgradePluginVersion \
-  --recipe-option "groupId=org.springframework.boot" \
-  --recipe-option "artifactId=spring-boot-maven-plugin" \
-  --recipe-option "newVersion=4.1.x"
-
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Upgrade the Spring Boot Maven plugin in these repositories to the latest 4.1 release."
 ```
 
 ## Security
@@ -541,14 +492,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Locates secrets like passwords, API keys, and tokens stored in plain text.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.security.secrets.FindSecrets
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Find any passwords, API keys, or tokens committed to these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Java test file with highlighted hardcoded JWT token string flagged as a secret](./assets/find-secrets-example.png)
@@ -559,14 +510,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Replaces `java.util.Random` with cryptographically secure `java.security.SecureRandom`.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.security.SecureRandom
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Replace java.util.Random with java.security.SecureRandom across these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '500px', margin: '0 auto'}}>
   ![Code diff replacing new Random with new SecureRandom and adding import](./assets/secure-random-example.png)
@@ -577,14 +528,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Applies multiple security improvements including XML parser XXE vulnerability fixes, secure temporary file creation, Zip slip vulnerability remediation, file descriptor leak prevention, and loop condition safety checks.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.security.JavaSecurityBestPractices
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Fix the common Java security weaknesses in these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Code diff adding Zip slip path traversal check before extracting zip entries](./assets/java-security-example.png)
@@ -595,14 +546,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Identifies and remediates vulnerabilities from the OWASP Top Ten including broken access control, cryptographic failures, injection, security misconfiguration, vulnerable components, and data integrity failures.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.security.OwaspTopTen
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Fix the OWASP Top Ten issues in these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <div style={{display: 'flex'}}>
   <figure style={{maxWidth: '400px'}}>
@@ -625,19 +576,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Software composition analysis (SCA) tool that detects and upgrades dependencies with known CVEs. Uses GitHub Security Advisory Database which aggregates multiple vulnerability databases including the National Vulnerability Database.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.dependencies.DependencyVulnerabilityCheck \
-  -P "scope=runtime" \
-  -P "overrideTransitive=True" \
-  -P "maximumUpgradeDelta=patch"
-
-mod study . --last-recipe-run --data-table VulnerabilityReport
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Use patch-level upgrades to fix the vulnerable direct and transitive dependencies in these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <div style={{display: 'flex'}}>
   <figure style={{maxWidth: '400px'}}>
@@ -662,14 +608,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Migrates to JUnit 6 and applies best practices to tests. This recipe will: migrate from JUnit 4.x or 5.x to JUnit 6, statically import JUnit Jupiter assertions, remove the test prefix and public visibility from tests, add `@ParameterizedTest` annotations, and clean up assertions – among other things.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.testing.junit.JUnit6BestPractices
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Migrate the tests in these repositories to JUnit 6 and apply JUnit best practices."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '600px', margin: '0 auto'}}>
   ![Code diff removing unused imports, dropping the test prefix from a method name, and replacing assertEquals with assertTrue and assertFalse](./assets/junit-best-practices-example.png)
@@ -680,14 +626,14 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Migrates assertions to AssertJ for better readability. Migrates from JUnit, Hamcrest, Fest, and TestNG assertions, statically imports `assertThat`, simplifies chained assertions, and adopts type-specific assertions.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.testing.assertj.Assertj
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Migrate the test assertions in these repositories to AssertJ."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '600px', margin: '0 auto'}}>
   ![Code diff migrating from JUnit assertions to AssertJ assertThatThrownBy pattern](./assets/assertj-best-practices-example.png)
@@ -696,20 +642,22 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 ## Major migrations
 
-Major migrations are complex transformations that typically automate 80-90% of the work, with the remainder requiring manual developer intervention. They are typically composed of multiple, complex recipes.
+Major migrations are complex transformations made up of many recipes. The recipes will do most of the work. The agent will then build each repository and fix what is left.
 
 ### [Migrate to Java 25](https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava25)
 
-> Comprehensive migration from Java 8/11 to Java 25. Updates build files for Java 25 target/source, replaces deprecated APIs, adopts new language features, upgrades plugins to Java 25 compatible versions, and updates GitHub Actions configurations. Swap in the recipe for another target version (such as `org.openrewrite.java.migrate.UpgradeToJava17`) when you need to target an earlier release.
+> Comprehensive migration from Java 8/11 to Java 25. Updates build files for Java 25 target/source, replaces deprecated APIs, adopts new language features, upgrades plugins to Java 25 compatible versions, and updates GitHub Actions configurations.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.migrate.UpgradeToJava25
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Upgrade these repositories to Java 25."
 ```
 
-#### Recipe results
+This prompt upgrades to Java 25 as an example. You can replace it with an earlier version, such as Java 17 or Java 21.
+
+#### Results
 
 <div style={{display: 'flex'}}>
   <figure style={{maxWidth: '400px'}}>
@@ -727,25 +675,25 @@ mod study . --last-recipe-run --data-table SourcesFileResults
 
 > Applies opinionated best practices for Java projects targeting Java 25. Includes the full Java 25 upgrade chain plus additional improvements to code style, API usage, and third-party dependency reduction that go beyond what the version migration recipes apply.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe org.openrewrite.java.migrate.JavaBestPractices
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Apply Java best practices across these repositories."
 ```
 
 ### [Spring Boot 4 best practices](https://codegenomeproject.org/recipes/io.moderne.java.spring.boot4.SpringBoot4BestPractices)
 
 > Migrates to Spring Boot 4 and applies best practices. Includes upgrades from prior Spring Boot versions with configuration updates and dependency alignment.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe io.moderne.java.spring.boot4.SpringBoot4BestPractices
-mod study . --last-recipe-run --data-table SourcesFileResults
+mod claude chat . --org "<your organization>" \
+  --prompt "Migrate these repositories to Spring Boot 4 and apply Spring Boot best practices."
 ```
 
-#### Recipe results
+#### Results
 
 <figure style={{maxWidth: '600px', margin: '0 auto'}}>
   ![Code diff migrating javax to jakarta imports and updating Spring annotations](./assets/spring-boot-best-practice-example.png)
@@ -760,22 +708,14 @@ AI coding agents like Claude Code, Cursor, and GitHub Copilot work better when t
 
 > Generates Prethink context files with architectural discovery, test coverage mapping, dependency inventory, and FINOS CALM architecture diagrams.
 
-#### CLI commands
+#### Agent prompt
 
 ```bash
-mod run . --recipe io.moderne.prethink.UpdatePrethinkContextStarter
-
-mod study . --last-recipe-run --data-table ClassQualityMetrics
-mod study . --last-recipe-run --data-table MethodQualityMetrics
-mod study . --last-recipe-run --data-table PackageQualityMetrics
-mod study . --last-recipe-run --data-table CodeSmells
-mod study . --last-recipe-run --data-table TestGaps
-mod study . --last-recipe-run --data-table TestQualityIssues
-
-mod git apply . --last-recipe-run
+mod claude chat . --org "<your organization>" \
+  --prompt "Generate Moderne Prethink context for these repositories."
 ```
 
-#### Recipe results
+#### Results
 
 <figure>
   ![Recipe results listing generated .moderne/context files for architecture and conventions](./assets/prethink-noai-results.png)
