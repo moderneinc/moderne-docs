@@ -80,12 +80,12 @@ flowchart LR
     UI["Moderne UI<br/>(recipe worker invokes<br/>mod server-side)<br/><b>source=saas</b>"]
     CLI["mod CLI on developer<br/>machines and automation<br/>such as mass ingest<br/><b>source=cli</b>"]
     Store["Moderne-managed store,<br/>one per tenant<br/><br/>AWS: s3://moderne-bi-telemetry-&lt;you&gt;<br/>Azure: az://modbi&lt;you&gt;v2/bi-telemetry<br/><br/>Partitioned by:<br/>tenant=&lt;you&gt;/source={saas,cli}/<br/>type=.../year=.../month=.../day=..."]
-    Dest["YOUR destination<br/>bucket or container<br/><br/>AWS: S3 bucket in your account<br/>Azure: blob container in<br/>your storage account"]
+    Dest["YOUR destination<br/><br/>AWS tenants: S3 bucket<br/>in your account<br/>Azure tenants: storage you<br/>own, in any cloud"]
     BI["Your BI stack<br/><br/>Athena, Snowflake, BigQuery,<br/>Databricks, Fabric, DuckDB, ..."]
 
     UI --> Store
     CLI --> Store
-    Store -- "cross-account or<br/>cross-cloud object<br/>replication (these<br/>guides configure it)" --> Dest
+    Store -- "AWS: replication<br/>Azure: a copy job you run<br/>(these guides<br/>set it up)" --> Dest
     Dest --> BI
 ```
 
@@ -110,11 +110,9 @@ Moderne retains telemetry in the Moderne-managed store **indefinitely**. Custome
 The cloud-specific guides below walk through each step in detail. At a glance, you'll need to:
 
 * Pick your destination cloud and region.
-* Create the destination bucket / storage account and container.
-* Enable versioning (and change feed, on Azure).
-* Apply the access grant from the cloud-specific guide: a Moderne-provided bucket policy on AWS, or a role-assignment command on Azure.
-* Send your CSM: tenant name, destination ARN / resource ID, and region.
-* Wait for Moderne to confirm replication is live (~1 business day).
+* Create the destination you'll receive the data in. For AWS tenants, this is an S3 bucket with versioning enabled. For Azure tenants, it can be any storage you own.
+* Contact your CSM. For AWS tenants, send your tenant name, destination bucket ARN, account ID, and region. For Azure tenants, ask for read access to your telemetry.
+* Finish the setup from the cloud-specific guide. For AWS tenants, apply the Moderne-provided bucket policy and wait for Moderne to confirm replication is live (~1 business day). For Azure tenants, set up a job that copies the data into your destination on a schedule.
 * Register the schema in your BI / query engine and start querying.
 
 ## Continue
