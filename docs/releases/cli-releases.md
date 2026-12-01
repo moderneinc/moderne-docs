@@ -13,6 +13,19 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## Changelog
 
+## December 2026
+
+### CLI v4.14.1 (2026-12-01) {/* #v4.14.1 */}
+
+_Based on [OpenRewrite 8.122.0](https://github.com/openrewrite/rewrite/releases/tag/v8.122.0)_
+
+#### What's Changed
+* Support Grok Build in `mod grok chat`
+* LST V3 conversion to support empty LSTs
+* Record each JVM source set's class path when converting a V2 LST to V3
+* List agent commands last in the CLI reference, as mod --help does
+* Sign in to a Moderne DX's LST store with the tenant's token, and set it up from the installer
+
 ## November 2026
 
 ### CLI v4.14.0 (2026-11-30) {/* #v4.14.0 */}
