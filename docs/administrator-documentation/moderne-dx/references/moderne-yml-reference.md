@@ -260,6 +260,7 @@ There are two more ports that you can't move: 8099 and 7101. The router uses por
 | `moderne.monitoring.atlas.disk.retention`  | `2d`              | How long the status page will keep metrics and logs.                 |
 | `moderne.cli.executable`                   | `mod` on the PATH | The Moderne CLI that DX's services will run. DX also asks this CLI for any `${moderne-cli:key}` values. |
 | `moderne.dx.logo`                          | The Moderne icon           | An SVG file that the UI will show as your deployment's icon.         |
+| `moderne.dx.branding`                      | None                       | The name that Moderne keeps your logos under, such as `acme`. The UI will show those logos. |
 | `moderne.dx.java`                          | The Java that runs the JAR | The `java` executable that DX's services will run on. It needs to be Java 25. |
 
 ## Environment variables
