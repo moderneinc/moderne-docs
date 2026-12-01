@@ -6,6 +6,7 @@ import { slugify } from '../components/WhatsNew/slugify';
  * labels in docs/whats-new.mdx (a test checks this).
  */
 export const whatsNewMonths = [
+  'December 2026',
   'November 2026',
   'October 2026',
   'September 2026',
