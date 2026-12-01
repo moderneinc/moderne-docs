@@ -1,4 +1,14 @@
 # Platform changelog
+### UI v14.65.0 (2026/12/01)
+
+- card for code searches the chat ran
+- a DX names its customer's logos with TENANT_BRANDING_NAME
+- a tenant's brand icon in place of the Moderne mark on the sign-in page
+- sign-in buttons a tenant lists, so a DX offers Sign in with GitHub
+- tabs for code search, with go to definition and a history trail
+- inline peek for definitions, references and implementations
+- mask secret recipe options and never carry their values
+
 ### UI v14.64.0 (2026/11/27)
 
 - revoke access and SCM tokens from the Users page
