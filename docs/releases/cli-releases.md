@@ -15,6 +15,19 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.14.2 (2026-12-01) {/* #v4.14.2 */}
+
+_Based on [OpenRewrite 8.122.0](https://github.com/openrewrite/rewrite/releases/tag/v8.122.0)_
+
+#### What's Changed
+* Name the token a login makes after the machine
+* Keep several profiles in moderne.yml, each a complete configuration
+* Sign in through the browser without a terminal when the CLI can open one
+* Ask a tenant's API for its auth server before naming one by rule
+* Keep the JDK within what the build's Groovy can read
+* Keep git's credential helper working when Windows wrappers start together
+* Write trace tags as a single tags JSON column
+
 ### CLI v4.14.1 (2026-12-01) {/* #v4.14.1 */}
 
 _Based on [OpenRewrite 8.122.0](https://github.com/openrewrite/rewrite/releases/tag/v8.122.0)_
