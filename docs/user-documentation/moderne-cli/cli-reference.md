@@ -392,6 +392,12 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config node distribution edit**](#mod-config-node-distribution-edit)
 * [**mod config node distribution delete**](#mod-config-node-distribution-delete)
 * [**mod config node distribution show**](#mod-config-node-distribution-show)
+* [**mod config profiles**](#mod-config-profiles)
+* [**mod config profiles create**](#mod-config-profiles-create)
+* [**mod config profiles delete**](#mod-config-profiles-delete)
+* [**mod config profiles list**](#mod-config-profiles-list)
+* [**mod config profiles rename**](#mod-config-profiles-rename)
+* [**mod config profiles use**](#mod-config-profiles-use)
 * [**mod config python**](#mod-config-python)
 * [**mod config python installation**](#mod-config-python-installation)
 * [**mod config python installation edit**](#mod-config-python-installation-edit)
@@ -1001,7 +1007,7 @@ mod build /path/to/project
 | `--offline` |  When an underlying build tool has an offline mode, enable it. |
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
 | `--streaming` |  (INCUBATING) Stream results from the build to the console as they are produced. This is intended to be machine readable for the creation of incremental experiences like in the IDE. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod clean
@@ -1170,6 +1176,7 @@ mod config moderne edit --api <tenant-api-gateway> --token <token>
 * `metrics`: Configures metrics publishing.
 * `moderne`: Configures the connection to a Moderne tenant.
 * `node`: Configures Node options used for building LSTs and running recipes.
+* `profiles`: Manages profiles. Each profile is a complete configuration of its own.
 * `python`: Configures Python options used for building LSTs and running recipes.
 * `recipes`: Find recipes and configure the recipe catalog available to the CLI.
 * `run`: Configures recipe run behavior.
@@ -8451,7 +8458,7 @@ mod config moderne edit <host> --app <client-id> --key-file <path>
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
 | `--api` |  The URL of the tenant API gateway. | `https://api.app.moderne.io` |
-| `--app` |  The client ID of the Moderne App the CLI acts as. |  |
+| `--app` |  The client ID of the Moderne App to connect as. |  |
 | `--key-file` |  The app's private key in PEM format. Give **-** to read it from standard input. The CLI then keeps a copy that only you can read. |  |
 | `--password` |  (DEPRECATED) The password to authenticate with. Use the web-based flow or with-token with the login sub-command instead. |  |
 | `--skip-ssl` |  If this parameter is included, SSL verification will be skipped. |  |
@@ -8814,6 +8821,146 @@ Displays the configured mirror of https://nodejs.org/dist.
 ```
 mod config node distribution show
 ```
+
+
+
+## mod config profiles
+
+Manages profiles. Each profile is a complete configuration of its own.
+
+
+Commands use the active profile. The MODERNE\_PROFILE environment variable names another profile for one shell.
+
+### Usage
+
+```
+mod config profiles [subcommands]
+```
+
+### Examples
+
+```
+mod config profiles create acme
+```
+
+
+### Subcommands
+
+* `create`: Creates a profile.
+* `delete`: Deletes a profile.
+* `list`: Lists the profiles.
+* `rename`: Renames a profile.
+* `use`: Makes a profile the active profile.
+
+## mod config profiles create
+
+Creates a profile.
+
+
+A new profile starts empty. The **--from** option copies every setting of another profile except its login.
+
+### Usage
+
+```
+mod config profiles create [parameters]
+```
+
+### Examples
+
+```
+mod config profiles create acme-app --from acme
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the new profile. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--from` |  The profile to copy. |
+
+
+## mod config profiles delete
+
+Deletes a profile.
+
+
+Its secrets and its recipe marketplace are deleted with it.
+
+### Usage
+
+```
+mod config profiles delete [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the profile. |
+
+
+
+## mod config profiles list
+
+Lists the profiles.
+
+
+### Usage
+
+```
+mod config profiles list
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Prints the profiles as JSON. |
+
+
+## mod config profiles rename
+
+Renames a profile.
+
+
+### Usage
+
+```
+mod config profiles rename [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the profile. |
+| `newName` |  Its new name. |
+
+
+
+## mod config profiles use
+
+Makes a profile the active profile.
+
+
+Every shell uses the active profile unless MODERNE\_PROFILE names another.
+
+### Usage
+
+```
+mod config profiles use [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the profile. |
 
 
 
@@ -11872,7 +12019,7 @@ mod exec /path/to/project rm *.hprof
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git
@@ -11939,7 +12086,7 @@ mod git add /path/to/project --recipe-run <recipe-run-id>
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git apply
@@ -11975,7 +12122,7 @@ mod git apply /path/to/project --recipe-run 20230903164310-2qVRM
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git checkout
@@ -12018,7 +12165,7 @@ mod git checkout /path/to/project --changeset --name "Java 25"
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git commit
@@ -12061,7 +12208,7 @@ mod git commit /path/to/project -m "commit message"
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `-S`, `--gpg-sign` |  GPG sign the commit. Uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git compare
@@ -12172,7 +12319,7 @@ mod git push /path/to/project -u origin feature-branch
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
 | `--tool` |  The tool that made the change. Recorded in Moderne when pushing to a changeset. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 | `-u`, `--set-upstream` |  For every branch that is up to date or successfully pushed, add upstream (tracking) reference. |
 
 
@@ -12409,7 +12556,7 @@ mod git sync csv /path/to/working-set github://github.com/openrewrite
 | `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |  |
 | `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. |  |
 | `--single-branch` |  Equivalent to the **git clone --single-branch** option. |  |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |  |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |  |
 | `--with-lsts` |  Download each repository's LST. |  |
 | `--with-sources` |  Clone or pull every repository at the commit of its LST. With a changeset they are checked out to its branch. Repositories with local changes or on another branch are skipped. |  |
 
@@ -12460,7 +12607,7 @@ mod git sync moderne /path/to/working-set --changeset 20260924153000-Ab1cD --org
 | `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |  |
 | `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. |  |
 | `--single-branch` |  Equivalent to the **git clone --single-branch** option. |  |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |  |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |  |
 | `--with-lsts` |  Download each repository's LST. |  |
 | `--with-sources` |  Clone or pull every repository at the commit of its LST. With a changeset they are checked out to its branch. Repositories with local changes or on another branch are skipped. |  |
 
@@ -13058,7 +13205,7 @@ mod publish /path/to/ws --sync-csv=github://github.com/openrewrite
 | `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |
 | `--shard` |  Work through only shard i of M of the repository list, for example 3/8 (i counts from 1, and 0 is read as M, so a job index that counts from 0 still covers the list), so M tasks split one repos.csv without coordinating. A repository's shard is the SHA-256 of `origin\|path\|branch` (origin and path lowercased, any partition removed, the branch blank when the row has none), leading 8 bytes as an unsigned number, modulo M, plus 1. It depends on that row alone and is the same on every machine. Applied after --organization. |
 | `--sync-csv` |  Work through a repos.csv one repository at a time: clone, build, publish, record the result in the artifact store's repos-lock.csv, and delete the repository directory before moving to the next, so the workspace never holds more than the repository in flight. A repository is skipped when its repos-lock.csv row already records the remote HEAD, was built by this CLI version, and was a reproducible build, unless --full. A repository listed under several organizations is built once, and every one of its rows records that publish. Without a value, the csv is the repos.csv in the configured artifact store, which must exist either way. A **github://\<host>/\<org>** value writes a GitHub organization's repositories to that repos.csv first. Put the working-set path before this option. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod run
@@ -13173,7 +13320,7 @@ mod run moderne://changeset/<changesetId> \
 | `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. Takes effect with **--sync-csv**. Applied after **--organization**. |  |
 | `--streaming` |  (INCUBATING) Print machine-readable results as they are produced. |  |
 | `--sync-csv` |  Sync the LSTs in this repos.csv before the run. Syncing is interleaved with running. Repositories complete incrementally instead of waiting for a full sync of a large organization. Repositories without a published LST are skipped. Without a value, the csv is the repos-lock.csv that **mod publish** records in the configured artifact store. Put the working-set path before this option. | • `mod run ./ws --sync-csv ./repos.csv --recipe=<recipe>`<br/>• `mod run ./ws --sync-csv --organization Payments --recipe=<recipe>` |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |  |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |  |
 
 
 ## mod run-history
