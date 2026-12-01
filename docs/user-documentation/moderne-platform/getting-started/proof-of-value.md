@@ -99,9 +99,9 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 
 ## Choosing which prompts to run
 
-The prompts below are grouped by the kind of work they do, such as security fixes or migrations. You don't need to run all of them (doing so would take days). Instead, we recommend picking the ones that matter most to you. Please feel free to change the prompts to fit what you care about, or to write your own.
+The prompts below are grouped by the kind of work they do, such as security fixes or migrations. You don't need to run all of them (doing so would take days). Instead, we recommend picking the ones that matter most to you. Please feel free to change the prompts to fit what you care about (or write your own from scratch).
 
-Some prompts will finish in a few minutes. Others will take hours, because the agent will download your repositories, build them on your machine, and fix what breaks. While it's doing that, the activity view in the Moderne Platform will show the recipe run as finished, even though the agent is still working.
+Some prompts will finish in a few minutes. Others will take hours, because the agent will download your repositories, build them on your machine, and fix what breaks.
 
 If you're working through the POV with teammates, it's a good idea for each of you to pick different prompts. That way, you'll see more of what Moderne can do, and you can compare what each of you found.
 
