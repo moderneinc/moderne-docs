@@ -14,22 +14,16 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod agent stop**](#mod-agent-stop)
 * [**mod agent close**](#mod-agent-close)
 * [**mod agent attach**](#mod-agent-attach)
-* [**mod amp**](#mod-amp)
-* [**mod amp chat**](#mod-amp-chat)
 * [**mod audit**](#mod-audit)
 * [**mod audit builds**](#mod-audit-builds)
 * [**mod audit builds list**](#mod-audit-builds-list)
 * [**mod audit runs**](#mod-audit-runs)
 * [**mod audit runs list**](#mod-audit-runs-list)
 * [**mod build**](#mod-build)
-* [**mod claude**](#mod-claude)
-* [**mod claude chat**](#mod-claude-chat)
 * [**mod clean**](#mod-clean)
 * [**mod clean builds**](#mod-clean-builds)
 * [**mod clean runs**](#mod-clean-runs)
 * [**mod clean repos**](#mod-clean-repos)
-* [**mod codex**](#mod-codex)
-* [**mod codex chat**](#mod-codex-chat)
 * [**mod config**](#mod-config)
 * [**mod config agents**](#mod-config-agents)
 * [**mod config agents mcp**](#mod-config-agents-mcp)
@@ -63,6 +57,11 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config agents devin launcher delete**](#mod-config-agents-devin-launcher-delete)
 * [**mod config agents devin launcher edit**](#mod-config-agents-devin-launcher-edit)
 * [**mod config agents devin launcher show**](#mod-config-agents-devin-launcher-show)
+* [**mod config agents grok**](#mod-config-agents-grok)
+* [**mod config agents grok launcher**](#mod-config-agents-grok-launcher)
+* [**mod config agents grok launcher delete**](#mod-config-agents-grok-launcher-delete)
+* [**mod config agents grok launcher edit**](#mod-config-agents-grok-launcher-edit)
+* [**mod config agents grok launcher show**](#mod-config-agents-grok-launcher-show)
 * [**mod config agents kiro**](#mod-config-agents-kiro)
 * [**mod config agents kiro launcher**](#mod-config-agents-kiro-launcher)
 * [**mod config agents kiro launcher delete**](#mod-config-agents-kiro-launcher-delete)
@@ -519,12 +518,6 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config verify z3 distribution edit**](#mod-config-verify-z3-distribution-edit)
 * [**mod config verify z3 distribution delete**](#mod-config-verify-z3-distribution-delete)
 * [**mod config verify z3 distribution show**](#mod-config-verify-z3-distribution-show)
-* [**mod copilot**](#mod-copilot)
-* [**mod copilot chat**](#mod-copilot-chat)
-* [**mod cursor**](#mod-cursor)
-* [**mod cursor chat**](#mod-cursor-chat)
-* [**mod devin**](#mod-devin)
-* [**mod devin chat**](#mod-devin-chat)
 * [**mod doctor**](#mod-doctor)
 * [**mod devcenter**](#mod-devcenter)
 * [**mod exec**](#mod-exec)
@@ -547,8 +540,6 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod git sync moderne**](#mod-git-sync-moderne)
 * [**mod git status**](#mod-git-status)
 * [**mod graphql**](#mod-graphql)
-* [**mod kiro**](#mod-kiro)
-* [**mod kiro chat**](#mod-kiro-chat)
 * [**mod log**](#mod-log)
 * [**mod log builds**](#mod-log-builds)
 * [**mod log builds add**](#mod-log-builds-add)
@@ -565,10 +556,6 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod navigate definition**](#mod-navigate-definition)
 * [**mod navigate read**](#mod-navigate-read)
 * [**mod navigate symbols**](#mod-navigate-symbols)
-* [**mod opencode**](#mod-opencode)
-* [**mod opencode chat**](#mod-opencode-chat)
-* [**mod pi**](#mod-pi)
-* [**mod pi chat**](#mod-pi-chat)
 * [**mod prebuild**](#mod-prebuild)
 * [**mod publish**](#mod-publish)
 * [**mod run**](#mod-run)
@@ -588,9 +575,29 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod trace syncs analyze**](#mod-trace-syncs-analyze)
 * [**mod upgrade**](#mod-upgrade)
 * [**mod verify**](#mod-verify)
+* [**mod wrapper**](#mod-wrapper)
+* [**mod amp**](#mod-amp)
+* [**mod amp chat**](#mod-amp-chat)
+* [**mod claude**](#mod-claude)
+* [**mod claude chat**](#mod-claude-chat)
+* [**mod codex**](#mod-codex)
+* [**mod codex chat**](#mod-codex-chat)
+* [**mod copilot**](#mod-copilot)
+* [**mod copilot chat**](#mod-copilot-chat)
+* [**mod cursor**](#mod-cursor)
+* [**mod cursor chat**](#mod-cursor-chat)
+* [**mod devin**](#mod-devin)
+* [**mod devin chat**](#mod-devin-chat)
+* [**mod grok**](#mod-grok)
+* [**mod grok chat**](#mod-grok-chat)
+* [**mod kiro**](#mod-kiro)
+* [**mod kiro chat**](#mod-kiro-chat)
+* [**mod opencode**](#mod-opencode)
+* [**mod opencode chat**](#mod-opencode-chat)
+* [**mod pi**](#mod-pi)
+* [**mod pi chat**](#mod-pi-chat)
 * [**mod vscode**](#mod-vscode)
 * [**mod vscode chat**](#mod-vscode-chat)
-* [**mod wrapper**](#mod-wrapper)
 
 ## mod
 
@@ -623,29 +630,20 @@ mod [subcommands]
 ### Subcommands
 
 * `agent`: Lists, messages, stops and closes coding agent sessions.
-* `amp`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
 * `audit`: (INCUBATING) Perform an audit of recent activity.
 * `build`: Generates LST artifacts for one or more repositories.
-* `claude`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
 * `clean`: Clean build and run artifacts produced by the CLI.
-* `codex`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
 * `config`: Global configuration options that are required by some CLI commands.
-* `copilot`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
-* `cursor`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
-* `devin`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
 * `doctor`: Checks that this machine and the CLI's configuration can build and publish LSTs.
 * `devcenter`: Generate DevCenter dashboards.
 * `exec`: Execute an arbitrary shell command on selected repositories and partitions.
 * `git`: Multi-repository git operations.
 * `graphql`: Send a GraphQL query or mutation to Moderne and print the response.
-* `kiro`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
 * `log`: Manages a log aggregate.
 * `list`: Lists locally checked-out repositories.
 * `login`: Logs the CLI into Moderne
 * `monitor`: (INCUBATING) Launches an HTTP server used to monitor the CLI.
 * `navigate`: Move through code by its symbols, in a working set or an organization in Moderne.
-* `opencode`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
-* `pi`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
 * `prebuild`: Extracts build metadata without parsing source files.
 * `publish`: Publishes the LST artifacts for one or more projects.
 * `run`: Runs an OpenRewrite recipe on a working set or an organization in Moderne.
@@ -656,8 +654,21 @@ mod [subcommands]
 * `trace`: Manages trace analysis tools.
 * `upgrade`: Install the Moderne CLI version the wrapper is set to use.
 * `verify`: (INCUBATING) Verifies the changes of a recipe run.
-* `vscode`: (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
 * `wrapper`: Create or configure a Moderne wrapper.
+
+### Agent commands
+
+* `amp`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+* `claude`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+* `codex`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+* `copilot`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+* `cursor`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+* `devin`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+* `grok`: (INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+* `kiro`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+* `opencode`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+* `pi`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+* `vscode`: (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
 
 ## mod agent
 
@@ -840,62 +851,6 @@ mod agent attach 20261027120000-AbCdE --session 20261027121500-FgHiJ --inbox /pa
 | `--session` |  Picks up this session again, keeping its address. Messages sent while it was away arrive. |
 
 
-## mod amp
-
-(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod amp [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
-
-## mod amp chat
-
-(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod amp chat [parameters]
-```
-
-### Examples
-
-```
-mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
 ## mod audit
 
 (INCUBATING) Perform an audit of recent activity.
@@ -1049,67 +1004,6 @@ mod build /path/to/project
 | `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
 
 
-## mod claude
-
-(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod claude [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
-
-## mod claude chat
-
-(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod claude chat [parameters]
-```
-
-### Examples
-
-```
-mod claude chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-
-mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
-| `-m`, `--model` |  The model Claude Code runs with. |  |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--resume` |  Resume the newest Claude Code session in the directory, or the one named by id or name. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
 ## mod clean
 
 Clean build and run artifacts produced by the CLI.
@@ -1237,67 +1131,6 @@ mod clean repos /path/to/project --dry-run
 | `-s`, `--sync-failed` |  Remove repositories whose latest sync failed or was canceled. |
 
 
-## mod codex
-
-(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod codex [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
-
-## mod codex chat
-
-(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod codex chat [parameters]
-```
-
-### Examples
-
-```
-mod codex chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-
-mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
-| `-m`, `--model` |  The model Codex runs with. |  |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--resume` |  Resume the newest Codex session in the directory, or the one named by id or name. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
 ## mod config
 
 Global configuration options that are required by some CLI commands.
@@ -1368,6 +1201,7 @@ mod config agents [subcommands]
 * `copilot`: Configures how GitHub Copilot is started.
 * `cursor`: Configures how Cursor is started.
 * `devin`: Configures how the Devin CLI is started.
+* `grok`: Configures how Grok Build is started.
 * `kiro`: Configures how Kiro is started.
 * `opencode`: Configures how opencode is started.
 * `pi`: Configures how Pi is started.
@@ -1941,6 +1775,97 @@ Displays the launcher of the agent.
 
 ```
 mod config agents devin launcher show
+```
+
+
+
+## mod config agents grok
+
+Configures how Grok Build is started.
+
+
+### Usage
+
+```
+mod config agents grok [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents grok launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents grok launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents grok launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents grok launcher delete
+```
+
+
+
+## mod config agents grok launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents grok launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents grok launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents grok launcher show
 ```
 
 
@@ -11803,180 +11728,6 @@ mod config verify z3 distribution show
 
 
 
-## mod copilot
-
-(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod copilot [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
-
-## mod copilot chat
-
-(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod copilot chat [parameters]
-```
-
-### Examples
-
-```
-mod copilot chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-
-mod copilot chat /path/to/working-set --resume
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
-| `-m`, `--model` |  The model Copilot runs with. |  |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--resume` |  Resume the newest Copilot session, or the one named by id, id prefix or name. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
-## mod cursor
-
-(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod cursor [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
-
-## mod cursor chat
-
-(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod cursor chat [parameters]
-```
-
-### Examples
-
-```
-mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
-## mod devin
-
-(INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod devin [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
-
-## mod devin chat
-
-(INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod devin chat [parameters]
-```
-
-### Examples
-
-```
-mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `-m`, `--model` |  The model Devin runs with. |  |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
 ## mod doctor
 
 Checks that this machine and the CLI's configuration can build and publish LSTs.
@@ -12785,64 +12536,6 @@ mod graphql -F input=@commit.json - < commit.graphql
 | `-F`, `--field` |  A variable. Its value is read as JSON when all of it is JSON (a number, true, false, null, an object, an array or a quoted string) and as a string otherwise; @\<file> reads it from a file. |
 
 
-## mod kiro
-
-(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod kiro [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
-
-## mod kiro chat
-
-(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod kiro chat [parameters]
-```
-
-### Examples
-
-```
-mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
-| `-m`, `--model` |  The model Kiro runs with. |  |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
 ## mod log
 
 Manages a log aggregate.
@@ -13283,118 +12976,6 @@ mod navigate symbols . spring-projects/spring-petclinic/src/main/java/org/spring
 | ---- | ----------- |
 | `--in` |  The repository the file is in, as Moderne holds it: **github.com/acme/app@main**. Or its package: **org.springframework:spring-context:7.0.2**. Without it, the checkout the file is in. |
 | `--references` |  Also print what the file refers to, each with the dependency it comes from. |
-
-
-## mod opencode
-
-(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod opencode [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
-
-## mod opencode chat
-
-(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod opencode chat [parameters]
-```
-
-### Examples
-
-```
-mod opencode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
-## mod pi
-
-(INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod pi [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
-
-## mod pi chat
-
-(INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
-
-
-The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
-
-### Usage
-
-```
-mod pi chat [parameters]
-```
-
-### Examples
-
-```
-mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
-| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
-| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
-| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
-| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
-| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
 
 ## mod prebuild
@@ -14705,6 +14286,615 @@ mod verify [parameters]
 | `--time-limit` |  The longest one source set may take to compile and verify, such as 90s, 5m or 1h. A source set that takes longer is NOT VERIFIED and the run goes on. Default: 5m. |
 
 
+## mod wrapper
+
+Create or configure a Moderne wrapper.
+
+
+Creates a project-local wrapper (modw, modw.cmd, moderne/wrapper/moderne-wrapper.properties) or configures the global CLI installation with --global.
+
+### Usage
+
+```
+mod wrapper
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--auto-update` |  Set version to RELEASE (track the latest stable release from the Code Genome Project). |
+| `--auto-update-snapshot` |  Set version to LATEST (track the latest snapshot from the Code Genome Project). |
+| `--distribution-password` |  Password for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
+| `--distribution-token` |  Bearer token for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
+| `--distribution-url` |  Where to download the CLI distribution from: the root of a Maven repository, which RELEASE is then also resolved against, or a URL template. A template supports $\{directory}, $\{version}, $\{platform} and $\{extension} placeholders. $\{directory} is the Maven directory, which for a snapshot keeps the -SNAPSHOT suffix while $\{version} is the timestamped file version. |
+| `--distribution-url-cache-ttl` |  How often the wrapper checks for a new RELEASE, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S checks on every run. |
+| `--distribution-url-early-access-cache-ttl` |  How often the wrapper checks for a new LATEST or snapshot build, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S checks on every run. |
+| `--distribution-username` |  Username for authenticated distribution downloads (stored in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
+| `--global` |  Configure the global CLI installation instead of creating a project-local wrapper. |
+| `--jdk-url` |  URL template for a JDK archive, used when no bundled JRE or system JDK is found. Supports $\{os} and $\{arch} placeholders. Set to 'skip' to disable JDK auto-download (useful for air-gapped environments where Java is available via MODERNE\_JAVA\_HOME or PATH). |
+| `--version` |  CLI version to pin in the wrapper properties. Defaults to the currently-running CLI version. |
+
+
+## mod amp
+
+(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod amp [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+
+## mod amp chat
+
+(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod amp chat [parameters]
+```
+
+### Examples
+
+```
+mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod claude
+
+(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod claude [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+
+## mod claude chat
+
+(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod claude chat [parameters]
+```
+
+### Examples
+
+```
+mod claude chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Claude Code runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--resume` |  Resume the newest Claude Code session in the directory, or the one named by id or name. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod codex
+
+(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod codex [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+
+## mod codex chat
+
+(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod codex chat [parameters]
+```
+
+### Examples
+
+```
+mod codex chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Codex runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--resume` |  Resume the newest Codex session in the directory, or the one named by id or name. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod copilot
+
+(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod copilot [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+
+## mod copilot chat
+
+(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod copilot chat [parameters]
+```
+
+### Examples
+
+```
+mod copilot chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod copilot chat /path/to/working-set --resume
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Copilot runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--resume` |  Resume the newest Copilot session, or the one named by id, id prefix or name. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod cursor
+
+(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod cursor [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+
+## mod cursor chat
+
+(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod cursor chat [parameters]
+```
+
+### Examples
+
+```
+mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod devin
+
+(INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod devin [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+
+## mod devin chat
+
+(INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod devin chat [parameters]
+```
+
+### Examples
+
+```
+mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-m`, `--model` |  The model Devin runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod grok
+
+(INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod grok [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+
+## mod grok chat
+
+(INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod grok chat [parameters]
+```
+
+### Examples
+
+```
+mod grok chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-m`, `--model` |  The model Grok runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod kiro
+
+(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod kiro [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+
+## mod kiro chat
+
+(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod kiro chat [parameters]
+```
+
+### Examples
+
+```
+mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Kiro runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod opencode
+
+(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod opencode [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+
+## mod opencode chat
+
+(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod opencode chat [parameters]
+```
+
+### Examples
+
+```
+mod opencode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod pi
+
+(INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod pi [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+
+## mod pi chat
+
+(INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod pi chat [parameters]
+```
+
+### Examples
+
+```
+mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
 ## mod vscode
 
 (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
@@ -14758,35 +14948,5 @@ mod vscode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
-
-
-## mod wrapper
-
-Create or configure a Moderne wrapper.
-
-
-Creates a project-local wrapper (modw, modw.cmd, moderne/wrapper/moderne-wrapper.properties) or configures the global CLI installation with --global.
-
-### Usage
-
-```
-mod wrapper
-```
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--auto-update` |  Set version to RELEASE (track the latest stable release from the Code Genome Project). |
-| `--auto-update-snapshot` |  Set version to LATEST (track the latest snapshot from the Code Genome Project). |
-| `--distribution-password` |  Password for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
-| `--distribution-token` |  Bearer token for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
-| `--distribution-url` |  Where to download the CLI distribution from: the root of a Maven repository, which RELEASE is then also resolved against, or a URL template. A template supports $\{directory}, $\{version}, $\{platform} and $\{extension} placeholders. $\{directory} is the Maven directory, which for a snapshot keeps the -SNAPSHOT suffix while $\{version} is the timestamped file version. |
-| `--distribution-url-cache-ttl` |  How often the wrapper checks for a new RELEASE, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S checks on every run. |
-| `--distribution-url-early-access-cache-ttl` |  How often the wrapper checks for a new LATEST or snapshot build, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S checks on every run. |
-| `--distribution-username` |  Username for authenticated distribution downloads (stored in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
-| `--global` |  Configure the global CLI installation instead of creating a project-local wrapper. |
-| `--jdk-url` |  URL template for a JDK archive, used when no bundled JRE or system JDK is found. Supports $\{os} and $\{arch} placeholders. Set to 'skip' to disable JDK auto-download (useful for air-gapped environments where Java is available via MODERNE\_JAVA\_HOME or PATH). |
-| `--version` |  CLI version to pin in the wrapper properties. Defaults to the currently-running CLI version. |
 
 
