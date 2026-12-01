@@ -182,7 +182,7 @@ mod git commit ~/acme -m "Remove unused imports"
 mod git push ~/acme -m "Remove unused imports"
 ```
 
-The sync will download each Lossless Semantic Tree (LST) through DX. Developers won't need credentials for your artifact repository.
+The sync will download each Lossless Semantic Tree (LST) through DX. Developers won't need credentials for your artifact repository after successfully logging into DX.
 
 Each push will add to the changeset. Everyone who uses DX will then be able to review it in the UI.
 
