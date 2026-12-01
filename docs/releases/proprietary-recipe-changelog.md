@@ -10,6 +10,30 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 1, 2026
+
+#### rewrite-java-security - 3.74.0
+
+* GitHub advisories and endoflife.date data as of 2026-11-30T0947
+* Skip withdrawn GitHub advisories
+* Honor `lastAffectedVersion` in the Python and Go vulnerability checks
+* Parse advisories that list exact affected versions
+* Regenerate recipes.csv after the data generation tasks
+* Run test forks in parallel now that CI runs on CGP
+
+#### rewrite-nodejs - 0.82.0
+
+* GitHub advisories as of 2026-11-30T0947
+
+#### rewrite-prethink - 0.48.0
+
+* Python: ignore bare `*`/`/`, variadic and defaulted parameters in `FindPytestFixtures`
+
+#### rewrite-spring - 0.75.0
+
+* Parse `String` time zones and locales the way Spring did when migrating `Jackson2ObjectMapperBuilder`
+* Migrate typed and implemented `Jackson2ObjectMapperBuilderCustomizer`s and flag builder calls without a counterpart
+
 ## November 30, 2026
 
 #### rewrite-dropwizard - 0.37.0
