@@ -14,27 +14,18 @@ import TabItem from '@theme/TabItem';
 Before starting the POV process, make sure your team has completed the [prerequisites checklist](./proof-of-value-prerequisites.md).
 :::
 
-Moderne automates code maintenance tasks like framework migrations, security vulnerability fixes, and code quality improvements. Work that traditionally takes months can be completed in minutes, freeing developers to focus on delivering business value.
+A POV is your chance to see what Moderne can do across all of your repositories. In this guide, we will start by getting you set up with Moderne's tools. We'll then give you a series of prompts that you can run with a coding agent to try Moderne out.
 
-In this guide, we will walk you through what a typical POV looks like. You'll start with simpler tasks, like code quality improvements, and then work your way up to larger migrations. Along the way, you'll use a coding agent to run Moderne recipes across all of your repositories at once.
+If you already use a coding agent, you might be wondering what Moderne adds to it. To answer that, imagine a critical new vulnerability has been found, and you need to update thousands of repositories to address it. If you asked your agent to do that on its own, it would work through them one at a time - reading the code, making the change, running the build, and fixing whatever breaks. While it may eventually be able to get through them, it would be extremely slow and expensive. Furthermore, there's no guarantee that the repositories would even come out the same way with the same fix.
 
-We won't try to finish an entire migration during the POV. Instead, the goal is to show you and your leadership that your developers _can_ finish one with Moderne. The same goes for all of the security and modernization work you'll need to do in the future.
-
-Moderne's value lies in working horizontally across all of your repositories simultaneously. Consider a modernization task that needs to happen across 125 repositories:
+With Moderne, the agent doesn't have to work like that. Instead of changing each repository by hand, the agent will find a recipe to make the change (or write a new one if one doesn't exist) and then run it across all of your repositories at once. If a repository doesn't build afterwards, the agent will fix the recipe and run it again. Because of that, a problem the agent finds in one repository will naturally get fixed in all of them.
 
 <figure>
-  ![Grid showing 80% modernized with 100 of 125 repositories completed horizontally](./assets/horizontal-moderne-way.png)
-  <figcaption>**The Moderne approach**: Even if you only complete 80% of the work on each repository, that's 80% progress business-wide (100 of 125 tasks done).</figcaption>
+  ![Diagram of an agent synthesizing or selecting a recipe, which is covered by unit tests, and the recipe then changing many repositories at once](./assets/agent-recipe-loop.png)
+  <figcaption>_The agent selects or writes a recipe, tests it, and then uses it to change every repository._</figcaption>
 </figure>
 
-<figure>
-  ![Grid showing 4% modernized with only 5 of 125 repositories completed sequentially](./assets/horizontal-traditional-way.png)
-  <figcaption>**The traditional approach**: If you fully complete one repository before moving to the next, you achieve 100% on that single repo, but that's only 4% progress across the organization (5 of 125 tasks).</figcaption>
-</figure>
-
-This is why the POV focuses on making changes across many repositories at once. We won't try to get any single repository to 100%.
-
-During the POV, you will also use the agent to write custom recipes for the changes that are specific to your code. Those are what will start to close that last 20%. After the POV, we will keep working with you on the rest.
+During the POV, you'll get to see this for yourself, with your own agent and your own repositories. You'll pick the kinds of work that matter most to you and give your agent prompts for them.
 
 ## Proof of value steps
 
@@ -51,7 +42,7 @@ During the POV, you will also use the agent to write custom recipes for the chan
 
 5. **Set up your coding agent** - Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
-6. **Run the prompts** - Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Create an empty directory, copy the command into a terminal there, and replace `<your organization>` with the name of your organization in Moderne. The agent will find the right recipes, run them in Moderne against every repository in that organization, and tell you what it found.
+6. **Try the prompts** - Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you. Create an empty directory, copy the command into a terminal there, and replace `<your organization>` with the name of your organization in Moderne. The agent will then find the recipes it needs, or write new ones if none fit. Once it has them, it will run them against every repository in that organization.
 
 </TabItem>
 <TabItem value="cli" label="Moderne CLI">
@@ -101,21 +92,25 @@ During the POV, you will also use the agent to write custom recipes for the chan
 
 6. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
-7. **Run the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Run it from the directory that holds your repositories. Before you run each command, remove `--org "<your organization>"` from it. Without that option, the agent will [work on the LSTs you built in step 3](../../agent-tools/agent-chat.md#without-a-moderne-platform-organization).
+7. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. Before you run each command, remove `--org "<your organization>"` from it. Without that option, the agent will [work on the LSTs you built in step 3](../../agent-tools/agent-chat.md#without-a-moderne-platform-organization).
 
 </TabItem>
 </Tabs>
 
-The recipes below go from simple to complex. Each one links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can read what it does.
+## Choosing which prompts to run
 
-:::tip
-The commands in this guide use Claude Code. If you use a different agent, replace `claude` with its name. For example, `mod copilot chat` will start GitHub Copilot, and `mod codex chat` will start OpenAI Codex. You can find the full list under [supported agents](../../agent-tools/agent-chat.md#supported-agents).
-:::
+The prompts below are grouped by the kind of work they do, such as security fixes or migrations. You don't need to run all of them (doing so would take days). Instead, we recommend picking the ones that matter most to you. Please feel free to change the prompts to fit what you care about, or to write your own.
+
+Some prompts will finish in a few minutes. Others will take hours, because the agent will download your repositories, build them on your machine, and fix what breaks. While it's doing that, the activity view in the Moderne Platform will show the recipe run as finished, even though the agent is still working.
+
+If you're working through the POV with teammates, it's a good idea for each of you to pick different prompts. That way, you'll see more of what Moderne can do, and you can compare what each of you found.
+
+Each recipe below links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can read what it does. The commands use Claude Code. If you use a [different agent](../../agent-tools/agent-chat.md#supported-agents), replace `claude` with its name. For example, `mod copilot chat` will start GitHub Copilot, and `mod codex chat` will start OpenAI Codex.
 
 :::warning
 Agent chat lets the agent work without asking for your approval first. It will run commands and edit files on its own.
 
-For the prompts that change code, the agent will download the affected repositories, build them, and fix what the recipe couldn't. It saves its work to a [changeset](../references/changesets.md) in Moderne. Nothing will reach your own repositories until you deliver that changeset.
+That being said, the agent _won't_ change your repositories unless you ask it to. If you're using the Moderne Platform, the agent will save its changes to a [changeset](../references/changesets.md). It will only open pull requests from that changeset if you tell it to. If you're only using the CLI, the changes will stay in the copies of your repositories on your machine.
 :::
 
 ## Code quality recipes
@@ -647,11 +642,11 @@ mod claude chat . --org "<your organization>" \
 
 ## Major migrations
 
-Major migrations are complex transformations that typically automate 80-90% of the work, with the remainder requiring manual developer intervention. They are typically composed of multiple, complex recipes.
+Major migrations are complex transformations made up of many recipes. The recipes will do most of the work. The agent will then build each repository and fix what is left.
 
 ### [Migrate to Java 25](https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava25)
 
-> Comprehensive migration from Java 8/11 to Java 25. Updates build files for Java 25 target/source, replaces deprecated APIs, adopts new language features, upgrades plugins to Java 25 compatible versions, and updates GitHub Actions configurations. Swap in the recipe for another target version (such as `org.openrewrite.java.migrate.UpgradeToJava17`) when you need to target an earlier release.
+> Comprehensive migration from Java 8/11 to Java 25. Updates build files for Java 25 target/source, replaces deprecated APIs, adopts new language features, upgrades plugins to Java 25 compatible versions, and updates GitHub Actions configurations.
 
 #### Agent prompt
 
@@ -659,6 +654,8 @@ Major migrations are complex transformations that typically automate 80-90% of t
 mod claude chat . --org "<your organization>" \
   --prompt "Upgrade these repositories to Java 25."
 ```
+
+This prompt upgrades to Java 25 as an example. You can replace it with an earlier version, such as Java 17 or Java 21.
 
 #### Results
 
