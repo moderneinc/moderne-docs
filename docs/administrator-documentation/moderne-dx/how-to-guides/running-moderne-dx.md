@@ -169,10 +169,6 @@ When a developer signs in, the CLI will also download the recipes that are insta
 The CLI already trusts the certificate that comes with a `moderne.direct` host name. If you [serve DX under your own host name](./configuring-dns-for-dx.md#trusting-a-private-certificate-authority) with a certificate from a private certificate authority (CA), each developer will need to add that CA to the CLI with [`mod config http trust-store`](../../../user-documentation/moderne-cli/cli-reference.md#mod-config-http-trust-store).
 :::
 
-### Giving the CLI access to your LSTs
-
-The CLI downloads LSTs straight from your artifact repository, not from DX. Because of that, each developer will need to give the CLI credentials for that repository. They'll only need to do this once, by following the steps for [team members who use a `repos-lock.csv` file](../../../user-documentation/moderne-cli/how-to-guides/repos-lock-csv.md#for-team-members-using-the-file).
-
 ### Running a recipe and sharing the changes
 
 With all of that in place, a developer can sync an organization from DX, run a recipe on it, and push the changes back to DX as a changeset:
@@ -186,11 +182,13 @@ mod git commit ~/acme -m "Remove unused imports"
 mod git push ~/acme -m "Remove unused imports"
 ```
 
+The sync will download each Lossless Semantic Tree (LST) through DX. Developers won't need credentials for your artifact repository after successfully logging into DX.
+
 Each push will add to the changeset. Everyone who uses DX will then be able to review it in the UI.
 
 ### If you use repository access control
 
-If you've turned on [user-level repository access control](./repository-access-control.md), each developer will also need to connect their source control management (SCM) account. They can do that by signing in to DX and going to **Settings** > **SCM connections**. Until they do, code search won't show them any repositories from that SCM.
+If you've turned on [user-level repository access control](./repository-access-control.md), each developer will also need to connect their source control management (SCM) account. They can do that by signing in to DX and going to **Settings** > **SCM connections**. Until they do, code search won't show them any repositories from that SCM. `mod git sync moderne` won't download the LSTs for those repositories either.
 
 ## Moving DX to another machine
 
