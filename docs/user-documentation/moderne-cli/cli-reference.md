@@ -8,25 +8,80 @@ description: Auto-generated documentation for all Moderne CLI commands.
 ## Table of contents
 
 * [**mod**](#mod)
-* [**mod amp**](#mod-amp)
-* [**mod amp chat**](#mod-amp-chat)
+* [**mod agent**](#mod-agent)
+* [**mod agent sessions**](#mod-agent-sessions)
+* [**mod agent send**](#mod-agent-send)
+* [**mod agent stop**](#mod-agent-stop)
+* [**mod agent close**](#mod-agent-close)
+* [**mod agent attach**](#mod-agent-attach)
 * [**mod audit**](#mod-audit)
 * [**mod audit builds**](#mod-audit-builds)
 * [**mod audit builds list**](#mod-audit-builds-list)
 * [**mod audit runs**](#mod-audit-runs)
 * [**mod audit runs list**](#mod-audit-runs-list)
-* [**mod batch**](#mod-batch)
-* [**mod batch publish**](#mod-batch-publish)
 * [**mod build**](#mod-build)
-* [**mod claude**](#mod-claude)
-* [**mod claude chat**](#mod-claude-chat)
 * [**mod clean**](#mod-clean)
 * [**mod clean builds**](#mod-clean-builds)
 * [**mod clean runs**](#mod-clean-runs)
 * [**mod clean repos**](#mod-clean-repos)
-* [**mod codex**](#mod-codex)
-* [**mod codex chat**](#mod-codex-chat)
 * [**mod config**](#mod-config)
+* [**mod config agents**](#mod-config-agents)
+* [**mod config agents mcp**](#mod-config-agents-mcp)
+* [**mod config agents amp**](#mod-config-agents-amp)
+* [**mod config agents amp launcher**](#mod-config-agents-amp-launcher)
+* [**mod config agents amp launcher delete**](#mod-config-agents-amp-launcher-delete)
+* [**mod config agents amp launcher edit**](#mod-config-agents-amp-launcher-edit)
+* [**mod config agents amp launcher show**](#mod-config-agents-amp-launcher-show)
+* [**mod config agents claude**](#mod-config-agents-claude)
+* [**mod config agents claude launcher**](#mod-config-agents-claude-launcher)
+* [**mod config agents claude launcher delete**](#mod-config-agents-claude-launcher-delete)
+* [**mod config agents claude launcher edit**](#mod-config-agents-claude-launcher-edit)
+* [**mod config agents claude launcher show**](#mod-config-agents-claude-launcher-show)
+* [**mod config agents codex**](#mod-config-agents-codex)
+* [**mod config agents codex launcher**](#mod-config-agents-codex-launcher)
+* [**mod config agents codex launcher delete**](#mod-config-agents-codex-launcher-delete)
+* [**mod config agents codex launcher edit**](#mod-config-agents-codex-launcher-edit)
+* [**mod config agents codex launcher show**](#mod-config-agents-codex-launcher-show)
+* [**mod config agents copilot**](#mod-config-agents-copilot)
+* [**mod config agents copilot launcher**](#mod-config-agents-copilot-launcher)
+* [**mod config agents copilot launcher delete**](#mod-config-agents-copilot-launcher-delete)
+* [**mod config agents copilot launcher edit**](#mod-config-agents-copilot-launcher-edit)
+* [**mod config agents copilot launcher show**](#mod-config-agents-copilot-launcher-show)
+* [**mod config agents cursor**](#mod-config-agents-cursor)
+* [**mod config agents cursor launcher**](#mod-config-agents-cursor-launcher)
+* [**mod config agents cursor launcher delete**](#mod-config-agents-cursor-launcher-delete)
+* [**mod config agents cursor launcher edit**](#mod-config-agents-cursor-launcher-edit)
+* [**mod config agents cursor launcher show**](#mod-config-agents-cursor-launcher-show)
+* [**mod config agents devin**](#mod-config-agents-devin)
+* [**mod config agents devin launcher**](#mod-config-agents-devin-launcher)
+* [**mod config agents devin launcher delete**](#mod-config-agents-devin-launcher-delete)
+* [**mod config agents devin launcher edit**](#mod-config-agents-devin-launcher-edit)
+* [**mod config agents devin launcher show**](#mod-config-agents-devin-launcher-show)
+* [**mod config agents grok**](#mod-config-agents-grok)
+* [**mod config agents grok launcher**](#mod-config-agents-grok-launcher)
+* [**mod config agents grok launcher delete**](#mod-config-agents-grok-launcher-delete)
+* [**mod config agents grok launcher edit**](#mod-config-agents-grok-launcher-edit)
+* [**mod config agents grok launcher show**](#mod-config-agents-grok-launcher-show)
+* [**mod config agents kiro**](#mod-config-agents-kiro)
+* [**mod config agents kiro launcher**](#mod-config-agents-kiro-launcher)
+* [**mod config agents kiro launcher delete**](#mod-config-agents-kiro-launcher-delete)
+* [**mod config agents kiro launcher edit**](#mod-config-agents-kiro-launcher-edit)
+* [**mod config agents kiro launcher show**](#mod-config-agents-kiro-launcher-show)
+* [**mod config agents opencode**](#mod-config-agents-opencode)
+* [**mod config agents opencode launcher**](#mod-config-agents-opencode-launcher)
+* [**mod config agents opencode launcher delete**](#mod-config-agents-opencode-launcher-delete)
+* [**mod config agents opencode launcher edit**](#mod-config-agents-opencode-launcher-edit)
+* [**mod config agents opencode launcher show**](#mod-config-agents-opencode-launcher-show)
+* [**mod config agents pi**](#mod-config-agents-pi)
+* [**mod config agents pi launcher**](#mod-config-agents-pi-launcher)
+* [**mod config agents pi launcher delete**](#mod-config-agents-pi-launcher-delete)
+* [**mod config agents pi launcher edit**](#mod-config-agents-pi-launcher-edit)
+* [**mod config agents pi launcher show**](#mod-config-agents-pi-launcher-show)
+* [**mod config agents vscode**](#mod-config-agents-vscode)
+* [**mod config agents vscode launcher**](#mod-config-agents-vscode-launcher)
+* [**mod config agents vscode launcher delete**](#mod-config-agents-vscode-launcher-delete)
+* [**mod config agents vscode launcher edit**](#mod-config-agents-vscode-launcher-edit)
+* [**mod config agents vscode launcher show**](#mod-config-agents-vscode-launcher-show)
 * [**mod config agent-tools**](#mod-config-agent-tools)
 * [**mod config agent-tools install**](#mod-config-agent-tools-install)
 * [**mod config agent-tools uninstall**](#mod-config-agent-tools-uninstall)
@@ -36,9 +91,6 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config agent-tools claude**](#mod-config-agent-tools-claude)
 * [**mod config agent-tools claude install**](#mod-config-agent-tools-claude-install)
 * [**mod config agent-tools claude uninstall**](#mod-config-agent-tools-claude-uninstall)
-* [**mod config agent-tools windsurf**](#mod-config-agent-tools-windsurf)
-* [**mod config agent-tools windsurf install**](#mod-config-agent-tools-windsurf-install)
-* [**mod config agent-tools windsurf uninstall**](#mod-config-agent-tools-windsurf-uninstall)
 * [**mod config agent-tools cursor**](#mod-config-agent-tools-cursor)
 * [**mod config agent-tools cursor install**](#mod-config-agent-tools-cursor-install)
 * [**mod config agent-tools cursor uninstall**](#mod-config-agent-tools-cursor-uninstall)
@@ -57,6 +109,9 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config agent-tools kiro**](#mod-config-agent-tools-kiro)
 * [**mod config agent-tools kiro install**](#mod-config-agent-tools-kiro-install)
 * [**mod config agent-tools kiro uninstall**](#mod-config-agent-tools-kiro-uninstall)
+* [**mod config agent-tools pi**](#mod-config-agent-tools-pi)
+* [**mod config agent-tools pi install**](#mod-config-agent-tools-pi-install)
+* [**mod config agent-tools pi uninstall**](#mod-config-agent-tools-pi-uninstall)
 * [**mod config agent-tools prethink**](#mod-config-agent-tools-prethink)
 * [**mod config agent-tools prethink edit**](#mod-config-agent-tools-prethink-edit)
 * [**mod config agent-tools prethink show**](#mod-config-agent-tools-prethink-show)
@@ -75,11 +130,29 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config build bazel timeout delete**](#mod-config-build-bazel-timeout-delete)
 * [**mod config build bazel timeout edit**](#mod-config-build-bazel-timeout-edit)
 * [**mod config build bazel timeout show**](#mod-config-build-bazel-timeout-show)
+* [**mod config build bazel workers**](#mod-config-build-bazel-workers)
+* [**mod config build bazel workers delete**](#mod-config-build-bazel-workers-delete)
+* [**mod config build bazel workers edit**](#mod-config-build-bazel-workers-edit)
+* [**mod config build bazel workers show**](#mod-config-build-bazel-workers-show)
+* [**mod config build coldfusion**](#mod-config-build-coldfusion)
+* [**mod config build coldfusion timeout**](#mod-config-build-coldfusion-timeout)
+* [**mod config build coldfusion timeout delete**](#mod-config-build-coldfusion-timeout-delete)
+* [**mod config build coldfusion timeout edit**](#mod-config-build-coldfusion-timeout-edit)
+* [**mod config build coldfusion timeout show**](#mod-config-build-coldfusion-timeout-show)
 * [**mod config build dotnet**](#mod-config-build-dotnet)
+* [**mod config build dotnet nuget-config**](#mod-config-build-dotnet-nuget-config)
+* [**mod config build dotnet nuget-config delete**](#mod-config-build-dotnet-nuget-config-delete)
+* [**mod config build dotnet nuget-config edit**](#mod-config-build-dotnet-nuget-config-edit)
+* [**mod config build dotnet nuget-config show**](#mod-config-build-dotnet-nuget-config-show)
 * [**mod config build dotnet timeout**](#mod-config-build-dotnet-timeout)
 * [**mod config build dotnet timeout delete**](#mod-config-build-dotnet-timeout-delete)
 * [**mod config build dotnet timeout edit**](#mod-config-build-dotnet-timeout-edit)
 * [**mod config build dotnet timeout show**](#mod-config-build-dotnet-timeout-show)
+* [**mod config build eclipse**](#mod-config-build-eclipse)
+* [**mod config build eclipse timeout**](#mod-config-build-eclipse-timeout)
+* [**mod config build eclipse timeout delete**](#mod-config-build-eclipse-timeout-delete)
+* [**mod config build eclipse timeout edit**](#mod-config-build-eclipse-timeout-edit)
+* [**mod config build eclipse timeout show**](#mod-config-build-eclipse-timeout-show)
 * [**mod config build environment**](#mod-config-build-environment)
 * [**mod config build environment delete**](#mod-config-build-environment-delete)
 * [**mod config build environment edit**](#mod-config-build-environment-edit)
@@ -155,6 +228,11 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config build python timeout delete**](#mod-config-build-python-timeout-delete)
 * [**mod config build python timeout edit**](#mod-config-build-python-timeout-edit)
 * [**mod config build python timeout show**](#mod-config-build-python-timeout-show)
+* [**mod config build resource**](#mod-config-build-resource)
+* [**mod config build resource timeout**](#mod-config-build-resource-timeout)
+* [**mod config build resource timeout delete**](#mod-config-build-resource-timeout-delete)
+* [**mod config build resource timeout edit**](#mod-config-build-resource-timeout-edit)
+* [**mod config build resource timeout show**](#mod-config-build-resource-timeout-show)
 * [**mod config build ruby**](#mod-config-build-ruby)
 * [**mod config build ruby timeout**](#mod-config-build-ruby-timeout)
 * [**mod config build ruby timeout delete**](#mod-config-build-ruby-timeout-delete)
@@ -178,20 +256,6 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config clone timeout delete**](#mod-config-clone-timeout-delete)
 * [**mod config clone timeout edit**](#mod-config-clone-timeout-edit)
 * [**mod config clone timeout show**](#mod-config-clone-timeout-show)
-* [**mod config comms**](#mod-config-comms)
-* [**mod config comms slack**](#mod-config-comms-slack)
-* [**mod config comms slack setup**](#mod-config-comms-slack-setup)
-* [**mod config comms slack edit**](#mod-config-comms-slack-edit)
-* [**mod config comms slack show**](#mod-config-comms-slack-show)
-* [**mod config comms slack delete**](#mod-config-comms-slack-delete)
-* [**mod config comms webhook**](#mod-config-comms-webhook)
-* [**mod config comms webhook edit**](#mod-config-comms-webhook-edit)
-* [**mod config comms webhook show**](#mod-config-comms-webhook-show)
-* [**mod config comms webhook delete**](#mod-config-comms-webhook-delete)
-* [**mod config comms sms**](#mod-config-comms-sms)
-* [**mod config comms sms edit**](#mod-config-comms-sms-edit)
-* [**mod config comms sms show**](#mod-config-comms-sms-show)
-* [**mod config comms sms delete**](#mod-config-comms-sms-delete)
 * [**mod config dotnet**](#mod-config-dotnet)
 * [**mod config dotnet installation**](#mod-config-dotnet-installation)
 * [**mod config dotnet installation edit**](#mod-config-dotnet-installation-edit)
@@ -203,13 +267,22 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config dotnet version show**](#mod-config-dotnet-version-show)
 * [**mod config environment**](#mod-config-environment)
 * [**mod config environment show**](#mod-config-environment-show)
+* [**mod config exec**](#mod-config-exec)
+* [**mod config exec timeout**](#mod-config-exec-timeout)
+* [**mod config exec timeout delete**](#mod-config-exec-timeout-delete)
+* [**mod config exec timeout edit**](#mod-config-exec-timeout-edit)
+* [**mod config exec timeout show**](#mod-config-exec-timeout-show)
 * [**mod config features**](#mod-config-features)
-* [**mod config features agent-tools**](#mod-config-features-agent-tools)
-* [**mod config features agent-tools tray**](#mod-config-features-agent-tools-tray)
+* [**mod config features agent-chat**](#mod-config-features-agent-chat)
+* [**mod config features agent-chat advertise**](#mod-config-features-agent-chat-advertise)
+* [**mod config features build**](#mod-config-features-build)
+* [**mod config features build git-blame**](#mod-config-features-build-git-blame)
 * [**mod config features index-recipes**](#mod-config-features-index-recipes)
 * [**mod config features inline-diff**](#mod-config-features-inline-diff)
 * [**mod config features lst**](#mod-config-features-lst)
 * ~~[**mod config features no-maven-central**](#mod-config-features-no-maven-central-deprecated)~~ (deprecated)
+* [**mod config features pre-study**](#mod-config-features-pre-study)
+* [**mod config get**](#mod-config-get)
 * [**mod config go**](#mod-config-go)
 * [**mod config go installation**](#mod-config-go-installation)
 * [**mod config go installation edit**](#mod-config-go-installation-edit)
@@ -233,6 +306,10 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config http key-store edit file**](#mod-config-http-key-store-edit-file)
 * [**mod config http key-store show**](#mod-config-http-key-store-show)
 * [**mod config java**](#mod-config-java)
+* [**mod config java download**](#mod-config-java-download)
+* [**mod config java download edit**](#mod-config-java-download-edit)
+* [**mod config java download delete**](#mod-config-java-download-delete)
+* [**mod config java download show**](#mod-config-java-download-show)
 * [**mod config java installation**](#mod-config-java-installation)
 * [**mod config java installation edit**](#mod-config-java-installation-edit)
 * [**mod config java installation delete**](#mod-config-java-installation-delete)
@@ -268,6 +345,10 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config lsts artifacts azure-blob edit**](#mod-config-lsts-artifacts-azure-blob-edit)
 * [**mod config lsts artifacts azure-blob delete**](#mod-config-lsts-artifacts-azure-blob-delete)
 * [**mod config lsts artifacts azure-blob show**](#mod-config-lsts-artifacts-azure-blob-show)
+* [**mod config lsts artifacts file**](#mod-config-lsts-artifacts-file)
+* [**mod config lsts artifacts file edit**](#mod-config-lsts-artifacts-file-edit)
+* [**mod config lsts artifacts file delete**](#mod-config-lsts-artifacts-file-delete)
+* [**mod config lsts artifacts file show**](#mod-config-lsts-artifacts-file-show)
 * [**mod config lsts artifacts gcs**](#mod-config-lsts-artifacts-gcs)
 * [**mod config lsts artifacts gcs edit**](#mod-config-lsts-artifacts-gcs-edit)
 * [**mod config lsts artifacts gcs delete**](#mod-config-lsts-artifacts-gcs-delete)
@@ -307,6 +388,16 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config node version edit**](#mod-config-node-version-edit)
 * [**mod config node version delete**](#mod-config-node-version-delete)
 * [**mod config node version show**](#mod-config-node-version-show)
+* [**mod config node distribution**](#mod-config-node-distribution)
+* [**mod config node distribution edit**](#mod-config-node-distribution-edit)
+* [**mod config node distribution delete**](#mod-config-node-distribution-delete)
+* [**mod config node distribution show**](#mod-config-node-distribution-show)
+* [**mod config profiles**](#mod-config-profiles)
+* [**mod config profiles create**](#mod-config-profiles-create)
+* [**mod config profiles delete**](#mod-config-profiles-delete)
+* [**mod config profiles list**](#mod-config-profiles-list)
+* [**mod config profiles rename**](#mod-config-profiles-rename)
+* [**mod config profiles use**](#mod-config-profiles-use)
 * [**mod config python**](#mod-config-python)
 * [**mod config python installation**](#mod-config-python-installation)
 * [**mod config python installation edit**](#mod-config-python-installation-edit)
@@ -349,6 +440,13 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config recipes artifacts go add**](#mod-config-recipes-artifacts-go-add)
 * [**mod config recipes artifacts go delete**](#mod-config-recipes-artifacts-go-delete)
 * [**mod config recipes artifacts go show**](#mod-config-recipes-artifacts-go-show)
+* [**mod config recipes bundle**](#mod-config-recipes-bundle)
+* [**mod config recipes bundle push**](#mod-config-recipes-bundle-push)
+* [**mod config recipes bundle check**](#mod-config-recipes-bundle-check)
+* [**mod config recipes code-genome-project**](#mod-config-recipes-code-genome-project)
+* [**mod config recipes code-genome-project delete**](#mod-config-recipes-code-genome-project-delete)
+* [**mod config recipes code-genome-project edit**](#mod-config-recipes-code-genome-project-edit)
+* [**mod config recipes code-genome-project show**](#mod-config-recipes-code-genome-project-show)
 * [**mod config recipes csv**](#mod-config-recipes-csv)
 * [**mod config recipes csv sync**](#mod-config-recipes-csv-sync)
 * [**mod config recipes export**](#mod-config-recipes-export)
@@ -382,6 +480,9 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config recipes delete**](#mod-config-recipes-delete)
 * [**mod config recipes list**](#mod-config-recipes-list)
 * [**mod config recipes search**](#mod-config-recipes-search)
+* [**mod config recipes source**](#mod-config-recipes-source)
+* [**mod config recipes source checkout**](#mod-config-recipes-source-checkout)
+* [**mod config recipes source new**](#mod-config-recipes-source-new)
 * [**mod config recipes tree**](#mod-config-recipes-tree)
 * [**mod config recipes upgrade**](#mod-config-recipes-upgrade)
 * [**mod config recipes yaml**](#mod-config-recipes-yaml)
@@ -406,12 +507,23 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * ~~[**mod config scm add**](#mod-config-scm-add-deprecated)~~ (deprecated)
 * ~~[**mod config scm remove**](#mod-config-scm-remove-deprecated)~~ (deprecated)
 * ~~[**mod config scm show**](#mod-config-scm-show-deprecated)~~ (deprecated)
+* [**mod config secrets**](#mod-config-secrets)
+* [**mod config secrets store**](#mod-config-secrets-store)
+* [**mod config secrets store delete**](#mod-config-secrets-store-delete)
+* [**mod config secrets store edit**](#mod-config-secrets-store-edit)
+* [**mod config secrets store show**](#mod-config-secrets-store-show)
 * [**mod config telemetry**](#mod-config-telemetry)
 * [**mod config telemetry wait-for-upload**](#mod-config-telemetry-wait-for-upload)
-* [**mod copilot**](#mod-copilot)
-* [**mod copilot chat**](#mod-copilot-chat)
-* [**mod cursor**](#mod-cursor)
-* [**mod cursor chat**](#mod-cursor-chat)
+* [**mod config verify**](#mod-config-verify)
+* [**mod config verify facts**](#mod-config-verify-facts)
+* [**mod config verify facts edit**](#mod-config-verify-facts-edit)
+* [**mod config verify facts delete**](#mod-config-verify-facts-delete)
+* [**mod config verify facts show**](#mod-config-verify-facts-show)
+* [**mod config verify z3**](#mod-config-verify-z3)
+* [**mod config verify z3 distribution**](#mod-config-verify-z3-distribution)
+* [**mod config verify z3 distribution edit**](#mod-config-verify-z3-distribution-edit)
+* [**mod config verify z3 distribution delete**](#mod-config-verify-z3-distribution-delete)
+* [**mod config verify z3 distribution show**](#mod-config-verify-z3-distribution-show)
 * [**mod doctor**](#mod-doctor)
 * [**mod devcenter**](#mod-devcenter)
 * [**mod exec**](#mod-exec)
@@ -419,10 +531,8 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod git add**](#mod-git-add)
 * [**mod git apply**](#mod-git-apply)
 * [**mod git checkout**](#mod-git-checkout)
-* ~~[**mod git clone**](#mod-git-clone-deprecated)~~ (deprecated)
-* ~~[**mod git clone csv**](#mod-git-clone-csv-deprecated)~~ (deprecated)
-* ~~[**mod git clone moderne**](#mod-git-clone-moderne-deprecated)~~ (deprecated)
 * [**mod git commit**](#mod-git-commit)
+* [**mod git compare**](#mod-git-compare)
 * [**mod git pull**](#mod-git-pull)
 * [**mod git push**](#mod-git-push)
 * [**mod git reset**](#mod-git-reset)
@@ -435,8 +545,7 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod git sync csv**](#mod-git-sync-csv)
 * [**mod git sync moderne**](#mod-git-sync-moderne)
 * [**mod git status**](#mod-git-status)
-* [**mod kiro**](#mod-kiro)
-* [**mod kiro chat**](#mod-kiro-chat)
+* [**mod graphql**](#mod-graphql)
 * [**mod log**](#mod-log)
 * [**mod log builds**](#mod-log-builds)
 * [**mod log builds add**](#mod-log-builds-add)
@@ -449,8 +558,10 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod list**](#mod-list)
 * [**mod login**](#mod-login)
 * [**mod monitor**](#mod-monitor)
-* [**mod opencode**](#mod-opencode)
-* [**mod opencode chat**](#mod-opencode-chat)
+* [**mod navigate**](#mod-navigate)
+* [**mod navigate definition**](#mod-navigate-definition)
+* [**mod navigate read**](#mod-navigate-read)
+* [**mod navigate symbols**](#mod-navigate-symbols)
 * [**mod prebuild**](#mod-prebuild)
 * [**mod publish**](#mod-publish)
 * [**mod run**](#mod-run)
@@ -468,16 +579,47 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod trace runs analyze**](#mod-trace-runs-analyze)
 * [**mod trace syncs**](#mod-trace-syncs)
 * [**mod trace syncs analyze**](#mod-trace-syncs-analyze)
+* [**mod upgrade**](#mod-upgrade)
+* [**mod verify**](#mod-verify)
+* [**mod wrapper**](#mod-wrapper)
+* [**mod amp**](#mod-amp)
+* [**mod amp chat**](#mod-amp-chat)
+* [**mod claude**](#mod-claude)
+* [**mod claude chat**](#mod-claude-chat)
+* [**mod codex**](#mod-codex)
+* [**mod codex chat**](#mod-codex-chat)
+* [**mod copilot**](#mod-copilot)
+* [**mod copilot chat**](#mod-copilot-chat)
+* [**mod cursor**](#mod-cursor)
+* [**mod cursor chat**](#mod-cursor-chat)
+* [**mod devin**](#mod-devin)
+* [**mod devin chat**](#mod-devin-chat)
+* [**mod grok**](#mod-grok)
+* [**mod grok chat**](#mod-grok-chat)
+* [**mod kiro**](#mod-kiro)
+* [**mod kiro chat**](#mod-kiro-chat)
+* [**mod opencode**](#mod-opencode)
+* [**mod opencode chat**](#mod-opencode-chat)
+* [**mod pi**](#mod-pi)
+* [**mod pi chat**](#mod-pi-chat)
 * [**mod vscode**](#mod-vscode)
 * [**mod vscode chat**](#mod-vscode-chat)
-* [**mod windsurf**](#mod-windsurf)
-* [**mod windsurf chat**](#mod-windsurf-chat)
-* [**mod wrapper**](#mod-wrapper)
 
 ## mod
 
 
-Automated code remediation.
+**mod** is a tool for large scale code transformation, analysis and search. It operates across many repositories at once. That can mean a whole team's or business unit's code. It is used for application modernization, vulnerability repair, tech stack consolidation and other cross-cutting coding tasks.
+
+**mod** operates on working sets. A working set is a directory of git repositories. **mod git sync** acts like **rsync** from a source of repositories into a working set. **mod** builds Lossless Semantic Trees (https://docs.moderne.io/user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees) and uses them for deterministic code transformation, search and analysis at scale.
+
+**mod search** finds code by text and by resolved type: the calls of a
+method, the uses of a type, the usages of a dependency. **mod run** runs an
+OpenRewrite recipe. Both work on the repositories in a directory once
+**mod build** has built their LSTs.
+
+A changeset is a set of changes across repositories in Moderne. Recipe runs and saved searches in Moderne are changesets.
+
+**mod run** and **mod search** can do their work in Moderne. Give them **moderne://\<organization>** in place of a working set. **mod study** can read a changeset in Moderne as **moderne://changeset/\<changesetId>**.
 
 ### Usage
 
@@ -493,41 +635,50 @@ mod [subcommands]
 
 ### Subcommands
 
-* `amp`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+* `agent`: Lists, messages, stops and closes coding agent sessions.
 * `audit`: (INCUBATING) Perform an audit of recent activity.
-* `batch`: Add batch changes to the Moderne platform.
 * `build`: Generates LST artifacts for one or more repositories.
-* `claude`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
 * `clean`: Clean build and run artifacts produced by the CLI.
-* `codex`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
 * `config`: Global configuration options that are required by some CLI commands.
-* `copilot`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
-* `cursor`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
 * `doctor`: Checks that this machine and the CLI's configuration can build and publish LSTs.
 * `devcenter`: Generate DevCenter dashboards.
 * `exec`: Execute an arbitrary shell command on selected repositories and partitions.
 * `git`: Multi-repository git operations.
-* `kiro`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+* `graphql`: Send a GraphQL query or mutation to Moderne and print the response.
 * `log`: Manages a log aggregate.
-* `list`: Lists the repositories that can be built and published.
+* `list`: Lists locally checked-out repositories.
 * `login`: Logs the CLI into Moderne
 * `monitor`: (INCUBATING) Launches an HTTP server used to monitor the CLI.
-* `opencode`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+* `navigate`: Move through code by its symbols, in a working set or an organization in Moderne.
 * `prebuild`: Extracts build metadata without parsing source files.
 * `publish`: Publishes the LST artifacts for one or more projects.
-* `run`: Runs an OpenRewrite recipe locally on pre-built LSTs.
+* `run`: Runs an OpenRewrite recipe on a working set or an organization in Moderne.
 * `run-history`: Get information about the most recent recipe runs. This will be transitioning to **mod audit runs list** eventually. A deprecation notice will be added here when we suggest adopting the alternative.
-* `search`: Search repositories using trigram indexes.
-* `study`: Produces studies from OpenRewrite recipe data tables locally.
+* `search`: Do a fast, sophisticated code search across a working set.
+* `study`: Exports a recipe data table from a working set or a changeset in Moderne.
 * `telemetry`: Manage CLI telemetry pushed to the configured Moderne tenant.
 * `trace`: Manages trace analysis tools.
-* `vscode`: (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
-* `windsurf`: (INCUBATING) Launches a Windsurf session configured to use **mod** for deterministic multi-repository work.
+* `upgrade`: Install the Moderne CLI version the wrapper is set to use.
+* `verify`: (INCUBATING) Verifies the changes of a recipe run.
 * `wrapper`: Create or configure a Moderne wrapper.
 
-## mod amp
+### Agent commands
 
-(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+* `amp`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+* `claude`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+* `codex`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+* `copilot`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+* `cursor`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+* `devin`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+* `grok`: (INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+* `kiro`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+* `opencode`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+* `pi`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+* `vscode`: (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
+
+## mod agent
+
+Lists, messages, stops and closes coding agent sessions.
 
 
 
@@ -535,47 +686,175 @@ mod [subcommands]
 ### Usage
 
 ```
-mod amp [subcommands]
+mod agent [subcommands]
 ```
 
 
 ### Subcommands
 
-* `chat`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+* `sessions`: Lists coding agent sessions on a changeset in Moderne, or on this machine.
+* `send`: Sends a message to a coding agent session.
+* `stop`: Stops a coding agent session.
+* `close`: Closes a coding agent session in Moderne whose process is gone.
+* `attach`: Opens a session on a changeset for a coding agent that mod did not start.
 
-## mod amp chat
+## mod agent sessions
 
-(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+Lists coding agent sessions on a changeset in Moderne, or on this machine.
 
 
-Launches an Amp session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
+
 
 ### Usage
 
 ```
-mod amp chat [parameters]
+mod agent sessions [parameters]
 ```
 
 ### Examples
 
 ```
-mod amp chat /path/to/organization --org <ORG_NAME>
+mod agent sessions 20261027120000-AbCdE
+
+mod agent sessions --json
 ```
 
 ### Parameters
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
+| Name | Description |
+| ---- | ----------- |
+| `changeset` |  The changeset whose sessions are listed. Without one, this machine's sessions are listed. |
 
 ### Options
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-| `--unattended` |  Run the prompt to completion and exit instead of starting an interactive session, with the agent's tool use approved automatically. Requires **--prompt**. |  |
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Print the sessions as JSON. |
+
+
+## mod agent send
+
+Sends a message to a coding agent session.
+
+
+The agent reads it whatever it is doing. A message from an agent's session ends with the command that answers it.
+
+### Usage
+
+```
+mod agent send [parameters]
+```
+
+### Examples
+
+```
+mod agent send 20261027120000-AbCdE/20261027121500-FgHiJ "Rebase on the changeset before you push again"
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `session` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
+| `message` |  What the agent is told. |
+
+
+
+## mod agent stop
+
+Stops a coding agent session.
+
+
+
+
+### Usage
+
+```
+mod agent stop [parameters]
+```
+
+### Examples
+
+```
+mod agent stop 20261027120000-AbCdE/20261027121500-FgHiJ
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `session` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
+
+
+
+## mod agent close
+
+Closes a coding agent session in Moderne whose process is gone.
+
+
+Use it for a session that a deleted Copilot session left open. Only the user who opened a session can close it. A session that already ended counts as closed. So does one that Moderne does not have. To ask a running agent to stop, use **mod agent stop**.
+
+### Usage
+
+```
+mod agent close [parameters]
+```
+
+### Examples
+
+```
+mod agent close 20261027120000-AbCdE/20261027121500-FgHiJ
+
+mod agent close 20261027120000-AbCdE/20261027121500-FgHiJ --json
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `session` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Print the result as JSON. |
+
+
+## mod agent attach
+
+Opens a session on a changeset for a coding agent that mod did not start.
+
+
+Moderne's extension for GitHub Copilot runs this command. Messages to the session are written to the inbox. The session stays open when the command's input ends, so --session can pick it up again.
+
+### Usage
+
+```
+mod agent attach [parameters]
+```
+
+### Examples
+
+```
+mod agent attach 20261027120000-AbCdE --inbox /path/to/inbox --json
+
+mod agent attach 20261027120000-AbCdE --session 20261027121500-FgHiJ --inbox /path/to/inbox --json
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `changeset` |  The changeset the session opens on. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--inbox` |  The directory the session's messages are written to. |
+| `--json` |  Print the session as JSON. |
+| `--session` |  Picks up this session again, keeping its address. Messages sent while it was away arrive. |
 
 
 ## mod audit
@@ -632,7 +911,7 @@ mod audit builds list [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -676,74 +955,13 @@ mod audit runs list [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
 | Name | Description |
 | ---- | ----------- |
 | `--streaming` |  (INCUBATING) Stream results from the audit to the console as they are produced. This is intended to be machine readable for the creation of incremental experiences like usage search in the IDE. |
-
-
-## mod batch
-
-Add batch changes to the Moderne platform.
-
-
-This command is used to add repository changes generated by third-party tools to the Moderne platform.
-
-### Usage
-
-```
-mod batch [subcommands]
-```
-
-### Examples
-
-```
-mod batch publish --recipe com.acme.CollectionsSortToListSort --recipe-name "Prefer List#sort over Collections#sort" --recipe-description "Migrate java.util.Collections#sort calls to java.util.List#sort" --recipe-run ChangeCampaignApr25 . -- git diff
-```
-
-
-### Subcommands
-
-* `publish`: Publish changes to a Moderne recipe run
-
-## mod batch publish
-
-Publish changes to a Moderne recipe run
-
-
-Executes a supplied command on one or more repositories to generate a diff between a working and target branch, and publishes them to a Moderne recipe run. If you want to execute a command that contains positional parameters, please ensure that you use the end-of-options POSIX delimiter (**--**) before your command.
-
-### Usage
-
-```
-mod batch publish [parameters]
-```
-
-### Examples
-
-```
-mod batch publish --recipe com.acme.CollectionsSortToListSort --recipe-name "Prefer List#sort over Collections#sort" --recipe-description "Migrate java.util.Collections#sort calls to java.util.List#sort" --recipe-run ChangeCampaignApr25 . -- git diff
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
-| `cmd` |  The command used to generate a diff of changes between the working and target branches of the repository. |  |
-| `args` |  Arguments for the command, if any exist. |  |
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--recipe` |  A recipe ID to associate this batch change with. |
-| `--recipe-description` |  A description for the recipe. |
-| `--recipe-name` |  A descriptive name for the recipe. |
-| `--recipe-run` |  A recipe run ID to add this batch change to. The same recipe run ID can be used to group multiple repositories of the same batch change. |
 
 
 ## mod build
@@ -755,12 +973,11 @@ Once generated, the artifacts can be uploaded to your artifact management tool s
 
 While it is possible to manually build and publish your artifacts, we strongly recommend automating this. Please see the **moderneinc/mass-ingest-example** repository on GitHub for an idea of how to do that.
 
-If the path itself is not a Git repository, then this command will recursively look through the directories to find Git repositories that match the **repository-*** options.
+If the path itself is not a Git repository, then this command will recursively look through the directories to find Git repositories that match the **repository-\*** options.
 
 If this command executes successfully, the LST artifact for each project will be stored in a **.moderne/build** directory inside of each repository that is built.
 
-If you've set up a connection with Moderne (by running the **mod config moderne** command), this command will attempt to download LST artifacts from Moderne instead of building them locally. This will allow you to quickly run recipes and make changes. If you do not want this command to look for LST artifacts in Moderne, you can add the **--no-download** flag. Executes builds in sequential order, except if the **--download-only** flag is specified.
-
+This command always builds LSTs locally. To download the LSTs that Moderne has for an organization, use **mod git sync moderne \<path> --organization \<name>** instead (add **--with-sources** to also clone the source code).
 
 ### Usage
 
@@ -778,7 +995,7 @@ mod build /path/to/project
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -790,60 +1007,7 @@ mod build /path/to/project
 | `--offline` |  When an underlying build tool has an offline mode, enable it. |
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
 | `--streaming` |  (INCUBATING) Stream results from the build to the console as they are produced. This is intended to be machine readable for the creation of incremental experiences like in the IDE. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
-
-
-## mod claude
-
-(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod claude [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
-
-## mod claude chat
-
-(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
-
-
-Launches a Claude Code session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
-
-### Usage
-
-```
-mod claude chat [parameters]
-```
-
-### Examples
-
-```
-mod claude chat /path/to/organization --org <ORG_NAME>
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-| `--unattended` |  Run the prompt to completion and exit instead of starting an interactive session, with the agent's tool use approved automatically. Requires **--prompt**. |  |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod clean
@@ -895,7 +1059,7 @@ mod clean builds /path/to/project --keep 1
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -927,7 +1091,7 @@ mod clean runs /path/to/project --keep 1
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -961,7 +1125,7 @@ mod clean repos /path/to/project --dry-run
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -971,59 +1135,6 @@ mod clean repos /path/to/project --dry-run
 | `-n`, `--dry-run` |  List what would be deleted without deleting anything. |
 | `-o`, `--not-in-org` |  Remove directories on disk that are not in the current organization structure. |
 | `-s`, `--sync-failed` |  Remove repositories whose latest sync failed or was canceled. |
-
-
-## mod codex
-
-(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod codex [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
-
-## mod codex chat
-
-(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
-
-
-Launches a Codex session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
-
-### Usage
-
-```
-mod codex chat [parameters]
-```
-
-### Examples
-
-```
-mod codex chat /path/to/organization --org <ORG_NAME>
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-| `--unattended` |  Run the prompt to completion and exit instead of starting an interactive session, with the agent's tool use approved automatically. Requires **--prompt**. |  |
 
 
 ## mod config
@@ -1048,33 +1159,1094 @@ mod config moderne edit --api <tenant-api-gateway> --token <token>
 
 ### Subcommands
 
+* `agents`: Configures the coding agent sessions **mod \<agent>** starts.
 * `agent-tools`: Manage Moderne agent tools for coding agents.
 * `build`: Configures build tools used to produce LSTs.
 * `clone`: Configures cloning behavior.
-* `comms`: Configures communication channels for factory notifications.
 * `dotnet`: Configures DotNet options used for building LSTs and running recipes.
 * `environment`: The build environment that the CLI is running in.
+* `exec`: Configures shell command execution behavior.
 * `features`: Configures experimental features.
+* `get`: Prints a configuration value.
 * `go`: Configures Go options used for building LSTs and running recipes.
 * `http`: Configures HTTP options that will be used throughout the CLI.
 * `java`: Configures Java options used for building LSTs and running recipes.
 * `license`: Configure a license key.
 * `lsts`: Configures LSTs production and publishing. 
 * `metrics`: Configures metrics publishing.
-* `moderne`: Configures the connection to Moderne. Must be configured before you can install and run recipes.
+* `moderne`: Configures the connection to a Moderne tenant.
 * `node`: Configures Node options used for building LSTs and running recipes.
+* `profiles`: Manages profiles. Each profile is a complete configuration of its own.
 * `python`: Configures Python options used for building LSTs and running recipes.
-* `recipes`: Configures the recipe marketplace available to the CLI. Must be configured before you can run recipes.
+* `recipes`: Find recipes and configure the recipe catalog available to the CLI.
 * `run`: Configures recipe run behavior.
 * `scm`: (DEPRECATED) Configures source code management.
+* `secrets`: Configures how secrets in the configuration are kept.
 * `telemetry`: Configures CLI telemetry.
+* `verify`: (INCUBATING) Configures how mod verify verifies a recipe run.
+
+## mod config agents
+
+Configures the coding agent sessions **mod \<agent>** starts.
+
+
+
+
+### Usage
+
+```
+mod config agents [subcommands]
+```
+
+
+### Subcommands
+
+* `mcp`: Configure whether agent sessions are given Moderne's MCP server.
+* `amp`: Configures how Amp is started.
+* `claude`: Configures how Claude Code is started.
+* `codex`: Configures how Codex is started.
+* `copilot`: Configures how GitHub Copilot is started.
+* `cursor`: Configures how Cursor is started.
+* `devin`: Configures how the Devin CLI is started.
+* `grok`: Configures how Grok Build is started.
+* `kiro`: Configures how Kiro is started.
+* `opencode`: Configures how opencode is started.
+* `pi`: Configures how Pi is started.
+* `vscode`: Configures how Visual Studio Code Chat is started.
+
+## mod config agents mcp
+
+Configure whether agent sessions are given Moderne's MCP server.
+
+
+**mod \<agent> chat** gives Claude Code, Codex and the Copilot CLI Moderne's remote MCP server. Turn it off where MCP is not approved. **MOD\_AGENTS\_MCP=false** also turns it off.
+
+### Usage
+
+```
+mod config agents mcp
+```
+
+### Examples
+
+```
+mod config agents mcp --enabled=false
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--enabled` |  Whether sessions are given Moderne's MCP server. |
+
+
+## mod config agents amp
+
+Configures how Amp is started.
+
+
+### Usage
+
+```
+mod config agents amp [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents amp launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents amp launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents amp launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents amp launcher delete
+```
+
+
+
+## mod config agents amp launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents amp launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents amp launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents amp launcher show
+```
+
+
+
+## mod config agents claude
+
+Configures how Claude Code is started.
+
+
+### Usage
+
+```
+mod config agents claude [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents claude launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents claude launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents claude launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents claude launcher delete
+```
+
+
+
+## mod config agents claude launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents claude launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents claude launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents claude launcher show
+```
+
+
+
+## mod config agents codex
+
+Configures how Codex is started.
+
+
+### Usage
+
+```
+mod config agents codex [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents codex launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents codex launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents codex launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents codex launcher delete
+```
+
+
+
+## mod config agents codex launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents codex launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents codex launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents codex launcher show
+```
+
+
+
+## mod config agents copilot
+
+Configures how GitHub Copilot is started.
+
+
+### Usage
+
+```
+mod config agents copilot [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents copilot launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents copilot launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents copilot launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents copilot launcher delete
+```
+
+
+
+## mod config agents copilot launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents copilot launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents copilot launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents copilot launcher show
+```
+
+
+
+## mod config agents cursor
+
+Configures how Cursor is started.
+
+
+### Usage
+
+```
+mod config agents cursor [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents cursor launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents cursor launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents cursor launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents cursor launcher delete
+```
+
+
+
+## mod config agents cursor launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents cursor launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents cursor launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents cursor launcher show
+```
+
+
+
+## mod config agents devin
+
+Configures how the Devin CLI is started.
+
+
+### Usage
+
+```
+mod config agents devin [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents devin launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents devin launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents devin launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents devin launcher delete
+```
+
+
+
+## mod config agents devin launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents devin launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents devin launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents devin launcher show
+```
+
+
+
+## mod config agents grok
+
+Configures how Grok Build is started.
+
+
+### Usage
+
+```
+mod config agents grok [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents grok launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents grok launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents grok launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents grok launcher delete
+```
+
+
+
+## mod config agents grok launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents grok launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents grok launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents grok launcher show
+```
+
+
+
+## mod config agents kiro
+
+Configures how Kiro is started.
+
+
+### Usage
+
+```
+mod config agents kiro [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents kiro launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents kiro launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents kiro launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents kiro launcher delete
+```
+
+
+
+## mod config agents kiro launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents kiro launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents kiro launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents kiro launcher show
+```
+
+
+
+## mod config agents opencode
+
+Configures how opencode is started.
+
+
+### Usage
+
+```
+mod config agents opencode [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents opencode launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents opencode launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents opencode launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents opencode launcher delete
+```
+
+
+
+## mod config agents opencode launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents opencode launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents opencode launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents opencode launcher show
+```
+
+
+
+## mod config agents pi
+
+Configures how Pi is started.
+
+
+### Usage
+
+```
+mod config agents pi [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents pi launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents pi launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents pi launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents pi launcher delete
+```
+
+
+
+## mod config agents pi launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents pi launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents pi launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents pi launcher show
+```
+
+
+
+## mod config agents vscode
+
+Configures how Visual Studio Code Chat is started.
+
+
+### Usage
+
+```
+mod config agents vscode [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents vscode launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents vscode launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents vscode launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents vscode launcher delete
+```
+
+
+
+## mod config agents vscode launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents vscode launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents vscode launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents vscode launcher show
+```
+
+
 
 ## mod config agent-tools
 
 Manage Moderne agent tools for coding agents.
 
 
-Install and update Moderne agent tools (skills and MCP servers) for Claude Code, Windsurf, Cursor, GitHub Copilot, GitHub Copilot CLI, Sourcegraph Amp, OpenAI Codex, opencode, and Kiro.
+Install and update Moderne agent tools (skills and MCP servers) for Claude Code, Cursor, GitHub Copilot, GitHub Copilot CLI, Sourcegraph Amp, OpenAI Codex, opencode, Kiro, and Pi.
 
 ### Usage
 
@@ -1095,13 +2267,13 @@ mod config agent-tools install
 * `uninstall`: Removes Moderne agent tools from coding agents.
 * `skills`: Manage Moderne skills for coding agents.
 * `claude`: Manage Moderne agent tools for Claude Code.
-* `windsurf`: Manage Moderne agent tools for Windsurf.
 * `cursor`: Manage Moderne agent tools for Cursor.
 * `copilot`: Manage Moderne agent tools for GitHub Copilot.
 * `amp`: Manage Moderne agent tools for Sourcegraph Amp.
 * `codex`: Manage Moderne agent tools for OpenAI Codex.
 * `opencode`: Manage Moderne agent tools for opencode.
 * `kiro`: Manage Moderne agent tools for Kiro.
+* `pi`: Manage Moderne agent tools for Pi.
 * `prethink`: Configures the Prethink context refreshed live by the Moderne MCP server.
 
 ## mod config agent-tools install
@@ -1109,7 +2281,7 @@ mod config agent-tools install
 Creates or updates Moderne agent tools for coding agents.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) and registers the Moderne MCP server for all detected coding agents (Claude Code, Windsurf, Cursor, GitHub Copilot, GitHub Copilot CLI, Sourcegraph Amp, OpenAI Codex, opencode, Kiro). Safe to run multiple times — existing installations are updated in place.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) and registers the Moderne MCP server for all detected coding agents (Claude Code, Cursor, GitHub Copilot, GitHub Copilot CLI, Sourcegraph Amp, OpenAI Codex, opencode, Kiro). Installs the skills for Pi. Safe to run multiple times — existing installations are updated in place.
 
 ### Usage
 
@@ -1130,7 +2302,7 @@ mod config agent-tools install
 Removes Moderne agent tools from coding agents.
 
 
-Removes skills and unregisters the Moderne MCP server from all detected coding agents (Claude Code, Windsurf, Cursor, GitHub Copilot, GitHub Copilot CLI, Sourcegraph Amp, OpenAI Codex, opencode, Kiro).
+Removes skills and unregisters the Moderne MCP server from all detected coding agents (Claude Code, Cursor, GitHub Copilot, GitHub Copilot CLI, Sourcegraph Amp, OpenAI Codex, opencode, Kiro). Removes the skills from Pi.
 
 ### Usage
 
@@ -1151,7 +2323,7 @@ mod config agent-tools uninstall
 Manage Moderne skills for coding agents.
 
 
-Install or remove only the Moderne skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) for all detected coding agents, without modifying MCP server registrations. Use 'mod config agent-tools install' to install both skills and the MCP server together.
+Install or remove only the Moderne skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) for all detected coding agents, without modifying MCP server registrations. Use 'mod config agent-tools install' to install both skills and the MCP server together.
 
 ### Usage
 
@@ -1176,7 +2348,7 @@ mod config agent-tools skills install
 Install Moderne skills to all detected coding agents.
 
 
-Installs only the skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) to all detected coding agents without registering the MCP server. Use 'mod config agent-tools install' to install both skills and the MCP server together.
+Installs only the skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) to all detected coding agents without registering the MCP server. Use 'mod config agent-tools install' to install both skills and the MCP server together.
 
 ### Usage
 
@@ -1218,7 +2390,7 @@ mod config agent-tools skills uninstall
 Manage Moderne agent tools for Claude Code.
 
 
-Installs skills as a Claude Code plugin under ~/.claude/marketplaces/moderne/ and registers the MCP server via the 'claude' CLI.
+Installs skills as a Claude Code plugin under \~/.claude/marketplaces/moderne/ and registers the MCP server via the 'claude' CLI.
 
 ### Usage
 
@@ -1243,7 +2415,7 @@ mod config agent-tools claude install
 Install Moderne agent tools for Claude Code.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) as a Claude Code plugin and registers the Moderne MCP server via the 'claude' CLI. Safe to run multiple times.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) as a Claude Code plugin and registers the Moderne MCP server via the 'claude' CLI. Safe to run multiple times.
 
 ### Usage
 
@@ -1280,79 +2452,12 @@ mod config agent-tools claude uninstall
 
 
 
-## mod config agent-tools windsurf
-
-Manage Moderne agent tools for Windsurf.
-
-
-Installs skills under ~/.codeium/windsurf/skills/ and registers the MCP server in ~/.codeium/windsurf/mcp_config.json.
-
-### Usage
-
-```
-mod config agent-tools windsurf [subcommands]
-```
-
-### Examples
-
-```
-mod config agent-tools windsurf install
-```
-
-
-### Subcommands
-
-* `install`: Install Moderne agent tools for Windsurf.
-* `uninstall`: Remove Moderne agent tools from Windsurf.
-
-## mod config agent-tools windsurf install
-
-Install Moderne agent tools for Windsurf.
-
-
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) under ~/.codeium/windsurf/skills/ and registers the Moderne MCP server in ~/.codeium/windsurf/mcp_config.json. Safe to run multiple times.
-
-### Usage
-
-```
-mod config agent-tools windsurf install
-```
-
-### Examples
-
-```
-mod config agent-tools windsurf install
-```
-
-
-
-## mod config agent-tools windsurf uninstall
-
-Remove Moderne agent tools from Windsurf.
-
-
-Removes skills and unregisters the Moderne MCP server from Windsurf.
-
-### Usage
-
-```
-mod config agent-tools windsurf uninstall
-```
-
-### Examples
-
-```
-mod config agent-tools windsurf uninstall
-```
-
-
-
 ## mod config agent-tools cursor
 
 Manage Moderne agent tools for Cursor.
 
 
-Installs skills as .mdc rule files in .cursor/rules/ and registers the MCP server in ~/.cursor/mcp.json.
+Installs skills as .mdc rule files in .cursor/rules/ and registers the MCP server in \~/.cursor/mcp.json.
 
 ### Usage
 
@@ -1377,7 +2482,7 @@ mod config agent-tools cursor install
 Install Moderne agent tools for Cursor.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) as .mdc rule files in .cursor/rules/ and registers the Moderne MCP server in ~/.cursor/mcp.json. Safe to run multiple times.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) as .mdc rule files in .cursor/rules/ and registers the Moderne MCP server in \~/.cursor/mcp.json. Safe to run multiple times.
 
 ### Usage
 
@@ -1419,7 +2524,7 @@ mod config agent-tools cursor uninstall
 Manage Moderne agent tools for GitHub Copilot.
 
 
-Installs skills via .github/instructions/ and registers the MCP server in both .vscode/mcp.json and ~/.copilot/mcp-config.json.
+Installs skills via .github/instructions/ and registers the MCP server in both .vscode/mcp.json and \~/.copilot/mcp-config.json.
 
 ### Usage
 
@@ -1444,7 +2549,7 @@ mod config agent-tools copilot install
 Install Moderne agent tools for GitHub Copilot.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) as instruction files in .github/instructions/ and registers the Moderne MCP server in both .vscode/mcp.json and ~/.copilot/mcp-config.json. Safe to run multiple times.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) as instruction files in .github/instructions/ and registers the Moderne MCP server in both .vscode/mcp.json and \~/.copilot/mcp-config.json. Safe to run multiple times.
 
 ### Usage
 
@@ -1486,7 +2591,7 @@ mod config agent-tools copilot uninstall
 Manage Moderne agent tools for Sourcegraph Amp.
 
 
-Installs skills under ~/.config/agents/skills/ and registers the MCP server via the 'amp' CLI.
+Installs skills under \~/.config/agents/skills/ and registers the MCP server via the 'amp' CLI.
 
 ### Usage
 
@@ -1511,7 +2616,7 @@ mod config agent-tools amp install
 Install Moderne agent tools for Sourcegraph Amp.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) under ~/.config/agents/skills/ and registers the Moderne MCP server via the 'amp' CLI. Safe to run multiple times.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) under \~/.config/agents/skills/ and registers the Moderne MCP server via the 'amp' CLI. Safe to run multiple times.
 
 ### Usage
 
@@ -1553,7 +2658,7 @@ mod config agent-tools amp uninstall
 Manage Moderne agent tools for OpenAI Codex.
 
 
-Installs skills under ~/.agents/skills/ and registers the MCP server via the 'codex' CLI.
+Installs skills under \~/.agents/skills/ and registers the MCP server via the 'codex' CLI.
 
 ### Usage
 
@@ -1578,7 +2683,7 @@ mod config agent-tools codex install
 Install Moderne agent tools for OpenAI Codex.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) under ~/.agents/skills/ and registers the Moderne MCP server via the 'codex' CLI. Safe to run multiple times.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) under \~/.agents/skills/ and registers the Moderne MCP server via the 'codex' CLI. Safe to run multiple times.
 
 ### Usage
 
@@ -1620,7 +2725,7 @@ mod config agent-tools codex uninstall
 Manage Moderne agent tools for opencode.
 
 
-Installs skills under ~/.config/opencode/skills/ (auto-discovered by opencode) and registers the Moderne MCP server in ~/.config/opencode/opencode.json(c).
+Installs skills under \~/.config/opencode/skills/ (auto-discovered by opencode) and registers the Moderne MCP server in \~/.config/opencode/opencode.json(c).
 
 ### Usage
 
@@ -1645,7 +2750,7 @@ mod config agent-tools opencode install
 Install Moderne agent tools for opencode.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) under ~/.config/opencode/skills/ and registers the Moderne MCP server in ~/.config/opencode/opencode.json. Safe to run multiple times.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) under \~/.config/opencode/skills/ and registers the Moderne MCP server in \~/.config/opencode/opencode.json. Safe to run multiple times.
 
 ### Usage
 
@@ -1687,7 +2792,7 @@ mod config agent-tools opencode uninstall
 Manage Moderne agent tools for Kiro.
 
 
-Installs skills under ~/.kiro/skills/ and registers the MCP server in ~/.kiro/settings/mcp.json.
+Installs skills under \~/.kiro/skills/ and registers the MCP server in \~/.kiro/settings/mcp.json.
 
 ### Usage
 
@@ -1712,7 +2817,7 @@ mod config agent-tools kiro install
 Install Moderne agent tools for Kiro.
 
 
-Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable, create-recipe) under ~/.kiro/skills/ and registers the Moderne MCP server in ~/.kiro/settings/mcp.json. Safe to run multiple times.
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) under \~/.kiro/skills/ and registers the Moderne MCP server in \~/.kiro/settings/mcp.json. Safe to run multiple times.
 
 ### Usage
 
@@ -1745,6 +2850,73 @@ mod config agent-tools kiro uninstall
 
 ```
 mod config agent-tools kiro uninstall
+```
+
+
+
+## mod config agent-tools pi
+
+Manage Moderne agent tools for Pi.
+
+
+Installs skills under \~/.agents/skills/.
+
+### Usage
+
+```
+mod config agent-tools pi [subcommands]
+```
+
+### Examples
+
+```
+mod config agent-tools pi install
+```
+
+
+### Subcommands
+
+* `install`: Install Moderne agent tools for Pi.
+* `uninstall`: Remove Moderne agent tools from Pi.
+
+## mod config agent-tools pi install
+
+Install Moderne agent tools for Pi.
+
+
+Installs skills (edit-code, analyze-code, search-code, find-symbols, pattern-replace, inspect-status, change-symbols, query-datatable) under \~/.agents/skills/. Safe to run multiple times.
+
+### Usage
+
+```
+mod config agent-tools pi install
+```
+
+### Examples
+
+```
+mod config agent-tools pi install
+```
+
+
+
+## mod config agent-tools pi uninstall
+
+Remove Moderne agent tools from Pi.
+
+
+Removes the skills from Pi.
+
+### Usage
+
+```
+mod config agent-tools pi uninstall
+```
+
+### Examples
+
+```
+mod config agent-tools pi uninstall
 ```
 
 
@@ -1849,7 +3021,9 @@ mod config build [subcommands]
 ### Subcommands
 
 * `bazel`: Configures Bazel as it is used for LST production.
+* `coldfusion`: Configures ColdFusion as it is used for LST production.
 * `dotnet`: Configures dotnet as it is used for LST production.
+* `eclipse`: Configures Eclipse projects as they are used for LST production.
 * `environment`: Configure environment variables to apply to build tool when building LSTs.
 * `go`: Configures Go as it is used to produce LSTs and run recipes.
 * `gradle`: Configures Gradle as it is used to resolve recipe dependencies and when running recipes.
@@ -1859,6 +3033,7 @@ mod config build [subcommands]
 * `node`: Configures Node as it is used for LST production.
 * `parsers`: Configure custom file-extension-to-parser mappings.
 * `python`: Configures Python as it is used for LST production.
+* `resource`: Configures the parsing of files no other build step claimed.
 * `ruby`: Configures Ruby as it is used for LST production.
 * `style`: Configures style settings used for LST production.
 
@@ -1881,6 +3056,7 @@ mod config build bazel [subcommands]
 * `arguments`: Configure Bazel build arguments.
 * `executable`: Configure Bazel executable.
 * `timeout`: Configure the build timeout.
+* `workers`: (INCUBATING) Configure Bazel persistent workers for LST mini-builds.
 
 ## mod config build bazel arguments
 
@@ -2134,6 +3310,191 @@ mod config build bazel timeout show
 | `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
 
 
+## mod config build bazel workers
+
+(INCUBATING) Configure Bazel persistent workers for LST mini-builds.
+
+
+When enabled, Bazel serves the per-target mini-builds that produce LSTs from long-lived worker JVMs instead of starting a JVM per target. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action. Disabled by default. The number of JVM workers of each kind and of Python source-set workers Bazel runs at once can each be limited.
+
+### Usage
+
+```
+mod config build bazel workers [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: (INCUBATING) Removes the Bazel persistent workers settings.
+* `edit`: (INCUBATING) Configure Bazel persistent workers for LST mini-builds.
+* `show`: (INCUBATING) Displays the Bazel persistent workers settings.
+
+## mod config build bazel workers delete
+
+(INCUBATING) Removes the Bazel persistent workers settings.
+
+
+### Usage
+
+```
+mod config build bazel workers delete
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build bazel workers edit
+
+(INCUBATING) Configure Bazel persistent workers for LST mini-builds.
+
+
+Only the settings given change. With none given, workers are enabled. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action.
+
+### Usage
+
+```
+mod config build bazel workers edit
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--enabled` |  Whether to use persistent workers. |
+| `--jvm-max-instances` |  The most JVM workers Bazel runs at once, applied separately to source-set and type-table workers. Bazel's default applies when unset. |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--python-max-instances` |  The most Python source-set workers Bazel runs at once. Bazel's default applies when unset. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build bazel workers show
+
+(INCUBATING) Displays the Bazel persistent workers settings.
+
+
+### Usage
+
+```
+mod config build bazel workers show
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build coldfusion
+
+Configures ColdFusion as it is used for LST production.
+
+
+
+
+### Usage
+
+```
+mod config build coldfusion [subcommands]
+```
+
+
+### Subcommands
+
+* `timeout`: Configure the build timeout.
+
+## mod config build coldfusion timeout
+
+Configure the build timeout.
+
+
+Limits the amount of time the CLI will wait for a single execution of the build tool.
+
+### Usage
+
+```
+mod config build coldfusion timeout [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the configured build timeout.
+* `edit`: Configure the timeout for build operations.
+* `show`: Displays the configured build timeout.
+
+## mod config build coldfusion timeout delete
+
+Removes the configured build timeout.
+
+
+### Usage
+
+```
+mod config build coldfusion timeout delete
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build coldfusion timeout edit
+
+Configure the timeout for build operations.
+
+
+Limits the amount of time the CLI will wait for a single execution of the build tool. Setting this to too high of a value may cause mass ingestion to hang or appear to hang.
+
+### Usage
+
+```
+mod config build coldfusion timeout edit [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `duration` |  The duration of the timeout expressed as an ISO-8601 duration. For example: 'PT1H' for one hour, 'PT30M' for 30 minutes, 'PT1H30M' for one hour and 30 minutes. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build coldfusion timeout show
+
+Displays the configured build timeout.
+
+
+### Usage
+
+```
+mod config build coldfusion timeout show
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
 ## mod config build dotnet
 
 Configures dotnet as it is used for LST production.
@@ -2150,7 +3511,107 @@ mod config build dotnet [subcommands]
 
 ### Subcommands
 
+* `nuget-config`: Configure the nuget.config whose package sources dependency packages are fetched from.
 * `timeout`: Configure the build timeout.
+
+## mod config build dotnet nuget-config
+
+Configure the nuget.config whose package sources dependency packages are fetched from.
+
+
+Converting an LST to version 3 builds a type table for each NuGet dependency from its published package, fetched from the package sources of this _nuget.config_, or of the user profile's when none is configured. You can also use an environment variable that points to the location of the file with **`${ENV_VAR}`** syntax.
+
+### Usage
+
+```
+mod config build dotnet nuget-config [subcommands]
+```
+
+### Examples
+
+```
+mod config build dotnet nuget-config edit <path-to-nuget.config>
+```
+
+
+### Subcommands
+
+* `delete`: Removes the configured nuget.config.
+* `edit`: Configure the nuget.config whose package sources dependency packages are fetched from.
+* `show`: Displays the configured nuget.config.
+
+## mod config build dotnet nuget-config delete
+
+Removes the configured nuget.config.
+
+
+
+
+### Usage
+
+```
+mod config build dotnet nuget-config delete
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build dotnet nuget-config edit
+
+Configure the nuget.config whose package sources dependency packages are fetched from.
+
+
+### Usage
+
+```
+mod config build dotnet nuget-config edit [parameters]
+```
+
+### Examples
+
+```
+mod config build dotnet nuget-config edit <path-to-nuget.config>
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `nugetConfig` |  The location of a _nuget.config_ file to use. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build dotnet nuget-config show
+
+Displays the configured nuget.config.
+
+
+
+
+### Usage
+
+```
+mod config build dotnet nuget-config show
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
 
 ## mod config build dotnet timeout
 
@@ -2237,6 +3698,109 @@ mod config build dotnet timeout show
 | `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
 
 
+## mod config build eclipse
+
+Configures Eclipse projects as they are used for LST production.
+
+
+
+
+### Usage
+
+```
+mod config build eclipse [subcommands]
+```
+
+
+### Subcommands
+
+* `timeout`: Configure the build timeout.
+
+## mod config build eclipse timeout
+
+Configure the build timeout.
+
+
+Limits the amount of time the CLI will wait for a single execution of the build tool.
+
+### Usage
+
+```
+mod config build eclipse timeout [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the configured build timeout.
+* `edit`: Configure the timeout for build operations.
+* `show`: Displays the configured build timeout.
+
+## mod config build eclipse timeout delete
+
+Removes the configured build timeout.
+
+
+### Usage
+
+```
+mod config build eclipse timeout delete
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build eclipse timeout edit
+
+Configure the timeout for build operations.
+
+
+Limits the amount of time the CLI will wait for a single execution of the build tool. Setting this to too high of a value may cause mass ingestion to hang or appear to hang.
+
+### Usage
+
+```
+mod config build eclipse timeout edit [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `duration` |  The duration of the timeout expressed as an ISO-8601 duration. For example: 'PT1H' for one hour, 'PT30M' for 30 minutes, 'PT1H30M' for one hour and 30 minutes. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build eclipse timeout show
+
+Displays the configured build timeout.
+
+
+### Usage
+
+```
+mod config build eclipse timeout show
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
 ## mod config build environment
 
 Configure environment variables to apply to build tool when building LSTs.
@@ -2293,7 +3857,7 @@ mod config build environment edit [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `environmentKeyPairs` |  Environment variables in KEY=VALUE format. | `MAVEN_OPTS=-Xmx2g NPM_TOKEN=secret123` |
+| `environmentKeyPairs` |  Environment variables in KEY=VALUE format. Reference a variable of this machine, as in 'NPM\_TOKEN=null', rather than saving a secret in the configuration. | `MAVEN_OPTS=-Xmx2g 'NPM_TOKEN=${CI_TOKEN}'` |
 
 ### Options
 
@@ -2660,7 +4224,7 @@ mod config build gradle installation edit [parameters]
 
 | Name | Description |
 | ---- | ----------- |
-| `gradleHomes` |  The paths on disk where Gradle installations (GRADLE_HOME directories) can be found. |
+| `gradleHomes` |  The paths on disk where Gradle installations (GRADLE\_HOME directories) can be found. |
 
 
 
@@ -2894,7 +4458,7 @@ mod config build javascript nodeoptions edit "--max-old-space-size=8192"
 Configure Node.js options.
 
 
-Node options are set via the NODE_OPTIONS environment variable when building LSTs and running recipes.
+Node options are set via the NODE\_OPTIONS environment variable when building LSTs and running recipes.
 
 ### Usage
 
@@ -2933,7 +4497,7 @@ mod config build javascript nodeoptions delete
 Configure Node.js options.
 
 
-Node options are set via the NODE_OPTIONS environment variable when building LSTs and running recipes.
+Node options are set via the NODE\_OPTIONS environment variable when building LSTs and running recipes.
 
 ### Usage
 
@@ -3221,7 +4785,7 @@ mod config build maven installation edit [parameters]
 
 | Name | Description |
 | ---- | ----------- |
-| `mavenHomes` |  The paths on disk where Maven installations (MAVEN_HOME directories) can be found. |
+| `mavenHomes` |  The paths on disk where Maven installations (MAVEN\_HOME directories) can be found. |
 
 
 
@@ -3676,7 +5240,7 @@ mod config build parsers add json "**/*.cfg"
 | Name | Description |
 | ---- | ----------- |
 | `type` |  The parser type. Supported: docker, gradle, groovy, hcl, json, plaintext, properties, proto, toml, xml, yaml. |
-| `patterns` |  Glob patterns for files to parse with this type (e.g. **/*.mst **/*.xbind). |
+| `patterns` |  Glob patterns for files to parse with this type (e.g. \*\*/\*.mst \*\*/\*.xbind). |
 
 ### Options
 
@@ -3823,6 +5387,109 @@ Displays the configured build timeout.
 
 ```
 mod config build python timeout show
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build resource
+
+Configures the parsing of files no other build step claimed.
+
+
+
+
+### Usage
+
+```
+mod config build resource [subcommands]
+```
+
+
+### Subcommands
+
+* `timeout`: Configure the build timeout.
+
+## mod config build resource timeout
+
+Configure the build timeout.
+
+
+Limits the amount of time the CLI will wait for a single execution of the build tool.
+
+### Usage
+
+```
+mod config build resource timeout [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the configured build timeout.
+* `edit`: Configure the timeout for build operations.
+* `show`: Displays the configured build timeout.
+
+## mod config build resource timeout delete
+
+Removes the configured build timeout.
+
+
+### Usage
+
+```
+mod config build resource timeout delete
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build resource timeout edit
+
+Configure the timeout for build operations.
+
+
+Limits the amount of time the CLI will wait for a single execution of the build tool. Setting this to too high of a value may cause mass ingestion to hang or appear to hang.
+
+### Usage
+
+```
+mod config build resource timeout edit [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `duration` |  The duration of the timeout expressed as an ISO-8601 duration. For example: 'PT1H' for one hour, 'PT30M' for 30 minutes, 'PT1H30M' for one hour and 30 minutes. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config build resource timeout show
+
+Displays the configured build timeout.
+
+
+### Usage
+
+```
+mod config build resource timeout show
 ```
 
 ### Options
@@ -4222,7 +5889,7 @@ mod config clone protocol delete
 Configures the wire protocols that are used for cloning.
 
 
-All subsequent clones will use these settings. The default is SSH and then HTTPS. 
+All subsequent clones will use these settings. The default is SSH and then HTTPS.
 
 ### Usage
 
@@ -4320,258 +5987,6 @@ This timeout governs all subsequent clone attempts.
 
 ```
 mod config clone timeout show
-```
-
-
-
-## mod config comms
-
-Configures communication channels for factory notifications.
-
-
-Channels are accumulative — configuring Slack does not remove webhook config. The factory automatically uses all configured channels. Delete a channel to stop receiving notifications on it.
-
-### Usage
-
-```
-mod config comms [subcommands]
-```
-
-
-### Subcommands
-
-* `slack`: Configures Slack notifications for the factory.
-* `webhook`: Configures webhook notifications for the factory.
-* `sms`: Configures SMS notifications for the factory.
-
-## mod config comms slack
-
-Configures Slack notifications for the factory.
-
-
-Run 'setup' first to create the Slack app, then 'edit' to save the tokens. The factory will post a thread with per-phase and per-repo updates.
-
-### Usage
-
-```
-mod config comms slack [subcommands]
-```
-
-
-### Subcommands
-
-* `setup`: Prints the Slack app manifest and setup instructions.
-* `edit`: Saves the Slack bot token, app token, and channel ID.
-* `show`: Displays the configured Slack notification settings.
-* `delete`: Removes Slack notification configuration.
-
-## mod config comms slack setup
-
-Prints the Slack app manifest and setup instructions.
-
-
-Generates a Slack App Manifest JSON that you paste into Slack's 'Create App from Manifest' flow. This pre-configures all required bot scopes — no manual scope configuration needed.
-
-### Usage
-
-```
-mod config comms slack setup
-```
-
-
-
-## mod config comms slack edit
-
-Saves the Slack bot token, app token, and channel ID.
-
-
-Run 'mod config comms slack setup' first to create the Slack app and get these values.
-
-### Usage
-
-```
-mod config comms slack edit
-```
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--app-token` |  Slack app-level token for Socket Mode (starts with xapp-). Enables bidirectional communication — reply in the factory thread to pause, resume, or adjust the factory. |
-| `--channel` |  Slack channel ID (starts with C, e.g., C0123ABCDEF). Not the channel name. |
-| `--token` |  Slack bot token (starts with xoxb-). |
-
-
-## mod config comms slack show
-
-Displays the configured Slack notification settings.
-
-
-Shows the bot token (masked) and channel ID.
-
-### Usage
-
-```
-mod config comms slack show
-```
-
-
-
-## mod config comms slack delete
-
-Removes Slack notification configuration.
-
-
-The factory will no longer send Slack notifications. The Slack app itself is not removed — delete it at https://api.slack.com/apps if needed.
-
-### Usage
-
-```
-mod config comms slack delete
-```
-
-
-
-## mod config comms webhook
-
-Configures webhook notifications for the factory.
-
-
-The factory will POST JSON events to the configured URL at each lifecycle point.
-
-### Usage
-
-```
-mod config comms webhook [subcommands]
-```
-
-
-### Subcommands
-
-* `edit`: Configures the webhook URL for factory notifications.
-* `show`: Displays the configured webhook settings.
-* `delete`: Removes webhook notification configuration.
-
-## mod config comms webhook edit
-
-Configures the webhook URL for factory notifications.
-
-
-Events are POSTed as JSON with Content-Type: application/json. An optional bearer token is sent in the Authorization header.
-
-### Usage
-
-```
-mod config comms webhook edit
-```
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--token` |  Optional bearer token for the Authorization header. |
-| `--url` |  The webhook URL to POST events to. |
-
-
-## mod config comms webhook show
-
-Displays the configured webhook settings.
-
-
-Shows the webhook URL and whether a bearer token is set.
-
-### Usage
-
-```
-mod config comms webhook show
-```
-
-
-
-## mod config comms webhook delete
-
-Removes webhook notification configuration.
-
-
-The factory will no longer send webhook notifications.
-
-### Usage
-
-```
-mod config comms webhook delete
-```
-
-
-
-## mod config comms sms
-
-Configures SMS notifications for the factory.
-
-
-Uses a Twilio-compatible HTTP API. Only sends high-signal events: factory start, complete, and errors.
-
-### Usage
-
-```
-mod config comms sms [subcommands]
-```
-
-
-### Subcommands
-
-* `edit`: Configures SMS notification settings.
-* `show`: Displays the configured SMS notification settings.
-* `delete`: Removes SMS notification configuration.
-
-## mod config comms sms edit
-
-Configures SMS notification settings.
-
-
-Requires a Twilio-compatible API URL, auth credentials, and phone numbers.
-
-### Usage
-
-```
-mod config comms sms edit
-```
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--api-url` |  Twilio Messages API URL (e.g., `https://api.twilio.com/2010-04-01/Accounts/{SID}/Messages.json`). |
-| `--auth` |  Authorization header value (e.g., 'Basic base64(SID:AuthToken)'). |
-| `--from` |  Sender phone number (e.g., +1234567890). |
-| `--to` |  Recipient phone number (e.g., +0987654321). |
-
-
-## mod config comms sms show
-
-Displays the configured SMS notification settings.
-
-
-Shows the API URL, phone numbers, and whether auth is configured.
-
-### Usage
-
-```
-mod config comms sms show
-```
-
-
-
-## mod config comms sms delete
-
-Removes SMS notification configuration.
-
-
-The factory will no longer send SMS notifications.
-
-### Usage
-
-```
-mod config comms sms delete
 ```
 
 
@@ -4793,6 +6208,111 @@ mod config environment show
 
 
 
+## mod config exec
+
+Configures shell command execution behavior.
+
+
+All subsequent executions will use these settings.
+
+### Usage
+
+```
+mod config exec [subcommands]
+```
+
+
+### Subcommands
+
+* `timeout`: Configure the exec timeout.
+
+## mod config exec timeout
+
+Configure the exec timeout.
+
+
+Limits the amount of time the CLI will wait for a repository's command to complete.
+
+### Usage
+
+```
+mod config exec timeout [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Restores the default exec timeout.
+* `edit`: Configure the timeout for shell command execution.
+* `show`: Displays the configured exec timeout.
+
+## mod config exec timeout delete
+
+Restores the default exec timeout.
+
+
+The default is to time out after one hour.
+
+### Usage
+
+```
+mod config exec timeout delete
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config exec timeout edit
+
+Configure the timeout for shell command execution.
+
+
+Limits the amount of time the CLI will wait for a repository's command to complete. The default is one hour.
+
+### Usage
+
+```
+mod config exec timeout edit [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `duration` |  The duration of the timeout expressed as an ISO-8601 duration. For example: 'PT1H' for one hour, 'PT30M' for 30 minutes, 'PT1H30M' for one hour and 30 minutes. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config exec timeout show
+
+Displays the configured exec timeout.
+
+
+### Usage
+
+```
+mod config exec timeout show
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
+| `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
 ## mod config features
 
 Configures experimental features.
@@ -4809,39 +6329,77 @@ mod config features [subcommands]
 
 ### Subcommands
 
-* `agent-tools`: Configure agent tools features.
+* `agent-chat`: Configure agent chat features.
+* `build`: Configure what LST builds record.
 * `index-recipes`
 * `inline-diff`: Configure inline diff rendering in the terminal.
 * `lst`: Configure the LST serialization format version.
 * `no-maven-central`: (DEPRECATED) Use mod config build maven settings edit instead.
+* `pre-study`: Configure data table aggregation during recipe runs.
 
-## mod config features agent-tools
+## mod config features agent-chat
 
-Configure agent tools features.
+Configure agent chat features.
 
 
 ### Usage
 
 ```
-mod config features agent-tools [subcommands]
+mod config features agent-chat [subcommands]
 ```
 
 
 ### Subcommands
 
-* `tray`: Configure the agent tools system tray icon.
+* `advertise`: Configure whether a chat announces itself in Moderne when it starts.
 
-## mod config features agent-tools tray
+## mod config features agent-chat advertise
 
-Configure the agent tools system tray icon.
+Configure whether a chat announces itself in Moderne when it starts.
 
 
-When enabled, the MCP server launches a system tray icon with a browser-based dashboard for monitoring LST builds, tool calls, and executing tools. Disabled by default.
+When enabled, a chat on its own revision opens its session in Moderne as it starts. People and agents can then find the chat, message it and attach to it before it changes anything. The revision is in the organization named with **--org**, or else in the Global Organization.
 
 ### Usage
 
 ```
-mod config features agent-tools tray
+mod config features agent-chat advertise
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--enabled` |  |
+
+
+## mod config features build
+
+Configure what LST builds record.
+
+
+### Usage
+
+```
+mod config features build [subcommands]
+```
+
+
+### Subcommands
+
+* `git-blame`: Configure cloning repositories with the history line blame needs.
+
+## mod config features build git-blame
+
+Configure cloning repositories with the history line blame needs.
+
+
+When enabled, **mod git sync** makes full clones instead of treeless ones, so that **mod build** records for every line of a source file the commit that last changed it, as **git blame** would. A build records what the clone on disk has the history for: every line's commit in a full clone, each file's commits in a clone with its trees, and otherwise the commits alone. Repositories already cloned keep the clone they have. Disabled by default.
+
+### Usage
+
+```
+mod config features build git-blame
 ```
 
 ### Options
@@ -4914,7 +6472,7 @@ mod config features lst
 (DEPRECATED) Use mod config build maven settings edit instead.
 
 
-This command is deprecated. Enabling it mirrors Maven Central and Sonatype snapshots to the configured recipe repository when resolving recipes. A Maven _settings.xml_ says the same thing with a mirror of **central,sonatype-central**, composes with any mirrors already in use, and is configured with **mod config build maven settings edit**.
+Deprecated and a no-op. Maven Central resolves as it does in Maven, after the repositories in a Maven _settings.xml_. A mirror of **central,sonatype-central** in that file redirects it, and is configured with **mod config build maven settings edit**.
 
 ### Usage
 
@@ -4927,6 +6485,59 @@ mod config features no-maven-central
 | Name | Description |
 | ---- | ----------- |
 | `--enabled` |  |
+
+
+## mod config features pre-study
+
+Configure data table aggregation during recipe runs.
+
+
+When enabled, **mod run** folds each repository's data tables into an aggregate for its organization and every organization above it as the run goes, so **mod study** can serve a completed run's tables without reading the organization from disk. Disabled by default.
+
+### Usage
+
+```
+mod config features pre-study
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--enabled` |  |
+
+
+## mod config get
+
+Prints a configuration value.
+
+
+Prints the value of a key in the global configuration. A value with keys of
+its own prints as JSON. A secret prints only with **--reveal**.
+
+### Usage
+
+```
+mod config get [parameters]
+```
+
+### Examples
+
+```
+mod config get license.key --reveal
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `key` |  The key, as in **recipes.codeGenomeProject.username**. An index picks from a list, as in **java.options[0]**. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--reveal` |  Prints a secret too, for another program to read. |
 
 
 ## mod config go
@@ -5100,7 +6711,7 @@ mod config http proxy edit
 | Name | Description |
 | ---- | ----------- |
 | `--host`, `--proxy-host` |  |
-| `--non-proxy-hosts` |  A list of hosts that should be reached directly, bypassing the proxy. This is a list of patterns separated by '|'. The patterns may start or end with a '*' for wildcards. Any host matching one of these patterns will be reached through a direct connection instead of through a proxy. 'localhost' is always reached directly. <br/>Example: "*.company.com|10.30.2.4" |
+| `--non-proxy-hosts` |  A list of hosts that should be reached directly, bypassing the proxy. This is a list of patterns separated by '\|'. The patterns may start or end with a '\*' for wildcards. Any host matching one of these patterns will be reached through a direct connection instead of through a proxy. 'localhost' is always reached directly. <br/>Example: "\*.company.com\|10.30.2.4" |
 | `--password` |  The password to authenticate with. |
 | `--port`, `--proxy-port` |  |
 | `--user` |  The user to authenticate with. |
@@ -5126,7 +6737,7 @@ mod config http proxy show
 Configures truststore options that will be used throughout the CLI.
 
 
-All subsequent commands will use these settings.
+All subsequent commands will use these settings. Without any, the CLI on macOS trusts Java's certificate authorities and those your keychains trust.
 
 ### Usage
 
@@ -5172,7 +6783,7 @@ mod config http trust-store edit [subcommands]
 ### Subcommands
 
 * `system`: Configures trust store to use the Operating System specific default trust store.
-On Mac the system trust store is accessed via the Keychain Access app.
+On Mac it trusts Java's certificate authorities and those the Keychain Access app trusts.
 On Windows the system trust store is accessed via the Microsoft Management Console.
 On Linux, the default Java trust store location will typically be symlinked to the distribution's system trust store which is based on the system's cacerts IF using a JVM installed via the package manager, otherwise the trust store packaged with the JVM will be used.
 * `file`: Configures truststore to point to a file.
@@ -5181,7 +6792,7 @@ On Linux, the default Java trust store location will typically be symlinked to t
 ## mod config http trust-store edit system
 
 Configures trust store to use the Operating System specific default trust store.
-On Mac the system trust store is accessed via the Keychain Access app.
+On Mac it trusts Java's certificate authorities and those the Keychain Access app trusts.
 On Windows the system trust store is accessed via the Microsoft Management Console.
 On Linux, the default Java trust store location will typically be symlinked to the distribution's system trust store which is based on the system's cacerts IF using a JVM installed via the package manager, otherwise the trust store packaged with the JVM will be used.
 
@@ -5234,7 +6845,7 @@ mod config http trust-store edit file [parameters]
 (DEPRECATED) Configures truststore to use the cacerts file in **`${JAVA_HOME}/lib/security/cacerts`**.
 
 
-Instead, use the `file` subcommand to set the trust store to an arbitrary location.The $JAVA_HOME variable is resolved once at configuration time, the path won't be updated at runtime if JAVA_HOME has changed.
+Instead, use the `file` subcommand to set the trust store to an arbitrary location.The $JAVA\_HOME variable is resolved once at configuration time, the path won't be updated at runtime if JAVA\_HOME has changed.
 
 ### Usage
 
@@ -5386,10 +6997,86 @@ mod config java [subcommands]
 
 ### Subcommands
 
+* `download`: Configures where the CLI downloads JDKs from.
 * `installation`: Configures locations of JDKs that can be used by build tools.
 * `jdk`: (DEPRECATED) Use `installation` instead. Configures locations of JDKs that can be used by build tools.
 * `options`: Configures JVM options for use building LSTs and running recipes.
 * `version`: Configures the JDK to use.
+
+## mod config java download
+
+Configures where the CLI downloads JDKs from.
+
+
+The CLI downloads a JDK when no installed JDK satisfies a repository. It finds one through the Foojay Disco API unless a mirror is configured here.
+
+### Usage
+
+```
+mod config java download [subcommands]
+```
+
+
+### Subcommands
+
+* `edit`: Configures a mirror to download JDKs from.
+* `delete`: Reverts to downloading JDKs through the Foojay Disco API.
+* `show`: Displays where the CLI downloads JDKs from.
+
+## mod config java download edit
+
+Configures a mirror to download JDKs from.
+
+
+The mirror's URL is a template. $\{version} is the major version. $\{os} is linux, mac or windows. $\{arch} is x64 or aarch64. The SHA-256 is read from the same URL with .sha256 appended. Give skip in place of a URL to turn JDK downloads off.
+
+### Usage
+
+```
+mod config java download edit [parameters]
+```
+
+### Examples
+
+```
+mod config java download edit https://nexus.example.com/repository/jdks/${version}/jdk-${os}-${arch}.tar.gz
+
+mod config java download edit skip
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `url` |  The URL template of the mirror. Give skip to turn JDK downloads off. |
+
+
+
+## mod config java download delete
+
+Reverts to downloading JDKs through the Foojay Disco API.
+
+
+### Usage
+
+```
+mod config java download delete
+```
+
+
+
+## mod config java download show
+
+Displays where the CLI downloads JDKs from.
+
+
+### Usage
+
+```
+mod config java download show
+```
+
+
 
 ## mod config java installation
 
@@ -5784,7 +7471,8 @@ mod config license edit [parameters]
 Generate a license key.
 
 
-Generates a signed license key for the given licensee and expiration date and prints it. The Ed25519 private key is read from the **--private-key** option, which is interactive: pass the flag with no value to read the Base64-encoded raw 32 bytes from stdin (masked when on a TTY). This keeps the key off argv and out of process listings.%nBy default the license is printed but NOT persisted to the active configuration — convenient when issuing a license for a prospect without overwriting your own. Pass **--save** to also persist (equivalent to running **mod config license edit** with the generated key).
+Generates a signed license key for the given licensee and expiration date and prints it. The Ed25519 private key is read from the **--private-key** option, which is interactive: pass the flag with no value to read the Base64-encoded raw 32 bytes from stdin (masked when on a TTY). This keeps the key off argv and out of process listings.
+By default the license is printed but NOT persisted to the active configuration — convenient when issuing a license for a prospect without overwriting your own. Pass **--save** to also persist (equivalent to running **mod config license edit** with the generated key).
 
 ### Usage
 
@@ -5823,6 +7511,7 @@ mod config license show
 | Name | Description |
 | ---- | ----------- |
 | `--json` |  (INCUBATING) Output license information in JSON. The format of this JSON is unsettled at this point, and the data structuremay change. |
+| `--reveal` |  With **--json**, includes the license key itself, for another program to read. |
 
 
 ## mod config license moderne
@@ -5908,6 +7597,7 @@ mod config lsts artifacts [subcommands]
 * `artifactory`: Configures the Artifactory repository that LSTs will be published to and downloaded from.
 * `show`: Displays the LST artifacts repository configuration.
 * `azure-blob`: Configures the Azure Blob Storage container that LSTs will be published to and downloaded from.
+* `file`: Configures the directory that LSTs will be published to.
 * `gcs`: Configures the Google Cloud Storage bucket that LSTs will be published to and downloaded from.
 * `maven`: Configures a Maven-formatted artifact repository that LSTs will be published to and downloaded from.
 * `s3`: Configures the S3 repository that LSTs will be published to and downloaded from.
@@ -6099,7 +7789,7 @@ mod config lsts artifacts azure-blob edit https://myaccount.blob.core.windows.ne
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `uri` |  The Azure Blob container URL that LSTs will be published to. Must be of the form `https://{account}.blob.core.windows.net/{container}`. | `https://myaccount.blob.core.windows.net/mycontainer` |
+| `uri` |  The Azure Blob container URL that LSTs will be published to, e.g. `https://{account}.blob.core.windows.net/{container}`. Any blob endpoint is accepted, including the sovereign clouds, an Azure Stack Hub deployment, and the path-style `http://{host}:{port}/{account}/{container}` an emulator serves. | `https://myaccount.blob.core.windows.net/mycontainer` |
 
 ### Options
 
@@ -6139,12 +7829,89 @@ mod config lsts artifacts azure-blob show
 
 
 
+## mod config lsts artifacts file
+
+Configures the directory that LSTs will be published to.
+
+
+**mod publish** copies each LST into this directory and lists it in the repos-lock.csv there. With **--sync-csv** it works through the repos.csv there.
+
+### Usage
+
+```
+mod config lsts artifacts file [subcommands]
+```
+
+
+### Subcommands
+
+* `edit`: Configures the directory that LSTs will be published to. Must be configured before you can run the publish command.
+* `delete`: Removes the file LST configuration. The publish command will no longer function until another artifact source is configured.
+* `show`: Displays the file LST configuration.
+
+## mod config lsts artifacts file edit
+
+Configures the directory that LSTs will be published to. Must be configured before you can run the publish command.
+
+
+All subsequent publish commands will use this directory.
+
+### Usage
+
+```
+mod config lsts artifacts file edit [parameters]
+```
+
+### Examples
+
+```
+mod config lsts artifacts file edit /var/moderne/lsts
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `location` |  The directory that LSTs will be published to. |
+
+
+
+## mod config lsts artifacts file delete
+
+Removes the file LST configuration. The publish command will no longer function until another artifact source is configured.
+
+
+
+
+### Usage
+
+```
+mod config lsts artifacts file delete
+```
+
+
+
+## mod config lsts artifacts file show
+
+Displays the file LST configuration.
+
+
+
+
+### Usage
+
+```
+mod config lsts artifacts file show
+```
+
+
+
 ## mod config lsts artifacts gcs
 
 Configures the Google Cloud Storage bucket that LSTs will be published to and downloaded from.
 
 
-All subsequent publish and download commands will use this Cloud Storage bucket. If --credentials-file is not provided, Application Default Credentials are used (workload identity, the GCE/GKE metadata server, GOOGLE_APPLICATION_CREDENTIALS, or `gcloud auth application-default login`).
+All subsequent publish and download commands will use this Cloud Storage bucket. If --credentials-file is not provided, Application Default Credentials are used (workload identity, the GCE/GKE metadata server, GOOGLE\_APPLICATION\_CREDENTIALS, or `gcloud auth application-default login`).
 
 ### Usage
 
@@ -6488,7 +8255,7 @@ mod config lsts cache-dir edit [parameters]
 
 | Name | Description |
 | ---- | ----------- |
-| `cacheDir` |  The path to the directory where LSTs should be cached. Can be an absolute path or start with ~ for home directory. |
+| `cacheDir` |  The path to the directory where LSTs should be cached. Can be an absolute path or start with \~ for home directory. |
 
 
 
@@ -6617,7 +8384,7 @@ mod config metrics atlas delete
 
 ## mod config moderne
 
-Configures the connection to Moderne. Must be configured before you can install and run recipes.
+Configures the connection to a Moderne tenant.
 
 
 All subsequent commands will use this Moderne tenant.
@@ -6638,7 +8405,7 @@ mod config moderne edit <host>
 ### Subcommands
 
 * `delete`: Removes the configured Moderne tenant.
-* `edit`: Configures the connection to Moderne. Must be configured before you can install and run recipes.
+* `edit`: Configures the connection to a Moderne tenant.
 * `local`: (DEPRECATED) Configures a connection to a Moderne DX instance running locally on the same machine.
 * `login`: Logs the CLI into Moderne
 * `show`: Displays the Moderne tenant configuration.
@@ -6661,7 +8428,7 @@ mod config moderne delete
 
 ## mod config moderne edit
 
-Configures the connection to Moderne. Must be configured before you can install and run recipes.
+Configures the connection to a Moderne tenant.
 
 
 All subsequent commands will use this Moderne tenant.
@@ -6676,6 +8443,8 @@ mod config moderne edit [parameters]
 
 ```
 mod config moderne edit <host> --token <token>
+
+mod config moderne edit <host> --app <client-id> --key-file <path>
 ```
 
 ### Parameters
@@ -6689,6 +8458,8 @@ mod config moderne edit <host> --token <token>
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
 | `--api` |  The URL of the tenant API gateway. | `https://api.app.moderne.io` |
+| `--app` |  The client ID of the Moderne App to connect as. |  |
+| `--key-file` |  The app's private key in PEM format. Give **-** to read it from standard input. The CLI then keeps a copy that only you can read. |  |
 | `--password` |  (DEPRECATED) The password to authenticate with. Use the web-based flow or with-token with the login sub-command instead. |  |
 | `--skip-ssl` |  If this parameter is included, SSL verification will be skipped. |  |
 | `--token` |  (DEPRECATED) The Moderne personal access token to use. Use 'login --with-token' instead. |  |
@@ -6717,7 +8488,11 @@ Logs the CLI into Moderne
 
 The default authorization mode is a web-based browser flow. After login and consent, a PAT (personal access token) will be created and stored in the configuration file.
 
+On a machine without a browser, use **--device-code** to complete the login from a browser on another device.
+
 Alternatively, use **--with-token** to pass in an existing token on standard input.
+
+For a Moderne App, login mints one token to check the app's key.
 
 After a successful login, the local CLI recipe marketplace is synchronized from Moderne.
 
@@ -6731,6 +8506,7 @@ mod config moderne login
 
 | Name | Description |
 | ---- | ----------- |
+| `--device-code` |  Log in with the OAuth 2.0 device authorization flow. The CLI prints a URL and a code to enter in a browser on any device, so the machine running the CLI does not need a browser. |
 | `--expiration` |  The time to expiration for the token to be created, as an ISO-8601 duration string. Example: P180D for 180 days. |
 | `--with-token` |  The Moderne personal access token to use. |
 | `-y`, `--yes` |  Automatic yes to prompts when synchronizing the recipe marketplace. |
@@ -6786,6 +8562,7 @@ mod config moderne organizations show
 
 | Name | Description |
 | ---- | ----------- |
+| `--depth` |  With --json, how many levels of children to list under each organization. 0 lists none, so each organization is one entry. Without it, all of them. |
 | `--json` |  |
 
 
@@ -6807,6 +8584,7 @@ mod config node [subcommands]
 
 * `installation`: Configures locations of Node that can be used by build tools.
 * `version`: Configures the Node.js version to use.
+* `distribution`: Configures a mirror of https://nodejs.org/dist to download Node.js from.
 
 ## mod config node installation
 
@@ -6893,7 +8671,7 @@ mod config node installation list
 Configures the Node.js version to use.
 
 
-Configure a name like "18", "18.0.0", or "22" depending on the degree of control needed.
+Configure a name like "18", "18.0.0", or "22" depending on the degree of control needed. Recipes use the global setting only when it is 22.15 or newer, and otherwise prefer a detected or downloaded Node.js that is.
 
 ### Usage
 
@@ -6913,7 +8691,7 @@ mod config node version [subcommands]
 Configures the Node.js version to use.
 
 
-Configure a name like "18", "18.0.0", or "22" depending on the degree of control needed.
+Configure a name like "18", "18.0.0", or "22" depending on the degree of control needed. Recipes use the global setting only when it is 22.15 or newer, and otherwise prefer a detected or downloaded Node.js that is.
 
 ### Usage
 
@@ -6971,6 +8749,219 @@ mod config node version show
 | ---- | ----------- |
 | `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
 | `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
+
+
+## mod config node distribution
+
+Configures a mirror of https://nodejs.org/dist to download Node.js from.
+
+
+Recipe packages that declare @openrewrite/rewrite as an optional peer dependency need Node.js 22.15 or newer. When no installed Node.js is, the CLI downloads one, from https://nodejs.org/dist unless a mirror of it is configured here.
+
+### Usage
+
+```
+mod config node distribution [subcommands]
+```
+
+
+### Subcommands
+
+* `edit`: Configures a mirror of https://nodejs.org/dist to download Node.js from.
+* `delete`: Reverts to downloading Node.js from https://nodejs.org/dist.
+* `show`: Displays the configured mirror of https://nodejs.org/dist.
+
+## mod config node distribution edit
+
+Configures a mirror of https://nodejs.org/dist to download Node.js from.
+
+
+The mirror must lay releases out as https://nodejs.org/dist does, as in \<url>/v24.22.2/node-v24.22.2-linux-x64.tar.gz.
+
+### Usage
+
+```
+mod config node distribution edit [parameters]
+```
+
+### Examples
+
+```
+mod config node distribution edit https://artifactory.example.com/artifactory/nodejs-dist
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `url` |  The URL of the mirror. |
+
+
+
+## mod config node distribution delete
+
+Reverts to downloading Node.js from https://nodejs.org/dist.
+
+
+### Usage
+
+```
+mod config node distribution delete
+```
+
+
+
+## mod config node distribution show
+
+Displays the configured mirror of https://nodejs.org/dist.
+
+
+### Usage
+
+```
+mod config node distribution show
+```
+
+
+
+## mod config profiles
+
+Manages profiles. Each profile is a complete configuration of its own.
+
+
+Commands use the active profile. The MODERNE\_PROFILE environment variable names another profile for one shell.
+
+### Usage
+
+```
+mod config profiles [subcommands]
+```
+
+### Examples
+
+```
+mod config profiles create acme
+```
+
+
+### Subcommands
+
+* `create`: Creates a profile.
+* `delete`: Deletes a profile.
+* `list`: Lists the profiles.
+* `rename`: Renames a profile.
+* `use`: Makes a profile the active profile.
+
+## mod config profiles create
+
+Creates a profile.
+
+
+A new profile starts empty. The **--from** option copies every setting of another profile except its login.
+
+### Usage
+
+```
+mod config profiles create [parameters]
+```
+
+### Examples
+
+```
+mod config profiles create acme-app --from acme
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the new profile. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--from` |  The profile to copy. |
+
+
+## mod config profiles delete
+
+Deletes a profile.
+
+
+Its secrets and its recipe marketplace are deleted with it.
+
+### Usage
+
+```
+mod config profiles delete [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the profile. |
+
+
+
+## mod config profiles list
+
+Lists the profiles.
+
+
+### Usage
+
+```
+mod config profiles list
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Prints the profiles as JSON. |
+
+
+## mod config profiles rename
+
+Renames a profile.
+
+
+### Usage
+
+```
+mod config profiles rename [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the profile. |
+| `newName` |  Its new name. |
+
+
+
+## mod config profiles use
+
+Makes a profile the active profile.
+
+
+Every shell uses the active profile unless MODERNE\_PROFILE names another.
+
+### Usage
+
+```
+mod config profiles use [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `name` |  The name of the profile. |
+
 
 
 ## mod config python
@@ -7159,10 +9150,19 @@ mod config python version show
 
 ## mod config recipes
 
-Configures the recipe marketplace available to the CLI. Must be configured before you can run recipes.
+Find recipes and configure the recipe catalog available to the CLI.
 
 
-You must run the **mod config moderne** command before running this command so that the CLI knows where to download recipes from.
+**mod config recipes search** finds a recipe in the catalog, with its id and
+options. With --json it prints what it finds rather than asking whether to make
+one the active recipe:
+
+```
+mod config recipes search '<words>' --json=id,description,options
+```
+
+The commands below install recipes into the catalog, from Moderne or from
+artifact repositories.
 
 ### Usage
 
@@ -7181,6 +9181,8 @@ mod config recipes moderne sync
 
 * `active`: Manage the active recipe configuration.
 * `artifacts`: Configures artifact repositories to resolve recipes from.
+* `bundle`: Pack the build of a recipe project into a zip that runs as it is wherever it is put.
+* `code-genome-project`: Resolves recipes from the Code Genome Project.
 * `csv`: Manage the recipe marketplace via a Recipe Marketplace CSV.
 * `export`: Export the recipe catalog for study by different tools.
 * `import`: Import recipes into the marketplace from different formats.
@@ -7193,6 +9195,7 @@ mod config recipes moderne sync
 * `delete`: Clear the whole recipe marketplace.
 * `list`: List the artifacts that are contributing recipes to the marketplace.
 * `search`: Finds recipes based on free form text search.
+* `source`: Work on the source of recipes in a working set.
 * `tree`: Show what a composite recipe is made of.
 * `upgrade`: Upgrades all installed recipe artifacts to the latest available version.
 * `yaml`: Adds or updates a YAML file that contains recipes that should be added to the recipe marketplace in the CLI.
@@ -7944,6 +9947,184 @@ Displays the configured Go recipe artifact feeds.
 mod config recipes artifacts go show
 ```
 
+
+
+## mod config recipes bundle
+
+Pack the build of a recipe project into a zip that runs as it is wherever it is put.
+
+
+The zip holds the project's jars and everything they run with, the recipes they provide, and what built them. Put it in another working set's **.moderne/recipes/** to run its recipes there in place of any published under the same names, or push it to Moderne to run it once. Only the build of a Gradle or Maven recipe project can be bundled.
+
+### Usage
+
+```
+mod config recipes bundle [parameters] [subcommands]
+```
+
+### Examples
+
+```
+mod config recipes bundle .moderne/recipes/rewrite-spring
+
+mod config recipes bundle push .moderne/recipes/rewrite-spring
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `project` |  The directory of a Gradle or Maven recipe project. It is built first when its source changed. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--output` |  Where to write the zip. By default, the project's name with .zip, in the current directory. |
+
+### Subcommands
+
+* `push`: Upload the build of a recipe project to Moderne, to run once.
+* `check`: List the recipes a bundle's zip holds, and its size.
+
+## mod config recipes bundle push
+
+Upload the build of a recipe project to Moderne, to run once.
+
+
+Packs the project as **bundle** does and uploads the zip, which Moderne keeps for a day and installs in no marketplace. A recipe run that names its id as **bundleId** runs its recipes in place of any published under the same names. Only an administrator can push a bundle, and only whoever pushed it can run it.
+
+### Usage
+
+```
+mod config recipes bundle push [parameters]
+```
+
+### Examples
+
+```
+mod config recipes bundle push .moderne/recipes/rewrite-spring
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `project` |  The directory of a Gradle or Maven recipe project. It is built first when its source changed. |
+
+
+
+## mod config recipes bundle check
+
+List the recipes a bundle's zip holds, and its size.
+
+
+Reads only the zip, so it can be checked before it is pushed.
+
+### Usage
+
+```
+mod config recipes bundle check [parameters]
+```
+
+### Examples
+
+```
+mod config recipes bundle check rewrite-spring.zip
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `zip` |  The zip that bundle wrote. |
+
+
+
+## mod config recipes code-genome-project
+
+Resolves recipes from the Code Genome Project.
+
+
+With the username and token Moderne gives you, recipes resolve from the Code
+Genome Project's Maven repository, and the packages they use from its npm, PyPI
+and NuGet ones. It is asked after the repositories that
+**mod config recipes artifacts** names.
+
+### Usage
+
+```
+mod config recipes code-genome-project [subcommands]
+```
+
+### Examples
+
+```
+mod config recipes code-genome-project edit --username moderne --token
+```
+
+
+### Subcommands
+
+* `delete`: Stops resolving recipes from the Code Genome Project.
+* `edit`: Sets the username and token the Code Genome Project is read with.
+* `show`: Displays the Code Genome Project recipe source.
+
+## mod config recipes code-genome-project delete
+
+Stops resolving recipes from the Code Genome Project.
+
+
+
+
+### Usage
+
+```
+mod config recipes code-genome-project delete
+```
+
+
+
+## mod config recipes code-genome-project edit
+
+Sets the username and token the Code Genome Project is read with.
+
+
+The token is kept with the CLI's other secrets.
+
+### Usage
+
+```
+mod config recipes code-genome-project edit
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--token` |  Your Code Genome Project token. Given no value, the CLI asks for it. |
+| `--username` |  Your Code Genome Project username. |
+
+
+## mod config recipes code-genome-project show
+
+Displays the Code Genome Project recipe source.
+
+
+
+
+### Usage
+
+```
+mod config recipes code-genome-project show
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Prints the username as JSON, for another program to read. |
+| `--reveal` |  With **--json**, includes the token itself. |
 
 
 ## mod config recipes csv
@@ -8772,6 +10953,102 @@ mod config recipes search owasp
 | `--limit` |  The maximum total number of results that will be returned. |
 
 
+## mod config recipes source
+
+Work on the source of recipes in a working set.
+
+
+A recipe project kept under **.moderne/recipes/** of a working set is built from its source whenever it changed and its recipes run in place of the published ones of the same names, in every **mod run** on a path inside that working set. Nothing is published or installed. On a working set checked out to a changeset, each is a git repository whose commits are pushed to the changeset for the other sessions to pull.
+
+### Usage
+
+```
+mod config recipes source [subcommands]
+```
+
+### Examples
+
+```
+mod config recipes source checkout . --recipe org.openrewrite.java.migrate.UpgradeToJava25
+```
+
+
+### Subcommands
+
+* `checkout`: Check out the source of a recipe into the working set.
+* `new`: Start a new recipe project in the working set.
+
+## mod config recipes source checkout
+
+Check out the source of a recipe into the working set.
+
+
+Finds the repository the recipe's package was built from, in the package's own metadata, and clones it to **.moderne/recipes/\<name>**. On a working set checked out to a changeset that already holds the repository, the changeset's copy is cloned, which has the commits other sessions pushed. Otherwise the upstream default branch is cloned with its whole history.
+
+### Usage
+
+```
+mod config recipes source checkout [parameters]
+```
+
+### Examples
+
+```
+mod config recipes source checkout . --recipe org.openrewrite.java.migrate.UpgradeToJava25
+
+mod config recipes source checkout . --url https://github.com/openrewrite/rewrite-migrate-java
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `path` |  The working set to check the recipe's source out into. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--recipe` |  The ID of a recipe whose source to check out. A trailing portion of the ID is accepted when it matches only one recipe. |
+| `--url` |  The git repository to clone, for a package that does not say where its source is kept, or to check out a repository no installed recipe came from. |
+
+
+## mod config recipes source new
+
+Start a new recipe project in the working set.
+
+
+Writes a recipe project to **.moderne/recipes/\<name>** and makes it a git repository. On a working set checked out to a changeset its branch is the changeset's and its commits are pushed there. It builds as it stands, so a recipe added to it runs on the next **mod run**.
+
+### Usage
+
+```
+mod config recipes source new [parameters]
+```
+
+### Examples
+
+```
+mod config recipes source new . rewrite-acme
+
+mod config recipes source new . recipes-acme --ecosystem npm
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `path` |  The working set to start the recipe project in. |
+| `name` |  The name of the project and of its repository, for example **rewrite-acme**. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--ecosystem` |  What builds the project, which settles the language of its recipes: **gradle** for recipes written in Java, **npm** for recipes written in TypeScript, which is how a recipe for JavaScript or TypeScript code is written. Default: gradle. |
+| `--group` |  The group the project's artifact is published under, which also begins its package. |
+
+
 ## mod config recipes tree
 
 Show what a composite recipe is made of.
@@ -9281,6 +11558,91 @@ mod config scm show
 
 
 
+## mod config secrets
+
+Configures how secrets in the configuration are kept.
+
+
+Tokens and passwords are written to moderne.yml as $\{secret:name} placeholders, so that reading the configuration does not reveal them.
+
+### Usage
+
+```
+mod config secrets [subcommands]
+```
+
+
+### Subcommands
+
+* `store`: Configures where the secrets of the global configuration are kept.
+
+## mod config secrets store
+
+Configures where the secrets of the global configuration are kept.
+
+
+Either the OS keychain (the macOS keychain, Windows Credential Manager, or the Secret Service of a Linux desktop through secret-tool) or a secrets.properties file beside moderne.yml. The keychain is the default on macOS and Windows, the file on Linux.
+
+### Usage
+
+```
+mod config secrets store [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Keeps secrets in the default store for this OS, moving every secret in moderne.yml there.
+* `edit`: Chooses where secrets are kept, moving every secret in moderne.yml there.
+* `show`: Displays where secrets are kept.
+
+## mod config secrets store delete
+
+Keeps secrets in the default store for this OS, moving every secret in moderne.yml there.
+
+
+### Usage
+
+```
+mod config secrets store delete
+```
+
+
+
+## mod config secrets store edit
+
+Chooses where secrets are kept, moving every secret in moderne.yml there.
+
+
+Secrets still in plain text move too, and one that can't be moved is reported.
+
+### Usage
+
+```
+mod config secrets store edit [parameters]
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `store` |  Either 'keychain' or 'file'. |
+
+
+
+## mod config secrets store show
+
+Displays where secrets are kept.
+
+
+### Usage
+
+```
+mod config secrets store show
+```
+
+
+
 ## mod config telemetry
 
 Configures CLI telemetry.
@@ -9319,110 +11681,198 @@ mod config telemetry wait-for-upload
 | `--enabled` |  |
 
 
-## mod copilot
+## mod config verify
 
-(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+(INCUBATING) Configures how mod verify verifies a recipe run.
 
 
-
+Settings for the incubating mod verify command.
 
 ### Usage
 
 ```
-mod copilot [subcommands]
+mod config verify [subcommands]
 ```
 
 
 ### Subcommands
 
-* `chat`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+* `facts`: (INCUBATING) Configures where mod verify asks for library facts.
+* `z3`: (INCUBATING) Configures where mod verify gets Z3.
 
-## mod copilot chat
+## mod config verify facts
 
-(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
-
-
-Launches a GitHub Copilot session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
-
-### Usage
-
-```
-mod copilot chat [parameters]
-```
-
-### Examples
-
-```
-mod copilot chat /path/to/organization --org <ORG_NAME>
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-| `--unattended` |  Run the prompt to completion and exit instead of starting an interactive session, with the agent's tool use approved automatically. Requires **--prompt**. |  |
+(INCUBATING) Configures where mod verify asks for library facts.
 
 
-## mod cursor
-
-(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
-
-
-
+Library facts let more changes be proved. Without this setting, mod verify asks the configured Moderne tenant, and with no tenant it verifies without facts; verification.json says which.
 
 ### Usage
 
 ```
-mod cursor [subcommands]
+mod config verify facts [subcommands]
 ```
 
 
 ### Subcommands
 
-* `chat`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+* `edit`: (INCUBATING) Names the fact source mod verify asks.
+* `delete`: (INCUBATING) Reverts to asking the configured tenant for library facts.
+* `show`: (INCUBATING) Displays where mod verify asks for library facts.
 
-## mod cursor chat
+## mod config verify facts edit
 
-(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+(INCUBATING) Names the fact source mod verify asks.
 
 
-Launches a Cursor session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
+Give a fact source's URL, with --token when it needs one; code-genome-project for the Code Genome Project, with the username and token of mod config recipes code-genome-project; or none to verify without facts, even with a tenant. A request names the classes the source set compiles.
 
 ### Usage
 
 ```
-mod cursor chat [parameters]
+mod config verify facts edit [parameters]
 ```
 
 ### Examples
 
 ```
-mod cursor chat /path/to/organization --org <ORG_NAME>
+mod config verify facts edit code-genome-project
+
+mod config verify facts edit https://facts.example.com/facts --token
+
+mod config verify facts edit none
 ```
 
 ### Parameters
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
+| Name | Description |
+| ---- | ----------- |
+| `source` |  A URL, code-genome-project or none. |
 
 ### Options
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-| `--unattended` |  Run the prompt to completion and exit instead of starting an interactive session, with the agent's tool use approved automatically. Requires **--prompt**. |  |
+| Name | Description |
+| ---- | ----------- |
+| `--token` |  The bearer token of a fact source named by URL. Given no value, the CLI asks for it. |
+
+
+## mod config verify facts delete
+
+(INCUBATING) Reverts to asking the configured tenant for library facts.
+
+
+### Usage
+
+```
+mod config verify facts delete
+```
+
+
+
+## mod config verify facts show
+
+(INCUBATING) Displays where mod verify asks for library facts.
+
+
+### Usage
+
+```
+mod config verify facts show
+```
+
+
+
+## mod config verify z3
+
+(INCUBATING) Configures where mod verify gets Z3.
+
+
+mod verify downloads Z3 4.13.4, the version verification is tested with, unless MODERNE\_VERIFY\_Z3 or -Dmoderne.verify.z3 names a Z3 of your own.
+
+### Usage
+
+```
+mod config verify z3 [subcommands]
+```
+
+
+### Subcommands
+
+* `distribution`: (INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+
+## mod config verify z3 distribution
+
+(INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+
+
+mod verify downloads Z3 4.13.4 from https://github.com/Z3Prover/z3/releases/download unless a mirror of it is configured here, and checks what it downloads against pinned SHA-256 digests either way.
+
+### Usage
+
+```
+mod config verify z3 distribution [subcommands]
+```
+
+
+### Subcommands
+
+* `edit`: (INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+* `delete`: (INCUBATING) Reverts to downloading Z3 from Z3's GitHub release.
+* `show`: (INCUBATING) Displays where mod verify downloads Z3 from.
+
+## mod config verify z3 distribution edit
+
+(INCUBATING) Configures a mirror of Z3's GitHub release to download Z3 from.
+
+
+The mirror must lay files out as the release does, as in \<url>/z3-4.13.4/z3\_solver-4.13.4.0-py3-none-win\_amd64.whl: the release's Python wheels, which hold Z3's executable. Give skip in place of a URL to turn Z3 downloads off; mod verify then uses z3 on the PATH.
+
+### Usage
+
+```
+mod config verify z3 distribution edit [parameters]
+```
+
+### Examples
+
+```
+mod config verify z3 distribution edit https://artifactory.example.com/artifactory/z3-releases
+
+mod config verify z3 distribution edit skip
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `url` |  The URL of the mirror. Give skip to turn Z3 downloads off. |
+
+
+
+## mod config verify z3 distribution delete
+
+(INCUBATING) Reverts to downloading Z3 from Z3's GitHub release.
+
+
+### Usage
+
+```
+mod config verify z3 distribution delete
+```
+
+
+
+## mod config verify z3 distribution show
+
+(INCUBATING) Displays where mod verify downloads Z3 from.
+
+
+### Usage
+
+```
+mod config verify z3 distribution show
+```
+
 
 
 ## mod doctor
@@ -9430,7 +11880,7 @@ mod cursor chat /path/to/organization --org <ORG_NAME>
 Checks that this machine and the CLI's configuration can build and publish LSTs.
 
 
-Reports on the host, the CLI's own configuration, the toolchains it found, git and its credentials, and then the services a mass-ingest run depends on: Maven settings, the LST artifact store, the Moderne tenant, and the SCM origins listed in a repos.csv. Each section lists facts first, then its checks as what was found against what a run needs. A check that says must fails the command when it is not met; one that says should only warns. What to do about each is listed at the end. Every check is read-only, and nothing is written to any remote.
+Reports on the host, the CLI's own configuration, the toolchains it found, git and its credentials, and then the services a mass-ingest run depends on: Maven settings, the LST artifact store, the Moderne tenant, the license to run on private code, and the SCM origins listed in a repos.csv. Each section lists facts first, then its checks as what was found against what a run needs. A check that says must fails the command when it is not met; one that says should only warns. What to do about each is listed at the end. Every check is read-only, and nothing is written to any remote.
 
 ### Usage
 
@@ -9456,9 +11906,9 @@ mod doctor --sync-csv --skip-remote
 
 | Name | Description |
 | ---- | ----------- |
-| `--json` |  (INCUBATING) Output the report in JSON. The format of this JSON is unsettled at this point, and the data structure may change. |
+| `--json` |  Output the report in JSON. Each row says whether its fix lies with the host, the setup or a remote service. |
 | `--skip-remote` |  Do not contact any network service. Remote sections report a single skipped row. |
-| `--sync-csv` |  A repos.csv whose rows are summarized and whose SCM origins are probed. Without a value, the central repos.csv of the configured LST artifact store is read, as **mod publish --sync-csv** would. |
+| `--sync-csv` |  A repos.csv whose rows are summarized and whose SCM origins are probed. Without a value, the central repos.csv of the configured LST artifact store is read, as **mod publish --sync-csv** would. A **github://\<host>/\<org>** value lists a GitHub organization instead. |
 
 
 ## mod devcenter
@@ -9484,7 +11934,7 @@ mod devcenter /path/to/organization
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -9503,24 +11953,39 @@ Execute an arbitrary shell command on selected repositories and partitions.
 
 If you want to execute a command that contains positional parameters, please ensure that you use the end-of-options POSIX delimiter (**--**) before your command.
 
-When a repository has a detected build tool (Maven, Gradle, Bazel, npm, Yarn, pnpm, Bun or uv), the command is executed from the build tool's project directory. For partitioned repositories, the command runs once per partition in each partition's build tool directory. Partitions without a detected build tool are skipped in multi-partition repositories, they lack an execution directory.
+When a repository has a detected build tool (Maven, Gradle, Bazel, npm, Yarn, pnpm, Bun, uv or .NET), the command is executed from the build tool's project directory. For partitioned repositories, the command runs once per partition in each partition's build tool directory. Partitions without a detected build tool are skipped in multi-partition repositories, they lack an execution directory.
 
-Commands can use a set of precomputed environment variables specific to each repository or partition: **JAVA_HOME**, **MODERNE_JAVA_HOME**, **MODERNE_JAVA_VERSION**, **MODERNE_JAVA_JDK**, **MODERNE_BUILD_TOOL**, **MODERNE_BUILD_TOOL_COMPILE**, **MODERNE_BUILD_TOOL_CHECK**, **MODERNE_BUILD_TOOL_DIR** and **MODERNE_BUILD_TOOL_EXECUTABLE**.These variables can be used as literal command arguments (they will be substituted) or as standalone commands that expand to a full build tool invocation. A JavaScript project's dependencies are installed before its test or build script runs, and a Python project's tests run with pytest in an environment uv provisions.
+Commands can use a set of precomputed environment variables specific to each repository or partition: **JAVA\_HOME**, **MODERNE\_JAVA\_HOME**, **MODERNE\_JAVA\_VERSION**, **MODERNE\_JAVA\_JDK**, **MODERNE\_BUILD\_TOOL**, **MODERNE\_BUILD\_TOOL\_COMPILE**, **MODERNE\_BUILD\_TOOL\_CHECK**, **MODERNE\_BUILD\_TOOL\_DIR** and **MODERNE\_BUILD\_TOOL\_EXECUTABLE**.These variables can be used as literal command arguments (they will be substituted) or as standalone commands that expand to a full build tool invocation. For Maven and Gradle that invocation is the one the build makes, with style, license and static analysis checks turned off, and it runs in each build root of the repository in turn. A JavaScript project's dependencies are installed before its test or build script runs, and a Python project's tests run with pytest in an environment uv provisions. The test projects of a .NET repository are restored and evaluated to find them, and each is tested on the highest of its target frameworks that a .NET runtime is installed for, passing over .NET Framework.
 
 Open a GitHub Pull Request
-  **mod exec /path/to/project -- gh pr create --title "Test PR" --body "Test PR"**
+
+```
+mod exec /path/to/project -- gh pr create --title "Test PR" --body "Test PR"
+```
 
 Open a GitLab Merge Request
-  **mod exec /path/to/project -- glab mr create --title "Test PR" --description "Test PR"**
+
+```
+mod exec /path/to/project -- glab mr create --title "Test PR" --description "Test PR"
+```
 
 Execute build tool compilation tasks
-  **mod exec /path/to/project MODERNE_BUILD_TOOL_COMPILE**
+
+```
+mod exec /path/to/project MODERNE_BUILD_TOOL_COMPILE
+```
 
 Execute build tool verification tasks
-  **mod exec /path/to/project MODERNE_BUILD_TOOL_CHECK**
+
+```
+mod exec /path/to/project MODERNE_BUILD_TOOL_CHECK
+```
 
 List what would run, without running it
-  **mod exec /path/to/project MODERNE_BUILD_TOOL_CHECK --dry-run --json**
+
+```
+mod exec /path/to/project MODERNE_BUILD_TOOL_CHECK --dry-run --json
+```
 
 ### Usage
 
@@ -9538,7 +12003,7 @@ mod exec /path/to/project rm *.hprof
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `cmd` |  The shell command that you wish to run on the selected repository roots. |  |
 | `args` |  Arguments for the command, if any exist. |  |
 
@@ -9554,7 +12019,7 @@ mod exec /path/to/project rm *.hprof
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git
@@ -9576,8 +12041,8 @@ mod git [subcommands]
 * `add`: Performs the equivalent of **git add** on multiple repositories.
 * `apply`: Performs the equivalent of **git apply** on multiple repositories.
 * `checkout`: Performs the equivalent of **git checkout** on multiple repositories.
-* `clone`: (DEPRECATED) List of repositories can be sourced from different places, like Moderne or a CSV. All clone operations can be performed in parallel by opt in via **--parallel=0 **.
 * `commit`: Performs the equivalent of **git commit** on multiple repositories.
+* `compare`: Compares a recipe run with what a changeset already holds.
 * `pull`: Performs the equivalent of **git pull** on multiple repositories.
 * `push`: Performs the equivalent of **git push** on multiple repositories.
 * `reset`: Performs the equivalent of **git reset** on multiple repositories.
@@ -9585,7 +12050,7 @@ mod git [subcommands]
 * `rm`: Performs the equivalent of **git rm** on multiple repositories.
 * `stashset`: Performs the equivalent of **git stash** on multiple repositories.
 * `stashset`: Performs the equivalent of **git stash** on multiple repositories.
-* `sync`: Synchronizing the state of an organization on disk.
+* `sync`: Acts like **rsync** for a working set from a repos.csv or from Moderne.
 * `status`: Performs the equivalent of **git status** on multiple repositories.
 
 ## mod git add
@@ -9611,7 +12076,7 @@ mod git add /path/to/project --recipe-run <recipe-run-id>
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -9621,7 +12086,7 @@ mod git add /path/to/project --recipe-run <recipe-run-id>
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git apply
@@ -9647,7 +12112,7 @@ mod git apply /path/to/project --recipe-run 20230903164310-2qVRM
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -9657,7 +12122,7 @@ mod git apply /path/to/project --recipe-run 20230903164310-2qVRM
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git checkout
@@ -9665,7 +12130,7 @@ mod git apply /path/to/project --recipe-run 20230903164310-2qVRM
 Performs the equivalent of **git checkout** on multiple repositories.
 
 
-Rather than checking out one repository at a time, this operates on multiple repositories.
+
 
 ### Usage
 
@@ -9677,13 +12142,15 @@ mod git checkout [parameters]
 
 ```
 mod git checkout /path/to/project
+
+mod git checkout /path/to/project --changeset --name "Java 25"
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `branch` |  The branch to checkout. | `main` |
 
 ### Options
@@ -9691,103 +12158,14 @@ mod git checkout /path/to/project
 | Name | Description |
 | ---- | ----------- |
 | `-b`, `-B` |  Causes a new branch to be created as if git-branch were called and then checked out. |
+| `--changeset` |  Check out to a changeset in Moderne. Give an id to join an existing changeset. Each repository's git remote is set to its slot in the changeset. Changes already on the changeset appear as commits on a branch based on the commit the LST was built from. Pushes from that branch go to the changeset rather than the origin. |
 | `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |
+| `-n`, `--name` |  The name of a new changeset. |
+| `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
-
-
-## mod git clone (deprecated)
-
-(DEPRECATED) List of repositories can be sourced from different places, like Moderne or a CSV. All clone operations can be performed in parallel by opt in via **--parallel=0 **.
-
-
-### Usage
-
-```
-mod git clone [subcommands]
-```
-
-### Examples
-
-```
-mod git clone moderne /path/to/folder/to/clone/into Apache
-```
-
-
-### Subcommands
-
-* `csv`: (DEPRECATED) Clones the repositories listed in a CSV file.
-* `moderne`: (DEPRECATED) Clones the repositories in an organization on Moderne.
-
-## mod git clone csv (deprecated)
-
-(DEPRECATED) Clones the repositories listed in a CSV file.
-
-
-The CSV file should have a header row with the required column **cloneUrl** and any number of optional columns. The optional columns are **branch, changeset, java, jvmOpts, mavenArgs, gradleArgs, bazelRule**. All clone operations can be performed in parallel by opt in via **--parallel=0**.
-
-### Usage
-
-```
-mod git clone csv [parameters]
-```
-
-### Parameters
-
-| Name | Description |
-| ---- | ----------- |
-| `cloneInto` |  The directory to clone all projects into. This directory will be created if it doesn't exist. |
-| `csv` |  The path to a CSV file containing repositories to clone. |
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--depth` |  Equivalent to the **git clone --depth** option. |
-| `--filter` |  Equivalent to the **git clone --filter** option. |
-| `--limit` |  The maximum number of repositories to clone. |
-| `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
-| `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |
-| `--single-branch` |  Equivalent to the **git clone --single-branch** option. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
-| `--with-lsts` |  Whether to download LSTs for the repositories. |
-| `--with-sources` |  Whether to clone the repository at the specified branch. |
-
-
-## mod git clone moderne (deprecated)
-
-(DEPRECATED) Clones the repositories in an organization on Moderne.
-
-
-This redirects to **mod git sync moderne** instead, which is a superset of the original behavior of this command.
-
-### Usage
-
-```
-mod git clone moderne [parameters]
-```
-
-### Parameters
-
-| Name | Description |
-| ---- | ----------- |
-| `cloneInto` |  The directory to clone all projects into. This directory will be created if it doesn't exist. |
-| `organization` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--depth` |  Equivalent to the **git clone --depth** option. |
-| `--filter` |  Equivalent to the **git clone --filter** option. |
-| `--limit` |  The maximum number of repositories to clone. |
-| `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
-| `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |
-| `--single-branch` |  Equivalent to the **git clone --single-branch** option. |
-| `--with-lsts` |  Whether to download LSTs for the repositories. |
-| `--with-sources` |  Whether to clone the repository at the specified branch. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod git commit
@@ -9813,12 +12191,13 @@ mod git commit /path/to/project -m "commit message"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
 | Name | Description |
 | ---- | ----------- |
+| `-a`, `--all` |  Stage the changes the recipe run made before committing, as **mod git add** would. |
 | `--allow-empty` |  Whether or not to allow making empty commits. |
 | `--gpg-passphrase-path` |  Path to a file containing the passphrase for the GPG private key. |
 | `--gpg-private-key-path` |  Path to an armored PGP private key file for signing. Implies **--gpg-sign**. |
@@ -9829,7 +12208,41 @@ mod git commit /path/to/project -m "commit message"
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `-S`, `--gpg-sign` |  GPG sign the commit. Uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
+
+
+## mod git compare
+
+Compares a recipe run with what a changeset already holds.
+
+
+On a working set checked out to a changeset, a recipe run cannot be applied to the branch: the run works from each repository as it was before the changeset, and the branch already holds the recipe run the changeset started from and what was committed since. For each repository this puts the run's result on the commit the changeset started from, to the side, and says how it differs from the original run's commit and from the branch as it stands. The checkout, its index and its branch are left as they are. This is how to judge a change to a recipe: run the changed recipe, then compare.
+
+### Usage
+
+```
+mod git compare [parameters]
+```
+
+### Examples
+
+```
+mod git compare /path/to/project --last-recipe-run
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Print the comparison of every repository as JSON rather than for reading. |
+| `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
+| `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 
 
 ## mod git pull
@@ -9855,7 +12268,7 @@ mod git pull /path/to/project
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -9873,7 +12286,7 @@ mod git pull /path/to/project
 Performs the equivalent of **git push** on multiple repositories.
 
 
-Rather than pushing one repository at a time, this operates on multiple repositories.
+On a working set checked out to a changeset the push goes to the changeset in Moderne.
 
 ### Usage
 
@@ -9891,7 +12304,7 @@ mod git push /path/to/project -u origin feature-branch
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `repository` |  |  |
 | `refspec` |  Specify what destination ref to update with what source object. |  |
 
@@ -9902,9 +12315,11 @@ mod git push /path/to/project -u origin feature-branch
 | `-f`, `--force` |  Same as corresponding flag in `git`. Overwrites the remote branch with your local branch, even if it would result in losing commits that exist on the remote. |
 | `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |
+| `-m`, `--message` |  A message for the change. Recorded in Moderne when pushing to a changeset. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--tool` |  The tool that made the change. Recorded in Moderne when pushing to a changeset. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 | `-u`, `--set-upstream` |  For every branch that is up to date or successfully pushed, add upstream (tracking) reference. |
 
 
@@ -9931,7 +12346,7 @@ mod git reset /path/to/project
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -9963,7 +12378,7 @@ mod git rev-parse /path/to/project -- --show-toplevel
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `args` |  |  |
 
 
@@ -9991,7 +12406,7 @@ mod git rm /path/to/project .DS_Store
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `file` |  File patterns to remove. |  |
 
 ### Options
@@ -10045,7 +12460,7 @@ mod git stashset apply [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `ref` |  The stash ref to apply. |  |
 
 ### Options
@@ -10072,7 +12487,7 @@ mod git stashset push [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -10083,10 +12498,10 @@ mod git stashset push [parameters]
 
 ## mod git sync
 
-Synchronizing the state of an organization on disk.
+Acts like **rsync** for a working set from a repos.csv or from Moderne.
 
 
-Synchronizes the set of repositories on disk to a source of repositories and at what branch and changeset they should be.
+Brings each repository to the branch and commit its source names.
 
 ### Usage
 
@@ -10098,14 +12513,16 @@ mod git sync [subcommands]
 ### Subcommands
 
 * `csv`: Synchronizes the repositories and metadata of an organization from a local repos.csv file.
-* `moderne`: Synchronizes the state of an organization with Moderne.
+* `moderne`: Synchronizes an organization or a changeset from Moderne.
 
 ## mod git sync csv
 
 Synchronizes the repositories and metadata of an organization from a local repos.csv file.
 
 
-Synchronize repositories and metadata to **path** using a local repos.csv **csv** file. The CSV must include a **cloneUrl** column. A flat directory structure is used unless one or more **orgN** columns are present. By default, repositories do not include source code. Use **--with-sources** to clone sources. If a **publishUri** column is present, associated LSTs will also be downloaded.
+Synchronize repositories and metadata to **path** using a local repos.csv **csv** file. The file need not be named repos.csv. The name is shorthand for a CSV in the format described at https://docs.moderne.io/user-documentation/moderne-cli/references/repos-csv/. The CSV must include a **cloneUrl** column. A flat directory structure is used unless one or more **orgN** columns are present. By default, repositories do not include source code. Use **--with-sources** to clone sources. If a **publishUri** column is present, associated LSTs will also be downloaded. An **environment** column sets build environment variables for a repository as space-separated NAME=VALUE pairs. Reference a variable of the machine that builds, as in NPM\_TOKEN=null, rather than putting a secret in the file.
+
+A **github://\<host>/\<org>** URI syncs a GitHub organization. Its repositories are listed into **.moderne/repos.csv** on their default branches. Archived, forked, disabled and empty repositories are skipped. Private repositories need a token. GITHUB\_TOKEN supplies one for github.com. Otherwise git's credential helpers do.
 
 ### Usage
 
@@ -10113,35 +12530,45 @@ Synchronize repositories and metadata to **path** using a local repos.csv **csv*
 mod git sync csv [parameters]
 ```
 
+### Examples
+
+```
+mod git sync csv /path/to/working-set github://github.com/openrewrite
+```
+
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
-| `csv` |  The URI (local file or remote) to the CSV file to write the organization to. |  |
+| `path` |  The working set to sync into. It is created if missing. | `/path/to/project` |
+| `csv` |  A repos.csv file or URL. A **moderne://** URI syncs from Moderne instead. A **github://\<host>/\<org>** URI syncs a GitHub organization. |  |
 
 ### Options
 
-| Name | Description |
-| ---- | ----------- |
-| `--depth` |  Equivalent to the **git clone --depth** option. |
-| `--filter` |  Equivalent to the **git clone --filter** option. |
-| `--limit` |  The maximum number of repositories to clone. |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |
-| `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
-| `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |
-| `--single-branch` |  Equivalent to the **git clone --single-branch** option. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
-| `--with-lsts` |  Whether to download LSTs for the repositories. |
-| `--with-sources` |  Whether to clone the repository at the specified branch. |
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--depth` |  Equivalent to the **git clone --depth** option. |  |
+| `--filter` |  Equivalent to the **git clone --filter** option. Defaults to **tree:0**, or to a full clone while **mod config features build git-blame** is enabled. |  |
+| `--limit` |  (DEPRECATED) Has no effect. |  |
+| `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |  |
+| `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |  |
+| `--repository` |  Sync only this repository. Name it by its path in Moderne. Repositories already in the working set stay. Repeat to name more. | `acme/billing` |
+| `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |  |
+| `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. |  |
+| `--single-branch` |  Equivalent to the **git clone --single-branch** option. |  |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |  |
+| `--with-lsts` |  Download each repository's LST. |  |
+| `--with-sources` |  Clone or pull every repository at the commit of its LST. With a changeset they are checked out to its branch. Repositories with local changes or on another branch are skipped. |  |
 
 
 ## mod git sync moderne
 
-Synchronizes the state of an organization with Moderne.
+Synchronizes an organization or a changeset from Moderne.
 
 
-The repositories are cloned or pulled at the same branch and changeset of the LST that represents that repository in the organization in Moderne so that a subsequent **mod build** will trivially match and download the LST from Moderne. If the repository has local changes or is on a different branch no changes will be made.
+A directory is created for every repository. The LST is downloaded too. Many code transformations and analyses can be done with just the LST since it is a superset of the text of the repository.
+
+**--organization** limits the sync to one organization. **--changeset** limits it to the repositories with results in a changeset. With sources they are checked out to the changeset's branch. Pushes then go to the changeset. Beside **--changeset**, **--repository** can also name a repository without results. A push from that repository adds it to the changeset. With LSTs only the changes go to **.moderne/run** for **mod git apply**.
 
 ### Usage
 
@@ -10153,29 +12580,36 @@ mod git sync moderne [parameters]
 
 ```
 mod git sync moderne /path/to/organization --organization <ORG_NAME>
+
+mod git sync moderne /path/to/working-set --changeset 20260924153000-Ab1cD --with-sources
+
+mod git sync moderne /path/to/working-set --changeset 20260924153000-Ab1cD --organization ALL/Payments --with-sources
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  The working set to sync into. It is created if missing. | `/path/to/project` |
 | `organizationNameOrId` |  (DEPRECATED) The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. Use **--organization** instead. |  |
 
 ### Options
 
-| Name | Description |
-| ---- | ----------- |
-| `--depth` |  Equivalent to the **git clone --depth** option. |
-| `--filter` |  Equivalent to the **git clone --filter** option. |
-| `--limit` |  The maximum number of repositories to clone. |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |
-| `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |
-| `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |
-| `--single-branch` |  Equivalent to the **git clone --single-branch** option. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
-| `--with-lsts` |  Whether to download LSTs for the repositories. |
-| `--with-sources` |  Whether to clone the repository at the specified branch. |
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--changeset` |  Sync only the repositories with results in this changeset. The id is the changeset's id in Moderne. | `20260924153000-Ab1cD` |
+| `--depth` |  Equivalent to the **git clone --depth** option. |  |
+| `--filter` |  Equivalent to the **git clone --filter** option. Defaults to **tree:0**, or to a full clone while **mod config features build git-blame** is enabled. |  |
+| `--limit` |  (DEPRECATED) Has no effect. |  |
+| `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |  |
+| `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |  |
+| `--repository` |  Sync only this repository. Name it by its path in Moderne. Repositories already in the working set stay. Repeat to name more. | `acme/billing` |
+| `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |  |
+| `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. |  |
+| `--single-branch` |  Equivalent to the **git clone --single-branch** option. |  |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |  |
+| `--with-lsts` |  Download each repository's LST. |  |
+| `--with-sources` |  Clone or pull every repository at the commit of its LST. With a changeset they are checked out to its branch. Repositories with local changes or on another branch are skipped. |  |
 
 
 ## mod git status
@@ -10195,67 +12629,58 @@ mod git status [parameters]
 
 ```
 mod git status /path/to/project
+
+mod git status /path/to/project --remote
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--remote` |  Also show what the changeset in Moderne holds of each repository and its data tables. |
 
 
+## mod graphql
 
-## mod kiro
-
-(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
-
+Send a GraphQL query or mutation to Moderne and print the response.
 
 
-
-### Usage
-
-```
-mod kiro [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
-
-## mod kiro chat
-
-(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
-
-
-Launches a Kiro session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
+Sends the document to the GraphQL API of the configured tenant, as the user its token is, and prints the response as Moderne sent it. A response can hold data and errors both, so one with errors is printed all the same, and the command then fails. The schema is large: look up the type you need with **\_\_type(name: "...")** rather than introspecting all of it.
 
 ### Usage
 
 ```
-mod kiro chat [parameters]
+mod graphql [parameters]
 ```
 
 ### Examples
 
 ```
-mod kiro chat /path/to/organization --org <ORG_NAME>
+mod graphql '{ organizations { edges { node { id name } } } }'
+
+mod graphql -f id=ALL 'query($id: ID!) { organization(id: $id) { name } }'
+
+mod graphql -F input=@commit.json - < commit.graphql
 ```
 
 ### Parameters
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
+| Name | Description |
+| ---- | ----------- |
+| `query` |  The query or mutation, or - to read it from standard input. |
 
 ### Options
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-| `--unattended` |  Run the prompt to completion and exit instead of starting an interactive session, with the agent's tool use approved automatically. Requires **--prompt**. |  |
+| Name | Description |
+| ---- | ----------- |
+| `-f`, `--raw-field` |  A variable whose value is the string given, whatever it looks like. |
+| `-F`, `--field` |  A variable. Its value is read as JSON when all of it is JSON (a number, true, false, null, an object, an array or a quoted string) and as a string otherwise; @\<file> reads it from a file. |
 
 
 ## mod log
@@ -10314,7 +12739,7 @@ mod log builds add [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `logPath` |  The absolute or relative path on disk to a log aggregate (a zip file). The file need not exist, though its containing directory is expected to exist. | `log.zip` |
 
 ### Options
@@ -10360,7 +12785,7 @@ mod log execs add [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `logPath` |  The absolute or relative path on disk to a log aggregate (a zip file). The file need not exist, though its containing directory is expected to exist. | `log.zip` |
 
 ### Options
@@ -10406,7 +12831,7 @@ mod log runs add [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `logPath` |  The absolute or relative path on disk to a log aggregate (a zip file). The file need not exist, though its containing directory is expected to exist. | `log.zip` |
 
 ### Options
@@ -10414,10 +12839,10 @@ mod log runs add [parameters]
 | Name | Description |
 | ---- | ----------- |
 | `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
-| `--last-run` |  (DEPRECATED) use (DEPRECATED) use @|--last-recipe-run|@ instead. |
+| `--last-run` |  (DEPRECATED) use (DEPRECATED) use @\|--last-recipe-run\|@ instead. |
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
-| `--run` |  (DEPRECATED) use (DEPRECATED) use @|--recipe-run|@ instead. |
+| `--run` |  (DEPRECATED) use (DEPRECATED) use @\|--recipe-run\|@ instead. |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
 
 
@@ -10456,7 +12881,7 @@ mod log syncs add [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 | `logPath` |  The absolute or relative path on disk to a log aggregate (a zip file). The file need not exist, though its containing directory is expected to exist. | `log.zip` |
 
 ### Options
@@ -10469,7 +12894,7 @@ mod log syncs add [parameters]
 
 ## mod list
 
-Lists the repositories that can be built and published.
+Lists locally checked-out repositories.
 
 
 
@@ -10490,7 +12915,7 @@ mod list /path/to/project
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -10506,7 +12931,11 @@ Logs the CLI into Moderne
 
 The default authorization mode is a web-based browser flow. After login and consent, a PAT (personal access token) will be created and stored in the configuration file.
 
+On a machine without a browser, use **--device-code** to complete the login from a browser on another device.
+
 Alternatively, use **--with-token** to pass in an existing token on standard input.
+
+For a Moderne App, login mints one token to check the app's key.
 
 After a successful login, the local CLI recipe marketplace is synchronized from Moderne.
 
@@ -10520,6 +12949,7 @@ mod login
 
 | Name | Description |
 | ---- | ----------- |
+| `--device-code` |  Log in with the OAuth 2.0 device authorization flow. The CLI prints a URL and a code to enter in a browser on any device, so the machine running the CLI does not need a browser. |
 | `--expiration` |  The time to expiration for the token to be created, as an ISO-8601 duration string. Example: P180D for 180 days. |
 | `--with-token` |  The Moderne personal access token to use. |
 | `-y`, `--yes` |  Automatic yes to prompts when synchronizing the recipe marketplace. |
@@ -10545,9 +12975,9 @@ mod monitor
 | `--port` |  The port to listen on. Default is 8080. |
 
 
-## mod opencode
+## mod navigate
 
-(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+Move through code by its symbols, in a working set or an organization in Moderne.
 
 
 
@@ -10555,47 +12985,144 @@ mod monitor
 ### Usage
 
 ```
-mod opencode [subcommands]
+mod navigate [subcommands]
 ```
 
 
 ### Subcommands
 
-* `chat`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+* `definition`: Where a symbol is declared.
+* `read`: Read a file.
+* `symbols`: List what a file declares.
 
-## mod opencode chat
+## mod navigate definition
 
-(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+Where a symbol is declared.
 
 
-Launches an opencode session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
+Prints where a symbol is declared, and the declaration from its doc comment to its end. Moderne looks in the repository the symbol is used in, then in the sources of the dependency that repository resolves, then in the language's SDK, then anywhere in the organization.
+
+The symbol is named as search results and **mod navigate symbols** print it. With **--at** it is a name as a line of a file writes it, and the symbol the name resolves to is printed first. With **--at** alone it is the declaration that holds the line.
+
+In a working set, the file's repository answers first. A name that comes from a dependency or the language's SDK is then asked of Moderne. After that the working set's other repositories answer. Moderne answers for the rest of the organization last.
 
 ### Usage
 
 ```
-mod opencode chat [parameters]
+mod navigate definition [parameters]
 ```
 
 ### Examples
 
 ```
-mod opencode chat /path/to/organization --org <ORG_NAME>
+mod navigate definition moderne://ALL/Default 'org.springframework.ui.Model.addAttribute(java.lang.String,java.lang.Object)'
+
+mod navigate definition moderne://ALL/Default java.util.concurrent.ConcurrentHashMap.computeIfAbsent
+
+mod navigate definition moderne://ALL/Default addAttribute --at src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java:85 --in github.com/spring-projects/spring-petclinic@main
+
+mod navigate definition moderne://ALL/Default --at src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java:85 --in github.com/spring-projects/spring-petclinic@main
+
+mod navigate definition moderne://ALL/Default org.springframework.samples.petclinic.owner.OwnerController.processFindForm --references --depth 2
+
+mod navigate definition . addAttribute --at spring-projects/spring-petclinic/src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java:85
 ```
 
 ### Parameters
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
+| Name | Description |
+| ---- | ----------- |
+| `directory\|organization` |  A working set, or the organization in Moderne as **moderne://\<organization>**. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. |
+| `symbol` |  The symbol: its qualified name, with an overload's parameter types in parentheses, **org.springframework.ui.Model.addAttribute(java.lang.String,java.lang.Object)**. A type or a field is its name alone, and written without its package it is every declaration of the name. A method without parentheses is every overload. With **--at**, the name as the line writes it: **addAttribute** or **Model.addAttribute**. Without a symbol, **--at** gives the declaration that holds the line, the method a match is in. |
 
 ### Options
 
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-| `--unattended` |  Run the prompt to completion and exit instead of starting an interactive session, with the agent's tool use approved automatically. Requires **--prompt**. |  |
+| Name | Description |
+| ---- | ----------- |
+| `--at` |  A file and the line the name is on. The symbol is then looked up from that file. Without a symbol, any line in a declaration, and that declaration is read. In a working set, the path from the working set's root or from inside the file's repository. |
+| `--callee-lines` |  With --depth, also print the first n lines of each method it follows, under its row, so that what happens along a chain is read in one command. |
+| `--depth` |  Follow the calls --references lists into the methods they are declared in: 2 lists what each of them calls, 3 what those call, to 5. Implies --references. |
+| `--in` |  The repository the symbol is used in, as Moderne holds it: **github.com/acme/app@main**. Or the package a file is in: **org.springframework:spring-context:7.0.2**. Without it, the checkout the command runs in, when it runs in one. |
+| `--lines` |  How many lines of the declaration to print at most. 0 prints only where it is. |
+| `--organization`, `--org` |  In a working set, the organization in Moderne to ask for what the working set does not declare. Without it, the organization the working set was synced from. A working set that records none asks the Global Organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. |
+| `--references` |  Also print what the declaration refers to, each with the dependency it comes from and the file and line it is declared at. The references are read from at least its first 200 lines, whatever --lines prints. |
+
+
+## mod navigate read
+
+Read a file.
+
+
+Prints numbered lines of a file as Moderne holds it: a file of a repository of the organization, or a file of a package whose sources Moderne holds. In a working set, the file is read from disk.
+
+### Usage
+
+```
+mod navigate read [parameters]
+```
+
+### Examples
+
+```
+mod navigate read moderne://ALL/Default src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java --from 80 --to 120
+
+mod navigate read moderne://ALL/Default src/main/java/org/springframework/ui/Model.java:52 --in org.springframework:spring-context:7.0.2
+
+mod navigate read . spring-projects/spring-petclinic/src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java:80
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `directory\|organization` |  A working set, or the organization in Moderne as **moderne://\<organization>**. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. |
+| `path[:line]` |  The file's path in its repository or package. A line after a colon is the first line to print. In a working set, the path from the working set's root or from inside the file's repository. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--from` |  The first line to print. |
+| `--in` |  The repository the file is in, as Moderne holds it: **github.com/acme/app@main**. Or its package: **org.springframework:spring-context:7.0.2**. Without it, the checkout the file is in. |
+| `--to` |  The last line to print. Without it, 2000 lines from the first, or the end of the file. |
+
+
+## mod navigate symbols
+
+List what a file declares.
+
+
+Prints each declaration in a file with its line, in the form **mod navigate definition** takes. **--references** adds what the file refers to, each with the dependency it comes from. In a working set, the symbols are read from the index of the repository's LST.
+
+### Usage
+
+```
+mod navigate symbols [parameters]
+```
+
+### Examples
+
+```
+mod navigate symbols moderne://ALL/Default src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java
+
+mod navigate symbols moderne://ALL/Default src/main/java/org/springframework/ui/Model.java --in org.springframework:spring-context:7.0.2
+
+mod navigate symbols . spring-projects/spring-petclinic/src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `directory\|organization` |  A working set, or the organization in Moderne as **moderne://\<organization>**. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. |
+| `path` |  The file's path in its repository or package. In a working set, the path from the working set's root or from inside the file's repository. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--in` |  The repository the file is in, as Moderne holds it: **github.com/acme/app@main**. Or its package: **org.springframework:spring-context:7.0.2**. Without it, the checkout the file is in. |
+| `--references` |  Also print what the file refers to, each with the dependency it comes from. |
 
 
 ## mod prebuild
@@ -10611,7 +13138,6 @@ This command is useful for:
   - Diagnosing build issues (inspect what each step discovered)
   - Pre-warming builds (run prebuild on CI, then build locally)
   - Custom build tools (populate the prebuild tree yourself, then run 'mod build')
-
 
 ### Usage
 
@@ -10629,7 +13155,7 @@ mod prebuild /path/to/project
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -10660,30 +13186,93 @@ mod publish [parameters]
 mod publish /path/to/project
 
 mod publish /path/to/ws --sync-csv --organization Payments
+
+mod publish /path/to/ws --sync-csv=github://github.com/openrewrite
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
 | Name | Description |
 | ---- | ----------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |
-| `--shard` |  (INCUBATING) Work through only shard i of M of the repository list, for example 3/8 (i counts from 0), so M tasks split one repos.csv without coordinating. A repository's shard is the SHA-256 of `origin|path|branch` (origin and path lowercased, any partition removed, the branch blank when the row has none), leading 8 bytes as an unsigned number, modulo M. It depends on that row alone and is the same on every machine and CLI version. Applied after --organization. |
-| `--sync-csv` |  (INCUBATING) Work through a repos.csv one repository at a time: clone, build, publish, record the result in the artifact store's repos-lock.csv, and delete the repository directory before moving to the next, so the workspace never holds more than the repository in flight. A repository is skipped when its repos-lock.csv row already records the remote HEAD, was built by this CLI version, and was a reproducible build. Without a value, the csv is the repos.csv in the configured artifact store, which must exist either way. Put the path before this option. |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |
+| `--exclude` |  Leave a repository out of a **github://\<host>/\<org>** value's listing, so that it is neither built nor kept in repos-lock.csv. Name it as \<org>/\<name>, or by its name alone, where \* stands for any characters. Can be given more than once. |
+| `--full`, `--rebuild` |  (INCUBATING) Build and publish every repository, even one whose repos-lock.csv row already records the remote HEAD, this CLI version and a reproducible build. The row does not record how the repository was built, so a run after the build steps change needs this to build again what they now read differently. |
+| `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |
+| `--shard` |  Work through only shard i of M of the repository list, for example 3/8 (i counts from 1, and 0 is read as M, so a job index that counts from 0 still covers the list), so M tasks split one repos.csv without coordinating. A repository's shard is the SHA-256 of `origin\|path\|branch` (origin and path lowercased, any partition removed, the branch blank when the row has none), leading 8 bytes as an unsigned number, modulo M, plus 1. It depends on that row alone and is the same on every machine. Applied after --organization. |
+| `--sync-csv` |  Work through a repos.csv one repository at a time: clone, build, publish, record the result in the artifact store's repos-lock.csv, and delete the repository directory before moving to the next, so the workspace never holds more than the repository in flight. A repository is skipped when its repos-lock.csv row already records the remote HEAD, was built by this CLI version, and was a reproducible build, unless --full. A repository listed under several organizations is built once, and every one of its rows records that publish. Without a value, the csv is the repos.csv in the configured artifact store, which must exist either way. A **github://\<host>/\<org>** value writes a GitHub organization's repositories to that repos.csv first. Put the working-set path before this option. |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
 
 ## mod run
 
-Runs an OpenRewrite recipe locally on pre-built LSTs.
+Runs an OpenRewrite recipe on a working set or an organization in Moderne.
 
 
-You must run the **mod build** command before this command will work. You also must set up a connection to moderne (**mod config moderne**) and install recipes (**mod config recipes**) for this command to work.
+On a working set the recipe runs on each repository's LST. LSTs come from
+**mod build** or **mod git sync**.
+
+**Finding a recipe**
+
+**mod config recipes search** finds a recipe in the catalog, with its id and
+options. With --json it prints what it finds rather than asking whether to make
+one the active recipe:
+
+```
+mod config recipes search 'update Gradle wrapper' \
+  --json=id,description,options
+```
+
+A recipe's id as the query finds that recipe, and dataTables among the fields
+adds the data tables it produces:
+
+```
+mod config recipes search \
+  org.openrewrite.gradle.UpdateGradleWrapper --json=id,options,dataTables
+```
+
+Pass the id to --recipe and each option as -P name=value.
+
+**Local runs**
+
+A local run needs the LSTs **mod build** makes and a recipe in the catalog.
+It leaves each repository's changes as a patch, which **mod git apply**
+applies, and its data tables, which **mod study** reads:
+
+```
+mod run . --recipe org.openrewrite.gradle.UpdateGradleWrapper \
+  -P version=9.1.0
+mod git apply . --last-recipe-run
+mod study . --last-recipe-run --data-table <name> --csv
+```
+
+On a working set checked out to a changeset, the run works from each repository as
+it was before the changeset until the repository is built again, so
+**mod git compare . --last-recipe-run** compares its patch with what the
+changeset holds instead of applying it.
+
+**Runs in Moderne**
+
+When the working set is **moderne://\<organization>** the recipe runs in Moderne.
+The run is saved as a Moderne changeset. Only **--recipe**, **-P**, **--bundle**,
+**--patches** and **--max-files** apply.
+
+```
+mod run moderne://ALL/Default \
+  --recipe org.openrewrite.gradle.UpdateGradleWrapper -P version=9.1.0
+```
+
+When it is **moderne://changeset/\<changesetId>** the recipe runs in Moderne over
+the repositories that changeset has results in, such as the ones a saved search
+matched. They run in the organization the changeset was made in, at their
+current LSTs.
+
+The same command run again while its run in Moderne is still going rejoins that
+run instead of queueing another.
 
 ### Usage
 
@@ -10695,32 +13284,43 @@ mod run [parameters]
 
 ```
 mod run /path/to/project \
-  --recipe=org.openrewrite.java.search.FindMethods \
-  -P methodPattern='java.util.List add(..)'
+  --recipe=org.openrewrite.gradle.UpdateGradleWrapper \
+  -P version=9.1.0
+
+mod run "moderne://ALL/Financial Services" \
+  --recipe=org.openrewrite.gradle.UpdateGradleWrapper -P version=9.1.0
+
+mod run moderne://changeset/<changesetId> \
+  --recipe=<recipe> --bundle <BUNDLE_ID>
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `directory\|organization` |  A working set, **moderne://\<organization>** or **moderne://changeset/\<changesetId>**. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `/path/to/project` |
 
 ### Options
 
-| Name | Description | Example |
+| Name | Description | Examples |
 | ---- | ----------- | ---------- |
-| `--active-recipe` |  If this flag is included, the recipe specified as the active recipe in your IDE will be run (assuming you have the Moderne plugin installed and configured). Executes the recipe in parallel by default. |  |
+| `--active-recipe` |  Run the recipe that is active in the Moderne IDE plugin. |  |
+| `--bundle` |  Use the recipe from this bundle instead of the marketplace. **mod config recipes bundle push** prints the id. For runs in Moderne. | `mod run "moderne://ALL/Financial Services" --recipe=<recipe> --bundle <BUNDLE_ID>` |
 | `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |  |
 | `--last-search` |  Select the ID of the last search run to filter repositories. Only repositories that had search matches will be processed. |  |
-| `--no-patch` |  (INCUBATING) Do not generate patch files on disk at the conclusion of a recipe run that makes changes. This is useful when you are looking to only use data table outputs and don't wish to incur the cost of writing patch files when they will be unused. |  |
-| `-P`, `--recipe-option` |  Recipe options, if any. If a recipe accepts more than one option, you can include this argument multiple times. | `mod run . --recipe=<recipe> -P methodPattern='java.util.List add(..)' -P moreOptions='moreOptions'` |
+| `--max-files` |  How many files of each repository's diff print. For runs in Moderne. |  |
+| `--no-patch` |  (INCUBATING) Skip the patch files. Useful when you only need the data tables. |  |
+| `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |  |
+| `-P`, `--recipe-option` |  A recipe option as **name=value**. | `mod run . --recipe=<recipe> -P methodPattern='java.util.List add(..)' -P moreOptions='moreOptions'` |
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |  |
-| `--recipe` |  The recipe ID of the recipe that should be run. Executes the recipe in parallel by default; pass --parallel 1 to run sequentially. | `org.openrewrite.java.search.FindMethods` |
+| `--patches` |  Write each repository's whole patch under **.moderne/run/\<changesetId>**, and list those it could not write in its skipped.csv. For runs in Moderne. |  |
+| `--recipe` |  The id of the recipe to run. A short name works when only one recipe has it. For example **org.openrewrite.java.ChangeMethodName** or **ChangeMethodName**. Recipes aren't as fast as searches but can do vastly more complex things. | `org.openrewrite.java.search.FindMethods` |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |  |
 | `--search` |  A search run ID to filter repositories to only those with matches. |  |
-| `--streaming` |  (INCUBATING) Stream results from the recipe run to the console as they are produced. This is intended to be machine readable for the creation of incremental experiences like usage search in the IDE. Executes the recipe in parallel by default. |  |
-| `--sync-csv` |  Resolve repositories from a local repos.csv and sync their published LSTs before running, instead of requiring a prior `mod git sync`. Repositories whose csv row has no published LST are skipped. | `mod run ./ws --sync-csv ./repos.csv --recipe=<recipe>` |
-| `--trace-tag` |  Tags to add as extra columns to the trace.csv emitted by this command. Each tag becomes a column with header `tag.<key>` and the supplied value. Repeat the option to add multiple tags. |  |
+| `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. Takes effect with **--sync-csv**. Applied after **--organization**. |  |
+| `--streaming` |  (INCUBATING) Print machine-readable results as they are produced. |  |
+| `--sync-csv` |  Sync the LSTs in this repos.csv before the run. Syncing is interleaved with running. Repositories complete incrementally instead of waiting for a full sync of a large organization. Repositories without a published LST are skipped. Without a value, the csv is the repos-lock.csv that **mod publish** records in the configured artifact store. Put the working-set path before this option. | • `mod run ./ws --sync-csv ./repos.csv --recipe=<recipe>`<br/>• `mod run ./ws --sync-csv --organization Payments --recipe=<recipe>` |
+| `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |  |
 
 
 ## mod run-history
@@ -10740,7 +13340,7 @@ mod run-history [parameters]
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
 
 ### Options
 
@@ -10752,10 +13352,700 @@ mod run-history [parameters]
 
 ## mod search
 
-Search repositories using trigram indexes.
+Do a fast, sophisticated code search across a working set.
 
 
-Searches the pre-built merged trigram shards (**.zoekt** files) emitted by **mod build** for each repository in the working set. A repository with a V2 LST is auto-converted to V3 in place (which writes its shards) before searching; one with no LST, or whose LST predates trigram indexing, is skipped — rebuild it with **mod build**.%n%nQuery parts are joined with spaces (implicit AND) and passed straight to the query parser. To search for a literal phrase containing spaces, preserve the quotes through your shell, e.g. **'"phrase search"'**.
+Unlike all other code search tools, **mod search** is based on Moderne Trigrep.
+That is a trigram index of the text of the code and also of every piece of
+type attribution, dependency and author information in the LST.
+
+On a working set the search uses the Trigrep index in each repository's LST.
+Repositories without an index are skipped.
+
+In place of a directory, **moderne://\<organization>** searches that organization's
+repositories in Moderne without cloning them, and prints what it finds as a
+search of a directory does. Prefer the smallest organization that holds the
+repositories you care about; repo: in the query narrows its repositories by
+path. Only repositories you can read are searched, so an empty result can mean
+no access as well as no match. List organizations with
+**mod config moderne organizations show --json**.
+
+**Examples**
+
+```
+mod search . 'call:java.util.List.add -file:src/test' --output=plain
+mod search moderne://ALL/Default 'dependency:guava:29.x' --output=summary
+mod search moderne://ALL/Default --syntax=sql \
+  "SELECT origin, path, branch, count(*) AS files
+   FROM search('dependency:guava:29.x select:file')
+   GROUP BY ALL ORDER BY files DESC"
+```
+
+**Query syntax**
+
+Queries use Sourcegraph syntax by default. Plain words match literally and must
+all appear in a file (AND is implied). OR, NOT and parentheses combine terms.
+"two words" is a phrase and /pattern/ is a regular expression. Matching ignores
+case unless the query says case:yes. Quote the whole query for the shell, so
+that a phrase keeps its quotes:
+
+```
+mod search . '"two words"'
+```
+
+file:src/test matches part of a file's path, repo:payments part of a
+repository's origin/path, and lang:java or lang:cobol a file's language.
+select:file returns matching files without their lines. Beside a text or
+symbol term, file: only says which files to search, so CLMREC file:cbl/ finds
+the CLMREC lines in cbl/; alone, or with only other filters, it matches each
+file's path, which counts as a file and not a match.
+
+**Resolved symbols**
+
+Use resolved symbols to find code by what it calls, uses or declares. These
+filters skip comments, strings and unrelated types with the same simple name:
+
+```
+call:java.util.List.add               calls, including calls on subtypes
+call:java.util.List.remove(int)       calls of one overload
+call:java.net.URL.<init>(String)      calls of one constructor
+ref:java.util.List                    written uses of a type
+ref.new:java.util.ArrayList           constructor uses
+ref.call:java.util.List               calls whose receiver has that type
+ref.field:java.lang.System            accesses to fields owned by that type
+sym:UserService                       declarations of a name
+implements:java.io.Serializable       implementing declarations
+extends:java.lang.Exception           subclass declarations
+annotated:org.junit.jupiter.api.Test  annotated declarations
+returns:java.lang.String              declarations returning a type
+throws:java.lang.Exception            declarations throwing a type
+```
+
+An argument list tells overloads apart. In it \* is any one argument and .. is
+any number, so call:java.util.List.add(int, \*) is the two-argument add. It
+matches parameter types as the call instantiates them, so add on a List\<String>
+takes String.
+
+Bare ref: includes written type uses, constructor uses and documentation links.
+Use ref.call: or ref.field: for member references, ref.any: for all reference
+kinds, ref.[type,call]: for a set, or ref.owner: for members declared in a type.
+Names may be qualified, simple (List) or patterns (java.util.\* or \*..List), and
+match in any case as text does; case:yes keeps the case. An index an earlier CLI
+built matches names as written until the repository is built again.
+select:symbol.\<kind> keeps one kind of declaration: class, interface, enum,
+record, annotation, method, constructor or field. A class is not an interface.
+select:symbol.\<path> also narrows the targets of ref: and call:.
+
+```
+mod search . 'sym:User* select:symbol.class' --output=plain
+```
+
+A pom or Gradle build file declares the artifact its build publishes, named
+group:artifact in quotes, which finds the repository that builds a library.
+
+```
+mod search . 'sym:"com.acme:billing" select:symbol.artifact'
+```
+
+Several declaration filters describe the same declaration:
+annotated:Test throws:Exception finds test methods that throw Exception.
+
+A symbol filter combines with text, file:, lang:, OR and NOT:
+
+```
+mod search . 'call:java.sql.DriverManager.getConnection -file:src/test'
+```
+
+Two call:, ref: or sym: filters side by side, or a call: or ref: beside a
+declaration filter, would have to match a single symbol, so the search finds
+nothing. Search for each with select:file and intersect the files.
+dependency: is the exception: beside a call: or ref: it keeps the ones that
+resolved to that dependency.
+
+**Dependency usages and versions**
+
+dependency: finds calls and references whose targets come from a dependency,
+whichever of its types is used. It finds attributed usages, not an inventory
+of every installed or resolved package. A transitive dependency is found under
+its own name. The JDK and a module's own code belong to no dependency; another
+module of the same repository can count as one under its own coordinates.
+
+Name a dependency by artifact, group or both. A \* can appear anywhere in a name:
+
+```
+dependency:guava
+dependency:com.fasterxml.*
+dependency:com.google.guava:guava
+dependency:com.fasterxml.*:jackson*:2.15.x
+```
+
+A version last keeps usages that resolved that version. 2.15 and 2.15.x match
+every 2.15 release; ^2.15 and \~2.15.1 are version ranges. Quote a Maven range
+inside the query, and quote the whole query for the shell:
+
+```
+mod search . 'dependency:"log4j-core:[2.0,2.17.1)"' --output=summary
+```
+
+An npm package uses @ before its version: dependency:lodash@4.x.
+A kind after the dot narrows usages: dependency.call: and dependency.new:.
+A dependency filter also combines with a resolved call or reference:
+
+```
+mod search . 'dependency:guava:29.x call:*..ImmutableList.of'
+```
+
+For npm, an unversioned runtime name also recognizes its declaration package:
+dependency:react includes @types/react, dependency:lodash includes
+@types/lodash, and dependency:@babel/core includes @types/babel\_\_core. An
+explicit dependency:@types/react@18.x asks about declaration versions, while
+dependency:react@19.x uses the recorded React runtime identity and version,
+never the declaration version. Missing, ambiguous, aliased-to-another-package
+or older package metadata leaves that identity unknown, so an empty version
+search does not establish the absence of vulnerable runtime dependencies.
+
+**Structural patterns**
+
+struct:"catch (:[type] :[e]) \{ }" matches a shape of code, where a :[name] hole
+respects balanced brackets. Keep a literal token in the pattern. A hole
+repeated in a pattern matches the same text, not the same variable. Beside
+other terms, struct: keeps the files that match them all, and the matches
+shown may be another term's; search the struct: term alone when its matches
+are what you need.
+
+**Search or a recipe**
+
+Use a recipe instead to list the dependencies a repository resolves, to
+aggregate a data table, or to change code. mod config recipes search
+finds one, and mod run --help shows how to run it.
+
+**Reading results**
+
+--output=summary counts every match over the whole search without listing them.
+--output=repositories also lists the repositories with a match, the most matches
+first, each with its matches and files. A search counts at most 100 matches in a
+file, and a count says when a file reaches that, so that its matches are a lower
+bound.
+
+--output=plain lists each repository, then each matching file's path in it,
+then the file's numbered lines, with a : after the number of a matching line.
+A match sits under the lines that declare its enclosing classes and methods,
+and ... stands for lines left out. When a line does not show what matched, a
+note after ℹ on the line below it does: the full name a glob matched, the
+program a dynamic call reaches, a dependency's coordinates and version, or
+what a statement does to a DB2 table. A file select:file found carries the
+coordinates of the dependencies it uses below its path, so
+dependency:org.springframework\*:\*:5.x select:file names each file's artifact
+and version.
+
+When a search did not cover everything, it says so after its results: how
+many repositories it skipped and why, and the matching files --max kept out.
+
+**Mainframe sources and symbol kinds**
+
+Mainframe analysis tools split search in two, and both are here. A search in
+the source is a text search, which ignores case unless the query says case:yes.
+A search by name is sym: for where a program, copybook, data item, paragraph,
+job, step, map or DB2 table is declared, and ref:, or call: for a program, for
+where a statement names it. Filtering by application is repo: or a smaller
+organization, and filtering by type is lang: and select:symbol.\<path>.
+
+Members are typed by language whether or not they parsed: lang:cobol (programs
+and copybooks), lang:jcl (jobs and procedures), lang:bms, lang:controlm,
+lang:controlcard (sort, IDCAMS, DB2 utility and DSN decks, and parm members),
+lang:bind (DB2 bind decks), lang:linkedit, lang:listload (what AMBLIST and the
+binder printed), lang:sql (DB2 DDL), lang:ims (DBDs, PSBs, MFS and gen decks),
+lang:assembler, lang:rexx, lang:clist, lang:sas, lang:doc (run books),
+lang:pli and lang:c. Names are read from COBOL programs and copybooks, their
+EXEC SQL included, JCL, BMS, Control-M, assembler, link-edit decks and module
+listings, IDCAMS and sort decks, IMS gen decks, and DB2 DDL, bind and DSN RUN
+decks and utility control cards; the IDCAMS, sort, link-edit and DB2 decks a
+job writes in its own stream are read as their members are. Where text finds a
+name in a repository and sym: and ref: find nothing there, the repository was
+indexed without its mainframe members parsed: search the text until it is
+indexed again.
+
+sym: finds declarations. Every mainframe kind is a path under mainframe: a
+declaration's is its node (mainframe.cobol.procedure.paragraph), and a
+reference's the node it names, a slash and how it names it
+(mainframe.program/call, mainframe.program/exec,
+mainframe.cobol.data.item/ref). COBOL declares the program (mainframe.program:
+sym:CLMU010) and the copybook (mainframe.cobol.copybook: sym:CLMREC), each
+division and its sections by their first word (mainframe.cobol.division,
+mainframe.cobol.division.section: sym:CLMB010.WORKING-STORAGE), each procedure
+section and paragraph (mainframe.cobol.procedure.section, .paragraph:
+sym:2100-READ-MASTER), the file (mainframe.cobol.file: the FD, never the
+SELECT or OPEN naming the file), and each data item and condition name
+(mainframe.cobol.data.item, .condition at level 88), qualified by its program.
+A copybook's items are qualified by the copybook (sym:CLMREC.CLM-STATUS), and
+a copied item is declared in the copybook, not in the programs that copy it.
+sym:CLM-STATUS matches the name wherever it is declared, sym:\*AMT-RESERVED
+every name ending so, and ? is one character of a name, as in
+select:symbol.mainframe.jcl.job sym:CLMJ0??. JCL declares jobs, procedures,
+steps and DDs (mainframe.jcl.job, .proc, .step, .dd) by name field, qualified
+by position (sym:CLMJ030.REPORT), and BMS declares map sets, maps and fields
+(mainframe.cics.mapset, .map, .field: sym:CLMS01.CLMM01). select:symbol.\<path>
+keeps every kind under the path, so lang:cobol sym:\*
+select:symbol.mainframe.program lists the programs and sym:\*
+select:symbol.mainframe.cobol.procedure every paragraph and section.
+
+What a statement names is a reference, and every kind below is in bare ref:.
+In COBOL, call:CLMU010, or ref.call:CLMU010, is each CALL, EXEC CICS LINK and
+XCTL that transfers to the program, written as a literal or through the one
+literal its data name is known to hold, so CALL WS-EDIT-PGM is call:CLMU040
+where WS-EDIT-PGM has VALUE 'CLMU040', and the match says so with the note ℹ
+mainframe.program/call CLMU040 below it. A PERFORM is never a call.
+ref.perform:2100-READ-MASTER is a PERFORM target, and the section qualifying
+it in PERFORM 0200-READ OF 0000-MAIN; ref.goto: a GO TO or ALTER target;
+ref.copy:CLMREC a COPY or EXEC SQL INCLUDE; ref.data:CLM-STATUS a data name
+where it is used, a use of a condition name under it, as IF CLM-OPEN or SET
+CLM-OPEN TO TRUE, being a use of it too, and a host variable or CICS operand
+counts when the program declares it; ref.file:CLAIM-MASTER a file a SELECT,
+OPEN, READ, CLOSE or SORT names; and ref.dd:CLMMAST the ddname SELECT ...
+ASSIGN TO binds a file to, which sym:CLMMAST finds as a JCL DD. In JCL,
+ref.pgm:IDCAMS is the program a step runs (EXEC PGM=), ref.proc:CLMDB2 the
+procedure a step invokes, ref.dsn: the data set a DD names (the library, for
+DSN=LIB(MEMBER)) and ref.member: the member, as LIB.MEMBER. A use is qualified
+like its declaration: ref:CLMREC.CLM-STATUS is every use of the copied field,
+and ref:CLM-STATUS the uses of any item of that name. sym:CLMB010 and then
+ref:CLMB010 walk from a program to the statements and the JCL that name it.
+Beside ref: a select:symbol.\<path> keeps the references to what they name:
+ref:\* select:symbol.mainframe.cobol.data.condition is every use of a level-88
+name. A reference that cannot tell which kind it names, as a name the program
+declares nowhere, sits on the group above (mainframe.cobol.data/ref) and
+answers for every kind under it, and a value with a relation keeps that one:
+ref:CLMU010 select:symbol.mainframe.program/exec is ref.pgm:CLMU010.
+
+The other members declare and name their own kinds, each under its technology.
+Control-M, in its panel and its XML export alike, declares each job as
+FOLDER.JOB (mainframe.controlm.job: sym:CLMNIGHT.CLMJ010), its folders
+(ref.owner:CLMNIGHT lists a folder's jobs), calendars and the conditions a job
+adds (mainframe.controlm.condition), and refers to the member a job submits
+(ref:CLMJ010 select:symbol.mainframe.member/schedule), the conditions it waits
+for and deletes (ref:CLMNIGHT\_CLMJ030\_OK
+select:symbol.mainframe.controlm.condition/in, and /delete), its calendars and
+its run book. A link-edit deck declares the load module its NAME builds and
+each ALIAS (mainframe.module.load, .alias: sym:CLMRESV), and refers to what
+INCLUDE binds in as DD.MEMBER (ref:OBJLIB.CLMU010
+select:symbol.mainframe.module.load) and its ENTRY; an AMBLIST or binder
+listing declares the modules it reports, an AMBLIST one qualified by its
+library (sym:CLM.PROD.LOADLIB.CLMB010), and refers to each control section and
+entry point (ref:IGZCBSO select:symbol.mainframe.module.csect). JCL refers to
+a data set both as written and as its symbols resolve, a procedure's own cards
+against its defaults and a calling step's literal overrides deciding names at
+the override, so ref.dsn:CLM.PROD.CLMMAST finds DSN=&HLQ..CLMMAST; a
+generation is a name of its own, quoted (ref.dsn:"CLM.PROD.EXTRACT(+1)");
+INCLUDE MEMBER= is a mainframe.jcl.include/ref; and a job is indexed with its
+own cards, a procedure's steps in the procedure, an override DD as
+JOB.STEP.PROCSTEP.DD. An IDCAMS DEFINE, in a control-card member or written in
+a job, declares the data set it defines (mainframe.dataset.cluster, .gdg,
+.aix, .path, .nonvsam, .component: sym:CLM.PROD.CLMMAST), and DELETE, REPRO,
+LISTCAT and the rest refer to it. IMS gen decks declare databases, segments as
+DBD.SEGM, their fields, PSBs, named PCBs, transactions, MFS formats, device
+pages and fields, and messages (mainframe.ims.dbd, .segment, .field.segment,
+.psb, .pcb, .transaction, .format, .dpage, .dfld, .message), and refer to the
+database a PCB names (ref:CLMDBD01 select:symbol.mainframe.ims.dbd), the
+segments and fields a PSB is sensitive to and the PSB a transaction runs; a
+DL/I region step's MBR= and PSB= are a ref.pgm: and a PSB reference. In COBOL
+an EXEC CICS command refers to the file, queue, transaction, map and map set
+it names (ref:CLMMAST select:symbol.mainframe.cics.file; mainframe.cics.tsq,
+.tdq, .transaction, .map as MAPSET.MAP, .mapset), a DL/I call to the segment
+each search argument names (ref:CLMROOT select:symbol.mainframe.ims.segment)
+and an ISRT's MOD (mainframe.ims.message), and EXEC DLI SCHD to the PSB it
+schedules. No CSD is in a repository, so a CICS file, queue or transaction has
+references and no declaration. A COBOL match is held by its program, section
+and paragraph as a Java match is by its class and method, so a match shows the
+PROGRAM-ID and paragraph lines above it.
+
+DB2 objects are named both by the programs that use them and by the members
+that define and bind them. In COBOL each table an EXEC SQL statement names is
+a mainframe.db2.table/ref over its whole name, on the group because a
+statement cannot tell a base table from a view or an alias (ref:CLM.POLICY
+select:symbol.mainframe.db2.table), and its note gives what the statement does
+to the table as C, R, U and D: ℹ mainframe.db2.table/ref CLM.POLICY R under a
+cursor's FROM CLM.POLICY, U under UPDATE CLM.POLICY. A DCLGEN copybook's
+DECLARE TABLE is one too, in the copybook and not in the programs that include
+it. A table matches relative to its schema, since static SQL that writes a
+table bare takes the schema from the bind's QUALIFIER: ref:CLM.POLICY
+select:symbol.mainframe.db2.table also finds FROM POLICY, whatever qualifier
+the program was bound with, ref:POLICY select:symbol.mainframe.db2.table finds
+POLICY in any schema, and a glob or regex matches the name as written, so
+ref:CLM.\* select:symbol.mainframe.db2.table is every table written with the
+schema CLM. DECLARE POLCSR CURSOR declares the cursor CLMD020.POLCSR
+(mainframe.db2.cursor: sym:POLCSR), and OPEN, FETCH and CLOSE refer to it
+(ref:POLCSR select:symbol.mainframe.db2.cursor). A DDL member declares storage
+groups, databases, table spaces as DATABASE.TABLESPACE, and tables, views and
+aliases (mainframe.db2.stogroup, .database, .tablespace, .table.base,
+.table.view, .table.alias: sym:CLM.POLICY, and
+select:symbol.mainframe.db2.table sym:\* every one of them), and under each
+table its columns as TABLE.COLUMN, its indexes and its named foreign keys
+(mainframe.db2.column, .index, .foreign-key: sym:CLM.POLICY.POLICY\_NO), so
+ref.owner:CLM.POLICY lists a table's columns, indexes and keys; a name written
+without its schema takes the last SET CURRENT SQLID's. It refers to the table
+an index, a foreign key, a GRANT, an ALTER or a DROP is about, the tables a
+view's or a catalog query's FROM reads, the table space or database a table is
+created IN (ref:CLMDB01.CLMTSPOL select:symbol.mainframe.db2.tablespace) and
+the storage group an index or table space uses (ref:CLMSG01
+select:symbol.mainframe.db2.stogroup); the catalog is declared nowhere, so its
+tables have references only (ref:SYSIBM.\* select:symbol.mainframe.db2.table).
+A bind deck declares the package BIND PACKAGE(CLMPKG) MEMBER(CLMD010) binds,
+as CLMPKG.CLMD010 (mainframe.db2.package), and the plan a BIND PLAN binds
+(mainframe.db2.plan: sym:CLMPLAN), and refers to the collection (ref:CLMPKG
+select:symbol.mainframe.db2.collection), the DBRM (ref:CLMD010
+select:symbol.mainframe.db2.dbrm), the LIBRARY (lang:bind
+ref.dsn:CLM.PROD.DBRMLIB), each PKLIST entry as written and what a REBIND or
+FREE names. A PKLIST entry CLMPKG.\* or \*.\* answers for every package it
+covers, so ref:CLMPKG.CLMC040 select:symbol.mainframe.db2.package is every
+plan that may run that package. A DSN deck's RUN refers to the program it runs
+as EXEC PGM= does (ref.pgm:CLMD010), to its plan and to its LIB, and DSN
+SYSTEM() to the subsystem (ref:DB2P select:symbol.mainframe.db2.subsystem). A
+utility deck refers to the table space an UNLOAD, RUNSTATS, COPY or REORG
+works on, the tables an unload's SELECT ... FROM or FROM TABLE reads, and each
+DD a ...DDN keyword names (ref.dd:HSTUNL, which sym:HSTUNL finds as a JCL DD),
+and a TEMPLATE declares the name such a keyword may use instead
+(mainframe.db2.template: sym:HSTCARD). A job's own stream is read the same
+way: its DDL, a bind or DSN deck under SYSTSIN and a utility deck under any DD
+each name what their member would, on the job's cards (lang:jcl ref:CLM.POLICY
+select:symbol.mainframe.db2.table), and a deck a procedure writes is found in
+the procedure. Of the SQL a job writes in its stream only DDL is read, so a
+SELECT it gives DSNTIAUL or DSNTEP2 there names no table.
+
+An assembler member with an END is a program (mainframe.program: sym:CLMU030,
+and lang:assembler select:symbol.mainframe.program sym:\* lists them), named by
+its END operand and declared at the first statement labelled with that name,
+which is often the shop's entry macro rather than a CSECT, and a member
+without an END is a copy member, its labels owned by its name. A member
+declares its control sections (mainframe.module.csect) and DSECTs
+(mainframe.asm.dsect: sym:CLMRECD), in them its constants, equates, DCBs and
+other labels as OWNER.LABEL (mainframe.asm.data, .equate, .dcb, .label:
+sym:CLMRECD.\* select:symbol.mainframe.asm.data), the macros it defines
+(mainframe.asm.macro: select:symbol.mainframe.asm.macro sym:\*) and the names
+an ENTRY offers (mainframe.module.entry). What a member names is a reference:
+a COPY, which ref.copy: finds in assembler as in COBOL (ref.copy:CLMREGS);
+every macro it invokes, IBM's and the shop's alike (ref:CLMRTRN
+select:symbol.mainframe.asm.macro); the program a CALL, LINK, XCTL, ATTACH or
+V-con reaches, so call:CLMU030 finds the assembler caller beside the COBOL one
+and call:ASMTDLI the DL/I calls; the segment each SSA of a DL/I call names
+(ref:CLMROOT select:symbol.mainframe.ims.segment); and the DD a DCB reads
+(ref.dd:PURGCARD). An instruction's operands name nothing, so sym:CLMRAMR
+finds the field and ref:CLMRAMR nothing.
+
+scope:comments, scope:code and scope:strings keep every text term, phrase and
+regular expression of the query to comments, to everything but comments (a
+string literal is code), or to string literals: scope:comments RESERVE reads
+only what people wrote for people. COBOL records its comments and string
+literals, assembler its comment lines and the remarks after an operand, and
+JCL and IMS gen decks their comment lines (//\*, and \* or .\* in column 1); in
+any other language scope:comments finds nothing and scope:code finds
+everything.
+
+A text term, quoted or bare, also matches across the lines a COBOL member
+writes it on: a comment box's words read on from one line to the next, its
+borders and the sequence, indicator and identification areas left out, a
+literal continued in column 7 reads as one, and a statement's code reads on
+past the end of a line and past a comment line between its words, while a
+comment phrase stops at code. "NOT IN THE LIST" finds a sentence that ends one
+comment line and starts the next, and "WHEN OTHER DISPLAY" a WHEN OTHER whose
+DISPLAY starts the next line. The comment lines of JCL, assembler and IMS gen
+decks read the same way, the //\* cards and the \* and .\* lines, columns 72 to
+80 left out, and their code does not: "FIRST JOB OF THE NIGHTLY CLAIMS STREAM"
+finds a job's comment block across two cards, "SERIAL MODULO ELEVEN" an
+assembler program's and "THE SEVEN SENFLDS" a PSB's. A run of whitespace in a
+phrase is one space, so "WHEN  OTHER" finds the two words however a line
+spaces them. Each occurrence is one match, on the line it starts on, with the
+lines it continues onto after it. scope: holds each part of it to where it was
+printed. A regular expression, struct: and every other language read the
+printed text only.
+
+Mainframe names match in any case even under case:yes, so case:yes
+call:clmu010 is call:CLMU010.
+
+**SQL search syntax and schemas (moderne:// organizations only)**
+
+With --syntax=sql the query is a DuckDB SELECT over the tables below. It runs
+in Moderne and the answer comes back as CSV. Use it when the answer is a
+number, a distribution, a list of repositories or a combination of several
+searches, and a plain search to read the matching lines. The SQL can read
+nothing but these tables, and its rows come in no particular order without an
+ORDER BY. A search streams its rows into the SQL as it finds them, so a LIMIT
+stops it early, while --max only caps the rows that come back. Count in the
+SQL, with count(\*) and GROUP BY; --output=summary and --output=repositories do
+not apply.
+
+**File, line and occurrence tables**
+
+Each table takes a query written as for a plain search and covers the
+organization's repositories that you can read. origin, path and branch name a
+repository and file a path in it, so files join USING (origin, path, branch,
+file) and repositories USING (origin, path, branch).
+
+search('\<query>'): one row per matching file.
+
+```
+origin, path, branch, file, language, matches
+matches counts occurrences, as search_matches lists them, not lines.
+```
+
+search\_lines('\<query>'): one row per matching line.
+
+```
+origin, path, branch, file, language, line_number, line
+```
+
+search\_matches('\<query>'): one row per occurrence.
+
+```
+origin, path, branch, file, language, commit, snapshot, match_id,
+match_kind, range_precision, start_line, start_column, end_line, end_column,
+start_offset, end_offset, matched_text, captures, notes, capture_identity,
+ast_node_kind, symbol_kind, symbol_id, symbol_parent, symbol_access,
+enclosing_method_id, enclosing_class_id
+```
+
+Count files with search(), lines with search\_lines() and occurrences with
+search\_matches(). select:file and metadata-only searches give file rows and no
+line or occurrence rows.
+
+**Occurrence positions, symbols and captures**
+
+Regex, structural, phrase and symbol ranges are exact, including multiline
+spans. Lines and columns are one-based, offsets are zero-based UTF-16 code
+units, and ends are exclusive. Other searches give line fragments, marked
+range\_precision='line\_fragment', whose absolute offsets are unknown. A phrase
+that runs across lines has match\_kind phrase, and its end\_line and end\_column
+are where it ends.
+
+For sym:, ref: and call: matches, symbol\_kind is the kind as the index writes
+it (method-call, type-ref, mainframe.program/call, ...) and symbol\_id the
+qualified name those filters take, which for a reference is its resolved
+target: CALL WS-EDIT-PGM can have symbol\_id='CLMU040'. symbol\_parent and
+symbol\_access are NULL when the symbol has none. Text, regex and structural
+matches have NULL symbol columns, as do matches an attribute filter (extends:,
+annotated:, ...) or dependency: decided without a name filter.
+
+A span that names several symbols, as CALL WS-EDIT-PGM names a data item and a
+program, is a row for each, with the same range and its own match\_id, so a
+count of rows can exceed the matches a plain search reports. match\_id is fixed
+for a range, its captures and its symbol within one snapshot and commit, and
+can change when the repository is indexed again.
+
+enclosing\_class\_id is the innermost type holding the match: a class,
+interface, enum, record or COBOL program. enclosing\_method\_id is the innermost
+method, constructor, paragraph or section inside it, or the innermost of those
+when no type holds the match. Both are NULL for a file whose index records no
+declarations. ast\_node\_kind is NULL.
+
+For a mainframe.db2.table/ref symbol, symbol\_access holds C, R, U and D, in
+that order, for what the statement does to the table: INSERT, SELECT or a
+cursor, UPDATE and DELETE. A DCLGEN's DECLARE TABLE has none.
+
+captures and notes are JSON text. Read a captured hole with
+json\_extract\_string(captures, '$.name'), and JOIN a struct: search's rows to
+another search's rather than combining the terms in one query, which keeps
+only one term's matches. notes holds what the filters that matched the span
+knew, as an array of objects with source, text and shown fields, plus fields
+by source:
+
+```
+symbol: kind, name, parent, parentKind, access; parameters and dependencies
+  when there are any (the overload's argument list; the comma-separated
+  coordinates the symbol's own types come from)
+dependency: group, artifact, version
+capture: hole, value
+```
+
+It holds every note, including those the line display leaves out.
+json\_extract\_string(notes, '$[0].version') reads the version a dependency:
+glob matched when the dependency note comes first; unnest the notes when a
+match has notes of several kinds.
+
+**Organization membership, depth and percentages**
+
+organizations(): one row for each repository and each organization at or
+below the selected one that holds it, directly or through a child.
+
+```
+origin, path, branch, organization, name, depth, indexed
+organization is the organization's id. depth is relative to the organization
+the command names: 0 for it, 1 for its children, and so on. indexed says
+whether the index holds the repository at its current commit, whether or
+not you can read it.
+```
+
+Join organizations() USING (origin, path, branch). A repository in several
+organizations counts in each. The table includes repositories you cannot read
+or whose access could not be checked, so a percentage with its indexed
+repositories as the denominator is the matching repositories you can see over
+all indexed ones: a lower bound on adoption across the organization, not a
+share of the repositories you can read. Coverage counts likewise describe the
+whole organization.
+
+The share of each child organization's indexed repositories in which you can
+see Guava 29 used:
+
+```
+WITH users AS MATERIALIZED (
+  SELECT DISTINCT origin, path, branch
+  FROM search('dependency:guava:29.x select:file')
+)
+SELECT o.organization, o.name,
+  count(DISTINCT (s.origin, s.path, s.branch))
+    FILTER (WHERE s.path IS NOT NULL) AS users,
+  count(DISTINCT (o.origin, o.path, o.branch)) AS repositories,
+  round(100.0 * users / repositories, 1) AS pct
+FROM organizations() o
+LEFT JOIN users s USING (origin, path, branch)
+WHERE o.depth = 1 AND o.indexed
+GROUP BY o.organization, o.name ORDER BY pct DESC
+```
+
+**Recipe data tables**
+
+recipe('\<recipe>', '\<data table>'): a recipe's data table as its newest runs
+in the organization left it, repository by repository. It runs no recipe.
+Each row leads with origin, path, branch, file and line\_number, so it joins a
+search USING (origin, path, branch, file).
+
+**Combining searches**
+
+Give each search its own alias. A JOIN keeps the files matching both, and an
+anti-join or EXCEPT the files matching one but not the other. A WHERE on
+origin, path or branch narrows the repositories. A search named twice is run
+twice; name it once in WITH x AS MATERIALIZED (...) and read x instead.
+
+Files with calls to both methods:
+
+```
+SELECT a.origin, a.path, a.branch, a.file
+FROM search('call:java.util.List.add select:file') a
+JOIN search('call:java.util.List.clear select:file') b
+USING (origin, path, branch, file)
+```
+
+Percentiles of how many files in each repository use Guava 29:
+
+```
+SELECT quantile_cont(n, [0.5, 0.9, 0.99]) AS p50_p90_p99,
+  max(n), count(*) AS repositories
+FROM (
+  SELECT origin, path, branch, count(*) AS n
+  FROM search('dependency:guava:29.x select:file') GROUP BY ALL
+)
+```
+
+Calls grouped by their containing declarations:
+
+```
+SELECT enclosing_class_id, enclosing_method_id, count(*) AS calls
+FROM search_matches('call:java.util.List.add')
+GROUP BY ALL ORDER BY calls DESC
+```
+
+File languages in the selected organization:
+
+```
+SELECT language, count(*) AS files
+FROM search('file:. select:file') GROUP BY language
+```
+
+**Mainframe SQL examples**
+
+Programs that copy a copybook and call another program:
+
+```
+SELECT a.path, a.file
+FROM search('ref.copy:CLMREC select:file') a
+JOIN search('call:CLMU010 select:file') b
+USING (origin, path, branch, file)
+```
+
+How many statements per file call a program whose name starts CLMU:
+
+```
+SELECT path, file, count(*) AS calls
+FROM search_lines('lang:cobol call:CLMU*')
+GROUP BY path, file ORDER BY calls DESC
+```
+
+Program calls by resolved target:
+
+```
+SELECT symbol_kind, symbol_id, count(*) AS calls
+FROM search_matches('lang:cobol call:*') GROUP BY ALL ORDER BY ALL
+```
+
+Program/table CRUD matrix:
+
+```
+SELECT enclosing_class_id AS program, symbol_id AS db2_table,
+  symbol_access, count(*) AS statements
+FROM search_matches('lang:cobol ref:* select:symbol.mainframe.db2.table')
+GROUP BY ALL ORDER BY ALL
+```
+
+An ASOF join on start\_line places a match in what comes before it, as the
+section each COPY lands in:
+
+```
+SELECT c.file, c.symbol_id AS copybook,
+  regexp_extract(s.symbol_id, '[^.]+$') AS section
+FROM search_matches('lang:cobol ref.copy:*') c
+ASOF LEFT JOIN search_matches(
+  'lang:cobol select:symbol.mainframe.cobol.division.section sym:*') s
+ON c.origin = s.origin AND c.path = s.path AND c.branch = s.branch
+  AND c.file = s.file AND c.start_line >= s.start_line
+ORDER BY ALL
+```
+
+**Waiting and completeness**
+
+The CLI waits for a long query and prints its rows as CSV. Below them it says
+when the answer may be incomplete and why: a LIMIT or --max cut it short,
+access to a repository could not be checked, the query raised warnings, or a
+file reached the per-file match cap.
+
+**Saving a search**
+
+A search keeps nothing unless --save makes it a changeset, named by --name or
+for its query. Save the search that names work someone is to act on, such as
+the repositories a team should change; counts and exploration need no save.
+
+```
+mod search moderne://<organization> '<query>' --save --name '<name>'
+```
+
+A saved search covers the whole organization, whatever --max says: every
+repository the query matches, each with the files and lines it matched. The
+CLI prints the changeset's id and link and waits until Moderne has searched
+the whole organization; stopping the CLI does not stop the search. A team
+works within the changeset, syncing only the repositories it holds:
+
+```
+mod git sync moderne <directory> --changeset <id> --with-sources
+```
+
+A saved search keeps each file it matched, with each match marked, and each
+match as a row of the data table org.openrewrite.table.SearchResults. A saved
+SQL query keeps every row of its result, not only the first --max, as
+io.moderne.codesearch.SqlResults, and marks the line each row names, so its
+SELECT must have origin, path, branch, file and either line\_number (from
+search\_lines) or start\_line (from search\_matches, whose other position
+columns then mark the exact range). A query without them is refused before it
+runs:
+
+```
+mod search moderne://<organization> --syntax=sql \
+  "SELECT origin, path, branch, file, line_number
+   FROM search_lines('call:java.util.List.add')" \
+  --save --name 'List.add calls'
+```
+
+Read a saved search's table without cloning its repositories:
+
+```
+mod study moderne://changeset/<id> \
+  --data-table io.moderne.codesearch.SqlResults --csv
+```
 
 ### Usage
 
@@ -10767,31 +14057,39 @@ mod search [parameters]
 
 ```
 mod search /path/to/working-set "@Autowired"
+
+mod search "moderne://ALL/Financial Services" "@Autowired" --output=summary
+
+mod search "moderne://ALL/Financial Services" "dependency:org.springframework.boot:spring-boot:3.x" --save --name "Boot 3"
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
-| `queryParts` |  Search query (supports Sourcegraph syntax) |  |
+| `directory\|organization` |  A working set or **moderne://\<organization>**. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `/path/to/project` |
+| `queryParts` |  Search query, or SQL with --syntax=sql |  |
 
 ### Options
 
 | Name | Description |
 | ---- | ----------- |
-| `-m`, `--max` |  Maximum number of results per repository (default: 100). An explicit **count:** filter in the query overrides this. |
-| `--output` |  Output mode: rich (default, highlighted diffs with run directory) or plain (fast text output) |
-| `--syntax` |  Query syntax: sourcegraph (default) or zoekt |
+| `-m`, `--max` |  Maximum number of matching files to show across the whole search, 100 by default. An explicit **count:** filter in the query overrides it, and **count:all** lifts it. It does not apply to **--output=summary**, which counts every match. With **--output=repositories** it is the most repositories listed. With **--syntax=sql** it is the maximum number of rows to keep. |
+| `--name` |  The name of the changeset **--save** makes. Defaults to the query. |
+| `--output` |  How to show what the search finds. **rich**, the default, shows highlighted diffs and, for a working set, writes a run directory. **plain** is fast text output. **summary** counts every match over the whole search, with the files and repositories they are in, and lists neither the matches nor the repositories. **repositories** counts the same, and lists the repositories with a match, the most matches first. |
+| `--save` |  Save the search as a changeset in Moderne. The command waits until the whole organization is searched. For **moderne://** only. |
+| `--syntax` |  The language the query is written in. **sourcegraph**, the default, is Sourcegraph's syntax, and **zoekt** is zoekt's. **sql** is DuckDB SQL, as Moderne's code search runs it, over **search('\<query>')**, **search\_lines('\<query>')**, **search\_matches('\<query>')**, **organizations()** and **recipe('\<recipe>', '\<data table>')**, a recipe's data table as its newest runs in the organization left it, so it is for a moderne:// organization only. |
 | `-y`, `--yes` |  Proceed without confirmation for a search that cannot use the trigram index and must scan every file. Required when there is no console to prompt on. |
 
 
 ## mod study
 
-Produces studies from OpenRewrite recipe data tables locally.
+Exports a recipe data table from a working set or a changeset in Moderne.
 
 
-Data tables are an important part of performing large scale impact analyses on source code.
+Data tables are created by recipe runs for each repository. **mod study** builds an aggregated data table. CSV by default. It adds columns that identify the repository and organization of each row. The aggregate then shows each repository's contribution across the working set.
+
+On **moderne://changeset/\<changesetId>** the table is read from Moderne.
 
 ### Usage
 
@@ -10803,13 +14101,15 @@ mod study [parameters]
 
 ```
 mod study /path/to/project --last-recipe-run --data-table <DATA-TABLE-NAME>
+
+mod study moderne://changeset/<CHANGESET_ID> --data-table SourcesFileResults --sql "SELECT repositoryPath, count(*) AS files FROM data_table GROUP BY ALL"
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The absolute or relative path on disk to a directory containing one or more checked-out Git repositories that you want to operate on. This typically takes the form of targeting a single, checked-out copy of a Git repository or it can be a folder containing a collection of Git repositories that will be discovered by recursively scanning the initial provided directory. | `/path/to/project` |
+| `path` |  A working set or **moderne://changeset/\<changesetId>**. | `/path/to/project` |
 
 ### Options
 
@@ -10821,8 +14121,12 @@ mod study /path/to/project --last-recipe-run --data-table <DATA-TABLE-NAME>
 | `--gzip` |  Gzip-compress the CSV output (.csv.gz). |
 | `--json` |  Output the data table in JSON format with the specified fields. If no value is provided, all columns from the data table will be kept. |
 | `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
-| `-o`, `--output-file` |  The location to output the data table. When neither --csv nor --json is given, the format is inferred from this file's extension (.csv, .json, or .xlsx), defaulting to Excel. |
+| `-m`, `--max` |  The most rows to print. Up to 10,000. For changesets in Moderne. |
+| `-o`, `--output-file` |  Where to write the data table. The extension picks the format. For example **.xlsx** for Excel. |
+| `--patches` |  Write each repository's whole patch under **.moderne/run/\<changesetId>**, and list those it could not write in its skipped.csv. For changesets in Moderne. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
+| `--repositories` |  Export each repository's outcome instead of a data table. The columns are its state, files with results, files changed, errors, sync status, start and finish. For changesets in Moderne. |
+| `--sql` |  DuckDB SQL over the data table. The table is named **data\_table**. For example **SELECT repositoryPath, count(\*) FROM data\_table GROUP BY ALL**. For changesets in Moderne. |
 | `--template` |  |
 
 
@@ -10849,7 +14153,9 @@ mod telemetry [subcommands]
 Push queued CLI telemetry to the configured Moderne tenant.
 
 
-Drains the local telemetry queue at **~/.moderne/cli/trace/** to the tenant gateway. Telemetry normally pushes automatically when the CLI refreshes its license lease — use this command to flush on demand.%n%nExits non-zero if the gateway permanently rejects any traces (moved to **rejected/** as unpublishable).
+Drains the local telemetry queue at **\~/.moderne/cli/trace/** to the tenant gateway. Telemetry normally pushes automatically when the CLI refreshes its license lease — use this command to flush on demand.
+
+Exits non-zero if the gateway permanently rejects any traces (moved to **rejected/** as unpublishable).
 
 ### Usage
 
@@ -11066,6 +14372,676 @@ mod trace syncs analyze [parameters]
 | `--sync` |  A sync ID for a sync that has completed previously. |
 
 
+## mod upgrade
+
+Install the Moderne CLI version the wrapper is set to use.
+
+
+Installs the version moderne-wrapper.properties names: the latest release, the latest early-access build, or a pinned version. A running CLI keeps the version it started with.
+
+### Usage
+
+```
+mod upgrade
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--dry-run` |  Print the version that would be installed, without installing it. |
+| `--force` |  Download and install the version again, even when it is installed. |
+| `--version` |  Install this version instead: RELEASE, LATEST, a version or a -SNAPSHOT version. The wrapper's next check returns to the version moderne-wrapper.properties names. |
+
+
+## mod verify
+
+(INCUBATING) Verifies the changes of a recipe run.
+
+
+For each repository of a finished recipe run, compiles both revisions of each changed source set from the LST the run read and the run's patch, against class files generated from the LST's dependency type tables (no jars and no build tool), and decides whether each changed file behaves as before.
+
+Each repository prints a line for each state its changed files have: PASS (the whole source set is proved to behave as before), FAIL (a change behaves differently on some input, or the recipe's output does not compile), UNDECIDED (no difference found and no proof completed) or NOT VERIFIED (nothing compared, with the reason). A FAIL prints the diff with the reason under it.
+
+verification.json in each repository's run directory, beside changes.json, holds every changed file's state, the reasons, javac's errors, counterexamples and the assumptions the verdicts rest on.
+
+The command exits non-zero when any change fails or verification itself hits an internal error, and zero otherwise.
+
+Verdicts need Z3. The first run downloads Z3 4.13.4, the version verification is tested with, from Z3's GitHub release into the CLI's tools directory, and checks it against pinned SHA-256 digests. To download it from a mirror instead, run mod config verify z3 distribution edit \<url>. To use a Z3 of your own, name it with MODERNE\_VERIFY\_Z3=\<path> or -Dmoderne.verify.z3=\<path>. With downloads turned off (... distribution edit skip), z3 on the PATH is used.
+
+Library facts let more changes be proved. They come from the configured Moderne tenant, or from the fact source mod config verify facts names; with neither, verification goes on without them. verification.json says which.
+
+### Usage
+
+```
+mod verify [parameters]
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--json` |  Print what happened in every repository and source set as JSON. |
+| `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
+| `--recipe-run` |  A recipe run ID listed by **mod run-history** |
+| `--time-limit` |  The longest one source set may take to compile and verify, such as 90s, 5m or 1h. A source set that takes longer is NOT VERIFIED and the run goes on. Default: 5m. |
+
+
+## mod wrapper
+
+Create or configure a Moderne wrapper.
+
+
+Creates a project-local wrapper (modw, modw.cmd, moderne/wrapper/moderne-wrapper.properties) or configures the global CLI installation with --global.
+
+### Usage
+
+```
+mod wrapper
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--auto-update` |  Set version to RELEASE (track the latest stable release from the Code Genome Project). |
+| `--auto-update-snapshot` |  Set version to LATEST (track the latest snapshot from the Code Genome Project). |
+| `--distribution-password` |  Password for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
+| `--distribution-token` |  Bearer token for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
+| `--distribution-url` |  Where to download the CLI distribution from: the root of a Maven repository, which RELEASE is then also resolved against, or a URL template. A template supports $\{directory}, $\{version}, $\{platform} and $\{extension} placeholders. $\{directory} is the Maven directory, which for a snapshot keeps the -SNAPSHOT suffix while $\{version} is the timestamped file version. |
+| `--distribution-url-cache-ttl` |  How often the wrapper checks for a new RELEASE, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S checks on every run. |
+| `--distribution-url-early-access-cache-ttl` |  How often the wrapper checks for a new LATEST or snapshot build, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S checks on every run. |
+| `--distribution-username` |  Username for authenticated distribution downloads (stored in moderne/wrapper/moderne-wrapper.properties, or \~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
+| `--global` |  Configure the global CLI installation instead of creating a project-local wrapper. |
+| `--jdk-url` |  URL template for a JDK archive, used when no bundled JRE or system JDK is found. Supports $\{os} and $\{arch} placeholders. Set to 'skip' to disable JDK auto-download (useful for air-gapped environments where Java is available via MODERNE\_JAVA\_HOME or PATH). |
+| `--version` |  CLI version to pin in the wrapper properties. Defaults to the currently-running CLI version. |
+
+
+## mod amp
+
+(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod amp [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+
+## mod amp chat
+
+(INCUBATING) Launches an Amp session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod amp chat [parameters]
+```
+
+### Examples
+
+```
+mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod claude
+
+(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod claude [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+
+## mod claude chat
+
+(INCUBATING) Launches a Claude Code session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod claude chat [parameters]
+```
+
+### Examples
+
+```
+mod claude chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Claude Code runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--resume` |  Resume the newest Claude Code session in the directory, or the one named by id or name. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod codex
+
+(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod codex [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+
+## mod codex chat
+
+(INCUBATING) Launches a Codex session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod codex chat [parameters]
+```
+
+### Examples
+
+```
+mod codex chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Codex runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--resume` |  Resume the newest Codex session in the directory, or the one named by id or name. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod copilot
+
+(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod copilot [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+
+## mod copilot chat
+
+(INCUBATING) Launches a GitHub Copilot session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod copilot chat [parameters]
+```
+
+### Examples
+
+```
+mod copilot chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod copilot chat /path/to/working-set --resume
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Copilot runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--resume` |  Resume the newest Copilot session, or the one named by id, id prefix or name. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod cursor
+
+(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod cursor [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+
+## mod cursor chat
+
+(INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod cursor chat [parameters]
+```
+
+### Examples
+
+```
+mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod devin
+
+(INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod devin [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+
+## mod devin chat
+
+(INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod devin chat [parameters]
+```
+
+### Examples
+
+```
+mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-m`, `--model` |  The model Devin runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod grok
+
+(INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod grok [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+
+## mod grok chat
+
+(INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod grok chat [parameters]
+```
+
+### Examples
+
+```
+mod grok chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-m`, `--model` |  The model Grok runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod kiro
+
+(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod kiro [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+
+## mod kiro chat
+
+(INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod kiro chat [parameters]
+```
+
+### Examples
+
+```
+mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
+| `-m`, `--model` |  The model Kiro runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod opencode
+
+(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod opencode [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+
+## mod opencode chat
+
+(INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod opencode chat [parameters]
+```
+
+### Examples
+
+```
+mod opencode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod pi
+
+(INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod pi [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+
+## mod pi chat
+
+(INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod pi chat [parameters]
+```
+
+### Examples
+
+```
+mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
 ## mod vscode
 
 (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
@@ -11089,7 +15065,7 @@ mod vscode [subcommands]
 (INCUBATING) Launches a Visual Studio Code Chat session configured to use **mod** for deterministic multi-repository work.
 
 
-Launches a Visual Studio Code Chat session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
 
 ### Usage
 
@@ -11100,102 +15076,24 @@ mod vscode chat [parameters]
 ### Examples
 
 ```
-mod vscode chat /path/to/organization --org <ORG_NAME>
+mod vscode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 ```
 
 ### Parameters
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--prompt` |  Start the session with this prompt already submitted. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-
-
-## mod windsurf
-
-(INCUBATING) Launches a Windsurf session configured to use **mod** for deterministic multi-repository work.
-
-
-
-
-### Usage
-
-```
-mod windsurf [subcommands]
-```
-
-
-### Subcommands
-
-* `chat`: (INCUBATING) Launches a Windsurf session configured to use **mod** for deterministic multi-repository work.
-
-## mod windsurf chat
-
-(INCUBATING) Launches a Windsurf session configured to use **mod** for deterministic multi-repository work.
-
-
-Launches a Windsurf session configured to use **mod** for deterministic work on a synced multi-repository organization. This is the fundamental building block of an agent factory making changes to and studying entire code estates.
-
-### Usage
-
-```
-mod windsurf chat [parameters]
-```
-
-### Examples
-
-```
-mod windsurf chat /path/to/organization --org <ORG_NAME>
-```
-
-### Parameters
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `path` |  The directory holding the organization the agent works on. Without **--org** or **--sync-csv**, it must already contain a synced organization. | `/path/to/organization` |
-
-### Options
-
-| Name | Description | Example |
-| ---- | ----------- | ---------- |
-| `--organization`, `--org` |  The name of an organization in Moderne. All repositories in that organization will be cloned at the branch and commit of their current LSTs. |  |
-| `--sync-csv` |  Synchronize the organization defined by a repos.csv (local file or remote URI) before starting the agent, exactly as **mod git sync csv** does with sources and LSTs, without needing a Moderne tenant to resolve **--org** against. Given both, **--org** selects an organization within the CSV. | `mod copilot chat ./ws --sync-csv ./repos.csv` |
-
-
-## mod wrapper
-
-Create or configure a Moderne wrapper.
-
-
-Creates a project-local wrapper (modw, modw.cmd, moderne/wrapper/moderne-wrapper.properties) or configures the global CLI installation with --global.
-
-### Usage
-
-```
-mod wrapper
-```
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--auto-update` |  Set version to RELEASE (track the latest stable release from the Code Genome Project). |
-| `--auto-update-snapshot` |  Set version to LATEST (track the latest snapshot from the Code Genome Project). |
-| `--distribution-password` |  Password for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or ~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
-| `--distribution-token` |  Bearer token for authenticated distribution downloads (stored in plaintext in moderne/wrapper/moderne-wrapper.properties, or ~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
-| `--distribution-url` |  Custom URL template for downloading the CLI distribution. Supports null, null, null and null placeholders. null is the Maven directory, which for a snapshot keeps the -SNAPSHOT suffix while null is the timestamped file version. |
-| `--distribution-url-cache-ttl` |  How long the wrapper caches the resolved RELEASE version before re-checking the distribution repository, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S disables caching. Avoids a metadata lookup on every invocation. |
-| `--distribution-url-early-access-cache-ttl` |  How long the wrapper caches the resolved LATEST/snapshot version before re-checking the early-access repository, as an ISO-8601 duration (e.g. PT1H, PT10M). PT0S disables caching. |
-| `--distribution-username` |  Username for authenticated distribution downloads (stored in moderne/wrapper/moderne-wrapper.properties, or ~/.moderne/cli/dist/moderne-wrapper.properties with --global). |
-| `--global` |  Configure the global CLI installation instead of creating a project-local wrapper. |
-| `--jdk-url` |  URL template for a JDK archive, used when no bundled JRE or system JDK is found. Supports null and null placeholders. Set to 'skip' to disable JDK auto-download (useful for air-gapped environments where Java is available via MODERNE_JAVA_HOME or PATH). |
-| `--version` |  CLI version to pin in the wrapper properties. Defaults to the currently-running CLI version. |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
 

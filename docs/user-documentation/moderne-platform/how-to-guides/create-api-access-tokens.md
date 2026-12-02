@@ -11,7 +11,7 @@ In order to use the [Moderne GraphQL API](https://api.app.moderne.io/), you will
 :::info
 If you want to learn how to use an access token, please go to the [Accessing the Moderne API doc](./accessing-the-moderne-api.md).
 
-If you want to use this token with the Moderne CLI, please see the [CLI getting started guide](../../moderne-cli/getting-started/cli-intro.md#step-3-connect-the-cli-to-moderne) for instructions on how to do that.
+You can also give this token to the Moderne CLI. Run `mod login --with-token` and paste the token at the prompt. This authorizes the CLI without a browser. You need that on a CI runner or anywhere the [install script](../../moderne-cli/getting-started/cli-intro.md#install-the-cli-and-log-in) can't open one.
 :::
 
 In this doc, you can find out:
@@ -59,7 +59,7 @@ In this doc, you can find out:
   <figcaption>_Hint: Click the clipboard icon to copy your access token_</figcaption>
 </figure>
 
-6. Copy your token to a safe place such as a password manager. You won't be able to see the token again if you close the window.
+7. Copy your token to a safe place such as a password manager. You won't be able to see the token again if you close the window.
 
 ## How to view your access tokens
 
@@ -72,7 +72,7 @@ From the [access token](https://app.moderne.io/settings/access-token) page (wher
 
 ## How to revoke an access token
 
-From the [access token](https://app.moderne.io/settings/access-token) page, click _Delete_ icon next to the token you wish to revoke:
+From the [access token](https://app.moderne.io/settings/access-token) page, click the _Delete_ icon next to the token you wish to revoke:
 
 <figure>
   ![Token list with delete icons highlighted in the Actions column](./assets/revoke-token.png)

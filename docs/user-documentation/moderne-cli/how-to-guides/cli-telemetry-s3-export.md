@@ -23,7 +23,7 @@ See [Configuring telemetry exports and reports](../../../administrator-documenta
 
 This guide is for:
 
-* **Moderne DX customers** and CLI-only deployments not connected to a Moderne tenant, which don't have the platform-native replication path.
+* **Moderne DX customers** whose CLIs can't reach DX, and CLI-only deployments not connected to a Moderne tenant, which don't have the platform-native replication path. A CLI signed in to DX [uploads its telemetry to DX](../../../administrator-documentation/moderne-dx/how-to-guides/configure-telemetry-dx.md) instead.
 * Anyone who wants to publish CLI telemetry directly from the CLI to a destination they control (their own object storage, a BI endpoint, or anywhere else) in addition to (or instead of) the platform replication. This guide uses AWS S3 as the worked example, but the same wrapper customization can target any destination.
 
 In either case, this is a one-time setup for a platform or admin team, done on behalf of the people who consume the telemetry. The CLI users generating the telemetry don't publish anything themselves - they keep running `mod` as usual.
@@ -49,7 +49,7 @@ Querying the data (with AWS Athena or another engine) is covered separately in [
 
 The supported entry point for the CLI is the [`modw` wrapper script](./cli-wrapper.md) (`modw.cmd` on Windows). The `mod` command is a symlink to it. The recommended approach is for your central platform team to customize the wrapper itself and distribute it to your CLI users, the same way large organizations manage a customized Maven or Gradle wrapper.
 
-The wrapper ends by launching the CLI. You add a small step that runs after the CLI returns and publishes any new trace CSV files. This guide uploads them to S3, but the same hook can POST them to a BI endpoint, copy them to a network share, or do whatever your BI setup needs. CLI users keep using `mod` exactly as before. There are no separate commands or alias's to learn:
+The wrapper ends by launching the CLI. You add a small step that runs after the CLI returns and publishes any new trace CSV files. This guide uploads them to S3, but the same hook can POST them to a BI endpoint, copy them to a network share, or do whatever your BI setup needs. CLI users keep using `mod` exactly as before. There are no separate commands or aliases to learn:
 
 ```mermaid
 flowchart LR
@@ -75,6 +75,8 @@ The upload won't interfere with your workflow. If it fails for any reason, the o
 * `mod git push`
 * `mod mcp`
 * `mod <agent> chat`
+* `mod search`
+* `mod navigate`
 
 </details>
 :::note
@@ -111,7 +113,7 @@ get_trace_directory() {
     case "$1" in
         build) echo "build" ;;
         # "mod <agent> chat" writes to the "agent" directory.
-        amp|claude|codex|copilot|cursor|kiro|opencode|vscode|windsurf)
+        amp|claude|codex|copilot|cursor|devin|grok|kiro|opencode|pi|vscode|windsurf)
             if [ "${2:-}" = "chat" ]; then echo "agent"; else echo "$1"; fi
             ;;
         git)
@@ -244,7 +246,7 @@ for /f "tokens=1,2" %%a in ("%_MOD_ARGS_%") do (
 if not defined CMD exit /b 0
 set "TRACE_DIR=!CMD!"
 rem "mod <agent> chat" writes to the "agent" directory.
-for %%g in (amp claude codex copilot cursor kiro opencode vscode windsurf) do if /i "!CMD!"=="%%g" set "TRACE_DIR=agent"
+for %%g in (amp claude codex copilot cursor devin grok kiro opencode pi vscode windsurf) do if /i "!CMD!"=="%%g" set "TRACE_DIR=agent"
 if /i "!CMD!"=="git" (
     rem The deprecated "mod git clone" still writes to the "sync" directory.
     if /i "!SUB!"=="clone" (set "TRACE_DIR=sync") else (set "TRACE_DIR=!SUB!")
@@ -325,7 +327,7 @@ Here’s what each key means:
 | `type`                 | CLI command name              | `build`, `sync`, `publish` | Separates command types for targeted queries.                                                                    |
 | `year`, `month`, `day` | Date at upload time           | `2026`, `02`, `24`         | Date-based filtering.                                                                                            |
 
-For example, a build trace uploaded on February 24, 2026 for the `my-company` organization would land at:
+For example, a build trace uploaded on February 24, 2026 for the `my-company` organization would be written to:
 
 ```
 s3://my-company-cli-telemetry/tenant=my-company/source=cli/type=build/year=2026/month=02/day=24/trace.csv
@@ -374,4 +376,4 @@ This is by design. The customized wrapper treats telemetry publishing as non-blo
 
 **Telemetry stopped publishing after a CLI upgrade:**
 
-An upgrade changed the wrapper scripts and replaced your customized copy. Re-apply your changes, or re-distribute your customized wrapper, and consider [pinning the CLI version](./cli-wrapper.md#controlling-auto-updates) so upgrades land when you choose.
+An upgrade changed the wrapper scripts and replaced your customized copy. Re-apply your changes, or re-distribute your customized wrapper, and consider [pinning the CLI version](./cli-wrapper.md#controlling-auto-updates) so upgrades happen when you choose.

@@ -47,6 +47,7 @@ const platform = {
           'user-documentation/moderne-platform/getting-started/changelog',
           'user-documentation/moderne-platform/getting-started/prethink',
           'user-documentation/moderne-platform/getting-started/activity-view',
+          'user-documentation/moderne-platform/getting-started/code-search',
         ],
       },
       {
@@ -65,7 +66,6 @@ const platform = {
           'user-documentation/moderne-platform/how-to-guides/vulnerable-dependencies',
           'user-documentation/moderne-platform/how-to-guides/addressing-cves',
           'user-documentation/moderne-platform/how-to-guides/new-recipe-builder',
-          'user-documentation/moderne-platform/how-to-guides/introduction-to-type-aware-code-search',
           'user-documentation/moderne-platform/how-to-guides/moderne-platform-search',
           'user-documentation/moderne-platform/how-to-guides/accessing-the-moderne-api',
           'user-documentation/moderne-platform/how-to-guides/recipe-execution-and-commits-with-graphql',
@@ -89,6 +89,7 @@ const platform = {
           keywords: ['references'],
         },
         items: [
+          'user-documentation/moderne-platform/references/changesets',
           'user-documentation/moderne-platform/references/moderne-tokens',
           'user-documentation/moderne-platform/references/create-scm-access-tokens',
           'user-documentation/moderne-platform/references/graphql-api-reference',
@@ -175,6 +176,7 @@ const platform = {
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-recipe-marketplace-repositories',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-s3-access',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-gcs-access',
+              'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-azure-blob-access',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-pypi-access-visualizations',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-llm-for-moddy',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-organizations-hierarchy',
@@ -185,10 +187,12 @@ const platform = {
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-a-moderne-tenant-ssl-certificate',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-to-connect-to-moderne-via-an-http-proxy',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-cli-download-instructions-override',
+              'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-cli-distribution-repositories',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-ui-customizations',
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-variables',
             ],
           },
+          'administrator-documentation/moderne-platform/how-to-guides/restricting-network-access',
           'administrator-documentation/moderne-platform/how-to-guides/creating-a-devcenter-recipe',
           'administrator-documentation/moderne-platform/how-to-guides/recipe-based-devcenter',
           'administrator-documentation/moderne-platform/how-to-guides/org-service',
@@ -221,6 +225,7 @@ const platform = {
           'administrator-documentation/moderne-platform/references/how-moderne-applies-changes',
           'administrator-documentation/moderne-platform/references/routing-requests-to-agents',
           'administrator-documentation/moderne-platform/references/how-lst-artifacts-are-produced',
+          'administrator-documentation/moderne-platform/references/code-genome-project-recipe-source',
           'administrator-documentation/moderne-platform/references/mass-ingest-vs-ci',
           'administrator-documentation/moderne-platform/references/supported-scms',
           'administrator-documentation/moderne-platform/references/standard-vs-enterprise-edition',
@@ -248,7 +253,7 @@ const dx = {
   link: {
     type: 'generated-index' as const,
     title: 'Moderne DX',
-    description: 'Air-gapped, on-prem unified refactoring CLI/IDE solution with recipes & reporting.',
+    description: 'The recipe marketplace, code search, and changesets on a machine you control, for the Moderne CLI.',
     slug: '/administrator-documentation/moderne-DX',
     keywords: ['guides'],
   },
@@ -265,6 +270,7 @@ const dx = {
       },
       items: [
         'administrator-documentation/moderne-dx/getting-started/overview',
+        'administrator-documentation/moderne-dx/getting-started/installing-moderne-dx',
         'administrator-documentation/moderne-dx/getting-started/proof-of-value-prerequisites',
       ],
     },
@@ -279,6 +285,9 @@ const dx = {
         keywords: ['guides'],
       },
       items: [
+        'administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx',
+        'administrator-documentation/moderne-dx/how-to-guides/configuring-dns-for-dx',
+        'administrator-documentation/moderne-dx/how-to-guides/repository-access-control',
         'administrator-documentation/moderne-dx/how-to-guides/mass-ingest-dx',
         'administrator-documentation/moderne-dx/how-to-guides/mass-run-dx',
         'administrator-documentation/moderne-dx/how-to-guides/configure-telemetry-dx',
@@ -295,7 +304,7 @@ const dx = {
         keywords: ['reference'],
       },
       items: [
-        'administrator-documentation/moderne-dx/references/moderne-dx-architecture',
+        'administrator-documentation/moderne-dx/references/moderne-yml-reference',
       ],
     },
   ],
@@ -307,7 +316,7 @@ const cli = {
   customProps: {
     gemIcon: 'blue-block',
     megaMenu: true,
-    homepageHref: '/user-documentation/moderne-cli/getting-started/cli-intro',
+    homepageHref: '/user-documentation/moderne-cli/getting-started/cli-getting-started',
   },
   link: {
     type: 'generated-index' as const,
@@ -328,6 +337,7 @@ const cli = {
         keywords: ['guides'],
       },
       items: [
+        'user-documentation/moderne-cli/getting-started/cli-getting-started',
         'user-documentation/moderne-cli/getting-started/cli-intro',
         {
           type: 'link' as const,
@@ -369,6 +379,7 @@ const cli = {
         'user-documentation/moderne-cli/how-to-guides/parallelism',
         'user-documentation/moderne-cli/how-to-guides/ssh-key',
         'user-documentation/moderne-cli/how-to-guides/layer-config-cli',
+        'user-documentation/moderne-cli/how-to-guides/cli-secrets',
         'user-documentation/moderne-cli/how-to-guides/code-style-config',
         'user-documentation/moderne-cli/how-to-guides/execute-user-supplied-commands',
         'user-documentation/moderne-cli/how-to-guides/on-prem-scm-config',
@@ -376,7 +387,6 @@ const cli = {
         'user-documentation/moderne-cli/how-to-guides/custom-build-tool-prebuild',
         'user-documentation/moderne-cli/how-to-guides/custom-parser-mappings',
         'user-documentation/moderne-cli/how-to-guides/build-partitions',
-        'user-documentation/moderne-cli/how-to-guides/batch-changes',
         'user-documentation/moderne-cli/how-to-guides/managing-gradle-lock-files',
         'user-documentation/moderne-cli/how-to-guides/repos-lock-csv',
         'user-documentation/moderne-cli/how-to-guides/cli-telemetry',
@@ -404,6 +414,11 @@ const cli = {
         'user-documentation/moderne-cli/references/cli-3-44-0-changes',
       ],
     },
+    {
+      type: 'link' as const,
+      label: 'CLI releases',
+      href: '/releases/cli-releases',
+    },
   ],
 };
 
@@ -425,7 +440,7 @@ const agentTools = {
   items: [
     'user-documentation/agent-tools/agent-chat',
     'user-documentation/agent-tools/prethink',
-    'user-documentation/agent-tools/trigrep',
+    'user-documentation/agent-tools/code-search',
     'user-documentation/agent-tools/skills',
     {
       type: 'category' as const,
@@ -433,25 +448,25 @@ const agentTools = {
       link: {
         type: 'generated-index' as const,
         title: 'Moderne MCP',
-        description: 'Give AI coding agents Moderne\'s tools through the Model Context Protocol. The local server runs on your workstation for semantic code search, navigation, and refactoring; the remote server, hosted on the Moderne Platform, runs recipes across an entire organization.',
+        description: 'Give AI coding agents Moderne\'s tools through the Model Context Protocol. The remote server, hosted on the Moderne Platform, runs recipes and searches code across an entire organization. An experimental local server runs through the CLI on repositories you have checked out.',
         slug: '/user-documentation/agent-tools/mcp',
         keywords: ['mcp', 'model context protocol', 'security', 'architecture', 'remote', 'local'],
       },
       items: [
+        'user-documentation/agent-tools/mcp/remote-server',
         {
           type: 'category' as const,
-          label: 'Local server (CLI)',
+          label: 'Local server (CLI) [Experimental]',
           link: {
             type: 'doc' as const,
             id: 'user-documentation/agent-tools/mcp/overview',
           },
           items: [
             'user-documentation/agent-tools/mcp/getting-started',
-            'user-documentation/agent-tools/mcp/tool-browser',
+            'user-documentation/agent-tools/mcp/tool-routing-skills',
             'user-documentation/agent-tools/mcp/security',
           ],
         },
-        'user-documentation/agent-tools/mcp/remote-server',
       ],
     },
   ],
@@ -658,89 +673,12 @@ const recipes = {
       ],
     },
     {
-      type: 'category' as const,
+      type: 'link' as const,
       label: 'Catalog',
-      link: {
-        type: 'generated-index' as const,
-        title: 'Catalog',
-        description: 'Browse all available OpenRewrite and Moderne recipes.',
-        slug: '/user-documentation/recipes/recipe-catalog',
-        keywords: ['recipes', 'catalog'],
-      },
-      items: [
-        { type: 'autogenerated' as const, dirName: 'user-documentation/recipes/recipe-catalog' }
-      ],
+      description: 'Browse all available OpenRewrite and Moderne recipes in the Code Genome Project.',
+      href: 'https://codegenomeproject.org/recipes',
     },
-    {
-      type: 'category' as const,
-      label: 'Lists',
-      link: {
-        type: 'generated-index' as const,
-        title: 'Recipe lists',
-        description: 'Browse recipes organized by module, tag, and more.',
-        slug: '/user-documentation/recipes/lists',
-        keywords: ['recipes', 'lists'],
-      },
-      items: [
-        'user-documentation/recipes/lists/all-recipes',
-        'user-documentation/recipes/lists/recipes-by-tag',
-        'user-documentation/recipes/lists/recipes-with-data-tables',
-        'user-documentation/recipes/lists/scanning-recipes',
-        'user-documentation/recipes/lists/standalone-recipes',
-        'user-documentation/recipes/lists/latest-versions-of-every-openrewrite-module',
-      ],
-    },
-  ],
-};
-
-const jetbrainsPlugin = {
-  type: 'category' as const,
-  label: 'IDE plugins',
-  customProps: {
-    gemIcon: 'pink-large',
-    megaMenu: true,
-    homepageHref: '/user-documentation/moderne-ide-integration/how-to-guides/moderne-plugin-install',
-  },
-  link: {
-    type: 'generated-index' as const,
-    title: 'Moderne IDE plugins',
-    description: 'An IntelliJ IDE plugin for multi-repository code search and recipe development.',
-    slug: '/user-documentation/moderne-ide-integration',
-    keywords: ['guides'],
-  },
-  items: [
-    {
-      type: 'category' as const,
-      label: 'How to guides',
-      link: {
-        type: 'generated-index' as const,
-        title: 'How to guides',
-        description: 'Learn how to work with the Moderne IntelliJ IDEA plugin.',
-        slug: '/user-documentation/moderne-ide-integration/how-to-guides',
-        keywords: ['guides'],
-      },
-      items: [
-        'user-documentation/moderne-ide-integration/how-to-guides/moderne-plugin-install',
-        'user-documentation/moderne-ide-integration/how-to-guides/code-search',
-        'user-documentation/moderne-ide-integration/how-to-guides/creating-recipes',
-        'user-documentation/moderne-ide-integration/how-to-guides/debugging-recipes',
-      ],
-    },
-    {
-      type: 'category' as const,
-      label: 'Reference',
-      link: {
-        type: 'generated-index' as const,
-        title: 'Reference',
-        description: 'Reference documentation for Moderne IDE integrations.',
-        slug: '/user-documentation/moderne-ide-integration/reference',
-        keywords: ['reference'],
-      },
-      items: [
-        'user-documentation/moderne-ide-integration/reference/code-search-actions',
-        'user-documentation/moderne-ide-integration/reference/refactor-actions',
-      ],
-    },
+    'user-documentation/recipes/lists/latest-versions-of-every-openrewrite-module',
   ],
 };
 
@@ -846,25 +784,6 @@ const handsOnLearning = {
         'hands-on-learning/ai-recipes/module-1-plan',
         'hands-on-learning/ai-recipes/module-2-build',
         'hands-on-learning/ai-recipes/module-3-test',
-      ],
-    },
-    {
-      type: 'category' as const,
-      label: 'Agent tools for AI coding agents',
-      link: {
-        type: 'generated-index' as const,
-        title: 'Agent tools for AI coding agents',
-        description: 'Set up the Moderne agent tools and use Prethink, Trigrep, and the MCP server with your AI coding agent.',
-        slug: '/hands-on-learning/agent-tools',
-        keywords: ['ai', 'agent-tools', 'skills', 'mcp', 'prethink', 'trigrep'],
-      },
-      items: [
-        'hands-on-learning/agent-tools/workshop-overview',
-        'hands-on-learning/agent-tools/module-1-cli-and-lsts',
-        'hands-on-learning/agent-tools/module-2-install-agent-tools',
-        'hands-on-learning/agent-tools/module-3-prethink',
-        'hands-on-learning/agent-tools/module-4-trigrep',
-        'hands-on-learning/agent-tools/module-5-mcp',
       ],
     },
     {
@@ -982,6 +901,7 @@ const releases = {
     keywords: ['releases', 'changelog'],
   },
   items: [
+    'whats-new',
     'releases/connector-releases',
     'releases/agent-releases',
     'releases/cli-releases',
@@ -1012,17 +932,44 @@ const licensing = {
   ],
 };
 
+// Category index pages show each subcategory's generated-index description next
+// to a preview of its pages, and category cards use it in place of the item
+// count. Docusaurus only exposes a category's own `description` to the client,
+// so copy the generated-index description onto the category where one is not
+// already set.
+type CategoryLike = {
+  type?: string;
+  description?: string;
+  link?: { type?: string; description?: string };
+  items?: unknown[];
+};
+
+const withCategoryDescriptions = <T,>(items: T[]): T[] =>
+  items.map((item) => {
+    const category = item as CategoryLike;
+    if (category.type !== 'category' || !Array.isArray(category.items)) {
+      return item;
+    }
+    const description =
+      category.description ??
+      (category.link?.type === 'generated-index' ? category.link.description : undefined);
+    return {
+      ...category,
+      ...(description !== undefined && { description }),
+      items: withCategoryDescriptions(category.items),
+    } as T;
+  });
+
 // Final sidebar composition
 const sidebars: SidebarsConfig = {
-  docs: [
+  docs: withCategoryDescriptions([
     platform.practitioner,
     cli,
     agentTools,
     moddy,
-    jetbrainsPlugin,
     recipes,
     {
-      type: 'category',
+      type: 'category' as const,
       label: 'Code Remix sessions',
       items: [
         'user-documentation/code-remix-sessions/2026',
@@ -1036,7 +983,7 @@ const sidebars: SidebarsConfig = {
     dx,
     releases,
     licensing,
-  ]
+  ]),
 };
 
 export default sidebars;

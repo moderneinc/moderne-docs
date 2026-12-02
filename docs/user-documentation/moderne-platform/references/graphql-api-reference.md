@@ -57,14 +57,25 @@ Get a bulk pull request action by ID to poll for progress.
 #### `codeSearch`
 
 ```graphql
-codeSearch(repositoryId: String!, query: String!, first: Int = 100, after: String): CodeSearchResultConnection!
+codeSearch(organizationId: ID!, query: String!, first: Int = 100, after: String): CodeSearchResultConnection!
 ```
 
 **Returns:** [CodeSearchResultConnection](#codesearchresultconnection)!
 
-Search source code across artifact repositories.
-Searches the given repository and all its descendants in the hierarchy.
-Results are grouped by artifact (groupId:artifactId) with file-level matches.
+Search the code of an organization's repositories. Results are files with their matching
+lines, limited to repositories the caller can read, in a stable order that `after` resumes.
+The index is kept in step with the organization's LSTs on its own, so a search answers at
+once; `coverage` says how many of the organization's repositories it covers.
+
+The query is a Sourcegraph-style expression: plain text and `/regular expressions/`,
+combined with `AND`, `OR` and `NOT`, and narrowed by path and language with `file:`
+and `lang:`. The index is built from LSTs, so the other filters match resolved types
+rather than text: `call:` (the call sites of a method, such as
+`call:java.util.List.add`, calls on subtypes included), `ref:` (the uses of a type),
+`dependency:` (the calls and references that come from a dependency, by name and
+optionally the version resolved, such as `dependency:com.fasterxml.*:jackson*:2.15.x`),
+`sym:` (a declared name), and `extends:`, `implements:`, `annotated:`, `returns:` and
+`throws:` (declarations).
 
 #### `connectors`
 
@@ -705,6 +716,37 @@ Moderne Personal Access Tokens
 | `node` | [AccessToken](#accesstoken)! |  |
 | `cursor` | String! |  |
 
+##### `Agent`
+
+One coding agent working on a changeset through `mod &lt;agent&gt; chat --changeset`. The only
+thing in a changeset with a lifecycle: a revision lands or is refused, and a changeset never
+learns whether another agent will join.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | ID! |  |
+| `name` | String | The name the agent signed the team's roster with. Null until it signs. |
+| `specializations` | [String!]! | **Deprecated:** The roster no longer carries specializations. Always empty. |
+| `codingAgent` | [CodingAgent](#codingagent)! |  |
+| `user` | [User](#user)! |  |
+| `prompt` | String |  |
+| `startedAt` | [DateTime](#datetime)! |  |
+| `finishedAt` | [DateTime](#datetime) | Null while the agent is working. One whose tool went silent for 15 minutes without saying it ended, say on a machine that died, finished when it was last heard from, and is CANCELED. |
+| `status` | [AgentStatus](#agentstatus)! |  |
+| `revisions` | [[RepositoryChangeset](#repositorychangeset)!]! | What the agent pushed, in the order it landed; each is a RepositoryRevision. Empty for an agent that changed nothing. |
+| `transcript` | (first: Int = 100, after: String, where: [TranscriptWhereInput](#transcriptwhereinput)): [TranscriptConnection](#transcriptconnection)! | The agent's work as spans: what it did, when, and what it cost, never what it read or wrote. The agent's own transcript is never kept. Empty until the agent exits and the wrapper uploads it. |
+| `transcriptExport` | [TranscriptExport](#transcriptexport) | The same spans as one OTLP JSON download. Null until the wrapper uploads them. |
+
+##### `AgentTeamReview`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | ID! |  |
+| `name` | String | What the team called itself on the message board. Null until it has. |
+| `agents` | [[Agent](#agent)!]! | Every agent that joined the changeset, oldest first. An agent is on the list from the moment it joins, so one that changed nothing is still on record. |
+| `messageBoard` | [MessageBoard](#messageboard)! |  |
+| `marketplace` | [RecipeMarketplace](#recipemarketplace) | The recipes the team fixed or wrote, as the recipe repositories the changeset holds. Null while it holds none. |
+
 ##### `ArtifactoryConfiguration`
 
 | Field | Type | Description |
@@ -796,38 +838,6 @@ An audit log download is being processed.
 |-------|------|-------------|
 | `clientId` | String! |  |
 | `tenantId` | String! |  |
-
-##### `BatchChange`
-
-**Implements:** [OrganizationChangeset](#organizationchangeset)
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | ID! |  |
-| `user` | [User](#user)! |  |
-| `createdAt` | [DateTime](#datetime)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
-| `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! |  |
-| `name` | String |  |
-| `description` | String |  |
-| `sourceTool` | [ToolInfo](#toolinfo) |  |
-| `diffTool` | [ToolInfo](#toolinfo) |  |
-| `dataTables` | (first: Int = 50, after: String, where: [DataTableWhereInput](#datatablewhereinput), orderBy: [[DataTableOrderByInput](#datatableorderbyinput)!]): [DataTableConnection](#datatableconnection)! | Data tables produced by this batch change. Each data table starts as Available and transitions to Processing/Finished/Error when downloadDataTable mutation is called. |
-| `visualizations` | (first: Int = 50, after: String, where: [VisualizationWhereInput](#visualizationwhereinput), orderBy: [[VisualizationOrderByInput](#visualizationorderbyinput)!]): [VisualizationConnection](#visualizationconnection)! | Visualizations produced by this batch change. |
-| `changelogBulkPullRequestActions` | (first: Int = 50, after: String, where: [ChangelogBulkPullRequestActionWhereInput](#changelogbulkpullrequestactionwhereinput), orderBy: [[ChangelogBulkPullRequestActionOrderByInput](#changelogbulkpullrequestactionorderbyinput)!]): [ChangelogBulkPullRequestActionConnection](#changelogbulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) initiated against pull requests that belong to this changeset. Default sort: STARTED_AT DESC with QUEUED entries (no startedAt) appearing last so polling clients still see in-flight actions. |
-| `commits` | (first: Int = 50, after: String, where: [OrganizationCommitWhereInput](#organizationcommitwhereinput), orderBy: [[OrganizationCommitOrderByInput](#organizationcommitorderbyinput)!]): [OrganizationCommitConnection](#organizationcommitconnection) | Commit operations initiated from this changeset. |
-| `bulkPullRequestActions` | (first: Int = 50, after: String, where: [BulkPullRequestActionWhereInput](#bulkpullrequestactionwhereinput), orderBy: [[BulkPullRequestActionOrderByInput](#bulkpullrequestactionorderbyinput)!]): [BulkPullRequestActionConnection](#bulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) launched from this changeset. |
-
-##### `BatchChangeFileChange`
-
-**Implements:** [FileChange](#filechange)
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `path` | [Path](#path)! |  |
-| `beforeSourcePath` | [Path](#path) |  |
-| `afterSourcePath` | [Path](#path) |  |
-| `diff` | (markupLevel: [MarkupLevel](#markuplevel) = WARNING, showWhitespaceOnlyChanges: Boolean = true): [Patch](#patch) |  |
 
 ##### `BitbucketCloudConfiguration`
 
@@ -1205,6 +1215,14 @@ A participant identity from the VCS provider. Not necessarily a Moderne user.
 | `avatarUrl` | String | Avatar URL from the VCS provider. |
 | `roles` | [[ContributorRole](#contributorrole)!]! | The roles this participant has across changelog entries. |
 
+##### `ChangesetInstallScope`
+
+The installation is a recipe repository kept with a changeset, in effect for that changeset alone.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `changesetId` | ID! |  |
+
 ##### `CliDownloadInstructionLink`
 
 | Field | Type | Description |
@@ -1212,22 +1230,60 @@ A participant identity from the VCS provider. Not necessarily a Moderne user.
 | `label` | String! |  |
 | `uri` | String! |  |
 
-##### `CodeSearchResult`
+##### `CodeSearchContextLine`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `groupId` | String! |  |
-| `artifactId` | String! |  |
-| `fileChanges` | (first: Int = 100, after: String): [FileChangeConnection](#filechangeconnection)! |  |
+| `lineNumber` | Int! |  |
+| `line` | String! |  |
+
+##### `CodeSearchCoverage`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `repositories` | Int! | How many repositories the organization has. |
+| `indexed` | Int! | How many of them the index holds at their current commit. A repository whose LST is new is added to the index within minutes. |
+| `notIndexable` | Int! | How many cannot be as things stand: they have no LST, or one the service cannot read or that carries no search index. The rest are on their way into the index. A republished LST is looked at afresh. |
+
+##### `CodeSearchFragment`
+
+The part of a line that matched.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `offset` | Int! | In characters from the start of the line. |
+| `length` | Int! |  |
+
+##### `CodeSearchLineMatch`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `lineNumber` | Int! | Counted from 1. |
+| `line` | String! |  |
+| `fragments` | [[CodeSearchFragment](#codesearchfragment)!]! |  |
+| `before` | [[CodeSearchContextLine](#codesearchcontextline)!]! |  |
+| `after` | [[CodeSearchContextLine](#codesearchcontextline)!]! |  |
+| `enclosing` | [[CodeSearchContextLine](#codesearchcontextline)!]! | The lines that declare the classes and methods this line sits in, outermost first. Empty for a line outside any, and for a file the index records no declarations in. |
+
+##### `CodeSearchResult`
+
+A file with at least one match.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `repository` | [Repository](#repository)! |  |
+| `path` | [Path](#path)! |  |
+| `language` | String |  |
+| `lineMatches` | [[CodeSearchLineMatch](#codesearchlinematch)!]! | Empty when the query selects files rather than lines, as `select:file` does. |
 
 ##### `CodeSearchResultConnection`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `edges` | [[CodeSearchResultEdge](#codesearchresultedge)!]! |  |
-| `pageInfo` | [PageInfo](#pageinfo)! |  |
-| `count` | Int! |  |
-| `searchDurationMs` | [Long](#long)! |  |
+| `pageInfo` | [PageInfo](#pageinfo)! | A page can come back short, or empty, with `hasNextPage` still true: the search ran out of time before filling it. `endCursor` is then where to resume. |
+| `coverage` | [CodeSearchCoverage](#codesearchcoverage)! | How much of the organization the search covered. |
+| `warnings` | [String!]! | What to know about how the query was read or how far the search got, such as a filter that is not supported. |
 
 ##### `CodeSearchResultEdge`
 
@@ -1394,7 +1450,7 @@ A data table download has completed successfully.
 | `startedAt` | [DateTime](#datetime)! |  |
 | `finishedAt` | [DateTime](#datetime)! |  |
 | `duration` | [Duration](#duration) |  |
-| `downloadUrl` | String! | URL path to download the file (relative to the service base URL). |
+| `downloadUrl` | String! | URL path to download the file (relative to the service base URL). It is signed, so it also downloads without an Authorization header for 15 minutes after it is read. Append `saveAs=&lt;name&gt;` to set the saved file name. |
 
 ##### `DataTableProcessing`
 
@@ -1410,7 +1466,23 @@ A data table download is being processed.
 | `group` | String |  |
 | `format` | [DataTableFormat](#datatableformat)! |  |
 | `changesetId` | ID! |  |
-| `startedAt` | [DateTime](#datetime)! |  |
+| `startedAt` | [DateTime](#datetime)! | When a worker began extracting the table. |
+
+##### `DataTableQueued`
+
+**Implements:** [DataTable](#datatable)
+
+A data table download is waiting for a worker to pick it up.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | ID! |  |
+| `dataTable` | [DataTableDescriptor](#datatabledescriptor)! |  |
+| `instanceName` | String! |  |
+| `group` | String |  |
+| `format` | [DataTableFormat](#datatableformat)! |  |
+| `changesetId` | ID! |  |
+| `queuedAt` | [DateTime](#datetime)! |  |
 
 ##### `DataTablesMessage`
 
@@ -1579,6 +1651,18 @@ DevCenter recipe is currently running across repositories.
 | `id` | ID! |  |
 | `startedAt` | [DateTime](#datetime)! |  |
 | `changeset` | [OrganizationChangeset](#organizationchangeset) |  |
+
+##### `DiffBlameRange`
+
+Consecutive lines on one side of a diff that one change made what they are: removed them,
+or wrote them and kept them through every change since.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `side` | [DiffSide](#diffside)! | BEFORE for removed lines, numbered as in the base commit; AFTER for added lines, numbered as in the revision. The numbers in the diff's hunk headers. |
+| `startingLine` | Int! |  |
+| `endingLine` | Int! |  |
+| `change` | [RepositoryChangeset](#repositorychangeset)! | A RepositoryRevision, or the recipe run's result. |
 
 ##### `DiffStat`
 
@@ -1760,6 +1844,24 @@ Fork commit completed successfully.
 |-------|------|-------------|
 | `clientId` | String! |  |
 
+##### `GitRecipeBundle`
+
+**Implements:** [RecipeBundle](#recipebundle)
+
+A recipe repository kept with a changeset, where the agents working on the changeset fix and
+add recipes.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `packageName` | String! | The repository's name, such as `rewrite-migrate-java`. |
+| `requestedVersion` | String |  |
+| `version` | String | The commit the repository's branch stands at. |
+| `recipeCount` | Int |  |
+| `cloneUrl` | String! | What `git clone` takes, with the credentials the changeset's other remotes take. |
+| `branch` | String! | The repository's one branch, which is named for the changeset. |
+| `upstreamUrl` | String | The upstream repository the branch came from, as its first push said. Null when it did not say, or the repository has no upstream. |
+| `baseCommit` | String | The upstream commit the branch started at, an ancestor of every commit the branch has stood at: `git log &lt;baseCommit&gt;..&lt;branch&gt;` is what the changeset added, with any newer upstream commits a session pulled in. Null when `upstreamUrl` is. |
+
 ##### `GoConfiguration`
 
 | Field | Type | Description |
@@ -1860,6 +1962,42 @@ that recipe runs consume. Every repository has a conceptual artifact;
 | `deleteSourceBranch` | Boolean! |  |
 | `mergeMethod` | [MergeMethod](#mergemethod)! |  |
 
+##### `MessageBoard`
+
+The git repository the team talks in: a message is a file, in a directory named for its topic.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `cloneUrl` | String! | What `git clone` takes. It authenticates like the changeset's other remotes. |
+| `pdfUrl` | String! | The whole board as one PDF, rendered when the link is opened. The link is signed, so it needs no Authorization header, and it expires 15 minutes after it is handed out. |
+| `topics` | [String!]! | The topics, in the order each was first posted to. |
+| `messages` | (first: Int = 100, after: String, where: [MessageBoardMessageWhereInput](#messageboardmessagewhereinput)): [MessageBoardMessageConnection](#messageboardmessageconnection)! | The messages in the order they were posted. |
+
+##### `MessageBoardMessage`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | ID! |  |
+| `topic` | String! |  |
+| `postedAt` | [DateTime](#datetime)! |  |
+| `message` | [Markdown](#markdown)! |  |
+| `agent` | [Agent](#agent) | The agent that posted it. Null for a message from outside any agent's work, such as one from a person steering the team. |
+
+##### `MessageBoardMessageConnection`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `edges` | [[MessageBoardMessageEdge](#messageboardmessageedge)!]! |  |
+| `pageInfo` | [PageInfo](#pageinfo)! |  |
+| `count` | Int! |  |
+
+##### `MessageBoardMessageEdge`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `node` | [MessageBoardMessage](#messageboardmessage)! |  |
+| `cursor` | String! |  |
+
 ##### `MessageConnection`
 
 | Field | Type | Description |
@@ -1882,7 +2020,7 @@ that recipe runs consume. Every repository has a conceptual artifact;
 | `adminOnly` | Boolean! | When true, only administrators can create conversations or send messages. Install-level policy flag; the UI uses this together with the viewer's admin status to gate the Moddy menu entry. |
 | `conversations` | (first: Int = 50, after: String, where: [ConversationWhereInput](#conversationwhereinput), orderBy: [[ConversationOrderByInput](#conversationorderbyinput)!]): [ConversationConnection](#conversationconnection)! |  |
 | `providerName` | String | Human-readable provider name (e.g. "Anthropic", "OpenAI"). Null when no LLM provider is configured (in which case `capabilities.moddy` is also false — clients should gate the chat composer on the capability, not on this field). |
-| `model` | String | Configured model identifier (e.g. "claude-3-5-sonnet-20241022"). Null when no provider is configured or the provider is configured without a model override. |
+| `model` | String | Configured model identifier (e.g. "claude-opus-5-5"). Null when no provider is configured or the provider is configured without a model override. |
 
 ##### `MoreHelpLink`
 
@@ -2135,13 +2273,14 @@ The installation lives in a specific organization's marketplace.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! |  |
+| `name` | String! |  |
 | `recipe` | [RecipeDescriptor](#recipedescriptor) |  |
 | `user` | [User](#user)! |  |
 | `options` | [[RecipeOptionValue](#recipeoptionvalue)!]! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! | Monotonic high-water mark advanced by every state writer (sync monitor, run monitor, processor). Treat as a content version: poll a tiny query selecting `__typename` + `lastUpdatedAt` cheaply and only refetch the heavy `repositories`/`totals` selections when this value changes. |
 | `priority` | [RecipeRunPriority](#reciperunpriority)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
 | `startedAt` | [DateTime](#datetime) |  |
 | `finishedAt` | [DateTime](#datetime)! |  |
 | `canceledAt` | [DateTime](#datetime)! | Alias for finishedAt - when the run was canceled |
@@ -2174,13 +2313,14 @@ The installation lives in a specific organization's marketplace.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! |  |
+| `name` | String! |  |
 | `recipe` | [RecipeDescriptor](#recipedescriptor) |  |
 | `user` | [User](#user)! |  |
 | `options` | [[RecipeOptionValue](#recipeoptionvalue)!]! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! | Monotonic high-water mark advanced by every state writer (sync monitor, run monitor, processor). Treat as a content version: poll a tiny query selecting `__typename` + `lastUpdatedAt` cheaply and only refetch the heavy `repositories`/`totals` selections when this value changes. |
 | `priority` | [RecipeRunPriority](#reciperunpriority)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
 | `startedAt` | [DateTime](#datetime) |  |
 | `finishedAt` | [DateTime](#datetime)! |  |
 | `errorMessage` | String |  |
@@ -2198,13 +2338,14 @@ The installation lives in a specific organization's marketplace.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! |  |
+| `name` | String! |  |
 | `recipe` | [RecipeDescriptor](#recipedescriptor) |  |
 | `user` | [User](#user)! |  |
 | `options` | [[RecipeOptionValue](#recipeoptionvalue)!]! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! | Monotonic high-water mark advanced by every state writer (sync monitor, run monitor, processor). Treat as a content version: poll a tiny query selecting `__typename` + `lastUpdatedAt` cheaply and only refetch the heavy `repositories`/`totals` selections when this value changes. |
 | `priority` | [RecipeRunPriority](#reciperunpriority)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
 | `startedAt` | [DateTime](#datetime)! |  |
 | `finishedAt` | [DateTime](#datetime)! |  |
 | `duration` | [Duration](#duration) |  |
@@ -2223,13 +2364,14 @@ The installation lives in a specific organization's marketplace.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! |  |
+| `name` | String! |  |
 | `recipe` | [RecipeDescriptor](#recipedescriptor) |  |
 | `user` | [User](#user)! |  |
 | `options` | [[RecipeOptionValue](#recipeoptionvalue)!]! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! | Monotonic high-water mark advanced by every state writer (sync monitor, run monitor, processor). Treat as a content version: poll a tiny query selecting `__typename` + `lastUpdatedAt` cheaply and only refetch the heavy `repositories`/`totals` selections when this value changes. |
 | `priority` | [RecipeRunPriority](#reciperunpriority)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
 | `queuedAt` | [DateTime](#datetime)! |  |
 | `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! |  |
 | `dataTables` | (first: Int = 50, after: String, where: [DataTableWhereInput](#datatablewhereinput), orderBy: [[DataTableOrderByInput](#datatableorderbyinput)!]): [DataTableConnection](#datatableconnection)! | Data tables produced by this recipe run. Each data table starts as Available and transitions to Processing/Finished/Error when downloadDataTable mutation is called. |
@@ -2245,13 +2387,14 @@ The installation lives in a specific organization's marketplace.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! |  |
+| `name` | String! |  |
 | `recipe` | [RecipeDescriptor](#recipedescriptor) |  |
 | `user` | [User](#user)! |  |
 | `options` | [[RecipeOptionValue](#recipeoptionvalue)!]! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! | Monotonic high-water mark advanced by every state writer (sync monitor, run monitor, processor). Treat as a content version: poll a tiny query selecting `__typename` + `lastUpdatedAt` cheaply and only refetch the heavy `repositories`/`totals` selections when this value changes. |
 | `priority` | [RecipeRunPriority](#reciperunpriority)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
 | `startedAt` | [DateTime](#datetime)! |  |
 | `totals` | [RecipeRunTotals](#reciperuntotals) |  |
 | `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! |  |
@@ -2271,17 +2414,40 @@ intrinsically (`mod run --sync-csv`) starts in Running immediately.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! |  |
+| `name` | String! |  |
 | `recipe` | [RecipeDescriptor](#recipedescriptor) |  |
 | `user` | [User](#user)! |  |
 | `options` | [[RecipeOptionValue](#recipeoptionvalue)!]! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! | Monotonic high-water mark advanced by every state writer (sync monitor, run monitor, processor). Treat as a content version: poll a tiny query selecting `__typename` + `lastUpdatedAt` cheaply and only refetch the heavy `repositories`/`totals` selections when this value changes. |
 | `priority` | [RecipeRunPriority](#reciperunpriority)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
 | `startedAt` | [DateTime](#datetime)! |  |
 | `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! |  |
 | `dataTables` | (first: Int = 50, after: String, where: [DataTableWhereInput](#datatablewhereinput), orderBy: [[DataTableOrderByInput](#datatableorderbyinput)!]): [DataTableConnection](#datatableconnection)! | Data tables produced by this recipe run. Each data table starts as Available and transitions to Processing/Finished/Error when downloadDataTable mutation is called. |
 | `visualizations` | (first: Int = 50, after: String, where: [VisualizationWhereInput](#visualizationwhereinput), orderBy: [[VisualizationOrderByInput](#visualizationorderbyinput)!]): [VisualizationConnection](#visualizationconnection)! | Visualizations produced by this recipe run. |
+| `changelogBulkPullRequestActions` | (first: Int = 50, after: String, where: [ChangelogBulkPullRequestActionWhereInput](#changelogbulkpullrequestactionwhereinput), orderBy: [[ChangelogBulkPullRequestActionOrderByInput](#changelogbulkpullrequestactionorderbyinput)!]): [ChangelogBulkPullRequestActionConnection](#changelogbulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) initiated against pull requests that belong to this changeset. Default sort: STARTED_AT DESC with QUEUED entries (no startedAt) appearing last so polling clients still see in-flight actions. |
+| `commits` | (first: Int = 50, after: String, where: [OrganizationCommitWhereInput](#organizationcommitwhereinput), orderBy: [[OrganizationCommitOrderByInput](#organizationcommitorderbyinput)!]): [OrganizationCommitConnection](#organizationcommitconnection) | Commit operations initiated from this changeset. |
+| `bulkPullRequestActions` | (first: Int = 50, after: String, where: [BulkPullRequestActionWhereInput](#bulkpullrequestactionwhereinput), orderBy: [[BulkPullRequestActionOrderByInput](#bulkpullrequestactionorderbyinput)!]): [BulkPullRequestActionConnection](#bulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) launched from this changeset. |
+
+##### `OrganizationRevision`
+
+**Implements:** [OrganizationChangeset](#organizationchangeset)
+
+A changeset that began by push rather than by recipe run: what `mod exec` or a coding agent
+did across a working set with no recipe before it. Nothing but the interface: its review
+says who and how, its repositories say what.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | ID! |  |
+| `name` | String! |  |
+| `user` | [User](#user)! |  |
+| `createdAt` | [DateTime](#datetime)! |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
+| `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! |  |
+| `dataTables` | (first: Int = 50, after: String, where: [DataTableWhereInput](#datatablewhereinput), orderBy: [[DataTableOrderByInput](#datatableorderbyinput)!]): [DataTableConnection](#datatableconnection)! |  |
+| `visualizations` | (first: Int = 50, after: String, where: [VisualizationWhereInput](#visualizationwhereinput), orderBy: [[VisualizationOrderByInput](#visualizationorderbyinput)!]): [VisualizationConnection](#visualizationconnection)! |  |
 | `changelogBulkPullRequestActions` | (first: Int = 50, after: String, where: [ChangelogBulkPullRequestActionWhereInput](#changelogbulkpullrequestactionwhereinput), orderBy: [[ChangelogBulkPullRequestActionOrderByInput](#changelogbulkpullrequestactionorderbyinput)!]): [ChangelogBulkPullRequestActionConnection](#changelogbulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) initiated against pull requests that belong to this changeset. Default sort: STARTED_AT DESC with QUEUED entries (no startedAt) appearing last so polling clients still see in-flight actions. |
 | `commits` | (first: Int = 50, after: String, where: [OrganizationCommitWhereInput](#organizationcommitwhereinput), orderBy: [[OrganizationCommitOrderByInput](#organizationcommitorderbyinput)!]): [OrganizationCommitConnection](#organizationcommitconnection) | Commit operations initiated from this changeset. |
 | `bulkPullRequestActions` | (first: Int = 50, after: String, where: [BulkPullRequestActionWhereInput](#bulkpullrequestactionwhereinput), orderBy: [[BulkPullRequestActionOrderByInput](#bulkpullrequestactionorderbyinput)!]): [BulkPullRequestActionConnection](#bulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) launched from this changeset. |
@@ -2342,7 +2508,6 @@ intrinsically (`mod run --sync-csv`) starts in Running immediately.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! |  |
-| `artifacts` | Boolean! |  |
 | `connector` | Boolean! |  |
 | `changelog` | Boolean! |  |
 | `codeSearch` | Boolean! |  |
@@ -2551,6 +2716,7 @@ Pull request commit completed successfully.
 | `options` | [[Option](#option)!]! |  |
 | `dataTables` | [[DataTableDescriptor](#datatabledescriptor)!]! |  |
 | `sourceUrl` | String | URL to the recipe's source file on GitHub, used to power the "Go to sources" link. Currently only OpenRewrite (org.openrewrite) recipes have a source URL; null for all other recipes. |
+| `scope` | [RecipeInstallationScope](#recipeinstallationscope) | Where the bundle that provides this recipe was installed. Only user-scope installs are attributed, so this is a `UserInstallScope` or null; null means the recipe came from an organization or the universal marketplace. |
 | `detail` | [RecipeDetail](#recipedetail)! | Expensive recipe detail fields that require resolving the full recipe bundle. Returns a state machine: query once to trigger resolution, poll until Finished. |
 | `devCenterCards` | [[DevCenterCardDescriptor](#devcentercarddescriptor)!] | DevCenter card descriptors for this recipe, or null if not a DevCenter recipe. |
 
@@ -2836,16 +3002,7 @@ Resolved by the changeset reader using a batch check against the authorization s
 |-------|------|-------------|
 | `origin` | String! | The VCS origin (e.g., github.com). |
 | `access` | [RepoAccess](#repoaccess)! | The current viewer's read access to this specific repository. Drives whether the UI renders content (ALLOWED), a "you don't have access" message (DENIED), or an authorize prompt (UNAUTHENTICATED). |
-
-##### `RepositoryBatchChange`
-
-**Implements:** [RepositoryChangeset](#repositorychangeset)
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `repository` | [Repository](#repository)! |  |
-| `authorization` | [RepositoryAuthorization](#repositoryauthorization)! |  |
-| `results` | (first: Int = 100, after: String, where: [FileChangeWhereInput](#filechangewhereinput), orderBy: [[FileChangeOrderByInput](#filechangeorderbyinput)!]): [FileChangeConnection](#filechangeconnection)! |  |
+| `message` | String | What to tell the viewer when `access` isn't ALLOWED, e.g. that their token needs SAML SSO authorization or that the SCM is rate-limiting access checks. |
 
 ##### `RepositoryChangesetConnection`
 
@@ -2871,6 +3028,7 @@ track repository sync progress as each repository's LST is synced. Their sum equ
 | `syncFailed` | Int! | Repositories that failed to sync. |
 | `syncCanceled` | Int! | Repositories whose sync was canceled before completion. |
 | `syncSkipped` | Int! | Repositories the CLI skipped during sync (typically: no LST available). |
+| `scmOrganizations` | [[ScmOrganizationRepositoryCount](#scmorganizationrepositorycount)!] | Every SCM organization (the first segment of a repository path) among this connection's repositories, with its repository count. Ignores pagination, so it lists organizations whose repositories are not in the requested page. Null where the resolver does not compute it. |
 
 ##### `RepositoryChangesetEdge`
 
@@ -3076,12 +3234,47 @@ Use `options.__typename` to determine the specific commit type.
 | `results` | (first: Int = 100, after: String, where: [FileChangeWhereInput](#filechangewhereinput), orderBy: [[FileChangeOrderByInput](#filechangeorderbyinput)!]): [FileChangeConnection](#filechangeconnection)! |  |
 | `startedAt` | [DateTime](#datetime) |  |
 
+##### `RepositoryRevision`
+
+**Implements:** [RepositoryChangeset](#repositorychangeset)
+
+One repository as one push left it, a fact rather than a process: it landed or the remote
+refused it, so it has no state. Its `.moderne/run/&lt;id&gt;` directory is named by `id`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | ID! |  |
+| `repository` | [Repository](#repository)! |  |
+| `authorization` | [RepositoryAuthorization](#repositoryauthorization)! |  |
+| `results` | (first: Int = 100, after: String, where: [FileChangeWhereInput](#filechangewhereinput), orderBy: [[FileChangeOrderByInput](#filechangeorderbyinput)!]): [FileChangeConnection](#filechangeconnection)! | The whole difference from the base commit to `tipCommit`, however many commits and pushes came before, never the delta of this push alone. What one agent changed is the difference between two revisions' results. |
+| `agent` | [Agent](#agent) | The agent that pushed it, or null for a push from a checkout no agent worked in. |
+| `pushedBy` | [User](#user)! | The identity the remote verified at the push, which the commit's author line need not be. |
+| `pushedAt` | [DateTime](#datetime)! |  |
+| `message` | String | The `moderne-message` push option. |
+| `tipCommit` | String! | Provenance only; the objects are not retained. A later push must descend from it or name this change as its parent. |
+| `ancestors` | [[RepositoryChangeset](#repositorychangeset)!]! | This repository's earlier changes, newest first, down to the recipe run's result when a run made the changeset. A chain rather than a graph because the remote refuses a push that does not fast-forward the tip; accept a merge and this becomes `parents`. |
+| `priorTo` | (change: ID!): [RepositoryChangeset](#repositorychangeset) | The repository as it stood just before `change`, which is this revision or one of its ancestors: the previous revision, or the recipe run's result. What a blame range's "prior to this change" opens. Null when only the base commit came before it, or for an id not in this chain. |
+
 ##### `ReviewStatus`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `approvedBy` | [String!] |  |
 | `reviewDecision` | [ReviewDecision](#reviewdecision)! |  |
+
+##### `RevisionFileChange`
+
+**Implements:** [FileChange](#filechange)
+
+A push's file change: the difference between two trees, with no recipe attribution.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `path` | [Path](#path)! |  |
+| `beforeSourcePath` | [Path](#path) |  |
+| `afterSourcePath` | [Path](#path) |  |
+| `diff` | (markupLevel: [MarkupLevel](#markuplevel) = WARNING, showWhitespaceOnlyChanges: Boolean = true): [Patch](#patch) |  |
+| `blame` | [[DiffBlameRange](#diffblamerange)!]! | Which change in the repository's chain made each changed line of `diff` what it is, in the order the lines appear in it. Context lines are the base commit's and fall in no range. |
 
 ##### `RevokeTokenResult`
 
@@ -3102,6 +3295,16 @@ Result of revoking an SCM OAuth token.
 | `connectivity` | [HttpToolConnectivity](#httptoolconnectivity)! |  |
 | `region` | String |  |
 | `endpointUrl` | String |  |
+
+##### `ScmOrganizationRepositoryCount`
+
+An SCM organization (GitHub owner, GitLab group, Bitbucket project) and how many repositories it holds.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | String! |  |
+| `count` | Int! | Repositories in this organization. |
+| `resultCount` | Int | Sum of each repository's `results` count. Null until every repository has finished, and for runs whose result counts were not precomputed. |
 
 ##### `ScmTokenInfo`
 
@@ -3148,13 +3351,48 @@ Check the `user` field to distinguish sender.
 | `state` | [MessageState](#messagestate)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! |  |
 
-##### `ToolInfo`
+##### `TranscriptConnection`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `name` | String! |  |
-| `version` | String |  |
-| `arguments` | String |  |
+| `edges` | [[TranscriptSpanEdge](#transcriptspanedge)!]! |  |
+| `pageInfo` | [PageInfo](#pageinfo)! |  |
+| `count` | Int! |  |
+
+##### `TranscriptExport`
+
+The whole transcript as one OTLP JSON trace, rendered on download rather than stored, since the
+spans already are.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `bytes` | Int! |  |
+| `url` | String! | URL path to download the trace (relative to the service base URL). |
+| `uploadedAt` | [DateTime](#datetime)! | When the spans it renders arrived. |
+
+##### `TranscriptSpan`
+
+One span of a transcript. Spans are flat; a reader rebuilds the tree from `parentId`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | ID! |  |
+| `parentId` | ID |  |
+| `kind` | [TranscriptSpanKind](#transcriptspankind)! |  |
+| `name` | String! | The model, the tool, or the agent, by kind. |
+| `startedAt` | [DateTime](#datetime)! |  |
+| `finishedAt` | [DateTime](#datetime) |  |
+| `error` | String |  |
+| `inputTokens` | Int |  |
+| `outputTokens` | Int |  |
+| `repository` | [Repository](#repository) | The repository a tool call worked in, when the CLI could tell. |
+
+##### `TranscriptSpanEdge`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `node` | [TranscriptSpan](#transcriptspan)! |  |
+| `cursor` | String! |  |
 
 ##### `UiConfiguration`
 
@@ -3477,11 +3715,13 @@ A change to a single file within a repository changeset.
 
 ##### `OrganizationChangeset`
 
-An organization-wide changeset represents code changes or search results
-across multiple repositories. Implemented by OrganizationRecipeRun* and BatchChange.
+An organization-wide changeset represents code changes or search results across multiple
+repositories: a recipe run (OrganizationRecipeRun*) or a revision that began by push
+(OrganizationRevision). Either kind is revised by the agents reviewing it, whose pushes
+become each repository's newest change.
 
 Note: This is a shared interface definition. Subgraphs that need to resolve this
-interface must define the implementation types (OrganizationRecipeRun*, BatchChange).
+interface must define the implementation types.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -3489,10 +3729,11 @@ interface must define the implementation types (OrganizationRecipeRun*, BatchCha
 | `changelogBulkPullRequestActions` | (first: Int = 50, after: String, where: [ChangelogBulkPullRequestActionWhereInput](#changelogbulkpullrequestactionwhereinput), orderBy: [[ChangelogBulkPullRequestActionOrderByInput](#changelogbulkpullrequestactionorderbyinput)!]): [ChangelogBulkPullRequestActionConnection](#changelogbulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) initiated against pull requests that belong to this changeset. Default sort: STARTED_AT DESC with QUEUED entries (no startedAt) appearing last so polling clients still see in-flight actions. |
 | `commits` | (first: Int = 50, after: String, where: [OrganizationCommitWhereInput](#organizationcommitwhereinput), orderBy: [[OrganizationCommitOrderByInput](#organizationcommitorderbyinput)!]): [OrganizationCommitConnection](#organizationcommitconnection) | Commit operations initiated from this changeset. |
 | `bulkPullRequestActions` | (first: Int = 50, after: String, where: [BulkPullRequestActionWhereInput](#bulkpullrequestactionwhereinput), orderBy: [[BulkPullRequestActionOrderByInput](#bulkpullrequestactionorderbyinput)!]): [BulkPullRequestActionConnection](#bulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) launched from this changeset. |
+| `name` | String! | What the changeset is called: a recipe run's instance name, or what its first push named it. |
 | `user` | [User](#user)! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
-| `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! |  |
+| `review` | [AgentTeamReview](#agentteamreview) | The agents working on the changeset as one team: who they are, what they said to each other, and the recipes they fixed. Null until an agent joins, which for a recipe run is after the run is terminal, since a changeset cannot be checked out before then. |
+| `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! | Each repository of the changeset at its newest change: a RepositoryRevision where one was pushed, else what the recipe run left. |
 | `dataTables` | (first: Int = 50, after: String, where: [DataTableWhereInput](#datatablewhereinput), orderBy: [[DataTableOrderByInput](#datatableorderbyinput)!]): [DataTableConnection](#datatableconnection)! | Data tables produced by this recipe run. Each data table starts as Available and transitions to Processing/Finished/Error when downloadDataTable mutation is called. |
 | `visualizations` | (first: Int = 50, after: String, where: [VisualizationWhereInput](#visualizationwhereinput), orderBy: [[VisualizationOrderByInput](#visualizationorderbyinput)!]): [VisualizationConnection](#visualizationconnection)! | Visualizations produced by this changeset. Each visualization starts as Available and transitions to Processing/Finished/Error when runVisualization mutation is called. |
 
@@ -3518,13 +3759,14 @@ repositories. Use `__typename` to determine the current state.
 | `changelogBulkPullRequestActions` | (first: Int = 50, after: String, where: [ChangelogBulkPullRequestActionWhereInput](#changelogbulkpullrequestactionwhereinput), orderBy: [[ChangelogBulkPullRequestActionOrderByInput](#changelogbulkpullrequestactionorderbyinput)!]): [ChangelogBulkPullRequestActionConnection](#changelogbulkpullrequestactionconnection)! | Bulk pull request actions for recipe-run changesets. |
 | `commits` | (first: Int = 50, after: String, where: [OrganizationCommitWhereInput](#organizationcommitwhereinput), orderBy: [[OrganizationCommitOrderByInput](#organizationcommitorderbyinput)!]): [OrganizationCommitConnection](#organizationcommitconnection) | Commit operations initiated from this recipe run. |
 | `bulkPullRequestActions` | (first: Int = 50, after: String, where: [BulkPullRequestActionWhereInput](#bulkpullrequestactionwhereinput), orderBy: [[BulkPullRequestActionOrderByInput](#bulkpullrequestactionorderbyinput)!]): [BulkPullRequestActionConnection](#bulkpullrequestactionconnection)! | Bulk pull request actions (approve, merge, close) launched from this recipe run. |
+| `name` | String! |  |
 | `recipe` | [RecipeDescriptor](#recipedescriptor) |  |
 | `user` | [User](#user)! |  |
 | `options` | [[RecipeOptionValue](#recipeoptionvalue)!]! |  |
 | `createdAt` | [DateTime](#datetime)! |  |
 | `lastUpdatedAt` | [DateTime](#datetime)! | Monotonic high-water mark advanced by every state writer (sync monitor, run monitor, processor). Treat as a content version: poll a tiny query selecting `__typename` + `lastUpdatedAt` cheaply and only refetch the heavy `repositories`/`totals` selections when this value changes. |
 | `priority` | [RecipeRunPriority](#reciperunpriority)! |  |
-| `parent` | [OrganizationChangeset](#organizationchangeset) |  |
+| `review` | [AgentTeamReview](#agentteamreview) |  |
 | `repositories` | (first: Int = 100, after: String, where: [RepositoryChangesetWhereInput](#repositorychangesetwhereinput), orderBy: [[RepositoryChangesetOrderByInput](#repositorychangesetorderbyinput)!]): [RepositoryChangesetConnection](#repositorychangesetconnection)! |  |
 | `dataTables` | (first: Int = 50, after: String, where: [DataTableWhereInput](#datatablewhereinput), orderBy: [[DataTableOrderByInput](#datatableorderbyinput)!]): [DataTableConnection](#datatableconnection)! | Data tables produced by this recipe run. Each data table starts as Available and transitions to Processing/Finished/Error when downloadDataTable mutation is called. |
 | `visualizations` | (first: Int = 50, after: String, where: [VisualizationWhereInput](#visualizationwhereinput), orderBy: [[VisualizationOrderByInput](#visualizationorderbyinput)!]): [VisualizationConnection](#visualizationconnection)! | Visualizations produced by this recipe run. |
@@ -3634,6 +3876,13 @@ Use `__typename` to determine the specific commit type.
 * `CREATED`
 * `EXPIRES_AT`
 
+##### `AgentStatus`
+
+* `RUNNING`
+* `SUCCEEDED`
+* `FAILED`
+* `CANCELED`
+
 ##### `AuditLogExportFormat`
 
 * `CEF`
@@ -3736,6 +3985,20 @@ Discriminator for filtering by entry type.
 * `MERGE`
 * `CLOSE`
 
+##### `CodingAgent`
+
+The coding agent behind `mod &lt;agent&gt; chat`.
+
+* `AMP`
+* `CLAUDE`
+* `CODEX`
+* `COPILOT`
+* `CURSOR`
+* `KIRO`
+* `OPEN_CODE`
+* `VSCODE`
+* `WINDSURF`
+
 ##### `CommitOption`
 
 * `DIRECT`
@@ -3826,6 +4089,11 @@ Execution state of a DevCenter run.
 * `CANCELED`
 * `ERROR`
 
+##### `DiffSide`
+
+* `BEFORE`
+* `AFTER`
+
 ##### `FileChangeOrderByField`
 
 * `PATH`
@@ -3878,7 +4146,7 @@ Execution state of a DevCenter run.
 ##### `OrganizationChangesetType`
 
 * `RECIPE_RUN`
-* `BATCH_CHANGE`
+* `REVISION`
 
 ##### `OrganizationCommitOrderByField`
 
@@ -3967,6 +4235,7 @@ sampling run on separate channels and are always on.
 * `Pip`
 * `Nuget`
 * `Go`
+* `Git`
 
 ##### `RecipeGraphEdgeType`
 
@@ -3991,6 +4260,7 @@ The kind of scope a `RecipeInstallation` lives in -- the discriminant of the
 * `UNIVERSAL`
 * `ORGANIZATION`
 * `USER`
+* `CHANGESET`
 
 ##### `RecipeInstallationStatus`
 
@@ -4034,7 +4304,8 @@ token for the origin).
 
 ##### `RepositoryChangesetState`
 
-Result state of a repository within a changeset.
+Result state of a repository within a changeset. A RepositoryRevision has no state of its own,
+since a push either landed or was refused; it counts as SUCCESS here.
 
 * `QUEUED`
 * `RUNNING`
@@ -4122,6 +4393,12 @@ sync completed).
 
 * `ASC`
 * `DESC`
+
+##### `TranscriptSpanKind`
+
+* `AGENT_INVOCATION`
+* `MODEL_CALL`
+* `TOOL_CALL`
 
 ##### `UserOrderByField`
 
@@ -4459,7 +4736,7 @@ Commit delivery strategy. Choose one option.
 | Field | Type | Description |
 |-------|------|-------------|
 | `name` | String! | The name of the organization. |
-| `repositories` | [[RepositoryInput](#repositoryinput)!] | Repositories to include in the organization. |
+| `repositories` | [[RepositoryInput](#repositoryinput)!] | Repositories to include in the organization. At least one is required. |
 
 ##### `DataTableFormatFilter`
 
@@ -4648,6 +4925,13 @@ Commit to a fork of the origin repository.
 | `groupId` | String! |  |
 | `artifactId` | String! |  |
 | `version` | String! |  |
+
+##### `MessageBoardMessageWhereInput`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `topic` | [StringFilter](#stringfilter) |  |
+| `agent` | [IDFilter](#idfilter) | The id of the agent that posted. |
 
 ##### `NpmRecipeBundleInput`
 
@@ -5174,13 +5458,36 @@ these tokens are preferred over stored OAuth tokens.
 | `_icontains` | String | Case-insensitive contains |
 | `_isNull` | Boolean | True to match null values, false to match non-null values |
 
+##### `TranscriptSpanKindFilter`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `_eq` | [TranscriptSpanKind](#transcriptspankind) |  |
+| `_neq` | [TranscriptSpanKind](#transcriptspankind) |  |
+| `_in` | [[TranscriptSpanKind](#transcriptspankind)!] |  |
+| `_nin` | [[TranscriptSpanKind](#transcriptspankind)!] |  |
+
+##### `TranscriptWhereInput`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `kind` | [TranscriptSpanKindFilter](#transcriptspankindfilter) |  |
+| `parentId` | [IDFilter](#idfilter) | One subtree. |
+| `errorsOnly` | Boolean |  |
+| `origin` | [StringFilter](#stringfilter) |  |
+| `path` | [StringFilter](#stringfilter) |  |
+| `branch` | [StringFilter](#stringfilter) |  |
+| `_and` | [[TranscriptWhereInput](#transcriptwhereinput)!] |  |
+| `_or` | [[TranscriptWhereInput](#transcriptwhereinput)!] |  |
+| `_not` | [TranscriptWhereInput](#transcriptwhereinput) |  |
+
 ##### `UpdateUserOrganizationInput`
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID! | The ID of the organization to update. |
 | `name` | String | The new name for the organization. |
-| `repositories` | [[RepositoryInput](#repositoryinput)!] | Repositories to include in the organization. If provided, replaces the current list. |
+| `repositories` | [[RepositoryInput](#repositoryinput)!] | Repositories to include in the organization. If provided, replaces the current list and must name at least one. |
 
 ##### `UserOrderByInput`
 
@@ -5240,7 +5547,7 @@ these tokens are preferred over stored OAuth tokens.
 
 Discriminates where a `RecipeInstallation` lives.
 
-= [UniversalInstallScope](#universalinstallscope) | [OrganizationInstallScope](#organizationinstallscope) | [UserInstallScope](#userinstallscope)
+= [UniversalInstallScope](#universalinstallscope) | [OrganizationInstallScope](#organizationinstallscope) | [UserInstallScope](#userinstallscope) | [ChangesetInstallScope](#changesetinstallscope)
 
 ### Scalars
 

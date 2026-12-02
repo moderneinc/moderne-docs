@@ -22,7 +22,7 @@ If you are looking to build [OpenRewrite](https://github.com/openrewrite/rewrite
 
 ## Prerequisites
 
-* [JDK](https://adoptopenjdk.net) (Java 21)
+* [JDK](https://adoptopenjdk.net) (Java 25)
   * A JRE alone is insufficient since OpenRewrite uses compiler internals and tools only found in the JDK
 * [Gradle](https://gradle.org) (version 4.0+) or [Maven](https://maven.apache.org) (version 3.2+)
 * [IntelliJ](https://www.jetbrains.com/idea/download/) (version 2024.1+) with [built-in support](https://blog.jetbrains.com/idea/2024/02/intellij-idea-2024-1-eap-7/) for OpenRewrite
@@ -62,7 +62,24 @@ mvn -B archetype:generate -DgroupId=com.mycompany.app -DartifactId=my-app -Darch
 </Tabs>
 
 :::tip
-If you are using Gradle, it is highly-recommended that you apply the [`org.openrewrite.build.recipe-library-base` plugin](https://plugins.gradle.org/plugin/org.openrewrite.build.recipe-library-base). The plugin automatically configures the project with meaningful conventions like necessary compiler options.
+If you are using Gradle, it is highly-recommended that you apply the [`org.openrewrite.build.recipe-library-base` plugin](https://github.com/openrewrite/rewrite-build-gradle-plugin). The plugin automatically configures the project with meaningful conventions like necessary compiler options.
+
+The OpenRewrite build plugins and the `rewrite-core` libraries they depend on are distributed through the [Code Genome Project](../../accessing-the-code-genome-project.md), which requires authentication. Gradle resolves plugins from `pluginManagement` in `settings.gradle` before any project is evaluated, so the Code Genome Project has to be declared there. Put your username in `~/.gradle/gradle.properties` as `codegenomeUsername` and your token as `codegenomePassword`:
+
+```groovy title="settings.gradle"
+pluginManagement {
+    repositories {
+        maven {
+            url = "https://artifacts.codegenomeproject.org/maven"
+            credentials {
+                username = providers.gradleProperty("codegenomeUsername").get()
+                password = providers.gradleProperty("codegenomePassword").get()
+            }
+        }
+        gradlePluginPortal()
+    }
+}
+```
 :::
 
 ### Dependencies & dependency management
@@ -92,6 +109,8 @@ dependencies {
     runtimeOnly("org.openrewrite:rewrite-java-8")
     runtimeOnly("org.openrewrite:rewrite-java-11")
     runtimeOnly("org.openrewrite:rewrite-java-17")
+    runtimeOnly("org.openrewrite:rewrite-java-21")
+    runtimeOnly("org.openrewrite:rewrite-java-25")
 
     // rewrite-maven dependency only necessary for Maven Recipe development
     implementation("org.openrewrite:rewrite-maven")
@@ -175,6 +194,16 @@ dependencies {
         <artifactId>rewrite-java-17</artifactId>
         <scope>runtime</scope>
     </dependency>
+    <dependency>
+        <groupId>org.openrewrite</groupId>
+        <artifactId>rewrite-java-21</artifactId>
+        <scope>runtime</scope>
+    </dependency>
+    <dependency>
+        <groupId>org.openrewrite</groupId>
+        <artifactId>rewrite-java-25</artifactId>
+        <scope>runtime</scope>
+    </dependency>
 
     <!-- rewrite-maven dependency only necessary for Maven Recipe development -->
     <dependency>
@@ -249,7 +278,7 @@ rewrite-test uses [JUnit 5](https://junit.org/junit5/).
 :::
 
 :::tip
-rewrite-java-17, rewrite-java-11 and rewrite-java-8 can happily coexist on the same classpath. At runtime, the appropriate module for the current JDK will be selected.
+rewrite-java-25, rewrite-java-21, rewrite-java-17, rewrite-java-11 and rewrite-java-8 can happily coexist on the same classpath. At runtime, the appropriate module for the current JDK will be selected.
 :::
 
 ### Set Language Level and Bytecode Level
@@ -380,13 +409,30 @@ If you want your recipes to appear in your organization's Moderne Platform insta
 Once your recipe module is published, either locally for testing or to an external artifact repository for broader distribution, you'll need to configure a separate repository to test with (See the [Getting Started Guide](https://docs.openrewrite.org/running-recipes/getting-started) for more detailed instructions). In the repository you want to test your recipe against, update the build plugins accordingly:
 
 :::info
-OpenRewrite and Moderne recipes are distributed through the Code Genome Project, which requires authentication. The snippets below use `USERNAME` and `TOKEN` as placeholders. Replace them with your own credentials.
+OpenRewrite and Moderne recipes are distributed through the Code Genome Project, which requires authentication. For Gradle, put your username in `~/.gradle/gradle.properties` as `codegenomeUsername` and your token as `codegenomePassword`, which the snippets below read.
 
 For Maven, put the credentials in your `settings.xml`. See [Accessing the Code Genome Project](../../accessing-the-code-genome-project.md) for how to get credentials and the `settings.xml` setup.
 :::
 
 <Tabs groupId="projectType">
 <TabItem value="gradle" label="Gradle">
+
+The `org.openrewrite.rewrite` plugin is also resolved from the Code Genome Project. Gradle resolves plugins from `pluginManagement` in `settings.gradle` before any project is evaluated, so declare it there as well as in the project's `repositories`:
+
+```groovy title="settings.gradle"
+pluginManagement {
+    repositories {
+        maven {
+            url = "https://artifacts.codegenomeproject.org/maven"
+            credentials {
+                username = providers.gradleProperty("codegenomeUsername").get()
+                password = providers.gradleProperty("codegenomePassword").get()
+            }
+        }
+        gradlePluginPortal()
+    }
+}
+```
 
 ```groovy title="build.gradle"
 plugins {
@@ -400,8 +446,8 @@ repositories {
     maven {
         url = "https://artifacts.codegenomeproject.org/maven"
         credentials {
-            username = "USERNAME"
-            password = "TOKEN"
+            username = providers.gradleProperty("codegenomeUsername").get()
+            password = providers.gradleProperty("codegenomePassword").get()
         }
     }
 }
@@ -501,9 +547,9 @@ Now you can run your recipe with `mvn rewrite:run` or `mvn rewrite:dryRun`
 </TabItem>
 </Tabs>
 
-## Moderne IntelliJ plugin
+## Moderne CLI
 
-Moderne offers a [CLI](../../../moderne-cli/getting-started/cli-intro.md) and an [IntelliJ plugin](../../../moderne-ide-integration/how-to-guides/moderne-plugin-install.md) that can help speed up the development and testing of recipes. We'd strongly encourage you to check those out while developing recipes.
+The [Moderne CLI](../../../moderne-cli/getting-started/cli-intro.md) can help you build and test recipes faster. You can use it to [run your recipe on real repositories](../testing-and-best-practices/validating-recipes-at-scale.md) and debug it as it runs.
 
 ## Next steps
 

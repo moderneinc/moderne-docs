@@ -42,7 +42,6 @@ const secondaryNavOrder = [
   'Recipes',
   'DX',
   'Moddy',
-  'IDE plugins',
 ];
 
 /**
@@ -55,7 +54,6 @@ const homepageCardOrder = [
   'Recipes',
   'DX',
   'Moddy',
-  'IDE plugins',
 ];
 
 /**
@@ -100,11 +98,6 @@ export const businessItems: ProductItem[] = [
  */
 export const learningItems: LearningItem[] = [
   {
-    name: 'IDE plugins',
-    href: '/user-documentation/moderne-ide-integration/how-to-guides/moderne-plugin-install',
-    external: false,
-  },
-  {
     name: 'Code Remix',
     href: '/user-documentation/code-remix-sessions/2026',
     external: false,
@@ -117,6 +110,11 @@ export const learningItems: LearningItem[] = [
   {
     name: 'OpenRewrite Advanced Program Analysis',
     href: '/openrewrite-advanced-program-analysis',
+    external: false,
+  },
+  {
+    name: "What's New",
+    href: '/whats-new',
     external: false,
   },
   {
@@ -203,6 +201,14 @@ export const trainingItems: NavLink[] = [
     external: true,
   },
 ];
+
+/**
+ * "What's New" link for the secondary nav, shown beside the Releases dropdown
+ */
+export const whatsNewLink: NavLink = {
+  name: "What's New",
+  href: '/whats-new',
+};
 
 /**
  * Releases dropdown items for secondary nav

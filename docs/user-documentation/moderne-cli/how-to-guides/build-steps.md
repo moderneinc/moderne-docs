@@ -9,7 +9,7 @@ description: Explains what build steps are and the various ways you can configur
 
 The Moderne CLI detects build tools, produces a list of build “steps”, and executes each of those steps to produce LSTs. Any file parsed by a previous build step is skipped by its successors.
 
-In the default configuration, the CLI first looks for Gradle build files, then Bazel, then Maven, and then sbt. These external build tool steps are followed by the JavaScript and Python language steps, and finally by a resource parsing step.
+In the default configuration, the CLI first looks for Gradle build files, then Bazel, then Maven, and then sbt. These external build tool steps are followed by the JavaScript, Python, .NET, Go, and Ruby language steps, and finally by a resource parsing step.
 
 The resource step scoops up any files that weren't parsed by the preceding steps, because not every file in a repository is part of a source set managed by a build tool. For example, the top level `README.md` in a repository is generally parsed by the resource parsing step because it isn't located where it would be part of a source set defined by an external build tool.
 
@@ -18,10 +18,10 @@ The resource step scoops up any files that weren't parsed by the preceding steps
 The CLI supports the following build step types:
 
 * **External build tool steps**: `maven`, `gradle`, `bazel`, and `sbt`. These invoke the respective build tool to extract build metadata — the project structure, source sets, and classpaths — and then the CLI parses the source code itself with full type attribution. The build tool is used only for discovery. The CLI does the parsing (see [discovery and parsing](#discovery-and-parsing)).
-* **Language-specific steps**: `python`, `javascript`, `dotnet`, `go`, and `mainframe`. These use dedicated parsers to handle their respective language ecosystems.
+* **Language-specific steps**: `python`, `javascript`, `dotnet`, `go`, `ruby`, and `mainframe`. These use dedicated parsers to handle their respective language ecosystems.
 * **Resource step**: `resource`. A catch-all step that parses files not handled by other steps (YAML, XML, JSON, Terraform, properties, etc.).
 
-In the default configuration, the external build tool steps, the `javascript` and `python` language steps, and the resource step all run automatically. JavaScript and Python were added to the default pipeline in CLI v4.3.0. On earlier versions, they required explicit configuration. The `dotnet`, `go`, and `mainframe` steps must be [explicitly configured](#configuring-build-steps-explicitly) in your `moderne.yml` file.
+In the default configuration, the external build tool steps, the `javascript`, `python`, `dotnet`, `go`, and `ruby` language steps, and the resource step all run automatically. JavaScript and Python were added to the default pipeline in CLI v4.3.0, .NET and Go in CLI v4.5.0, and Ruby in CLI v4.6.0. On earlier versions, they required explicit configuration. The `mainframe` step must always be [explicitly configured](#configuring-build-steps-explicitly) in your `moderne.yml` file.
 
 :::tip
 For a JVM build tool the CLI does not natively support, such as a homegrown or internal build system, you can hand-author the prebuild tree yourself and the CLI will parse it with full type attribution. See [authoring a prebuild for a custom JVM build tool](./custom-build-tool-prebuild.md).
@@ -30,7 +30,8 @@ For a JVM build tool the CLI does not natively support, such as a homegrown or i
 ### External build tool steps
 
 Each external build tool step scans the repository for the root build files of its type — that is, the build files that represent independent projects rather than submodules — and invokes the build tool on each one.
-Make sure your desired build tool is available for execution on the system. You can use `mod doctor` to check for warnings.
+
+Each of those build tools has to be on your `PATH` for its step to run. Run `mod doctor` to see which toolchains the CLI finds on this machine.
 
 #### Discovery and parsing
 
@@ -77,12 +78,15 @@ insurance-policy-administration/
 
 ### Language-specific steps
 
-Language-specific steps use dedicated parsers via RPC to handle their respective ecosystems. The `javascript` and `python` steps run in the default pipeline as of CLI v4.3.0. In that default configuration, a failure in either step does not stop the build. Instead, the affected files fall through to the resource step and are parsed as plain text. The `dotnet`, `go`, and `mainframe` steps must be explicitly configured.
+Language-specific steps use dedicated parsers to handle their respective ecosystems. Most run their parser via RPC, while the `ruby` step parses within the CLI itself. The `javascript` and `python` steps run in the default pipeline as of CLI v4.3.0, the `dotnet` and `go` steps as of CLI v4.5.0, and the `ruby` step as of CLI v4.6.0. The `mainframe` step must be explicitly configured.
 
-* **`python`** - Parses Python projects. Detects projects via `pyproject.toml`, `setup.py`, or `.py` files. Requires Python 3.9+. See [Python configuration](./python.md) for setup details.
+In the default configuration, a failure in the `javascript`, `python`, or `dotnet` step fails the build. A failure in the `go` or `ruby` step does not stop the build. Instead, the affected files fall through to the resource step and are parsed as plain text. To let the build continue past a failure in any other step, list the steps explicitly and set [`continueOnError: true`](#continuing-the-build-when-a-step-fails) on it.
+
+* **`python`** - Parses Python projects. Detects projects via `pyproject.toml`, `setup.py`, or `.py` files. Requires Python 3.12+. See [Python configuration](./python.md) for setup details.
 * **`javascript`** - Parses JavaScript and TypeScript projects. Detects projects via `package.json` files. Automatically discovers the appropriate package manager (npm, yarn, pnpm, or bun) and Node.js version. See [JavaScript configuration](./javascript.md) for setup details.
 * **`dotnet`** - Parses C# projects. Detects projects via `.sln`, `.slnx`, or `.csproj` files. Requires .NET SDK 10.0+. See [C# configuration](./csharp.md) for setup details.
 * **`go`** - Parses Go projects. Detects projects via `go.mod` files. Uses the Go installation on your `$PATH`. See [Go configuration](./go.md) for setup details.
+* **`ruby`** - Parses Ruby projects. Detects projects via `Gemfile`, `Rakefile`, `config.ru`, `.gemspec`, or `.rb` files. Does not require a Ruby installation. The step does not resolve gem dependencies.
 * **`mainframe`** - Parses COBOL, JCL, and Control-M code.
 
 ### Resource step
@@ -93,7 +97,27 @@ In the default build steps, the resource build step runs after all other steps, 
 
 ## Configuring build steps explicitly
 
-Build steps can be configured explicitly in [Moderne CLI configuration](./layer-config-cli.md). The out-of-the-box default behavior described above can also be explicitly defined in the `.moderne/cli/moderne.yml` file:
+You can replace the default pipeline by listing `build.steps` in a `moderne.yml` file. The examples on this page show only the `build` section, so add it to whichever file matches the scope you want.
+
+### Choosing the configuration file
+
+Build steps follow the same [layered configuration](./layer-config-cli.md) as other CLI settings. The file you edit determines which repositories the steps apply to:
+
+| File                                            | Applies to                                     | Typical use                                                                            |
+|-------------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------|
+| `~/.moderne/cli/moderne.yml`                    | Every repository you build on this machine     | Defaults for all repositories, such as a mass ingest                                   |
+| `<repository>/.moderne/moderne.yml`             | Only that repository                           | A repository that needs its own pipeline, committed so everyone builds it the same way |
+| `<repository>/.moderne/moderne-uncommitted.yml` | Only that repository, and only on this machine | Trying out a pipeline without committing it                                            |
+
+The global file lives in your CLI home directory, so if you set `MODERNE_CLI_HOME`, it is `$MODERNE_CLI_HOME/moderne.yml` instead. The repository files live directly in the `.moderne` directory at the root of the repository, with no `cli` subdirectory.
+
+The CLI takes the `build.steps` list from the most specific file that defines one: `moderne-uncommitted.yml` first, then the repository's `moderne.yml`, then the global file. Lists from different files are never merged. A repository-level list replaces the global list entirely, so it must include every step that repository needs. [Build partitions](./build-partitions.md) defined in a repository likewise replace any global `build.steps`.
+
+No `mod config` command writes build steps, so you will need to edit the YAML file directly.
+
+### Example configurations
+
+The out-of-the-box default behavior described above can also be explicitly defined:
 
 ```yaml
 specs: specs.moderne.ai/v1/cli
@@ -104,8 +128,11 @@ build:
     - type: maven
     - type: sbt
     - type: javascript
-      continueOnError: true
     - type: python
+    - type: dotnet
+    - type: go
+      continueOnError: true
+    - type: ruby
       continueOnError: true
     - type: resource
       inclusion: |-
@@ -116,32 +143,32 @@ This configuration is a close equivalent of the defaults, but not an exact one. 
 
 The order of the steps is important, as any file parsed by one step will be skipped by a subsequent step. In this way, the steps drive the order of precedence of build tools.
 
-To add a language-specific step that is not part of the default pipeline, include its step type. For example, to parse a repository that contains both a Gradle project and Go code:
+To add a language-specific step that is not part of the default pipeline, include its step type. For example, to parse a repository that contains both a Gradle project and mainframe code:
 
 ```yaml
 specs: specs.moderne.ai/v1/cli
 build:
   steps:
     - type: gradle
-    - type: go
+    - type: mainframe
     - type: resource
       inclusion: |-
         **/*
 ```
 
-The available step types are: `maven`, `gradle`, `bazel`, `sbt`, `python`, `javascript`, `dotnet`, `go`, `mainframe`, and `resource`.
+The available step types are: `maven`, `gradle`, `bazel`, `sbt`, `python`, `javascript`, `dotnet`, `go`, `ruby`, `mainframe`, and `resource`.
 
 :::danger
 An explicit `build.steps` list fully replaces the default pipeline rather than extending it, so any step type you leave out will never run. For instance, if your configuration omits the `bazel` step, Bazel files are parsed as plain text by the `resource` step, even when Bazel files are present.
 
-When you add a step, start from the default list above and add to it rather than listing only the steps you want. An explicit configuration written for an older CLI can also disable steps that newer versions run by default, such as `javascript` and `python`, so revisit your explicit configurations when you upgrade.
+When you add a step, start from the default list above and add to it rather than listing only the steps you want. An explicit configuration written for an older CLI can also disable steps that newer versions run by default, such as `javascript`, `python`, `dotnet`, `go`, and `ruby`, so revisit your explicit configurations when you upgrade.
 :::
 
 ### Add a resource step to cause files/folders to be skipped by external build tools
 
 In some cases, we have found that the CLI's recursive file walking of the repository to discover top level external build tool files will discover build tool files (e.g., `build.gradle`) that we do not desire to parse as a Gradle project.
 
-As an example, one Moderne customer organizes its microservice repositories to have a top level folder called `/deploy` in every repository, which in turn contains a `build.gradle` which they are fine being parsed as plain Groovy but do not wish to be interpreted as a Gradle file at parsing time because it contains references to properties that are only available while in the act of deploying (i.e. the Gradle project fails to configure in its at-rest state in the codebase). The following explicit build step configuration would categorically work for all of this customer's microservice repositories to skip `deploy/build.gradle` as a Gradle project:
+As an example, one Moderne customer organizes its microservice repositories to have a top level folder called `/deploy` in every repository, which in turn contains a `build.gradle` which they are fine being parsed as plain Groovy but do not wish to be interpreted as a Gradle file at parsing time because it contains references to properties that are only available while in the act of deploying (i.e. the Gradle project fails to configure in its at-rest state in the codebase). Because the convention holds across all of this customer's microservice repositories, the following configuration in the global `~/.moderne/cli/moderne.yml` file skips `deploy/build.gradle` as a Gradle project in every one of them:
 
 ```yaml
 specs: specs.moderne.ai/v1/cli
@@ -183,7 +210,7 @@ repo/
 
 Using `dir/subdir/*` would only match files directly in `subdir/` and would not include the Gradle projects in `project1/`, `project2/`, and `project3/`. To include all files in those subdirectories as resources, use `dir/subdir/**`:
 
-Example configuration:
+Because this layout is specific to one repository, put the configuration in that repository's `.moderne/moderne.yml` file:
 
 ```yaml
 specs: specs.moderne.ai/v1/cli

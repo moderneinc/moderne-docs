@@ -2,6 +2,12 @@
 
 This document outlines the formatting and style conventions for all Moderne documentation. Following these rules ensures consistency across all documentation files.
 
+## How to apply these rules
+
+The formatting rules are fixed since `yarn lint:markdown` checks them and CI will fail when one is broken.
+
+On the other hand, the writing rules (11-16 and 22-28) are strong recommendations, not laws. Follow them unless doing so makes a passage awkward, less clear, or less accurate. Try rewriting the sentence first. If every version that follows the rule still reads worse, break the rule and keep the sentence that reads best.
+
 ## Markdown formatting rules
 
 ### 1. Headers and spacing
@@ -39,6 +45,22 @@ This document outlines the formatting and style conventions for all Moderne docu
     Explanation text here.
     ```java
     // No blank line before code block
+    ```
+
+**Rule**: Tag shell commands as `bash`. Windows readers then copy a command split with `\` continuations as one line, because `\` breaks it in PowerShell and cmd. Snippets that mark omitted arguments with comments, such as `# ... Existing variables`, are fine and stay as written.
+
+**Correct example:**
+
+    ```bash
+    mod run . --recipe org.openrewrite.java.dependencies.DependencyInsight \
+      -P "artifactIdPattern=jackson*"
+    ```
+
+**Incorrect example:**
+
+    ```
+    mod run . --recipe org.openrewrite.java.dependencies.DependencyInsight \
+      -P "artifactIdPattern=jackson*"
     ```
 
 ### 3. Bullet points
@@ -417,20 +439,20 @@ Name the thing being determined in the lead-in, so the reader knows what the ite
 
 **Correct:**
 
-    Which category a recipe lands in depends on how its package name matches the
+    Which category a recipe appears in depends on how its package name matches the
     entries in your `category.yml` file.
 
-    * A package matching one entry lands in that category.
-    * A package matching several entries lands in the longest match, so
+    * A package matching one entry goes in that category.
+    * A package matching several entries goes in the longest match, so
       `com.myorg.spring.UpgradeBoot` uses `com.myorg.spring`, not `com.myorg`.
-    * A package matching no entry lands in a fallback category named after its
+    * A package matching no entry goes in a fallback category named after its
       capitalized package name.
 
 **Incorrect:**
 
     Each recipe's fully qualified name is compared against the entries in your
     `category.yml` file, and if several entries match the longest prefix wins, so
-    `com.myorg.spring.UpgradeBoot` lands under `com.myorg.spring` rather than
+    `com.myorg.spring.UpgradeBoot` goes under `com.myorg.spring` rather than
     `com.myorg`, while a recipe matching no entry at all falls back to a category
     generated from its capitalized package name.
 
@@ -491,6 +513,137 @@ Never state that a rule or mechanism exists without saying what it is. A sentenc
 
     You will need to create a `moderne.yml` file in the agent's working directory.
 
+### 26. State facts, do not stage deductions
+
+**Rule**: Write each fact as a plain statement. Do not present a fact as the logical consequence of the previous sentence, announce that a point is coming, or balance matches against non-matches in one sentence. These shapes read as generated text, and they often hide a sentence that adds nothing.
+
+**No rule-then-consequence.** Do not state a rule and then derive an example from it with "so". Give the example its own sentence.
+
+**Correct:**
+
+    Transitive dependencies match under their own name. A `JsonProcessingException`
+    is found by `dependency:jackson-core` even if your build only declares
+    `jackson-databind`.
+
+**Incorrect:**
+
+    A transitive dependency counts under its own name, so a `JsonProcessingException`
+    is `jackson-core` even where only `jackson-databind` is declared.
+
+**No announcing.** Do not open with "The difference is that", "It is worth noting that", or "The key point is". State the point. Then check that it is a point: an announced difference is often not a difference at all.
+
+**Correct:**
+
+    `sym:` accepts the same forms.
+
+**Incorrect:**
+
+    `sym:` accepts the same forms. The difference is that a simple name has to equal
+    the symbol's own name, so `sym:add` finds every method named `add` but not `addAll`.
+    <!-- The type filters also require an exact simple name, so there is no difference -->
+
+**No colon lists in prose.** Do not introduce an inline list with a colon. Make it a real list (Rule 22) or write a sentence about which item matters.
+
+**Correct:**
+
+    On its own, `dependency:` matches every way code can use a library, including
+    method calls on values whose type was inferred rather than written out.
+
+**Incorrect:**
+
+    Bare `dependency:` covers every kind of use: written type names, `new`, method
+    calls, field accesses, and Javadoc links.
+
+**No sentence that only carries a link.** A sentence whose whole job is to point at another section is signposting. Hang the link on a phrase that already says something, and make the phrase tell the reader why they would follow it. "See the note below" with no link fails both tests.
+
+**Correct:**
+
+    `type:symbol` is easy to confuse with `sym:`, which
+    [matches declarations by name rather than by text](#typesymbol-versus-sym).
+
+**Incorrect:**
+
+    `type:symbol` is easy to confuse with `sym:`.
+    [`type:symbol` versus `sym:`](#typesymbol-versus-sym) explains the difference.
+
+### 27. Describe the outcome, not the implementation
+
+**Rule**: Describe what the reader will see or get. Do not describe how the software decides, and do not borrow the vocabulary of the code or its commit messages.
+
+**Correct:**
+
+    Match file paths. You can write the path as a glob (`file:*.java`) or as a
+    regular expression (`file:\.kt$`).
+
+**Incorrect:**
+
+    Match file paths. A bare value is a regex, or a glob when it has a `*` that
+    follows anything other than `.`, `)`, `]`, or an escape. The value runs to the
+    next space, so `file:a|b` is one regex.
+    <!-- Explains the parser's disambiguation rule; the reader only needs to know both notations work -->
+
+**Give a reason a full sentence, or cut it.** A reason compressed into a trailing clause (e.g., "which needs quotes for its brackets") is too short to understand and too long to ignore. If the reason changes what the reader does, give it a sentence. If it does not, leave it out.
+
+**Correct:**
+
+    A Maven version range. Quote it, since the brackets and comma would otherwise
+    be read as query syntax.
+
+**Incorrect:**
+
+    A Maven version range, which needs quotes for its brackets.
+
+**Do not stack parentheticals.** A sentence with three parenthetical asides is a list wearing a disguise. Give each item a sentence, or use a table.
+
+**Correct:**
+
+    The version doesn't have to be exact. `2.15` and `2.15.x` both mean any 2.15
+    release. Ranges like `^2.15` and `~2.15.1` work too. A glob such as `*-jre`
+    matches against the version text as written.
+
+**Incorrect:**
+
+    A version can be a leading part (`2.15` and `2.15.x` both match every 2.15
+    release), a range (`^2.15`, `~2.15.1`, or a quoted Maven range), or a glob over
+    the version as written (`*-jre`).
+
+### 28. Reading level
+
+**Rule**: Write for an 8th to 9th grade reading level. A reader who is new to Moderne, or who reads English as a second language, should understand each sentence on the first pass.
+
+**Applies to**: All hand-written documentation, including release notes.
+
+**Exempt**: Auto-generated content, code, and command output.
+
+**Keep sentences short.** Aim for 20 words or fewer. A longer sentence is fine when it develops a single idea (Rule 22), but it should be the exception on a page.
+
+**Use the common word.** If a shorter, everyday word means the same thing, use it.
+
+| Instead of   | Write       |
+|--------------|-------------|
+| utilize      | use         |
+| in order to  | to          |
+| prior to     | before      |
+| subsequently | then, later |
+| facilitate   | help, let   |
+| additional   | more        |
+| numerous     | many        |
+| sufficient   | enough      |
+
+**Keep technical terms.** Product names and the terms a reader needs for the task, such as "repository", "recipe", and "Lossless Semantic Tree", do not count against the target. Do not swap one for a simpler word that is less exact. Define the term on first use instead.
+
+**Correct example:**
+
+    Before you run a recipe, you will need to ingest your repositories. Ingestion
+    builds a Lossless Semantic Tree (LST) for each repository. Recipes read the
+    LST rather than your source files.
+
+**Incorrect example:**
+
+    Prior to recipe execution, it is necessary to perform repository ingestion,
+    which facilitates construction of the Lossless Semantic Tree (LST)
+    representation that recipes subsequently utilize in lieu of your source files.
+
 ## Complete example
 
 Here's what properly formatted documentation looks like:
@@ -542,6 +695,7 @@ When editing documentation, verify:
 
 * [ ] All headers followed by blank lines (Rule 1)
 * [ ] All code blocks preceded by blank lines (Rule 2)
+* [ ] Shell commands tagged `bash` (Rule 2)
 * [ ] All bullet points use asterisks (`*`) (Rule 3)
 * [ ] Blank line before bullet lists (Rule 4)
 * [ ] Description lines end with exactly one period (Rule 5)
@@ -566,6 +720,9 @@ When editing documentation, verify:
 * [ ] No wordy abstractions or filler phrases (Rule 23)
 * [ ] Exceptions stated separately from the general rule (Rule 24)
 * [ ] No sentences that restate the header or announce the topic (Rule 25)
+* [ ] No rule-then-"so" deductions, announced points, balanced match/non-match halves, colon lists in prose, or link-only sentences (Rule 26)
+* [ ] Outcomes described, not parser or implementation mechanics; reasons given a full sentence or cut (Rule 27)
+* [ ] 8th to 9th grade reading level: short sentences, common words, technical terms kept (Rule 28)
 
 ---
 

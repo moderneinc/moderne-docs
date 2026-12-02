@@ -1,4 +1,270 @@
 # Platform changelog
+### UI v14.65.0 (2026/12/01)
+
+- card for code searches the chat ran
+- a DX names its customer's logos with TENANT_BRANDING_NAME
+- a tenant's brand icon in place of the Moderne mark on the sign-in page
+- sign-in buttons a tenant lists, so a DX offers Sign in with GitHub
+- tabs for code search, with go to definition and a history trail
+- inline peek for definitions, references and implementations
+- mask secret recipe options and never carry their values
+
+### UI v14.64.0 (2026/11/27)
+
+- revoke access and SCM tokens from the Users page
+
+### UI v14.63.0 (2026/11/25)
+
+- add Codex CLI tab to the connect drawer
+
+### UI v14.62.0 (2026/11/25)
+
+- visual pickers for the Appearance tab
+
+### UI v14.61.0 (2026/11/25)
+
+- responsive phone and tablet layouts on the design-system 7.8.0
+
+### UI v14.60.0 (2026/11/25)
+
+- create an access token from the connect drawer
+- single-column summary on the deploy table
+- enable the global organization on code navigation
+
+### UI v14.59.0 (2026/11/24)
+
+- add a build page and a DX welcome over the ingest service
+- search recipe runs by recipe ID
+- allow code searches on the Global organization
+
+### UI v14.58.1 (2026/11/20)
+
+- Bug fixes and other improvements.
+
+### UI v14.58.0 (2026/11/20)
+
+- show run scale and commit progress on Activity rows
+
+### UI v14.57.0 (2026/11/17)
+
+- dark-mode collage for the Day Zero welcome modal
+- restyle the guided-tour popover, stepper, spotlight and scrim
+- light and dark header images for the new-version toast
+
+### UI v14.56.0 (2026/11/12)
+
+- redesign the Day Zero welcome modal
+
+### UI v14.55.0 (2026/11/11)
+
+- Bug fixes and other improvements.
+
+### UI v14.54.1 (2026/11/11)
+
+- Bug fixes and other improvements.
+
+### UI v14.54.0 (2026/11/10)
+
+- count browser errors in tenant Atlas
+
+### UI v14.53.0 (2026/11/10)
+
+- console layout, connect-agent drawer, expandable history
+- suggest select:file in the empty box and at file
+- revive the commit-job overlay on the campaign timeline
+
+### UI v14.52.0 (2026/11/10)
+
+- offer to authorize the SCMs a search skips
+- keep new recipe IDs under the user's io.moderne.user package
+- read the Title cell like Activity's Name cell
+
+### UI v14.51.0 (2026/11/09)
+
+- read Ruby right a line at a time
+- read PHP templates and docblocks right, line by line
+
+### UI v14.50.0 (2026/11/08)
+
+- highlight ColdFusion
+
+### UI v14.49.0 (2026/11/08)
+
+- ask for a definition by the symbol itself
+
+### UI v14.48.0 (2026/11/08)
+
+- send the file's path with a definition lookup
+- show a chat project's prompt from its row
+
+### UI v14.47.0 (2026/11/07)
+
+- group what an agent chat made under it as a project
+- search organizations by repository
+
+### UI v14.46.0 (2026/11/06)
+
+- retry the failed repositories of a commit job
+- navigate on inside a package's sources
+
+### UI v14.45.0 (2026/11/05)
+
+- add a hidden code navigation page
+
+### UI v14.44.0 (2026/11/04)
+
+- Bug fixes and other improvements.
+
+### UI v14.43.2 (2026/11/04)
+
+- Bug fixes and other improvements.
+
+### UI v14.43.1 (2026/11/03)
+
+- Bug fixes and other improvements.
+
+### UI v14.43.0 (2026/11/02)
+
+- link activity data-table rows to their table via a URL search filter
+- expand top-level orgs and collapse My organizations in the org picker
+- restore from a cursor with last/before instead of a saved offset
+- derive tool input placeholders from JSON Schema hints
+- hide what the platform lacks, and offer the CLI in place of Dry run
+- package a standalone build for self-hosted deployments
+
+### UI v14.42.0 (2026/10/28)
+
+- show the active file filter and apply edits made just before the menu closes
+- render saved searches as search by node type
+- migrate GraphQL error, Global org and chat fallback copy to ERROR_MESSAGES
+- show "X of Y" repositories when the table is filtered
+
+### UI v14.41.1 (2026/10/26)
+
+- Bug fixes and other improvements.
+
+### UI v14.41.0 (2026/10/26)
+
+- render marker-only lines as search results inside diffs
+
+### UI v14.40.0 (2026/10/23)
+
+- offer draft pull requests for every SCM provider
+- show recipe name in browser tab title
+- pin each file's header while its diff scrolls
+
+### UI v14.39.0 (2026/10/21)
+
+- Bug fixes and other improvements.
+
+### UI v14.38.0 (2026/10/19)
+
+- highlight COBOL and JCL
+- open what a match matched, as a results page opens a search result
+- filter
+- step back through searches with the browser's Back button
+
+### UI v14.37.0 (2026/10/16)
+
+- reveal the lines a result hides, at the commit searched
+
+### UI v14.36.0 (2026/10/16)
+
+- Bug fixes and other improvements.
+
+### UI v14.35.0 (2026/10/16)
+
+- copy a credentialed git clone command
+- show saved code searches in the Activity view
+
+### UI v14.34.0 (2026/10/15)
+
+- link repositories, files and line numbers to the SCM
+- highlight example queries and tighten the landing
+
+### UI v14.33.1 (2026/10/14)
+
+- Bug fixes and other improvements.
+
+### UI v14.33.0 (2026/10/13)
+
+- make nav beta label configurable; Code search is Preview
+
+### UI v14.32.0 (2026/10/12)
+
+- Bug fixes and other improvements.
+
+### UI v14.31.0 (2026/10/09)
+
+- filters
+- color run badges by author
+- mark recipes authored by me and edit them in Builder
+
+### UI v14.30.2 (2026/10/07)
+
+- Bug fixes and other improvements.
+
+### UI v14.30.1 (2026/10/07)
+
+- move code highlighting to Shiki, fixing the long-line crash
+
+### UI v14.30.0 (2026/10/07)
+
+- collapsible tool description with copy markdown
+
+### UI v14.29.0 (2026/10/07)
+
+- move code search above Moddy
+- render tool descriptions as markdown
+
+### UI v14.28.0 (2026/10/07)
+
+- highlight query syntax in the search input
+- syntax highlight results
+- search an organization's code from the UI
+
+### UI v14.27.0 (2026/10/05)
+
+- filter the results tree to repositories agents pushed to
+- Scope menu for campaign totals; single-click CSV download
+- roster rows name numbered agents and open apart from the board filter
+
+### UI v14.26.0 (2026/10/05)
+
+- blame each changed line of a pushed repository on the change that made it
+
+### UI v14.25.0 (2026/10/03)
+
+- lay the agent team tab out as a chat with a resizable roster
+
+### UI v14.24.0 (2026/10/02)
+
+- show a changeset's agent team and message board in its own tab
+
+### UI v14.23.0 (2026/10/02)
+
+- say why repository access was denied
+
+### UI v14.22.2 (2026/09/30)
+
+- Bug fixes and other improvements.
+
+### UI v14.22.1 (2026/09/30)
+
+- Bug fixes and other improvements.
+
+### UI v14.22.0 (2026/09/28)
+
+- let the browser download signed URLs itself
+
+### UI v14.21.0 (2026/09/28)
+
+- Bug fixes and other improvements.
+
+### UI v14.20.0 (2026/09/24)
+
+- tag Atlas publishes with instance and server-group identity
+
 ### UI v14.19.2 (2026/09/23)
 
 - Bug fixes and other improvements.
@@ -1320,7 +1586,7 @@ We have made changes to the key bindings and command palette:
 
 ### UI v11.15.0 (2025/02/28)
 
-- add banner to notifiy user of service disruption
+- add banner to notify user of service disruption
 
 ### UI v11.14.4 (2025/02/28)
 
@@ -1611,7 +1877,7 @@ moderne.agent.bitbucket[0].url=https://bitbucket.moderne.io/stash
 
 ### UI v10.173.0 (2024/12/06)
 
-- Sometimes a recipe run will have results where some repositories have changes but also are marked with status error indicating that the recipe left informational error markers. You can now choose to commit these changes if you would like. When commiting these changes you will see an extra warning:
+- Sometimes a recipe run will have results where some repositories have changes but also are marked with status error indicating that the recipe left informational error markers. You can now choose to commit these changes if you would like. When committing these changes you will see an extra warning:
 
 ![commit warning](./assets/commit-warning.png)
 
@@ -1619,13 +1885,13 @@ moderne.agent.bitbucket[0].url=https://bitbucket.moderne.io/stash
 
 #### Builder
 
-When editting the recipe details or creating a new recipe there is now field synchronization between the name and id fields that can be toggled off an on:
+When editing the recipe details or creating a new recipe there is now field synchronization between the name and id fields that can be toggled off and on:
 
 ![builder-sync](./assets/builder-synchronization.png)
 
 When on you can edit the Name and the last part of the recipe ID will automatically be the Pascal cased version of the Name field.
 
-When toggled off you can edit the fields seperately.
+When toggled off you can edit the fields separately.
 
 ## November 2024
 
@@ -3852,7 +4118,7 @@ The _Data Tables_ button is now ever present on the page along side the familiar
   <figcaption></figcaption>
 </figure>
 
-_API examples_ button has been pulled up from a collapsable portion of the summary and into a more familiar and consistant place on the page.
+_API examples_ button has been pulled up from a collapsible portion of the summary and into a more familiar and consistent place on the page.
 
 <figure>
   ![](./assets/api-example.png)

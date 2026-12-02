@@ -23,7 +23,7 @@ Running a recipe against a large, representative body of actual repositories is 
 This guide expects that you have:
 
 * Started developing a recipe. If you haven't written one yet, check out our guides on [how to write recipes](../writing-recipes/).
-* The Moderne CLI installed and connected to Moderne. If you don't have that, check out our [getting started with the Moderne CLI](../../../moderne-cli/getting-started/cli-intro.md) guide.
+* The Moderne CLI installed and connected to Moderne. If you don't have that, check out the [installation and configuration steps](../../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) in the CLI documentation.
 * The CLI configured for the language you're developing in. See the setup guides for [Java](../../../moderne-cli/how-to-guides/java.md), [C#](../../../moderne-cli/how-to-guides/csharp.md), [Python](../../../moderne-cli/how-to-guides/python.md), [JavaScript](../../../moderne-cli/how-to-guides/javascript.md), and [Go](../../../moderne-cli/how-to-guides/go.md).
 
 :::tip
@@ -78,10 +78,6 @@ Confirm the active recipe has been set correctly by running:
 ```bash
 mod config recipes active show
 ```
-
-:::tip
-Using the Moderne IntelliJ plugin? You can set the active recipe from the IDE instead of the command line: right-click the recipe class and choose **Set Active Recipe**. See [Debugging recipes](../../../moderne-ide-integration/how-to-guides/debugging-recipes.md#step-1-set-the-active-recipe) for details.
-:::
 
 </TabItem>
 <TabItem value="csharp" label="C#">
@@ -199,7 +195,17 @@ If you run into issues with your recipe, keep in mind that you can set breakpoin
 mod --debug run /path/to/your/workspace --active-recipe
 ```
 
-The CLI suspends on startup and waits for a debugger to attach, then stops at your breakpoints as the recipe runs against real code. Any JDWP-capable debugger works (IntelliJ IDEA, VS Code, Eclipse). See [Debugging recipes](../../../moderne-ide-integration/how-to-guides/debugging-recipes.md) for the full setup, including how to [drive it entirely from the CLI without the Moderne IDE plugin](../../../moderne-ide-integration/how-to-guides/debugging-recipes.md#debugging-without-the-moderne-plugin).
+The CLI will pause and wait for a debugger to connect on port `5005`. After you connect, the recipe runs and stops at your breakpoints. To use a different port, pass `--debug=PORT`.
+
+You can use any Java debugger:
+
+* **IntelliJ IDEA**: create a **Remote JVM Debug** run configuration for host `localhost` and port `5005`, then start it.
+* **VS Code**: add a `Java: Attach` launch configuration targeting port `5005`.
+* **Eclipse, `jdb`, or any other JDWP client**: attach to `localhost:5005`.
+
+Set your breakpoints in the recipe source before you attach. If the recipe takes options, pass them on the same command with `--recipe-option`, for example `--recipe-option methodPattern="java.util.Collections emptyList()"`.
+
+To iterate, edit and rebuild the recipe. Then run the same command again.
 
 :::note
 Breakpoint debugging attaches a JVM debugger, so it only applies to Java and YAML recipes. Debug C#, Python, and JavaScript recipes with your language's usual tooling.

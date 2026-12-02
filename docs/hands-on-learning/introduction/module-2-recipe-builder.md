@@ -210,7 +210,7 @@ mod config recipes yaml install ~/moderne-workshop/stringutils.yml
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.8.8
+Moderne CLI 4.14.2
 
 ⏺ Installing recipes from YAML files
 
@@ -234,7 +234,7 @@ mod run ~/moderne-workshop --recipe com.yourorg.UseApacheStringUtils
 ```
 
 :::warning
-Again, you may see `The latest LST is not up to date` messages for some repositories because you applied changes from a recipe in the last module but didn't rebuild the LSTs. You'll see how to do rebuild LSTs in the next module, but for now you can ignore these warnings since you won't be applying these changes anyway.
+Again, you may see `The latest LST is not up to date` messages for some repositories because you applied changes from a recipe in the last module but didn't rebuild the LSTs. You'll see how to rebuild LSTs in the next module, but for now you can ignore these warnings since you won't be applying these changes anyway.
 :::
 
 <details>
@@ -246,7 +246,7 @@ Again, you may see `The latest LST is not up to date` messages for some reposito
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.8.8
+Moderne CLI 4.14.2
 
 ⏺ Reading organization
 
@@ -316,7 +316,7 @@ MOD SUCCEEDED in 17s
 </details>
 
 :::tip
-You also need the recipes referenced in your YAML to be available. If you've already synced recipes with `mod config recipes moderne sync`, they should be available.
+You also need the recipes referenced in your YAML to be available. The recipe marketplace that `mod login` syncs includes them.
 :::
 
 Once again, you can open any of the `Fix results` links and review the diffs to see exactly what would change in each repository from this recipe if you were to apply the patch.

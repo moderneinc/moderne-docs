@@ -5,7 +5,7 @@ description: Learn what the Moderne MCP server provides to AI coding agents and 
 
 # Moderne MCP server
 
-The Moderne CLI includes a local [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that gives AI coding agents tools for semantic code search, navigation, and refactoring. It runs on your own workstation as a subprocess of your coding agent, operating directly on the repositories you have checked out locally. While [skills](../skills.md) teach agents *how* to work with recipes, the MCP server gives agents direct access to these tools, backed by OpenRewrite's [Lossless Semantic Tree (LST)](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md) and [Moderne Trigrep](../trigrep.md).
+The Moderne CLI includes a local [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that gives AI coding agents tools for semantic code search, navigation, and refactoring. It runs on your own workstation as a subprocess of your coding agent, operating directly on the repositories you have checked out locally. While [skills](../skills.md) teach agents *how* to work with recipes, the MCP server gives agents direct access to these tools, backed by OpenRewrite's [Lossless Semantic Tree (LST)](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md) and [Trigrep](../code-search.md#how-code-search-works).
 
 :::info
 This page describes the **local** MCP server (`mod mcp`), which runs on a developer workstation through the CLI. Moderne also offers a [remote MCP server](./remote-server.md) hosted on the Moderne Platform that runs recipes against the repositories already ingested into your tenant.
@@ -16,6 +16,8 @@ The local MCP server is **experimental**. While the tools work, agents don't cal
 
 * Several Moderne tools overlap with the search and file reading an agent already has - so it may skip a Moderne one even when that one would do better. 
 * Agents like Claude Code, Cursor, and Copilot ship frequent updates that change how they select tools - so a Moderne tool that gets picked reliably in one release may be ignored after the next.
+
+Because of this, the local MCP server is best treated as something to experiment with rather than to standardize on. To put an agent to work across an entire code estate, [agent chat](../agent-chat.md) is the better fit today - it gives the agent the whole Moderne CLI on a synced organization. Moderne Platform customers can also use the [remote MCP server](./remote-server.md) to work across the repositories already ingested into their tenant.
 :::
 
 ## Why use the Moderne MCP server
@@ -38,7 +40,7 @@ The MCP server **must be started from within a git repository**. If the working 
 
 When the MCP server starts, it builds two things in the background:
 
-1. **[Moderne Trigrep](../trigrep.md)**: a pre-computed trigram index that enables sub-second text search across the entire repository. This powers the `trigrep_search` and `trigrep_structural_search` tools.
+1. **[Trigrep](../code-search.md#how-code-search-works)**: a pre-computed trigram index that enables sub-second text search across the entire repository. This powers the `trigrep_search` and `trigrep_structural_search` tools.
 2. **[LSTs (Lossless Semantic Trees)](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md)**: a type-attributed tree representation of your source code that enables semantic tools like `find_types`, `find_methods`, `change_type`, and recipe execution.
 
 Tools become available progressively as each build completes. You can check their progress with the `build_status` and `lst_status` tools.
@@ -91,11 +93,6 @@ The MCP server exposes the following tools:
 | `build_status` | Reports the status of the trigram search index. Shows whether the search tools will return useful results.                          |
 | `lst_status`   | Reports the status of the LST build. Shows build state, source file count, and pending incremental changes.                         |
 
-<figure>
-  ![The Moderne Agent Tools browser showing all available MCP tools in a dropdown list](./assets/mcp-tools.png)
-  <figcaption>_The tool browser showing all available MCP tools_</figcaption>
-</figure>
-
 ## Skills vs MCP
 
 Skills and the MCP server are complementary:
@@ -107,13 +104,12 @@ Skills and the MCP server are complementary:
 | **When they help**      | Creating recipes, building working sets, mapping context  | Searching, navigating, and refactoring code             |
 | **Requires LST build**  | No                                                        | Yes (for semantic tools)                                |
 
-For the best experience, install both. Skills teach agents the recipe development workflow, while the MCP server gives them the tools to execute that workflow effectively.
+Start with the skills. They work on their own and teach agents the recipe development workflow. Add the experimental MCP server on top when you want the agent to reach for Moderne's search and refactoring tools as well.
 
 ## Next steps
 
-{/* Hidden until ready to share publicly: * [Try the hands-on agent tools workshop](../../../hands-on-learning/agent-tools/workshop-overview.md) to set up the MCP server and exercise its tools on a sample workspace */}
 * [Install the MCP server](./getting-started.md) for your AI coding agent
-* [Set up the tool browser](./tool-browser.md) to monitor builds and test tools
 * [Review the security architecture](./security.md) for compliance and IT review
 * [Install skills for AI coding agents](../skills.md)
+* [Review the tool-routing skills](./tool-routing-skills.md) that tell an agent when to call these tools
 * [Learn about Moderne Prethink](../prethink.md) for giving agents pre-resolved codebase context

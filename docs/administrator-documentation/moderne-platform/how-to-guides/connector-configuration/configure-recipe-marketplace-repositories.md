@@ -18,7 +18,7 @@ Recipe marketplace repositories are configured under the `moderne.recipe.marketp
 The variables/arguments in the tables below must be combined with ones found in other steps in the [Configuring the Moderne Connector guide](./connector-config.md).
 
 :::info[At least one Maven repository is required]
-The Moderne Platform does not fall back to Maven Central or any other public registry. You must explicitly configure at least one Maven repository below that hosts every recipe artifact (and its transitive dependencies) you intend to deploy. PyPI, NuGet, NPM, and Go have no defaults either: each ecosystem must be explicitly configured.
+The Moderne Platform does not fall back to Maven Central or any other public registry (unless Moderne has [enabled the Code Genome Project as a recipe source](../../references/code-genome-project-recipe-source.md) for your tenant). You must explicitly configure at least one Maven repository below that hosts every recipe artifact (and its transitive dependencies) you intend to deploy. PyPI, NuGet, NPM, and Go have no defaults either: each ecosystem must be explicitly configured.
 
 If you are using OpenRewrite recipes, that typically means configuring Maven Central (`https://repo.maven.apache.org/maven2/`, releases), Sonatype snapshots (`https://central.sonatype.com/repository/maven-snapshots/`, snapshots), and the Gradle release repository (`https://repo.gradle.org/gradle/libs-releases/`, releases), or an internal Nexus or Artifactory that mirrors them. The Gradle release repository is required for recipes that operate on Gradle build files: `org.openrewrite:rewrite-gradle` and the recipes that depend on it resolve `org.gradle:*` artifacts that are published only there, not to Maven Central, so a Maven Central mirror on its own is not sufficient.
 :::
@@ -377,7 +377,7 @@ java -jar connector-{version}.jar \
 
 ## Go
 
-Go recipe modules are resolved through a Go module proxy, such as an [Artifactory Go repository](https://jfrog.com/help/r/jfrog-artifactory-documentation/go-registry). Go does not support native bearer authentication for dependency resolution, so a proxy authenticates with basic auth only. Supply your credentials as `username` + `password` (for Artifactory, use your username and identity token as the password). If your proxy issues a bearer or access token rather than a username and password, supply the token as the `password` and set `username` to any non-empty placeholder that your proxy ignores (for example, `__token__`).
+Go recipe modules are resolved through a Go module proxy, such as an [Artifactory Go repository](https://docs.jfrog.com/artifactory/docs/go-modules). Go does not support native bearer authentication for dependency resolution, so a proxy authenticates with basic auth only. Supply your credentials as `username` + `password` (for Artifactory, use your username and identity token as the password). If your proxy issues a bearer or access token rather than a username and password, supply the token as the `password` and set `username` to any non-empty placeholder that your proxy ignores (for example, `__token__`).
 
 The configured feeds are authoritative. There is no `direct` fallback and no external egress: modules that are not served by a configured feed will not resolve.
 

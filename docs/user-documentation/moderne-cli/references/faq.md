@@ -32,7 +32,7 @@ git config --system core.longpaths true
 
 ## Parse errors while building
 
-If you run into parse errors while building, please run the [org.openrewrite.FindParseFailures recipe](../../recipes/recipe-catalog/core/findparsefailures.md). This will produce a data table that contains a row for each parse failure. 
+If you run into parse errors while building, please run the [org.openrewrite.FindParseFailures recipe](https://codegenomeproject.org/recipes/org.openrewrite.FindParseFailures). This will produce a data table that contains a row for each parse failure. 
 
 To run this recipe and generate this data table with the CLI, please run the following command:
 
@@ -45,7 +45,7 @@ mod study . --last-recipe-run --data-table org.openrewrite.table.ParseFailures
 
 If you experience this issue when running `mod git apply`, please try committing/stashing/reverting the unsaved changes before running `mod git apply` again.
 
-If that doesn't work, and you keep running into issues with this, please contact [support@moderne.io](mailto:support@moderne.io) and provide us with the `fix.patch` file and the target files (ideally reduced to the minimum need to replicate the issues).
+If that doesn't work, and you keep running into issues with this, please contact [support@moderne.io](mailto:support@moderne.io) and provide us with the `fix.patch` file and the target files (ideally reduced to the minimum needed to replicate the issues).
 
 ## My project only builds resources, not my Maven or other build
 
@@ -60,12 +60,10 @@ Build output will be written to file:///Users/you/Documents/some-repository/.mod
 + Cleaned 1 older builds.
 ```
 
-Possible reasons are:
-- If your project _does_ contain a `pom.xml` file (or similar), then you might want to double-check that your `.gitignore` file does not exclude it.
-- If your system _does not_ have the needed build tool on path, you can use `mod doctor` to check for warnings.
+There are two likely causes:
 
-The CLI skips any resources marked as Git ignored during project discovery, and remove the matching entry from `.gitignore` if present.
-
+* Your project contains a `pom.xml` file (or similar), but your `.gitignore` file excludes it. The CLI skips any resource marked as Git ignored during project discovery, so remove the matching entry from your `.gitignore` file if one is present.
+* The build tool your project needs is not on your `PATH`. Run `mod doctor` and look at the toolchains it reports finding.
 
 ## I need to enter an SSH passphrase to check out repositories – how does the CLI handle this?
 

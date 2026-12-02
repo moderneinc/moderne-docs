@@ -35,7 +35,7 @@ By reducing a recipe's scope and minimizing the number of changes a recipe makes
 On the other hand, a change that unnecessarily clobbers formatting or is otherwise overly broad in scope will burden code reviewers and drastically reduce the rate at which they accept changes.
 
 :::tip
-[RewriteTest](./recipe-testing#rewritetest-interface) helps you to verify that your recipe does not make unnecessary changes by running your recipe over multiple cycles. If you see your change being made many times it is likely your visitor fails to avoid making unnecessary changes. See the [cycle section](#stay-single-cycle) for more information.
+[RewriteTest](./recipe-testing.md#rewritetest-interface) helps you to verify that your recipe does not make unnecessary changes by running your recipe over multiple cycles. If you see your change being made many times it is likely your visitor fails to avoid making unnecessary changes. See the [cycle section](#stay-single-cycle) for more information.
 :::
 
 :::info
@@ -48,7 +48,7 @@ All recipe names, descriptions, and parameters should follow our [recipe naming 
 
 By following these conventions, you'll ensure that:
 
-* The [documentation](/user-documentation/recipes/recipe-catalog) generated for your recipe is valid and clear to others
+* The [documentation](https://codegenomeproject.org/recipes) generated for your recipe is valid and clear to others
 * The [Moderne platform](https://app.moderne.io/) can accurately filter and display your recipe and its parameters
 
 ### If it can be declarative, it should be declarative
@@ -81,11 +81,11 @@ Most recipes are not universally applicable to every source file. For instance, 
 
 Instead of running your recipe on every file, you can have your recipe provide some context on when it should be run. By doing so, you'll not only make it so your recipe can be run on more files more quickly, but you'll also enhance the readability of your recipe. That, in turn, simplifies debugging and maintenance and leads to better recipes.
 
-To do this, you'll want to utilize the [Preconditions.check() method](https://github.com/openrewrite/rewrite/blob/v8.1.2/rewrite-core/src/main/java/org/openrewrite/Preconditions.java#L30).
+To do this, you'll want to utilize the [Preconditions.check() method](https://github.com/openrewrite/rewrite/blob/v8.90.4/rewrite-core/src/main/java/org/openrewrite/Preconditions.java#L26).
 
-For instance, in the [MigrateCollectionsSingletonSet recipe](https://github.com/openrewrite/rewrite-migrate-java/blob/v2.0.4/src/main/java/org/openrewrite/java/migrate/util/MigrateCollectionsSingletonSet.java#L44-L45), we add a check that ensures the Java version is 9 and that the file contains a `singleton` method. We can be confident that this recipe won't make changes if those preconditions do not apply.
+For instance, in the [MigrateCollectionsSingletonSet recipe](https://github.com/openrewrite/rewrite-migrate-java/blob/v3.42.1/src/main/java/org/openrewrite/java/migrate/util/MigrateCollectionsSingletonSet.java#L45-L48), we add a check that ensures the Java version is 9 and that the file contains a `singleton` method. We can be confident that this recipe won't make changes if those preconditions do not apply.
 
-You can use [Preconditions.and(), Preconditions.or(), and Preconditions.not()](https://github.com/openrewrite/rewrite/blob/v8.1.2/rewrite-core/src/main/java/org/openrewrite/Preconditions.java#L79-L123) to create more complex applicability criteria from simple building blocks.
+You can use [Preconditions.and(), Preconditions.or(), and Preconditions.not()](https://github.com/openrewrite/rewrite/blob/v8.90.4/rewrite-core/src/main/java/org/openrewrite/Preconditions.java#L41-L56) to create more complex applicability criteria from simple building blocks.
 
 :::tip
 Preconditions benefit recipe execution performance when they efficiently prevent unnecessary execution of a more computationally expensive visitor.
@@ -118,7 +118,7 @@ OpenRewrite detects changes based on referential comparison of the LST passed in
 LSTs are mostly immutable by default, not exposing `set` methods for any field. Instead LSTs provide `with` methods which return a copy of the LST with a different value for the specified field. For example, you "change" the name of a class declaration by visiting it and using `J.ClassDeclaration.withName()` to return a new class declaration with everything the same except for the name.&#x20;
 
 :::warning
-A Recipe should never mutate a field on an LST. Mutating an LST may result patches that cannot be applied. Or worse: incomplete patches that _can_ be applied but omit required diffs.
+A Recipe should never mutate a field on an LST. Mutating an LST may result in patches that cannot be applied. Or worse: incomplete patches that _can_ be applied but omit required diffs.
 :::
 
 The most common way a recipe author runs afoul of this important requirement is to get a collection from an LST element and mutate it directly. For example, attempting to remove an argument from a method invocation by calling `method.getArguments().remove(0)`.
@@ -133,7 +133,7 @@ Visitors can remove LST elements by returning `null` when visiting the element t
 
 Conversely, visiting an LST and returning a copy whose fields are all identical to the original LST looks to OpenRewrite like a change when no change has been made. Typical consequences include excessive recipe execution time due to wasted computation, test failures, and empty patches/diffs. The most common way this happens is that a recipe author instantiates collections of LST elements directly, uses Java `streams`, Kotlin `sequences`, or similar methods. OpenRewrite provides the `ListUtils` class which includes referential-equality conscious data access and manipulation faculties that avoid unnecessary memory allocations.
 
-For instance, in the [UnnecessaryCatch recipe](https://github.com/openrewrite/rewrite/blob/v7.34.3/rewrite-java/src/main/java/org/openrewrite/java/cleanup/UnnecessaryCatch.java), we [utilize ListUtils.flatMap](https://github.com/openrewrite/rewrite/blob/v7.34.3/rewrite-java/src/main/java/org/openrewrite/java/cleanup/UnnecessaryCatch.java#L50-L57) to flatten all of the statements in a block down to one level. We then make changes if that statement matches a `J.Try` with `ListUtils.map`. If this usage of `ListUtils` were replaced with a superficially equivalent Java `stream().map().collect()`, it would always allocate a new list and trigger OpenRewrite to detect and misreport an empty change where no real change was intended.
+For instance, in the [UnnecessaryCatch recipe](https://github.com/openrewrite/rewrite-static-analysis/blob/v2.41.1/src/main/java/org/openrewrite/staticanalysis/UnnecessaryCatch.java), we [utilize ListUtils.flatMap](https://github.com/openrewrite/rewrite-static-analysis/blob/v2.41.1/src/main/java/org/openrewrite/staticanalysis/UnnecessaryCatch.java#L64-L73) to flatten all of the statements in a block down to one level. We then make changes if that statement matches a `J.Try` with `ListUtils.map`. If this usage of `ListUtils` were replaced with a superficially equivalent Java `stream().map().collect()`, it would always allocate a new list and trigger OpenRewrite to detect and misreport an empty change where no real change was intended.
 
 :::tip
 No recipe/visitor should ever mutate any part of the LST passed into it.
@@ -149,7 +149,7 @@ Throughout our LSTs and other APIs, we have been careful to use Java's nullabili
 
 ### Week Year ("YYYY") should not be used for date formatting
 
-If your recipe is going to work with dates, please ensure that you adhere to [RSPEC-3986](https://rules.sonarsource.com/java/RSPEC-3986). Dates should be constructed with `y` for `Year` instead of `Y` for `Week Year`.
+If your recipe is going to work with dates, please ensure that you adhere to [RSPEC-3986](https://next.sonarqube.com/sonarqube/coding_rules?open=java%3AS3986&rule_key=java%3AS3986). Dates should be constructed with `y` for `Year` instead of `Y` for `Week Year`.
 
 ### Avoid constructing LST elements by hand
 

@@ -96,6 +96,85 @@ input AccessTokenWhereInput
   _not: AccessTokenWhereInput
 }
 
+"""
+One coding agent working on a changeset through `mod <agent> chat --changeset`. The only
+thing in a changeset with a lifecycle: a revision lands or is refused, and a changeset never
+learns whether another agent will join.
+"""
+type Agent
+  @join__type(graph: CHANGESETREADER)
+{
+  id: ID!
+
+  """The name the agent signed the team's roster with. Null until it signs."""
+  name: String
+  specializations: [String!]! @deprecated(reason: "The roster no longer carries specializations. Always empty.")
+  codingAgent: CodingAgent!
+  user: User!
+  prompt: String
+  startedAt: DateTime!
+
+  """
+  Null while the agent is working. One whose tool went silent for 15 minutes without saying it
+  ended, say on a machine that died, finished when it was last heard from, and is CANCELED.
+  """
+  finishedAt: DateTime
+  status: AgentStatus!
+
+  """
+  What the agent pushed, in the order it landed; each is a RepositoryRevision. Empty for an
+  agent that changed nothing.
+  """
+  revisions: [RepositoryChangeset!]!
+
+  """
+  The agent's work as spans: what it did, when, and what it cost, never what it read or
+  wrote. The agent's own transcript is never kept. Empty until the agent exits and the
+  wrapper uploads it.
+  """
+  transcript(first: Int = 100, after: String, where: TranscriptWhereInput): TranscriptConnection! @cost(weight: 50) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+
+  """
+  The same spans as one OTLP JSON download. Null until the wrapper uploads them.
+  """
+  transcriptExport: TranscriptExport
+}
+
+enum AgentStatus
+  @join__type(graph: CHANGESETREADER)
+{
+  RUNNING @join__enumValue(graph: CHANGESETREADER)
+  SUCCEEDED @join__enumValue(graph: CHANGESETREADER)
+  FAILED @join__enumValue(graph: CHANGESETREADER)
+  CANCELED @join__enumValue(graph: CHANGESETREADER)
+}
+
+type AgentTeamReview
+  @join__type(graph: CHANGESETREADER, key: "id", resolvable: false)
+  @join__type(graph: CHANGESETREADER, key: "id", extension: true)
+  @join__type(graph: CHANGESETVISUALIZER, key: "id", resolvable: false)
+  @join__type(graph: RECIPEMARKETPLACE, key: "id", extension: true)
+  @join__type(graph: RECIPEWORKER, key: "id", resolvable: false)
+{
+  id: ID!
+
+  """What the team called itself on the message board. Null until it has."""
+  name: String @join__field(graph: CHANGESETREADER)
+
+  """
+  Every agent that joined the changeset, oldest first. An agent is on the list from the
+  moment it joins, so one that changed nothing is still on record.
+  """
+  agents: [Agent!]! @join__field(graph: CHANGESETREADER)
+  messageBoard: MessageBoard! @join__field(graph: CHANGESETREADER)
+
+  """
+  The recipes the team fixed or wrote, as the recipe repositories the changeset holds.
+  Null while it holds none.
+  """
+  marketplace: RecipeMarketplace @join__field(graph: RECIPEMARKETPLACE)
+}
+
 type ArtifactoryConfiguration
   @join__type(graph: CAPABILITIES)
 {
@@ -233,7 +312,6 @@ type AzureDevOpsOauth
 In the browser, `btoa` encodes ASCII strings to Base64.
 """
 scalar Base64
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -247,58 +325,6 @@ scalar Base64
   @join__type(graph: ORGANIZATION)
   @join__type(graph: RECIPEMARKETPLACE)
   @join__type(graph: RECIPEWORKER)
-
-type BatchChange implements OrganizationChangeset
-  @join__implements(graph: CHANGESETREADER, interface: "OrganizationChangeset")
-  @join__type(graph: CHANGESETREADER, key: "id")
-{
-  id: ID!
-  user: User!
-  createdAt: DateTime!
-  parent: OrganizationChangeset
-  repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
-  name: String
-  description: String
-  sourceTool: ToolInfo
-  diffTool: ToolInfo
-
-  """
-  Data tables produced by this batch change.
-  Each data table starts as Available and transitions to Processing/Finished/Error
-  when downloadDataTable mutation is called.
-  """
-  dataTables(first: Int = 50, after: String, where: DataTableWhereInput, orderBy: [DataTableOrderByInput!]): DataTableConnection! @cost(weight: 100) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
-
-  """Visualizations produced by this batch change."""
-  visualizations(first: Int = 50, after: String, where: VisualizationWhereInput, orderBy: [VisualizationOrderByInput!]): VisualizationConnection! @cost(weight: 50)
-
-  """
-  Bulk pull request actions (approve, merge, close) initiated against pull
-  requests that belong to this changeset.
-  
-  Default sort: STARTED_AT DESC with QUEUED entries (no startedAt) appearing
-  last so polling clients still see in-flight actions.
-  """
-  changelogBulkPullRequestActions(first: Int = 50, after: String, where: ChangelogBulkPullRequestActionWhereInput, orderBy: [ChangelogBulkPullRequestActionOrderByInput!]): ChangelogBulkPullRequestActionConnection! @join__field
-
-  """Commit operations initiated from this changeset."""
-  commits(first: Int = 50, after: String, where: OrganizationCommitWhereInput, orderBy: [OrganizationCommitOrderByInput!]): OrganizationCommitConnection @join__field
-
-  """
-  Bulk pull request actions (approve, merge, close) launched from this changeset.
-  """
-  bulkPullRequestActions(first: Int = 50, after: String, where: BulkPullRequestActionWhereInput, orderBy: [BulkPullRequestActionOrderByInput!]): BulkPullRequestActionConnection! @join__field
-}
-
-type BatchChangeFileChange implements FileChange
-  @join__implements(graph: CHANGESETREADER, interface: "FileChange")
-  @join__type(graph: CHANGESETREADER)
-{
-  path: Path!
-  beforeSourcePath: Path
-  afterSourcePath: Path
-  diff(markupLevel: MarkupLevel = WARNING, showWhitespaceOnlyChanges: Boolean = true): Patch @cost(weight: 100)
-}
 
 type BitbucketCloudConfiguration
   @join__type(graph: CAPABILITIES)
@@ -351,7 +377,6 @@ type BitbucketOauth
 }
 
 input BooleanFilter
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -1138,6 +1163,15 @@ type ChangeParticipant
   roles: [ContributorRole!]!
 }
 
+"""
+The installation is a recipe repository kept with a changeset, in effect for that changeset alone.
+"""
+type ChangesetInstallScope
+  @join__type(graph: RECIPEMARKETPLACE)
+{
+  changesetId: ID!
+}
+
 type CliDownloadInstructionLink
   @join__type(graph: CAPABILITIES)
 {
@@ -1145,21 +1179,92 @@ type CliDownloadInstructionLink
   uri: String!
 }
 
+type CodeSearchContextLine
+  @join__type(graph: CODESEARCH)
+{
+  lineNumber: Int!
+  line: String!
+}
+
+type CodeSearchCoverage
+  @join__type(graph: CODESEARCH)
+{
+  """How many repositories the organization has."""
+  repositories: Int!
+
+  """
+  How many of them the index holds at their current commit. A repository whose LST is new
+  is added to the index within minutes.
+  """
+  indexed: Int!
+
+  """
+  How many cannot be as things stand: they have no LST, or one the service cannot read or that
+  carries no search index. The rest are on their way into the index. A republished LST is
+  looked at afresh.
+  """
+  notIndexable: Int!
+}
+
+"""The part of a line that matched."""
+type CodeSearchFragment
+  @join__type(graph: CODESEARCH)
+{
+  """In characters from the start of the line."""
+  offset: Int!
+  length: Int!
+}
+
+type CodeSearchLineMatch
+  @join__type(graph: CODESEARCH)
+{
+  """Counted from 1."""
+  lineNumber: Int!
+  line: String!
+  fragments: [CodeSearchFragment!]!
+  before: [CodeSearchContextLine!]!
+  after: [CodeSearchContextLine!]!
+
+  """
+  The lines that declare the classes and methods this line sits in, outermost first.
+  Empty for a line outside any, and for a file the index records no declarations in.
+  """
+  enclosing: [CodeSearchContextLine!]!
+}
+
+"""A file with at least one match."""
 type CodeSearchResult
   @join__type(graph: CODESEARCH)
 {
-  groupId: String!
-  artifactId: String!
-  fileChanges(first: Int = 100, after: String): FileChangeConnection!
+  repository: Repository!
+  path: Path!
+  language: String
+
+  """
+  Empty when the query selects files rather than lines, as `select:file` does.
+  """
+  lineMatches: [CodeSearchLineMatch!]!
 }
 
 type CodeSearchResultConnection
   @join__type(graph: CODESEARCH)
 {
   edges: [CodeSearchResultEdge!]!
+
+  """
+  A page can come back short, or empty, with `hasNextPage` still true: the search ran
+  out of time before filling it. `endCursor` is then where to resume.
+  """
   pageInfo: PageInfo!
-  count: Int!
-  searchDurationMs: Long!
+
+  """How much of the organization the search covered."""
+  coverage: CodeSearchCoverage!
+
+  """
+  What to know about how the query was read or how far the search got, such as a
+  filter that is not supported.
+  """
+  warnings: [String!]!
 }
 
 type CodeSearchResultEdge
@@ -1169,10 +1274,26 @@ type CodeSearchResultEdge
   cursor: String!
 }
 
+"""The coding agent behind `mod <agent> chat`."""
+enum CodingAgent
+  @join__type(graph: CHANGESETREADER)
+  @join__type(graph: CHANGESETVISUALIZER)
+  @join__type(graph: RECIPEWORKER)
+{
+  AMP @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  CLAUDE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  CODEX @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  COPILOT @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  CURSOR @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  KIRO @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  OPEN_CODE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  VSCODE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  WINDSURF @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+}
+
 type Column
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEMARKETPLACE)
   @join__type(graph: RECIPEWORKER)
 {
@@ -1512,7 +1633,7 @@ input CreateUserOrganizationInput
   """The name of the organization."""
   name: String!
 
-  """Repositories to include in the organization."""
+  """Repositories to include in the organization. At least one is required."""
   repositories: [RepositoryInput!]
 }
 
@@ -1526,7 +1647,6 @@ enum DataGridFormat
 interface DataTable
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: ID!
@@ -1563,7 +1683,6 @@ type DataTableAvailable implements DataTable
 type DataTableConnection
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   edges: [DataTableEdge!]!
@@ -1574,21 +1693,19 @@ type DataTableConnection
 type DataTableDescriptor
   @join__type(graph: CHANGESETREADER, key: "name")
   @join__type(graph: CHANGESETVISUALIZER, key: "name")
-  @join__type(graph: CODESEARCH, key: "name")
   @join__type(graph: MODDY, key: "name", resolvable: false)
   @join__type(graph: RECIPEMARKETPLACE, key: "name")
   @join__type(graph: RECIPEWORKER, key: "name")
 {
   name: String!
-  displayName: String! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEMARKETPLACE) @join__field(graph: RECIPEWORKER)
-  description: String! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEMARKETPLACE) @join__field(graph: RECIPEWORKER)
-  columns: [Column!]! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEMARKETPLACE) @join__field(graph: RECIPEWORKER)
+  displayName: String! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEMARKETPLACE) @join__field(graph: RECIPEWORKER)
+  description: String! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEMARKETPLACE) @join__field(graph: RECIPEWORKER)
+  columns: [Column!]! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEMARKETPLACE) @join__field(graph: RECIPEWORKER)
 }
 
 type DataTableEdge
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   node: DataTable!
@@ -1625,24 +1742,26 @@ type DataTableFinished implements DataTable
   finishedAt: DateTime!
   duration: Duration
 
-  """URL path to download the file (relative to the service base URL)."""
+  """
+  URL path to download the file (relative to the service base URL). It is signed, so it also
+  downloads without an Authorization header for 15 minutes after it is read. Append
+  `saveAs=<name>` to set the saved file name.
+  """
   downloadUrl: String!
 }
 
 enum DataTableFormat
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  CSV @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  XLSX @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  CSV @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  XLSX @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input DataTableFormatFilter
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   _eq: DataTableFormat
@@ -1654,17 +1773,15 @@ input DataTableFormatFilter
 enum DataTableOrderByField
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  DATA_TABLE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  STARTED_AT @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  DATA_TABLE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  STARTED_AT @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input DataTableOrderByInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   field: DataTableOrderByField!
@@ -1682,7 +1799,23 @@ type DataTableProcessing implements DataTable
   group: String
   format: DataTableFormat!
   changesetId: ID!
+
+  """When a worker began extracting the table."""
   startedAt: DateTime!
+}
+
+"""A data table download is waiting for a worker to pick it up."""
+type DataTableQueued implements DataTable
+  @join__implements(graph: CHANGESETREADER, interface: "DataTable")
+  @join__type(graph: CHANGESETREADER, key: "id")
+{
+  id: ID!
+  dataTable: DataTableDescriptor!
+  instanceName: String!
+  group: String
+  format: DataTableFormat!
+  changesetId: ID!
+  queuedAt: DateTime!
 }
 
 type DataTablesMessage implements Message
@@ -1710,7 +1843,6 @@ type DataTableSqlMessage implements Message
 input DataTableWhereInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: IDFilter
@@ -1723,7 +1855,6 @@ input DataTableWhereInput
 }
 
 scalar Date
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -1739,7 +1870,6 @@ scalar Date
   @join__type(graph: RECIPEWORKER)
 
 scalar DateTime
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -1756,7 +1886,6 @@ scalar DateTime
   @specifiedBy(url: "https://scalars.graphql.org/andimarek/date-time.html")
 
 input DateTimeFilter
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -2046,6 +2175,32 @@ input DevCenterRunWhereInput
   _not: DevCenterRunWhereInput
 }
 
+"""
+Consecutive lines on one side of a diff that one change made what they are: removed them,
+or wrote them and kept them through every change since.
+"""
+type DiffBlameRange
+  @join__type(graph: CHANGESETREADER)
+{
+  """
+  BEFORE for removed lines, numbered as in the base commit; AFTER for added lines, numbered
+  as in the revision. The numbers in the diff's hunk headers.
+  """
+  side: DiffSide!
+  startingLine: Int!
+  endingLine: Int!
+
+  """A RepositoryRevision, or the recipe run's result."""
+  change: RepositoryChangeset!
+}
+
+enum DiffSide
+  @join__type(graph: CHANGESETREADER)
+{
+  BEFORE @join__enumValue(graph: CHANGESETREADER)
+  AFTER @join__enumValue(graph: CHANGESETREADER)
+}
+
 """Aggregate line-level diff statistics."""
 type DiffStat
   @join__type(graph: CHANGELOGREADER)
@@ -2078,7 +2233,6 @@ type DirectCommitSucceeded implements RepositoryCommitSucceeded & RepositoryComm
 }
 
 scalar Duration
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -2170,7 +2324,6 @@ type ExchangeAuthorizationResult
 interface FileChange
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   """Path to the file relative to repository root."""
@@ -2196,7 +2349,6 @@ interface FileChange
 type FileChangeConnection
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   edges: [FileChangeEdge!]!
@@ -2216,7 +2368,6 @@ type FileChangeConnection
 type FileChangeEdge
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   node: FileChange!
@@ -2226,16 +2377,14 @@ type FileChangeEdge
 enum FileChangeOrderByField
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  PATH @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  PATH @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input FileChangeOrderByInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   field: FileChangeOrderByField!
@@ -2247,7 +2396,6 @@ input FileChangeWhereInput
   @join__type(graph: CHANGESETCOMMITTER)
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   """Filter by file path using glob patterns."""
@@ -2456,6 +2604,44 @@ type GitLabOauth
   clientId: String!
 }
 
+"""
+A recipe repository kept with a changeset, where the agents working on the changeset fix and
+add recipes.
+"""
+type GitRecipeBundle implements RecipeBundle
+  @join__implements(graph: RECIPEMARKETPLACE, interface: "RecipeBundle")
+  @join__type(graph: RECIPEMARKETPLACE)
+{
+  """The repository's name, such as `rewrite-migrate-java`."""
+  packageName: String!
+  requestedVersion: String
+
+  """The commit the repository's branch stands at."""
+  version: String
+  recipeCount: Int
+
+  """
+  What `git clone` takes, with the credentials the changeset's other remotes take.
+  """
+  cloneUrl: String!
+
+  """The repository's one branch, which is named for the changeset."""
+  branch: String!
+
+  """
+  The upstream repository the branch came from, as its first push said. Null when it did not
+  say, or the repository has no upstream.
+  """
+  upstreamUrl: String
+
+  """
+  The upstream commit the branch started at, an ancestor of every commit the branch has stood
+  at: `git log <baseCommit>..<branch>` is what the changeset added, with any newer upstream
+  commits a session pulled in. Null when `upstreamUrl` is.
+  """
+  baseCommit: String
+}
+
 type GoConfiguration
   @join__type(graph: CAPABILITIES)
 {
@@ -2500,7 +2686,6 @@ type HttpToolConnectivity
 }
 
 input IDFilter
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -2544,7 +2729,6 @@ input InitiateAuthorizationInput
 }
 
 input IntFilter
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -2581,7 +2765,6 @@ scalar join__FieldSet
 scalar join__FieldValue
 
 enum join__Graph {
-  ARTIFACTSMAVEN @join__graph(name: "artifactsmaven", url: "http://artifactsmaven/graphql")
   AUDITREADER @join__graph(name: "auditreader", url: "http://auditreader/graphql")
   AUTHZ @join__graph(name: "authz", url: "http://authz/graphql")
   CAPABILITIES @join__graph(name: "capabilities", url: "http://localhost:4000/capabilities/graphql")
@@ -2598,7 +2781,6 @@ enum join__Graph {
 }
 
 scalar JSON
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -2653,7 +2835,6 @@ enum LlmProvider
 }
 
 scalar Long
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -2715,7 +2896,6 @@ input LstArtifactWhereInput
 Contents may contain Markdown, HTML, or other text and should be passed through a Markdown parser by consumers
 """
 scalar Markdown
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -2733,7 +2913,6 @@ scalar Markdown
 interface Marker
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: ID!
@@ -2742,11 +2921,9 @@ interface Marker
 type Markup implements Marker
   @join__implements(graph: CHANGESETREADER, interface: "Marker")
   @join__implements(graph: CHANGESETVISUALIZER, interface: "Marker")
-  @join__implements(graph: CODESEARCH, interface: "Marker")
   @join__implements(graph: RECIPEWORKER, interface: "Marker")
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: ID!
@@ -2758,14 +2935,13 @@ type Markup implements Marker
 enum MarkupLevel
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  DEBUG @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  INFO @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  WARNING @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  ERROR @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  NONE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  DEBUG @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  INFO @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  WARNING @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  ERROR @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  NONE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 type MavenConfiguration
@@ -2840,6 +3016,69 @@ interface Message
   lastUpdatedAt: DateTime!
 }
 
+"""
+The git repository the team talks in: a message is a file, in a directory named for its topic.
+"""
+type MessageBoard
+  @join__type(graph: CHANGESETREADER)
+{
+  """
+  What `git clone` takes. It authenticates like the changeset's other remotes.
+  """
+  cloneUrl: String!
+
+  """
+  The whole board as one PDF, rendered when the link is opened. The link is signed, so it
+  needs no Authorization header, and it expires 15 minutes after it is handed out.
+  """
+  pdfUrl: String!
+
+  """The topics, in the order each was first posted to."""
+  topics: [String!]!
+
+  """The messages in the order they were posted."""
+  messages(first: Int = 100, after: String, where: MessageBoardMessageWhereInput): MessageBoardMessageConnection! @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+}
+
+type MessageBoardMessage
+  @join__type(graph: CHANGESETREADER)
+{
+  id: ID!
+  topic: String!
+  postedAt: DateTime!
+  message: Markdown!
+
+  """
+  The agent that posted it. Null for a message from outside any agent's work, such as one
+  from a person steering the team.
+  """
+  agent: Agent
+}
+
+type MessageBoardMessageConnection
+  @join__type(graph: CHANGESETREADER)
+{
+  edges: [MessageBoardMessageEdge!]!
+  pageInfo: PageInfo!
+  count: Int!
+}
+
+type MessageBoardMessageEdge
+  @join__type(graph: CHANGESETREADER)
+{
+  node: MessageBoardMessage!
+  cursor: String!
+}
+
+input MessageBoardMessageWhereInput
+  @join__type(graph: CHANGESETREADER)
+{
+  topic: StringFilter
+
+  """The id of the agent that posted."""
+  agent: IDFilter
+}
+
 type MessageConnection
   @join__type(graph: MODDY)
 {
@@ -2887,7 +3126,7 @@ type Moddy
   providerName: String
 
   """
-  Configured model identifier (e.g. "claude-3-5-sonnet-20241022"). Null
+  Configured model identifier (e.g. "claude-opus-5-5"). Null
   when no provider is configured or the provider is configured without a
   model override.
   """
@@ -3345,7 +3584,6 @@ type OAuthAuthorization
 }
 
 scalar Object
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -3446,11 +3684,13 @@ type Organization
 }
 
 """
-An organization-wide changeset represents code changes or search results
-across multiple repositories. Implemented by OrganizationRecipeRun* and BatchChange.
+An organization-wide changeset represents code changes or search results across multiple
+repositories: a recipe run (OrganizationRecipeRun*) or a revision that began by push
+(OrganizationRevision). Either kind is revised by the agents reviewing it, whose pushes
+become each repository's newest change.
 
 Note: This is a shared interface definition. Subgraphs that need to resolve this
-interface must define the implementation types (OrganizationRecipeRun*, BatchChange).
+interface must define the implementation types.
 """
 interface OrganizationChangeset
   @join__type(graph: CHANGELOGREADER, key: "id", isInterfaceObject: true)
@@ -3458,7 +3698,6 @@ interface OrganizationChangeset
   @join__type(graph: CHANGESETREADER, key: "id", resolvable: false)
   @join__type(graph: CHANGESETREADER, key: "id", extension: true)
   @join__type(graph: CHANGESETVISUALIZER, key: "id", resolvable: false)
-  @join__type(graph: CODESEARCH, key: "id", resolvable: false)
   @join__type(graph: RECIPEWORKER, key: "id", resolvable: false)
 {
   id: ID!
@@ -3479,30 +3718,45 @@ interface OrganizationChangeset
   Bulk pull request actions (approve, merge, close) launched from this changeset.
   """
   bulkPullRequestActions(first: Int = 50, after: String, where: BulkPullRequestActionWhereInput, orderBy: [BulkPullRequestActionOrderByInput!]): BulkPullRequestActionConnection! @join__field(graph: CHANGESETCOMMITTER)
-  user: User! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEWORKER)
-  createdAt: DateTime! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEWORKER)
-  parent: OrganizationChangeset @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEWORKER)
-  repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEWORKER) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+
+  """
+  What the changeset is called: a recipe run's instance name, or what its first push named it.
+  """
+  name: String! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEWORKER)
+  user: User! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEWORKER)
+  createdAt: DateTime! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEWORKER)
+
+  """
+  The agents working on the changeset as one team: who they are, what they said to each
+  other, and the recipes they fixed. Null until an agent joins, which for a recipe run is
+  after the run is terminal, since a changeset cannot be checked out before then.
+  """
+  review: AgentTeamReview @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEWORKER)
+
+  """
+  Each repository of the changeset at its newest change: a RepositoryRevision where one was
+  pushed, else what the recipe run left.
+  """
+  repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEWORKER) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
 
   """
   Data tables produced by this recipe run.
   Each data table starts as Available and transitions to Processing/Finished/Error
   when downloadDataTable mutation is called.
   """
-  dataTables(first: Int = 50, after: String, where: DataTableWhereInput, orderBy: [DataTableOrderByInput!]): DataTableConnection! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEWORKER) @cost(weight: 100) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+  dataTables(first: Int = 50, after: String, where: DataTableWhereInput, orderBy: [DataTableOrderByInput!]): DataTableConnection! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEWORKER) @cost(weight: 100) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
 
   """
   Visualizations produced by this changeset.
   Each visualization starts as Available and transitions to Processing/Finished/Error
   when runVisualization mutation is called.
   """
-  visualizations(first: Int = 50, after: String, where: VisualizationWhereInput, orderBy: [VisualizationOrderByInput!]): VisualizationConnection! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: CODESEARCH) @join__field(graph: RECIPEWORKER) @cost(weight: 50)
+  visualizations(first: Int = 50, after: String, where: VisualizationWhereInput, orderBy: [VisualizationOrderByInput!]): VisualizationConnection! @join__field(graph: CHANGESETREADER) @join__field(graph: CHANGESETVISUALIZER) @join__field(graph: RECIPEWORKER) @cost(weight: 50)
 }
 
 type OrganizationChangesetConnection
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   edges: [OrganizationChangesetEdge!]!
@@ -3513,7 +3767,6 @@ type OrganizationChangesetConnection
 type OrganizationChangesetEdge
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   node: OrganizationChangeset!
@@ -3530,18 +3783,16 @@ type OrganizationChangesetEdge
 enum OrganizationChangesetOrderByField
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  CREATED_AT @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  TYPE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  USER @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  CREATED_AT @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  TYPE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  USER @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input OrganizationChangesetOrderByInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   field: OrganizationChangesetOrderByField!
@@ -3551,17 +3802,15 @@ input OrganizationChangesetOrderByInput
 enum OrganizationChangesetType
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  RECIPE_RUN @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  BATCH_CHANGE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  RECIPE_RUN @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  REVISION @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input OrganizationChangesetTypeFilter
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   _eq: OrganizationChangesetType
@@ -3573,7 +3822,6 @@ input OrganizationChangesetTypeFilter
 input OrganizationChangesetWhereInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: IDFilter
@@ -3815,6 +4063,7 @@ interface OrganizationRecipeRun implements OrganizationChangeset
   Bulk pull request actions (approve, merge, close) launched from this recipe run.
   """
   bulkPullRequestActions(first: Int = 50, after: String, where: BulkPullRequestActionWhereInput, orderBy: [BulkPullRequestActionOrderByInput!]): BulkPullRequestActionConnection! @join__field(graph: CHANGESETCOMMITTER)
+  name: String! @join__field(graph: CHANGESETREADER)
   recipe: RecipeDescriptor @join__field(graph: CHANGESETREADER)
   user: User! @join__field(graph: CHANGESETREADER)
   options: [RecipeOptionValue!]! @join__field(graph: CHANGESETREADER)
@@ -3828,7 +4077,7 @@ interface OrganizationRecipeRun implements OrganizationChangeset
   """
   lastUpdatedAt: DateTime! @join__field(graph: CHANGESETREADER)
   priority: RecipeRunPriority! @join__field(graph: CHANGESETREADER)
-  parent: OrganizationChangeset @join__field(graph: CHANGESETREADER)
+  review: AgentTeamReview @join__field(graph: CHANGESETREADER)
   repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @join__field(graph: CHANGESETREADER) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
 
   """
@@ -3848,6 +4097,7 @@ type OrganizationRecipeRunCanceled implements OrganizationChangeset & Organizati
   @join__type(graph: CHANGESETREADER, key: "id")
 {
   id: ID!
+  name: String!
   recipe: RecipeDescriptor
   user: User!
   options: [RecipeOptionValue!]!
@@ -3861,7 +4111,7 @@ type OrganizationRecipeRunCanceled implements OrganizationChangeset & Organizati
   """
   lastUpdatedAt: DateTime!
   priority: RecipeRunPriority!
-  parent: OrganizationChangeset
+  review: AgentTeamReview
   startedAt: DateTime
   finishedAt: DateTime!
 
@@ -3918,6 +4168,7 @@ type OrganizationRecipeRunError implements OrganizationChangeset & OrganizationR
   @join__type(graph: CHANGESETREADER, key: "id")
 {
   id: ID!
+  name: String!
   recipe: RecipeDescriptor
   user: User!
   options: [RecipeOptionValue!]!
@@ -3931,7 +4182,7 @@ type OrganizationRecipeRunError implements OrganizationChangeset & OrganizationR
   """
   lastUpdatedAt: DateTime!
   priority: RecipeRunPriority!
-  parent: OrganizationChangeset
+  review: AgentTeamReview
   startedAt: DateTime
   finishedAt: DateTime!
   errorMessage: String
@@ -3971,6 +4222,7 @@ type OrganizationRecipeRunFinished implements OrganizationChangeset & Organizati
   @join__type(graph: CHANGESETREADER, key: "id")
 {
   id: ID!
+  name: String!
   recipe: RecipeDescriptor
   user: User!
   options: [RecipeOptionValue!]!
@@ -3984,7 +4236,7 @@ type OrganizationRecipeRunFinished implements OrganizationChangeset & Organizati
   """
   lastUpdatedAt: DateTime!
   priority: RecipeRunPriority!
-  parent: OrganizationChangeset
+  review: AgentTeamReview
   startedAt: DateTime!
   finishedAt: DateTime!
   duration: Duration
@@ -4043,6 +4295,7 @@ type OrganizationRecipeRunQueued implements OrganizationChangeset & Organization
   @join__type(graph: RECIPEWORKER, key: "id")
 {
   id: ID!
+  name: String! @join__field(graph: CHANGESETREADER) @join__field(graph: RECIPEWORKER, external: true)
   recipe: RecipeDescriptor @join__field(graph: CHANGESETREADER)
   user: User! @join__field(graph: CHANGESETREADER) @join__field(graph: RECIPEWORKER, external: true)
   options: [RecipeOptionValue!]! @join__field(graph: CHANGESETREADER)
@@ -4056,7 +4309,7 @@ type OrganizationRecipeRunQueued implements OrganizationChangeset & Organization
   """
   lastUpdatedAt: DateTime! @join__field(graph: CHANGESETREADER)
   priority: RecipeRunPriority! @join__field(graph: CHANGESETREADER)
-  parent: OrganizationChangeset @join__field(graph: CHANGESETREADER) @join__field(graph: RECIPEWORKER, external: true)
+  review: AgentTeamReview @join__field(graph: CHANGESETREADER) @join__field(graph: RECIPEWORKER, external: true)
   queuedAt: DateTime! @join__field(graph: CHANGESETREADER)
   repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @join__field(graph: CHANGESETREADER) @join__field(graph: RECIPEWORKER, external: true) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
 
@@ -4094,6 +4347,7 @@ type OrganizationRecipeRunRunning implements OrganizationChangeset & Organizatio
   @join__type(graph: CHANGESETREADER, key: "id")
 {
   id: ID!
+  name: String!
   recipe: RecipeDescriptor
   user: User!
   options: [RecipeOptionValue!]!
@@ -4107,7 +4361,7 @@ type OrganizationRecipeRunRunning implements OrganizationChangeset & Organizatio
   """
   lastUpdatedAt: DateTime!
   priority: RecipeRunPriority!
-  parent: OrganizationChangeset
+  review: AgentTeamReview
   startedAt: DateTime!
   totals: RecipeRunTotals
   repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
@@ -4170,6 +4424,7 @@ type OrganizationRecipeRunSyncing implements OrganizationChangeset & Organizatio
   @join__type(graph: CHANGESETREADER, key: "id")
 {
   id: ID!
+  name: String!
   recipe: RecipeDescriptor
   user: User!
   options: [RecipeOptionValue!]!
@@ -4183,7 +4438,7 @@ type OrganizationRecipeRunSyncing implements OrganizationChangeset & Organizatio
   """
   lastUpdatedAt: DateTime!
   priority: RecipeRunPriority!
-  parent: OrganizationChangeset
+  review: AgentTeamReview
   startedAt: DateTime!
   repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
 
@@ -4225,6 +4480,42 @@ input OrganizationRecipeRunWhereInput
   _and: [OrganizationRecipeRunWhereInput!]
   _or: [OrganizationRecipeRunWhereInput!]
   _not: OrganizationRecipeRunWhereInput
+}
+
+"""
+A changeset that began by push rather than by recipe run: what `mod exec` or a coding agent
+did across a working set with no recipe before it. Nothing but the interface: its review
+says who and how, its repositories say what.
+"""
+type OrganizationRevision implements OrganizationChangeset
+  @join__implements(graph: CHANGESETREADER, interface: "OrganizationChangeset")
+  @join__type(graph: CHANGESETREADER, key: "id")
+{
+  id: ID!
+  name: String!
+  user: User!
+  createdAt: DateTime!
+  review: AgentTeamReview
+  repositories(first: Int = 100, after: String, where: RepositoryChangesetWhereInput, orderBy: [RepositoryChangesetOrderByInput!]): RepositoryChangesetConnection! @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+  dataTables(first: Int = 50, after: String, where: DataTableWhereInput, orderBy: [DataTableOrderByInput!]): DataTableConnection! @cost(weight: 100) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+  visualizations(first: Int = 50, after: String, where: VisualizationWhereInput, orderBy: [VisualizationOrderByInput!]): VisualizationConnection! @cost(weight: 50)
+
+  """
+  Bulk pull request actions (approve, merge, close) initiated against pull
+  requests that belong to this changeset.
+  
+  Default sort: STARTED_AT DESC with QUEUED entries (no startedAt) appearing
+  last so polling clients still see in-flight actions.
+  """
+  changelogBulkPullRequestActions(first: Int = 50, after: String, where: ChangelogBulkPullRequestActionWhereInput, orderBy: [ChangelogBulkPullRequestActionOrderByInput!]): ChangelogBulkPullRequestActionConnection! @join__field
+
+  """Commit operations initiated from this changeset."""
+  commits(first: Int = 50, after: String, where: OrganizationCommitWhereInput, orderBy: [OrganizationCommitOrderByInput!]): OrganizationCommitConnection @join__field
+
+  """
+  Bulk pull request actions (approve, merge, close) launched from this changeset.
+  """
+  bulkPullRequestActions(first: Int = 50, after: String, where: BulkPullRequestActionWhereInput, orderBy: [BulkPullRequestActionOrderByInput!]): BulkPullRequestActionConnection! @join__field
 }
 
 type OrganizationSource
@@ -4279,7 +4570,6 @@ input OrganizationWhereInput
 }
 
 type PageInfo
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -4303,7 +4593,6 @@ type PageInfo
 type Patch
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   """Sanitized diff (does not include markers)"""
@@ -4321,7 +4610,6 @@ type Patch
 A file path relative to repository root (e.g., "src/main/java/Foo.java").
 """
 scalar Path
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -4338,7 +4626,6 @@ scalar Path
 
 """Filter for file paths using glob patterns."""
 input PathFilter
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -4392,14 +4679,12 @@ input PipRecipeBundleInput
 }
 
 type PlatformCapabilities
-  @join__type(graph: ARTIFACTSMAVEN, key: "id")
   @join__type(graph: CAPABILITIES, key: "id")
   @join__type(graph: CHANGELOGREADER, key: "id")
   @join__type(graph: CODESEARCH, key: "id")
   @join__type(graph: MODDY, key: "id")
 {
   id: ID!
-  artifacts: Boolean! @join__field(graph: ARTIFACTSMAVEN, override: "capabilities")
   connector: Boolean! @join__field(graph: CAPABILITIES)
   changelog: Boolean! @join__field(graph: CHANGELOGREADER, override: "capabilities")
   codeSearch: Boolean! @join__field(graph: CODESEARCH, override: "capabilities")
@@ -4784,7 +5069,6 @@ type PypiConfiguration
 }
 
 type Query
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -4833,11 +5117,22 @@ type Query
   bulkPullRequestAction(id: ID!): BulkPullRequestAction @join__field(graph: CHANGESETCOMMITTER)
 
   """
-  Search source code across artifact repositories.
-  Searches the given repository and all its descendants in the hierarchy.
-  Results are grouped by artifact (groupId:artifactId) with file-level matches.
+  Search the code of an organization's repositories. Results are files with their matching
+  lines, limited to repositories the caller can read, in a stable order that `after` resumes.
+  The index is kept in step with the organization's LSTs on its own, so a search answers at
+  once; `coverage` says how many of the organization's repositories it covers.
+  
+  The query is a Sourcegraph-style expression: plain text and `/regular expressions/`,
+  combined with `AND`, `OR` and `NOT`, and narrowed by path and language with `file:`
+  and `lang:`. The index is built from LSTs, so the other filters match resolved types
+  rather than text: `call:` (the call sites of a method, such as
+  `call:java.util.List.add`, calls on subtypes included), `ref:` (the uses of a type),
+  `dependency:` (the calls and references that come from a dependency, by name and
+  optionally the version resolved, such as `dependency:com.fasterxml.*:jackson*:2.15.x`),
+  `sym:` (a declared name), and `extends:`, `implements:`, `annotated:`, `returns:` and
+  `throws:` (declarations).
   """
-  codeSearch(repositoryId: String!, query: String!, first: Int = 100, after: String): CodeSearchResultConnection! @join__field(graph: CODESEARCH) @cost(weight: 50)
+  codeSearch(organizationId: ID!, query: String!, first: Int = 100, after: String): CodeSearchResultConnection! @join__field(graph: CODESEARCH) @cost(weight: 100) @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
 
   """
   Look up a single conversation by id. Returns null when no conversation
@@ -5019,6 +5314,13 @@ type RecipeDescriptor
   sourceUrl: String @join__field(graph: RECIPEMARKETPLACE)
 
   """
+  Where the bundle that provides this recipe was installed. Only user-scope installs are
+  attributed, so this is a `UserInstallScope` or null; null means the recipe came from an
+  organization or the universal marketplace.
+  """
+  scope: RecipeInstallationScope @join__field(graph: RECIPEMARKETPLACE)
+
+  """
   Expensive recipe detail fields that require resolving the full recipe bundle.
   Returns a state machine: query once to trigger resolution, poll until Finished.
   """
@@ -5114,6 +5416,7 @@ enum RecipeEcosystem
   Pip @join__enumValue(graph: RECIPEMARKETPLACE)
   Nuget @join__enumValue(graph: RECIPEMARKETPLACE)
   Go @join__enumValue(graph: RECIPEMARKETPLACE)
+  Git @join__enumValue(graph: RECIPEMARKETPLACE)
 }
 
 input RecipeEcosystemFilter
@@ -5329,7 +5632,8 @@ union RecipeInstallationScope
   @join__unionMember(graph: RECIPEMARKETPLACE, member: "UniversalInstallScope")
   @join__unionMember(graph: RECIPEMARKETPLACE, member: "OrganizationInstallScope")
   @join__unionMember(graph: RECIPEMARKETPLACE, member: "UserInstallScope")
- = UniversalInstallScope | OrganizationInstallScope | UserInstallScope
+  @join__unionMember(graph: RECIPEMARKETPLACE, member: "ChangesetInstallScope")
+ = UniversalInstallScope | OrganizationInstallScope | UserInstallScope | ChangesetInstallScope
 
 input RecipeInstallationScopeFilter
   @join__type(graph: RECIPEMARKETPLACE)
@@ -5350,6 +5654,7 @@ enum RecipeInstallationScopeType
   UNIVERSAL @join__enumValue(graph: RECIPEMARKETPLACE)
   ORGANIZATION @join__enumValue(graph: RECIPEMARKETPLACE)
   USER @join__enumValue(graph: RECIPEMARKETPLACE)
+  CHANGESET @join__enumValue(graph: RECIPEMARKETPLACE)
 }
 
 enum RecipeInstallationStatus
@@ -5599,23 +5904,22 @@ token for the origin).
 enum RepoAccess
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   """
   The viewer has a token for the origin and read access to the repository.
   """
-  ALLOWED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  ALLOWED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 
   """
   The viewer can't read this repository — either access is explicitly denied, or auth:z failed closed on a transient SCM/resolution error or invalid input (see RepoAccess in core). Surface a "you don't have access" message rather than empty results.
   """
-  DENIED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  DENIED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 
   """
   The viewer has no SCM token for the origin, so access can't be evaluated. Surface an authorize prompt.
   """
-  UNAUTHENTICATED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  UNAUTHENTICATED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 type Repository
@@ -5641,7 +5945,6 @@ Resolved by the changeset reader using a batch check against the authorization s
 type RepositoryAuthorization
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   """The VCS origin (e.g., github.com)."""
@@ -5653,21 +5956,17 @@ type RepositoryAuthorization
   prompt (UNAUTHENTICATED).
   """
   access: RepoAccess!
-}
 
-type RepositoryBatchChange implements RepositoryChangeset
-  @join__implements(graph: CHANGESETREADER, interface: "RepositoryChangeset")
-  @join__type(graph: CHANGESETREADER)
-{
-  repository: Repository!
-  authorization: RepositoryAuthorization!
-  results(first: Int = 100, after: String, where: FileChangeWhereInput, orderBy: [FileChangeOrderByInput!]): FileChangeConnection! @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+  """
+  What to tell the viewer when `access` isn't ALLOWED, e.g. that their token needs SAML SSO
+  authorization or that the SCM is rate-limiting access checks.
+  """
+  message: String
 }
 
 interface RepositoryChangeset
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   repository: Repository!
@@ -5697,7 +5996,6 @@ track repository sync progress as each repository's LST is synced. Their sum equ
 type RepositoryChangesetConnection
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   edges: [RepositoryChangesetEdge!]!
@@ -5721,12 +6019,18 @@ type RepositoryChangesetConnection
   Repositories the CLI skipped during sync (typically: no LST available).
   """
   syncSkipped: Int!
+
+  """
+  Every SCM organization (the first segment of a repository path) among this connection's
+  repositories, with its repository count. Ignores pagination, so it lists organizations whose
+  repositories are not in the requested page. Null where the resolver does not compute it.
+  """
+  scmOrganizations: [ScmOrganizationRepositoryCount!]
 }
 
 type RepositoryChangesetEdge
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   node: RepositoryChangeset!
@@ -5736,13 +6040,12 @@ type RepositoryChangesetEdge
 enum RepositoryChangesetOrderByField
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  PATH @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  ORIGIN @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  FILES_CHANGED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  SYNC_STATUS @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  PATH @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  ORIGIN @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  FILES_CHANGED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  SYNC_STATUS @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 
   """
   Run result state (the displayed status: Queued/Running/Success/Error/No LST/Canceled).
@@ -5750,40 +6053,40 @@ enum RepositoryChangesetOrderByField
   matching how it is rendered, so error repositories group together rather than being
   interleaved with finished ones.
   """
-  STATE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  STATE @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input RepositoryChangesetOrderByInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   field: RepositoryChangesetOrderByField!
   direction: SortOrder! = ASC
 }
 
-"""Result state of a repository within a changeset."""
+"""
+Result state of a repository within a changeset. A RepositoryRevision has no state of its own,
+since a push either landed or was refused; it counts as SUCCESS here.
+"""
 enum RepositoryChangesetState
   @join__type(graph: CHANGESETCOMMITTER)
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  QUEUED @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  RUNNING @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  SUCCESS @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  ERROR @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  NO_LST @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  CANCELED @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  QUEUED @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  RUNNING @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  SUCCESS @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  ERROR @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  NO_LST @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  CANCELED @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input RepositoryChangesetStateFilter
   @join__type(graph: CHANGESETCOMMITTER)
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   _eq: RepositoryChangesetState
@@ -5797,7 +6100,6 @@ input RepositoryChangesetWhereInput
   @join__type(graph: CHANGESETCOMMITTER)
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   """Filter by repository path."""
@@ -6236,6 +6538,61 @@ input RepositoryRecipeRunWhereInput
 }
 
 """
+One repository as one push left it, a fact rather than a process: it landed or the remote
+refused it, so it has no state. Its `.moderne/run/<id>` directory is named by `id`.
+"""
+type RepositoryRevision implements RepositoryChangeset
+  @join__implements(graph: CHANGESETREADER, interface: "RepositoryChangeset")
+  @join__type(graph: CHANGESETREADER)
+{
+  id: ID!
+  repository: Repository!
+  authorization: RepositoryAuthorization!
+
+  """
+  The whole difference from the base commit to `tipCommit`, however many commits and pushes
+  came before, never the delta of this push alone. What one agent changed is the difference
+  between two revisions' results.
+  """
+  results(first: Int = 100, after: String, where: FileChangeWhereInput, orderBy: [FileChangeOrderByInput!]): FileChangeConnection! @listSize(slicingArguments: ["first"], sizedFields: ["edges"])
+
+  """
+  The agent that pushed it, or null for a push from a checkout no agent worked in.
+  """
+  agent: Agent
+
+  """
+  The identity the remote verified at the push, which the commit's author line need not be.
+  """
+  pushedBy: User!
+  pushedAt: DateTime!
+
+  """The `moderne-message` push option."""
+  message: String
+
+  """
+  Provenance only; the objects are not retained. A later push must descend from it or name
+  this change as its parent.
+  """
+  tipCommit: String!
+
+  """
+  This repository's earlier changes, newest first, down to the recipe run's result when a run
+  made the changeset. A chain rather than a graph because the remote refuses a push that does
+  not fast-forward the tip; accept a merge and this becomes `parents`.
+  """
+  ancestors: [RepositoryChangeset!]!
+
+  """
+  The repository as it stood just before `change`, which is this revision or one of its
+  ancestors: the previous revision, or the recipe run's result. What a blame range's "prior
+  to this change" opens. Null when only the base commit came before it, or for an id not in
+  this chain.
+  """
+  priorTo(change: ID!): RepositoryChangeset
+}
+
+"""
 Sync status of a repository within a recipe run.
 Tracks whether the repository has been synced (cloned + LST downloaded)
 before the recipe execution phase begins.
@@ -6249,14 +6606,13 @@ sync completed).
 enum RepositorySyncStatus
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  PENDING @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  SYNCED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  FAILED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  CANCELED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  SKIPPED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  PENDING @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  SYNCED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  FAILED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  CANCELED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  SKIPPED @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 """Filter input for Repository queries using typed field filters."""
@@ -6304,6 +6660,25 @@ type ReviewStatus
 {
   approvedBy: [String!]
   reviewDecision: ReviewDecision!
+}
+
+"""
+A push's file change: the difference between two trees, with no recipe attribution.
+"""
+type RevisionFileChange implements FileChange
+  @join__implements(graph: CHANGESETREADER, interface: "FileChange")
+  @join__type(graph: CHANGESETREADER)
+{
+  path: Path!
+  beforeSourcePath: Path
+  afterSourcePath: Path
+  diff(markupLevel: MarkupLevel = WARNING, showWhitespaceOnlyChanges: Boolean = true): Patch @cost(weight: 100)
+
+  """
+  Which change in the repository's chain made each changed line of `diff` what it is, in
+  the order the lines appear in it. Context lines are the base commit's and fall in no range.
+  """
+  blame: [DiffBlameRange!]! @cost(weight: 100)
 }
 
 input RevokeScmTokenInput
@@ -6380,6 +6755,26 @@ interface ScmConnection
   tokens: [ScmTokenInfo!]!
 }
 
+"""
+An SCM organization (GitHub owner, GitLab group, Bitbucket project) and how many repositories it holds.
+"""
+type ScmOrganizationRepositoryCount
+  @join__type(graph: CHANGESETREADER)
+  @join__type(graph: CHANGESETVISUALIZER)
+  @join__type(graph: RECIPEWORKER)
+{
+  name: String!
+
+  """Repositories in this organization."""
+  count: Int!
+
+  """
+  Sum of each repository's `results` count. Null until every repository has finished,
+  and for runs whose result counts were not precomputed.
+  """
+  resultCount: Int
+}
+
 type ScmTokenInfo
   @join__type(graph: AUTHZ)
 {
@@ -6401,11 +6796,9 @@ enum ScmType
 type SearchResult implements Marker
   @join__implements(graph: CHANGESETREADER, interface: "Marker")
   @join__implements(graph: CHANGESETVISUALIZER, interface: "Marker")
-  @join__implements(graph: CODESEARCH, interface: "Marker")
   @join__implements(graph: RECIPEWORKER, interface: "Marker")
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: ID!
@@ -6427,7 +6820,6 @@ type SendMessageResult
 }
 
 enum SortOrder
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -6442,12 +6834,11 @@ enum SortOrder
   @join__type(graph: RECIPEMARKETPLACE)
   @join__type(graph: RECIPEWORKER)
 {
-  ASC @join__enumValue(graph: ARTIFACTSMAVEN) @join__enumValue(graph: AUDITREADER) @join__enumValue(graph: AUTHZ) @join__enumValue(graph: CAPABILITIES) @join__enumValue(graph: CHANGELOGREADER) @join__enumValue(graph: CHANGELOGWRITER) @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: MODDY) @join__enumValue(graph: ORGANIZATION) @join__enumValue(graph: RECIPEMARKETPLACE) @join__enumValue(graph: RECIPEWORKER)
-  DESC @join__enumValue(graph: ARTIFACTSMAVEN) @join__enumValue(graph: AUDITREADER) @join__enumValue(graph: AUTHZ) @join__enumValue(graph: CAPABILITIES) @join__enumValue(graph: CHANGELOGREADER) @join__enumValue(graph: CHANGELOGWRITER) @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: MODDY) @join__enumValue(graph: ORGANIZATION) @join__enumValue(graph: RECIPEMARKETPLACE) @join__enumValue(graph: RECIPEWORKER)
+  ASC @join__enumValue(graph: AUDITREADER) @join__enumValue(graph: AUTHZ) @join__enumValue(graph: CAPABILITIES) @join__enumValue(graph: CHANGELOGREADER) @join__enumValue(graph: CHANGELOGWRITER) @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: MODDY) @join__enumValue(graph: ORGANIZATION) @join__enumValue(graph: RECIPEMARKETPLACE) @join__enumValue(graph: RECIPEWORKER)
+  DESC @join__enumValue(graph: AUDITREADER) @join__enumValue(graph: AUTHZ) @join__enumValue(graph: CAPABILITIES) @join__enumValue(graph: CHANGELOGREADER) @join__enumValue(graph: CHANGELOGWRITER) @join__enumValue(graph: CHANGESETCOMMITTER) @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: MODDY) @join__enumValue(graph: ORGANIZATION) @join__enumValue(graph: RECIPEMARKETPLACE) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input StringFilter
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -6495,12 +6886,90 @@ type TextMessage implements Message
   lastUpdatedAt: DateTime!
 }
 
-type ToolInfo
+type TranscriptConnection
   @join__type(graph: CHANGESETREADER)
 {
+  edges: [TranscriptSpanEdge!]!
+  pageInfo: PageInfo!
+  count: Int!
+}
+
+"""
+The whole transcript as one OTLP JSON trace, rendered on download rather than stored, since the
+spans already are.
+"""
+type TranscriptExport
+  @join__type(graph: CHANGESETREADER)
+{
+  bytes: Int!
+
+  """URL path to download the trace (relative to the service base URL)."""
+  url: String!
+
+  """When the spans it renders arrived."""
+  uploadedAt: DateTime!
+}
+
+"""
+One span of a transcript. Spans are flat; a reader rebuilds the tree from `parentId`.
+"""
+type TranscriptSpan
+  @join__type(graph: CHANGESETREADER)
+{
+  id: ID!
+  parentId: ID
+  kind: TranscriptSpanKind!
+
+  """The model, the tool, or the agent, by kind."""
   name: String!
-  version: String
-  arguments: String
+  startedAt: DateTime!
+  finishedAt: DateTime
+  error: String
+  inputTokens: Int
+  outputTokens: Int
+
+  """The repository a tool call worked in, when the CLI could tell."""
+  repository: Repository
+}
+
+type TranscriptSpanEdge
+  @join__type(graph: CHANGESETREADER)
+{
+  node: TranscriptSpan!
+  cursor: String!
+}
+
+enum TranscriptSpanKind
+  @join__type(graph: CHANGESETREADER)
+{
+  AGENT_INVOCATION @join__enumValue(graph: CHANGESETREADER)
+  MODEL_CALL @join__enumValue(graph: CHANGESETREADER)
+  TOOL_CALL @join__enumValue(graph: CHANGESETREADER)
+}
+
+input TranscriptSpanKindFilter
+  @join__type(graph: CHANGESETREADER)
+{
+  _eq: TranscriptSpanKind
+  _neq: TranscriptSpanKind
+  _in: [TranscriptSpanKind!]
+  _nin: [TranscriptSpanKind!]
+}
+
+input TranscriptWhereInput
+  @join__type(graph: CHANGESETREADER)
+{
+  kind: TranscriptSpanKindFilter
+
+  """One subtree."""
+  parentId: IDFilter
+  errorsOnly: Boolean
+  origin: StringFilter
+  path: StringFilter
+  branch: StringFilter
+  _and: [TranscriptWhereInput!]
+  _or: [TranscriptWhereInput!]
+  _not: TranscriptWhereInput
 }
 
 type UiConfiguration
@@ -6532,13 +7001,12 @@ input UpdateUserOrganizationInput
   name: String
 
   """
-  Repositories to include in the organization. If provided, replaces the current list.
+  Repositories to include in the organization. If provided, replaces the current list and must name at least one.
   """
   repositories: [RepositoryInput!]
 }
 
 type User
-  @join__type(graph: ARTIFACTSMAVEN, key: "id", resolvable: false)
   @join__type(graph: AUDITREADER, key: "id", resolvable: false)
   @join__type(graph: AUTHZ, key: "id", resolvable: false)
   @join__type(graph: AUTHZ, key: "id", extension: true, resolvable: true)
@@ -6613,7 +7081,6 @@ type UsersEdge
 }
 
 input UserWhereInput
-  @join__type(graph: ARTIFACTSMAVEN)
   @join__type(graph: AUDITREADER)
   @join__type(graph: AUTHZ)
   @join__type(graph: CAPABILITIES)
@@ -6642,7 +7109,6 @@ input UserWhereInput
 interface Visualization
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: ID!
@@ -6665,7 +7131,6 @@ type VisualizationAvailable implements Visualization
 type VisualizationConnection
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   edges: [VisualizationEdge!]!
@@ -6690,7 +7155,6 @@ type VisualizationDescriptor
   @join__type(graph: CHANGESETREADER, key: "name", resolvable: false)
   @join__type(graph: CHANGESETVISUALIZER, key: "name", resolvable: false)
   @join__type(graph: CHANGESETVISUALIZER, key: "name", extension: true)
-  @join__type(graph: CODESEARCH, key: "name", resolvable: false)
   @join__type(graph: RECIPEWORKER, key: "name", resolvable: false)
 {
   name: String!
@@ -6703,7 +7167,6 @@ type VisualizationDescriptor
 type VisualizationEdge
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   node: Visualization!
@@ -6772,17 +7235,15 @@ input VisualizationOptionInput
 enum VisualizationOrderByField
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
-  VISUALIZATION @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
-  STARTED_AT @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: CODESEARCH) @join__enumValue(graph: RECIPEWORKER)
+  VISUALIZATION @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
+  STARTED_AT @join__enumValue(graph: CHANGESETREADER) @join__enumValue(graph: CHANGESETVISUALIZER) @join__enumValue(graph: RECIPEWORKER)
 }
 
 input VisualizationOrderByInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   field: VisualizationOrderByField!
@@ -6853,7 +7314,6 @@ enum VisualizationRepositoryRunState
 input VisualizationWhereInput
   @join__type(graph: CHANGESETREADER)
   @join__type(graph: CHANGESETVISUALIZER)
-  @join__type(graph: CODESEARCH)
   @join__type(graph: RECIPEWORKER)
 {
   id: IDFilter

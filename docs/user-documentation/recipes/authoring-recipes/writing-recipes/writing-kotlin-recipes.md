@@ -47,18 +47,49 @@ Two practical consequences follow from that shared model:
 
 ## Setting up your project
 
-The DSL needs a Gradle build with the Kotlin plugin applied, because the compiler plugin has to be on the Kotlin compiler's plugin classpath. Here are the pieces that matter in a `build.gradle.kts` file:
+The DSL needs a Gradle build with the Kotlin plugin applied, because the compiler plugin has to be on the Kotlin compiler's plugin classpath.
+
+The OpenRewrite build plugins and the rewrite core libraries are distributed through the [Code Genome Project](../../accessing-the-code-genome-project.md), which requires authentication. Put your username in `~/.gradle/gradle.properties` as `codegenomeUsername` and your token as `codegenomePassword`. Gradle resolves plugins from `pluginManagement` in `settings.gradle.kts` before any project is evaluated, so the Code Genome Project has to be declared there for `org.openrewrite.build.recipe-library-base` to resolve:
+
+```kotlin title="settings.gradle.kts"
+pluginManagement {
+    repositories {
+        maven {
+            url = uri("https://artifacts.codegenomeproject.org/maven")
+            credentials {
+                username = providers.gradleProperty("codegenomeUsername").get()
+                password = providers.gradleProperty("codegenomePassword").get()
+            }
+        }
+        // Keep the portal for any other plugins your build applies
+        gradlePluginPortal()
+    }
+}
+```
+
+Here are the pieces that matter in a `build.gradle.kts` file:
 
 ```kotlin title="build.gradle.kts"
 plugins {
     id("org.openrewrite.build.recipe-library-base") version "latest.release"
 
     // The Kotlin recipe DSL is authored in Kotlin and compiled by the K2 compiler.
-    kotlin("jvm") version "2.3.20"
+    kotlin("jvm") version "2.4.20"
 }
 
 group = "com.yourorg"
 description = "OpenRewrite recipes for Kotlin, authored with the Kotlin recipe DSL."
+
+repositories {
+    maven {
+        url = uri("https://artifacts.codegenomeproject.org/maven")
+        credentials {
+            username = providers.gradleProperty("codegenomeUsername").get()
+            password = providers.gradleProperty("codegenomePassword").get()
+        }
+    }
+    mavenCentral()
+}
 
 dependencies {
     // The bom aligns every org.openrewrite module - including rewrite-kotlin - to one version.
@@ -434,11 +465,7 @@ mod run ./workspace --active-recipe
 
 From there, each edit to your recipe costs one `./gradlew classes` and one `mod run ./workspace --active-recipe`. Because the CLI loads the recipe from the Gradle or Maven classpath, there is no jar to package and no artifact to publish in between. Add `--continuous` to the Gradle command to have it recompile on every save.
 
-When the recipe runs but does not change what you expected, [attach a debugger](../../../moderne-ide-integration/how-to-guides/debugging-recipes.md) to that same active recipe with `modw --debug run ./workspace --active-recipe` and step through your visitor.
-
-:::tip
-The Moderne IntelliJ plugin's **Set Active Recipe** action is a UI shortcut for the same command, so you can select the recipe from the editor instead of typing its ID. The plugin needs a [licensed CLI](../../../moderne-cli/getting-started/moderne-cli-license.md).
-:::
+When the recipe runs but does not change what you expected, [attach a debugger](../testing-and-best-practices/validating-recipes-at-scale.md#debug-a-recipe-against-real-code) to that same active recipe with `mod --debug run ./workspace --active-recipe` and step through your visitor.
 
 ### Knowing what your recipe is called
 
@@ -479,7 +506,7 @@ Now that you've written your first Kotlin recipe, you can go deeper:
 
 * Clone the [`kotlin-recipe-starter` repository](https://github.com/moderneinc/kotlin-recipe-starter) for a complete, runnable project containing every recipe in this guide
 * Read [Kotlin recipes for OpenRewrite](https://moderne.ai/blog/kotlin-recipes-for-openrewrite) for the design rationale behind the DSL, along with the migration, performance, and Android recipe catalogs built on top of it
-* Browse the [Kotlin recipes in the Moderne recipe catalog](../../recipe-catalog/kotlin/README.md) for real-world examples to learn from and build on
+* Browse the [Kotlin recipes in the Moderne recipe catalog](https://codegenomeproject.org/recipes?q=org.openrewrite.kotlin) for real-world examples to learn from and build on
 * Read the [Java refactoring recipe guide](./writing-a-java-refactoring-recipe.md) for deeper coverage of visitors, preconditions, and templates that carry over to the shared LST model
 * Review the [recipe conventions and best practices guide](../testing-and-best-practices/recipe-conventions-and-best-practices.md) to make sure your recipes are reliable and scalable
 * Explore the [`rewrite-kotlin` source](https://github.com/openrewrite/rewrite/tree/main/rewrite-kotlin) to see how the Kotlin LST, parser, and DSL compiler plugin are implemented

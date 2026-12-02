@@ -16,7 +16,7 @@ In this module, you will normalize the portfolio to a consistent baseline: Maven
 
 ### Steps
 
-You saw from the analysis earlier that these projects all use a variety of Spring Boot 2.x versions. It's a good first step to land on Spring Boot 2.7 across the board as a stable baseline with better support for Java 17+, updated testing frameworks, and modern dependency management. The following steps will create a baseline composite recipe that brings all repositories to a known-good configuration, reducing variance so the later Spring Boot 4 upgrade is more predictable. You also know from earlier code insight that these repos use `spring-cloud-starter-zipkin`, which is no longer supported. Before Spring Boot 2.7 complains about that dependency, you will replace it with `spring-cloud-sleuth-zipkin` as part of the same composite recipe.
+You saw from the analysis earlier that these projects all use a variety of Spring Boot 2.x versions. It's a good first step to standardize on Spring Boot 2.7 across the board as a stable baseline with better support for Java 17+, updated testing frameworks, and modern dependency management. The following steps will create a baseline composite recipe that brings all repositories to a known-good configuration, reducing variance so the later Spring Boot 4 upgrade is more predictable. You also know from earlier code insight that these repos use `spring-cloud-starter-zipkin`, which is no longer supported. Before Spring Boot 2.7 complains about that dependency, you will replace it with `spring-cloud-sleuth-zipkin` as part of the same composite recipe.
 
 1. In the Moderne Platform, open the recipe builder and create a new recipe.
 2. Toggle off the `Auto-generate ID from name` setting so you can manually enter an ID, then fill in the fields as follows:
@@ -29,14 +29,14 @@ You saw from the analysis earlier that these projects all use a variety of Sprin
 </figure>
 
 3. Add the following recipes in order:
-   * **`Apache Maven best practices`** ([`org.openrewrite.maven.BestPractices`](https://docs.openrewrite.org/recipes/maven/bestpractices))
-   * **`Migrate to Java 8`** ([`org.openrewrite.java.migrate.UpgradeToJava8`](https://docs.openrewrite.org/recipes/java/migrate/upgradetojava8))
-   * **`Migrate to Spring Boot 2.7`** ([`org.openrewrite.java.spring.boot2.UpgradeSpringBoot_2_7`](https://docs.openrewrite.org/recipes/java/spring/boot2/upgradespringboot_2_7))
-   * **`Exclude Maven dependency`** ([`org.openrewrite.maven.ExcludeDependency`](https://docs.openrewrite.org/recipes/maven/excludedependency))
+   * **`Apache Maven best practices`** ([`org.openrewrite.maven.BestPractices`](https://codegenomeproject.org/recipes/org.openrewrite.maven.BestPractices))
+   * **`Migrate to Java 8`** ([`org.openrewrite.java.migrate.UpgradeToJava8`](https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava8))
+   * **`Migrate to Spring Boot 2.7`** ([`org.openrewrite.java.spring.boot2.UpgradeSpringBoot_2_7`](https://codegenomeproject.org/recipes/org.openrewrite.java.spring.boot2.UpgradeSpringBoot_2_7))
+   * **`Exclude Maven dependency`** ([`org.openrewrite.maven.ExcludeDependency`](https://codegenomeproject.org/recipes/org.openrewrite.maven.ExcludeDependency))
       * **groupId:** `org.hibernate.javax.persistence`
       * **artifactId:** `hibernate-jpa-2.0-api`
       * **scope:** `compile`
-   * **`Change Maven dependency`** ([`org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId`](https://docs.openrewrite.org/recipes/maven/changedependencygroupidandartifactid))
+   * **`Change Maven dependency`** ([`org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId`](https://codegenomeproject.org/recipes/org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId))
       * **Old groupId:** `org.springframework.cloud`
       * **Old artifactId:** `spring-cloud-starter-zipkin`
       * **New artifactId:** `spring-cloud-sleuth-zipkin`
@@ -102,7 +102,7 @@ mod git status $WORKSPACE
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.8.8
+Moderne CLI 4.14.2
 
 ⏺ Reading organization
 
@@ -175,7 +175,7 @@ Build complete!
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.8.8
+Moderne CLI 4.14.2
 
 ⏺ Reading organization
 
@@ -222,7 +222,7 @@ MOD SUCCEEDED in 1s
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.8.8
+Moderne CLI 4.14.2
 
 ⏺ Reading organization
 
@@ -268,7 +268,7 @@ MOD SUCCEEDED in 1s
 
 </details>
 
-3. Now the code has been modified and committed, you can run the first release, then rebuild LSTs so the CLI sees the updated code state:
+3. Now that the code has been modified and committed, you can run the first release, then rebuild LSTs so the CLI sees the updated code state:
 
 ```bash
 $WORKSHOP/release.sh
@@ -393,7 +393,7 @@ Mass Release Complete!
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.8.8
+Moderne CLI 4.14.2
 
 ⏺ Reading organization
 

@@ -7,11 +7,96 @@ description: The current version of the Moderne Connector and where to download 
 
 | Component | Current version |
 | --------- | --------------- |
-| Connector | 0.151.151 |
+| Connector | 0.151.459 |
 
-[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.151/connector-0.151.151.jar)
+[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.459/connector-0.151.459.jar)
 
 ## Changelog
+
+## November 2026
+
+### v0.151.459 – 2026-11-24
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.459/connector-0.151.459.jar)
+
+* Hold the connector on Spring Cloud 2025.1 so it ships Spring Boot 4.1 (#3186)
+
+### v0.151.458 – 2026-11-24
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.458/connector-0.151.458.jar)
+
+* Stop advertising a connector's S3 organization sources to the services (#3184)
+* Serve every LST source through Moderne DX's gateway (#3161)
+
+### v0.151.440 – 2026-11-20
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.440/connector-0.151.440.jar)
+
+* Read LSTs from a file store the Moderne CLI published to (#3128)
+* Shorten fully qualified Java type references (#3125)
+* Settle what counts as a configured credential, in one place per side (#2963)
+* Mirror Maven Central to moderne-cache-3 for dev's recipe workers, which Central answers with 429 (#3095)
+* Give dev's connector FINOS OSERA as an httptool, so recipe runs resolve OSERA patches (#3094)
+* Refuse to start a connector that lists the Code Genome Project as a recipe repository (#3049)
+* Remove the temporary Vertex AI config from dev and devaz connectors (#3070)
+
+### v0.151.415 – 2026-11-13
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.415/connector-0.151.415.jar)
+
+* Read the dev Vertex key from a wrapped secret property (#3071)
+* Gauge the connector's disk once per device (#3053)
+* Moddy: support Google Vertex AI (Gemini) (#3061)
+* Keep google-auth-library off 1.58.0 until Maven Central has the api-common it needs (#3069)
+* Connector: summarise artifacts that cannot be described and report progress during long polling cycles (#3045)
+* Start the connector's org-source sync once the gateway bootstrap completes (#3039)
+* Drop moderne-cache-3 from the app, dev, devaz and local configs (#3020)
+* Say how a name is written without 'spelling' (#2985)
+
+### v0.151.379 – 2026-11-06
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.379/connector-0.151.379.jar)
+
+* Publish the DX converter's V3 copies to a Maven repository, and read only an LST's index by range (#2970)
+* Log the tunneled requests an upstream is slow to answer (#2886)
+* Feat(egress): fail-closed direct access and network-isolated CLI runs (#2360)
+
+## October 2026
+
+### v0.151.324 – 2026-10-26
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.324/connector-0.151.324.jar)
+
+* Accept an Azure Blob Storage container as an organization source (#1883)
+* Drop direct commits on dev and app, and default to pull requests (#2778)
+
+### v0.151.314 – 2026-10-23
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.314/connector-0.151.314.jar)
+
+* Let the connector read responses with more than 8 KB of headers (#2764)
+* Validate connector configuration at startup instead of one sync interval later (#2722)
+* Upgrade to Gradle 9.8.2 (#2727)
+* Check LLM tools with the auth the proxy sends, not a hand-built Authorization (#2685)
+* Let the gateway turn down an LST build it already holds (#2635)
+* Delete a cancelled LST download's temp file, not only a failed one (#2612)
+* Stop the disk rules firing on a path that doesn't exist (#2568)
+* Take public Maven repositories out of the dev and devaz connectors (#2491)
+
+### v0.151.225 – 2026-10-08
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.225/connector-0.151.225.jar)
+
+* Fix(connector): tag metrics with a persisted instance.id (#2406)
+
+### v0.151.215 – 2026-10-04
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.215/connector-0.151.215.jar)
+
+* Get the OWASP report back to zero (#2382)
+* Read devaz mass ingest from S3 instead of Artifactory (#2376)
+* Serve a tenant's own CLI distribution repositories from /cli (#2323)
+* Drop the retired multitenant Artifactory source (#2292)
 
 ## September 2026
 

@@ -7,9 +7,6 @@ package-lock.json
 
 # Production
 /build
-/build-shards
-/broken-links-summary.md
-/broken-links-summary.md.json
 
 # Generated files
 .docusaurus
@@ -44,3 +41,8 @@ docs/plans/
 storybook-static
 .env
 .env*.local
+
+# Gradle
+.gradle/
+.kotlin/
+buildSrc/build/

@@ -1,13 +1,13 @@
 ---
 sidebar_label: Overview
-description: What telemetry Moderne collects, where it lands by default, and how to receive a copy in your own cloud account.
+description: What telemetry Moderne collects, where it is stored by default, and how to receive a copy in your own cloud account.
 ---
 
 # Configuring telemetry exports and reports
 
 Moderne emits structured usage telemetry for every recipe run, build, and commit produced through the platform or the CLI. This set of guides covers:
 
-1. What telemetry Moderne collects and where it lands by default.
+1. What telemetry Moderne collects and where it is stored by default.
 2. How to receive a continuous copy of *your tenant's* telemetry in a bucket or storage account you own, with separate setup paths for [AWS](./aws-replication.md) and [Azure](./azure-replication.md).
 3. How to [query that data and build reports](./querying-and-bi.md).
 
@@ -15,16 +15,20 @@ Moderne emits structured usage telemetry for every recipe run, build, and commit
 
 Moderne produces a single, uniform trace schema regardless of where the command ran. Each completed command writes one row to a `trace.csv`. Rows include only command metadata: repository identifiers, timings, tool versions, outcomes, and the user's git email. No source code, no recipe output, and no LST contents are emitted.
 
-One exception is worth knowing about: `mod exec` records the command line it ran (`execCommand`) and the directory it ran in (`execExecutionDirectory`). Pass credentials to `mod exec` through environment variables rather than as command arguments, so they are not captured in telemetry.
+A few commands record values that could contain sensitive data:
+
+* `mod exec` records the command line it ran (`execCommand`) and the directory it ran in (`execExecutionDirectory`). Pass credentials to `mod exec` through environment variables instead of as command arguments. Otherwise, they'll be captured in telemetry.
+* `mod <agent> chat` records the session's initial prompt (`agentPrompt`).
+* Both `mod search` and code search in Moderne record the query (`searchQuery`).
 
 There are two **sources** that produce this telemetry:
 
-| Source        | What it represents                                                                                                                                                                                                                                                                             | When you'll see rows                                                                      |
-|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| `source=saas` | Recipe runs, builds, and commits originated from the Moderne web UI. The recipe worker fleet invokes the same CLI server-side and uploads the resulting `trace.csv`.                                                                                                                           | Any user clicking "Run recipe" or "Commit changes" in the UI.                             |
-| `source=cli`  | Everything run with `mod` outside the web UI, signed into your tenant. That covers developer machines and any automation you run, including [mass ingest](../mass-ingest.md). The CLI queues each trace locally and uploads it to your tenant gateway at the end of each command.              | Anyone running `mod build`, `mod run`, `mod git commit`, etc., and every mass-ingest run. |
+| Source        | What it represents                                                                                                                                                                                                                                                                                                              | When you'll see rows                                                                                      |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| `source=saas` | Recipe runs, builds, and commits originated from the Moderne web UI. The recipe worker fleet invokes the same CLI server-side and uploads the resulting `trace.csv`. Searching or navigating code in Moderne (whether from the web UI, the CLI, or the remote MCP server) will also add `type=search` and `type=navigate` rows. | Any user clicking "Run recipe" or "Commit changes" in the UI, or searching or navigating code in Moderne. |
+| `source=cli`  | Everything run with `mod` outside the web UI, signed into your tenant. That covers developer machines and any automation you run, including [mass ingest](../mass-ingest.md). The CLI queues each trace locally and uploads it to your tenant gateway at the end of each command.                                               | Anyone running `mod build`, `mod run`, `mod git commit`, etc., and every mass-ingest run.                 |
 
-Both sources land in the same place, with the same partition layout, so queries can analyze them together or filter to one source as needed.
+Both sources are written to the same place, with the same partition layout, so queries can analyze them together or filter to one source as needed.
 
 ### How and when CLI telemetry is pushed
 
@@ -43,7 +47,13 @@ Build is optional because `mod git sync` can download a prebuilt LST instead of 
 
 The build columns are populated either way. Each LST carries a record of the build that produced it, so a downloaded LST contributes that original build's values to the trace. See [build columns and prebuilt LSTs](../../../../user-documentation/moderne-cli/references/trace-csv.md#build-columns-and-prebuilt-lsts).
 
-In addition, `mod exec` (`type=exec`) and MCP server tool calls (`type=mcp`) emit standalone traces that are not part of either workflow chain.
+These commands emit standalone traces that are not part of either workflow chain:
+
+* `mod exec` (`type=exec`)
+* MCP server tool calls (`type=mcp`)
+* `mod <agent> chat` (`type=agent`)
+* `mod search` over a working set, and code search in Moderne (`type=search`)
+* `mod navigate` over a working set, and code navigation in Moderne (`type=navigate`)
 
 The full column-by-column reference is the [trace.csv reference](../../../../user-documentation/moderne-cli/references/trace-csv.md).
 
@@ -59,6 +69,8 @@ A quick orientation:
 | Publish                     | `publishOutcome`, `publishStartTime`, `publishEndTime`, `publishId`, `publishUri` | `mod publish` (LST publication; used by mass-ingest pipelines) |
 | Exec                        | `execCommand`, `execExitCode`, `execExecutionDirectory`, `execElapsedTimeMs`      | `mod exec`                                                     |
 | MCP                         | `mcpToolName`, `mcpOutcome`, `mcpMatchCount`, `mcpElapsedTimeMs`                  | MCP server tool calls                                          |
+| Search                      | `searchSyntax`, `searchQuery`, `searchFileCount`, `searchElapsedTimeMs`           | `mod search`, and code search in Moderne                       |
+| Navigate                    | `navigateOperation`, `navigateSource`, `navigateElapsedTimeMs`                    | `mod navigate`, and code navigation in Moderne                 |
 | Organization                | `organization`                                                                    | when run within a Moderne organization context                 |
 
 ## How telemetry flows into your environment
@@ -68,18 +80,18 @@ flowchart LR
     UI["Moderne UI<br/>(recipe worker invokes<br/>mod server-side)<br/><b>source=saas</b>"]
     CLI["mod CLI on developer<br/>machines and automation<br/>such as mass ingest<br/><b>source=cli</b>"]
     Store["Moderne-managed store,<br/>one per tenant<br/><br/>AWS: s3://moderne-bi-telemetry-&lt;you&gt;<br/>Azure: az://modbi&lt;you&gt;v2/bi-telemetry<br/><br/>Partitioned by:<br/>tenant=&lt;you&gt;/source={saas,cli}/<br/>type=.../year=.../month=.../day=..."]
-    Dest["YOUR destination<br/>bucket or container<br/><br/>AWS: S3 bucket in your account<br/>Azure: blob container in<br/>your storage account"]
+    Dest["YOUR destination<br/><br/>AWS tenants: S3 bucket<br/>in your account<br/>Azure tenants: storage you<br/>own, in any cloud"]
     BI["Your BI stack<br/><br/>Athena, Snowflake, BigQuery,<br/>Databricks, Fabric, DuckDB, ..."]
 
     UI --> Store
     CLI --> Store
-    Store -- "cross-account or<br/>cross-cloud object<br/>replication (these<br/>guides configure it)" --> Dest
+    Store -- "AWS: replication<br/>Azure: a copy job you run<br/>(these guides<br/>set it up)" --> Dest
     Dest --> BI
 ```
 
 ### Object key layout
 
-Every trace lands at:
+Every trace is written to:
 
 ```
 tenant=<your-tenant>/source={saas|cli}/type=<command>/year=YYYY/month=MM/day=DD/<command-id>.csv
@@ -87,7 +99,7 @@ tenant=<your-tenant>/source={saas|cli}/type=<command>/year=YYYY/month=MM/day=DD/
 
 The Hive-style partition keys (`tenant=`, `source=`, `type=`, `year=`, `month=`, `day=`) are recognized by every major query engine for partition pruning. A query that filters on, say, `day = '15' AND month = '03'` will read only those keys, not the full bucket.
 
-The `tenant=` key is part of that layout everywhere the data lands, but it is not what isolates you. Each tenant writes to its own Moderne-managed bucket or container, and the delivery described in the cloud-specific guides reads from that one, so no tenant's data passes through a store another tenant can reach.
+The `tenant=` key is part of that layout everywhere the data is stored, but it is not what isolates you. Each tenant writes to its own Moderne-managed bucket or container, and the delivery described in the cloud-specific guides reads from that one, so no tenant's data passes through a store another tenant can reach.
 
 ## Retention
 
@@ -98,11 +110,9 @@ Moderne retains telemetry in the Moderne-managed store **indefinitely**. Custome
 The cloud-specific guides below walk through each step in detail. At a glance, you'll need to:
 
 * Pick your destination cloud and region.
-* Create the destination bucket / storage account and container.
-* Enable versioning (and change feed, on Azure).
-* Apply the access grant from the cloud-specific guide: a Moderne-provided bucket policy on AWS, or a role-assignment command on Azure.
-* Send your CSM: tenant name, destination ARN / resource ID, and region.
-* Wait for Moderne to confirm replication is live (~1 business day).
+* Create the destination you'll receive the data in. For AWS tenants, this is an S3 bucket with versioning enabled. For Azure tenants, it can be any storage you own.
+* Contact your CSM. For AWS tenants, send your tenant name, destination bucket ARN, account ID, and region. For Azure tenants, ask for read access to your telemetry.
+* Finish the setup from the cloud-specific guide. For AWS tenants, apply the Moderne-provided bucket policy and wait for Moderne to confirm replication is live (~1 business day). For Azure tenants, set up a job that copies the data into your destination on a schedule.
 * Register the schema in your BI / query engine and start querying.
 
 ## Continue
