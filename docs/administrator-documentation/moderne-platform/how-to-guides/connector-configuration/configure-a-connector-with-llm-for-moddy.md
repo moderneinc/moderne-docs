@@ -20,13 +20,13 @@ This guide will walk you through how to configure the Moderne Connector to enabl
 
 The Moderne Connector currently supports the following LLM providers:
 
-| Provider      | Model Used             | API Endpoint                                       |
-|---------------|------------------------|----------------------------------------------------|
-| OpenAI        | GPT-6 Astra            | `https://api.openai.com/v1`                        |
-| Anthropic     | Claude Opus 5          | `https://api.anthropic.com/v1`                     |
-| Google Gemini | Gemini 3.1 Pro Preview | `https://generativelanguage.googleapis.com/v1beta` |
+| Provider         | Model Used             | API Endpoint                                                     |
+|------------------|------------------------|------------------------------------------------------------------|
+| OpenAI           | GPT-6 Astra            | `https://api.openai.com/v1`                                      |
+| Anthropic        | Claude Opus 5          | `https://api.anthropic.com/v1`                                   |
+| Google Gemini    | Gemini 3.1 Pro Preview | `https://generativelanguage.googleapis.com/v1beta`               |
 | Google Vertex AI | Gemini 3.1 Pro Preview | You set the full URL. See [Google Vertex AI](#google-vertex-ai). |
-| Mistral       | Mistral Large Latest   | `https://api.mistral.ai/v1`                        |
+| Mistral          | Mistral Large Latest   | `https://api.mistral.ai/v1`                                      |
 
 If you need a model or LLM provider that isn't listed here, please contact Moderne support.
 
@@ -45,16 +45,18 @@ Google Vertex AI has no API key. For `VERTEX`, `URI` is required, and you can se
 
 **Environment variables:**
 
-| Variable Name                         | Required | Default | Description                                                                                                                                                                                  |
-|---------------------------------------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `MODERNE_MODDY_{PROVIDER}_APIKEY`     | `true`   |         | The API key for the specified LLM provider. Replace `{PROVIDER}` with `OPENAI`, `ANTHROPIC`, `GEMINI`, or `MISTRAL`.                                                                         |
-| `MODERNE_MODDY_{PROVIDER}_MODEL`      | `false`  |         | Optional model name override for the LLM provider.                                                                                                                                           |
-| `MODERNE_MODDY_{PROVIDER}_URI`        | `false`  |         | Optional URI override for the LLM API endpoint. If not specified, the default endpoint for the provider is used (see table above). **Required for `VERTEX`**, where you set the full endpoint URL. Useful for routing requests through a custom API gateway. |
-| `MODERNE_MODDY_{PROVIDER}_HASHUSERID` | `false`  | `true`  | Whether to send the SHA-256 hash of the user's email (`true`) or the plain email (`false`) as the user identifier on each LLM request. See [User identity on LLM requests](#user-identity-on-llm-requests).                                          |
-| `MODERNE_MODDY_{PROVIDER}_PROXY_HOST` | `false`  |         | The hostname of a proxy server used to reach the LLM API. If specified, `PROXY_PORT` must also be set.                                                                                       |
-| `MODERNE_MODDY_{PROVIDER}_PROXY_PORT` | `false`  |         | The port of the proxy server used to reach the LLM API. If specified, `PROXY_HOST` must also be set.                                                                                         |
-| `MODERNE_MODDY_VERTEX_CREDENTIALSJSON` | `false` |         | The contents of a Google Cloud service account key file. Used only for `VERTEX`. If you leave it out, the Connector uses Application Default Credentials. |
-| `MODERNE_MODDY_ADMINONLY`             | `false`  | `false` | If `true`, only admins will see Moddy in the UI and be able to chat with Moddy.                                                                                                              |
+| Variable Name                             | Required | Default | Description                                                                                                                                                                                                                                                  |
+|-------------------------------------------|----------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `MODERNE_MODDY_{PROVIDER}_APIKEY`         | `true`   |         | The API key for the specified LLM provider. Replace `{PROVIDER}` with `OPENAI`, `ANTHROPIC`, `GEMINI`, or `MISTRAL`.                                                                                                                                         |
+| `MODERNE_MODDY_{PROVIDER}_MODEL`          | `false`  |         | Optional model name override for the LLM provider.                                                                                                                                                                                                           |
+| `MODERNE_MODDY_{PROVIDER}_URI`            | `false`  |         | Optional URI override for the LLM API endpoint. If not specified, the default endpoint for the provider is used (see table above). **Required for `VERTEX`**, where you set the full endpoint URL. Useful for routing requests through a custom API gateway. |
+| `MODERNE_MODDY_{PROVIDER}_HASHUSERID`     | `false`  | `true`  | Whether to send the SHA-256 hash of the user's email (`true`) or the plain email (`false`) as the user identifier on each LLM request. See [User identity on LLM requests](#user-identity-on-llm-requests).                                                  |
+| `MODERNE_MODDY_{PROVIDER}_PROXY_HOST`     | `false`  |         | The hostname of a proxy server used to reach the LLM API. If specified, `PROXY_PORT` must also be set.                                                                                                                                                       |
+| `MODERNE_MODDY_{PROVIDER}_PROXY_PORT`     | `false`  |         | The port of the proxy server used to reach the LLM API. If specified, `PROXY_HOST` must also be set.                                                                                                                                                         |
+| `MODERNE_MODDY_{PROVIDER}_CONNECTTIMEOUT` | `false`  | `30s`   | How long the Connector will wait to open a connection to the LLM API. You can write the value as `30s` or `PT30S`.                                                                                                                                           |
+| `MODERNE_MODDY_{PROVIDER}_READTIMEOUT`    | `false`  | `5m`    | How long the Connector will wait for the LLM API to send more data before the request fails. You can write the value as `5m` or `PT5M`. Moddy ends any single LLM call after 5 minutes, so a value above `5m` has no effect.                                 |
+| `MODERNE_MODDY_VERTEX_CREDENTIALSJSON`    | `false`  |         | The contents of a Google Cloud service account key file. Used only for `VERTEX`. If you leave it out, the Connector uses Application Default Credentials.                                                                                                    |
+| `MODERNE_MODDY_ADMINONLY`                 | `false`  | `false` | If `true`, only admins will see Moddy in the UI and be able to chat with Moddy.                                                                                                                                                                              |
 
 **Example:**
 
@@ -73,16 +75,18 @@ moderne-connector:latest
 
 **Arguments:**
 
-| Argument Name                           | Required | Default | Description                                                                                                                                                                                  |
-|-----------------------------------------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--moderne.moddy.{provider}.api-key`    | `true`   |         | The API key for the specified LLM provider. Replace `{provider}` with `openai`, `anthropic`, `gemini`, or `mistral`.                                                                         |
-| `--moderne.moddy.{provider}.model`      | `false`  |         | Optional model name override for the LLM provider.                                                                                                                                           |
-| `--moderne.moddy.{provider}.uri`        | `false`  |         | Optional URI override for the LLM API endpoint. If not specified, the default endpoint for the provider is used (see table above). **Required for `vertex`**, where you set the full endpoint URL. Useful for routing requests through a custom API gateway. |
-| `--moderne.moddy.{provider}.hash-user-id` | `false`  | `true`  | Whether to send the SHA-256 hash of the user's email (`true`) or the plain email (`false`) as the user identifier on each LLM request. See [User identity on LLM requests](#user-identity-on-llm-requests).                                        |
-| `--moderne.moddy.{provider}.proxy.host` | `false`  |         | The hostname of a proxy server used to reach the LLM API. If specified, `proxy.port` must also be set.                                                                                       |
-| `--moderne.moddy.{provider}.proxy.port` | `false`  |         | The port of the proxy server used to reach the LLM API. If specified, `proxy.host` must also be set.                                                                                         |
-| `--moderne.moddy.vertex.credentials-json` | `false` |         | The contents of a Google Cloud service account key file. Used only for `vertex`. If you leave it out, the Connector uses Application Default Credentials. |
-| `--moderne.moddy.admin-only`            | `false`  | `false` | If `true`, only admins will see Moddy in the UI and be able to chat with Moddy.                                                                                                              |
+| Argument Name                                | Required | Default | Description                                                                                                                                                                                                                                                  |
+|----------------------------------------------|----------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--moderne.moddy.{provider}.api-key`         | `true`   |         | The API key for the specified LLM provider. Replace `{provider}` with `openai`, `anthropic`, `gemini`, or `mistral`.                                                                                                                                         |
+| `--moderne.moddy.{provider}.model`           | `false`  |         | Optional model name override for the LLM provider.                                                                                                                                                                                                           |
+| `--moderne.moddy.{provider}.uri`             | `false`  |         | Optional URI override for the LLM API endpoint. If not specified, the default endpoint for the provider is used (see table above). **Required for `vertex`**, where you set the full endpoint URL. Useful for routing requests through a custom API gateway. |
+| `--moderne.moddy.{provider}.hash-user-id`    | `false`  | `true`  | Whether to send the SHA-256 hash of the user's email (`true`) or the plain email (`false`) as the user identifier on each LLM request. See [User identity on LLM requests](#user-identity-on-llm-requests).                                                  |
+| `--moderne.moddy.{provider}.proxy.host`      | `false`  |         | The hostname of a proxy server used to reach the LLM API. If specified, `proxy.port` must also be set.                                                                                                                                                       |
+| `--moderne.moddy.{provider}.proxy.port`      | `false`  |         | The port of the proxy server used to reach the LLM API. If specified, `proxy.host` must also be set.                                                                                                                                                         |
+| `--moderne.moddy.{provider}.connect-timeout` | `false`  | `30s`   | How long the Connector will wait to open a connection to the LLM API. You can write the value as `30s` or `PT30S`.                                                                                                                                           |
+| `--moderne.moddy.{provider}.read-timeout`    | `false`  | `5m`    | How long the Connector will wait for the LLM API to send more data before the request fails. You can write the value as `5m` or `PT5M`. Moddy ends any single LLM call after 5 minutes, so a value above `5m` has no effect.                                 |
+| `--moderne.moddy.vertex.credentials-json`    | `false`  |         | The contents of a Google Cloud service account key file. Used only for `vertex`. If you leave it out, the Connector uses Application Default Credentials.                                                                                                    |
+| `--moderne.moddy.admin-only`                 | `false`  | `false` | If `true`, only admins will see Moddy in the UI and be able to chat with Moddy.                                                                                                                                                                              |
 
 **Example:**
 
@@ -198,12 +202,12 @@ Vertex AI serves Gemini models from your own Google Cloud project. You set the f
 
 Set `URI` to the base URL for your project and location. Replace `{PROJECT}` with your Google Cloud project ID.
 
-| Where the model runs | `URI`                                                                                          |
-|----------------------|------------------------------------------------------------------------------------------------|
-| Global               | `https://aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/global/publishers/google`   |
+| Where the model runs | `URI`                                                                                                           |
+|----------------------|-----------------------------------------------------------------------------------------------------------------|
+| Global               | `https://aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/global/publishers/google`                    |
 | One region           | `https://europe-west4-aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/europe-west4/publishers/google` |
-| EU multi-region      | `https://aiplatform.eu.rep.googleapis.com/v1/projects/{PROJECT}/locations/eu/publishers/google` |
-| Through a gateway    | `https://llm-gateway.company.com/vertex_ai/v1/projects/{PROJECT}/locations/global/publishers/google` |
+| EU multi-region      | `https://aiplatform.eu.rep.googleapis.com/v1/projects/{PROJECT}/locations/eu/publishers/google`                 |
+| Through a gateway    | `https://llm-gateway.company.com/vertex_ai/v1/projects/{PROJECT}/locations/global/publishers/google`            |
 
 Google does not offer every model in every location. Check that your model is available in the location you pick.
 
@@ -322,13 +326,13 @@ java -jar connector-{version}.jar \
 
 Every request Moddy sends to your LLM carries the signed-in user's identifier and, when your identity provider supplies it, the user's country. Your LLM proxy can use these values to meter usage per user and to apply model-per-country policy. Moderne does not meter or route requests itself.
 
-| Provider      | User identifier                 | Country                         |
-|---------------|---------------------------------|---------------------------------|
-| OpenAI        | Request body `user`             | Header `x-moderne-user-country` |
-| Anthropic     | Request body `metadata.user_id` | Header `x-moderne-user-country` |
-| Google Gemini | Header `x-moderne-user-id`      | Header `x-moderne-user-country` |
-| Google Vertex AI | Header `x-moderne-user-id`   | Header `x-moderne-user-country` |
-| Mistral       | Header `x-moderne-user-id`      | Header `x-moderne-user-country` |
+| Provider         | User identifier                 | Country                         |
+|------------------|---------------------------------|---------------------------------|
+| OpenAI           | Request body `user`             | Header `x-moderne-user-country` |
+| Anthropic        | Request body `metadata.user_id` | Header `x-moderne-user-country` |
+| Google Gemini    | Header `x-moderne-user-id`      | Header `x-moderne-user-country` |
+| Google Vertex AI | Header `x-moderne-user-id`      | Header `x-moderne-user-country` |
+| Mistral          | Header `x-moderne-user-id`      | Header `x-moderne-user-country` |
 
 By default, the user identifier is the SHA-256 hash of the user's email address. The country is passed through from your identity provider unchanged. Send a two-letter ISO 3166-1 code, such as `DE`, so your proxy has a predictable value to match. If a user has no country, the header is omitted.
 
