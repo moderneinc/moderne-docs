@@ -10,6 +10,59 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 2, 2026
+
+#### recipes-csharp - 0.40.0
+
+* Don't treat a System.Web reference as a web project in net48 SDK conversion
+* Leave commented-out code and directives alone in comment recipes
+* Introduce BCL members only where every target framework has them
+
+#### recipes-javascript - 0.33.0
+
+* Stop tracking the modules' lockfiles and raise `@openrewrite/rewrite` to ^8.118.0
+* Upgrade mutative to 2.0.2
+
+#### rewrite-angular - 1.45.0
+
+* Upgrade mutative to 2.0.2
+
+#### rewrite-cryptography - 0.48.0
+
+* Generate a CycloneDX 1.6 cryptographic bill of materials (CBOM)
+
+#### rewrite-dropwizard - 0.39.0
+
+* Run test forks in parallel now that TypeTable tolerates concurrent extraction
+
+#### rewrite-mainframe - 3.34.0
+
+* Make DataDescriptionEntry.clauses non-null
+
+#### rewrite-nodejs - 0.83.0
+
+* Upgrade mutative to 2.0.2
+
+#### rewrite-nullability - 0.39.0
+
+* Read a variable's nullness from its facts once the engine sets them on the check
+
+#### rewrite-prethink - 0.49.0
+
+* Flag JavaScript magic numbers that arrive as Double in `FindNodeTestCodeSmells`
+
+#### rewrite-program-analysis - 0.51.0
+
+* Do per-edge and per-statement work once in the path-sensitive solver
+* Route the Java control-flow graph precisely through try statements and branch conditions
+* Make the path-sensitive null analysis answer independent of visit order
+* Treat opposite null checks on one variable as infeasible
+
+#### rewrite-spring - 0.76.0
+
+* Preserve Jackson 2 enum serialization when upgrading to Spring Boot 4.0
+* Build the SQS send stub in Groovy mocks with `GroovyTemplate`
+
 ## December 1, 2026
 
 #### rewrite-java-security - 3.74.0
@@ -33,6 +86,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 * Parse `String` time zones and locales the way Spring did when migrating `Jackson2ObjectMapperBuilder`
 * Migrate typed and implemented `Jackson2ObjectMapperBuilderCustomizer`s and flag builder calls without a counterpart
+
+#### rewrite-static-analysis - 0.32.1
+
+* Add six recipes for int overflow, inner classes, fields and collection lookups
 
 ## November 30, 2026
 
