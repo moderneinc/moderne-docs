@@ -51,7 +51,9 @@ These credentials carry your customer entitlement, so they can pull MSAL and pro
 
 ## Onboarding the repository in Artifactory or Nexus
 
-Add `https://artifacts.codegenomeproject.org/maven` as a new remote (proxy) repository in your Artifactory or Nexus, using your Code Genome Project credentials. Authenticate with HTTP Basic auth, using the token as the password. The username is not validated for token credentials, so any value works, though your Moderne-provided username keeps things clear.
+Add `https://artifacts.codegenomeproject.org/maven` as a new remote (proxy) repository in your Artifactory or Nexus, using your Code Genome Project credentials. Authenticate with HTTP Basic auth, using the token as the password and your Moderne-provided username as the username.
+
+A token will only work with the username it was issued to. If you generated the token yourself, that username is the email address you signed in with. Every token will also work with the shared username `cgp`. Any other username will return a `401 Unauthorized`, even when the token is valid.
 
 When ordering your virtual repositories, it's important that you put the Code Genome Project **below your internal repositories and above Maven Central**. If you put CGP _above_ your internal repositories, you will end up getting a 404 from CGP and added latency in resolving those artifacts. If you put CGP _below_ Maven Central, you'll end up only seeing stale releases rather than the latest one in CGP.
 
@@ -163,5 +165,5 @@ pluginManagement {
 ## Troubleshooting
 
 * **`404 Not Found` from a connection test**: expected. See [The connection test returns a 404](#the-connection-test-returns-a-404).
-* **`401 Unauthorized`**: your request had no credentials, or the token is invalid or revoked. Confirm your mirror is sending the token, and generate a new one if needed.
+* **`401 Unauthorized`**: your request had no credentials, the token is invalid or revoked, or the username does not match the token. Confirm your mirror is sending the token with your Moderne-provided username. If you are not sure which username the token was issued to, try `cgp`. Generate a new token if the request still fails.
 * **`403 Forbidden`**: your request is authenticated, but your identity is not entitled to that artifact. Open-source recipes and the CLI are available to any authenticated user. MSAL and proprietary recipes require a customer entitlement. Confirm your mirror is configured with your Moderne-provided credentials rather than a personal account.
