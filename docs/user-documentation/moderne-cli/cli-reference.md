@@ -6711,7 +6711,7 @@ mod config http proxy edit
 | Name | Description |
 | ---- | ----------- |
 | `--host`, `--proxy-host` |  |
-| `--non-proxy-hosts` |  A list of hosts that should be reached directly, bypassing the proxy. This is a list of patterns separated by '\|'. The patterns may start or end with a '\*' for wildcards. Any host matching one of these patterns will be reached through a direct connection instead of through a proxy. 'localhost' is always reached directly. <br/>Example: "\*.company.com\|10.30.2.4" |
+| `--non-proxy-hosts` |  A list of hosts that should be reached directly, bypassing the proxy. This is a list of patterns separated by ',' or '\|'. The patterns may start or end with a '\*' for wildcards. Any host matching one of these patterns will be reached through a direct connection instead of through a proxy. 'localhost' is always reached directly. <br/>Example: "\*.company.com,10.30.2.4" |
 | `--password` |  The password to authenticate with. |
 | `--port`, `--proxy-port` |  |
 | `--user` |  The user to authenticate with. |
@@ -14691,8 +14691,8 @@ mod copilot chat /path/to/working-set --resume
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
-| `-m`, `--model` |  The model Copilot runs with. |  |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. Copilot Fusion sets its own. A session given an effort starts on Copilot's default model unless --model names another. |  |
+| `-m`, `--model` |  The model Copilot runs with. A new session starts on Copilot Fusion. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
