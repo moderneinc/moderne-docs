@@ -36,9 +36,9 @@ For a better understanding of the permissions requested, please review our [GitH
 
 ## Step 3: (Optional) Select what repositories to run the recipe against
 
-By default, recipes will run against the `Default` organization in Moderne. This organization is composed of a diverse set of open-source repositories that can help demonstrate the power of many recipes.
+Make sure the `Sample Estate` organization is selected in the `Organization` selector at the top of your screen. This organization is composed of a diverse set of open-source repositories that can help demonstrate the power of many recipes.
 
-If you'd prefer to run against a different group of repositories, you can do so by clicking on the `Organization` selector at the top of your screen and then selecting the organization you'd like:
+If you'd prefer to run against a different group of repositories, click on the selector and choose the organization you'd like:
 
 <figure style={{maxWidth: '800px', margin: '0 auto'}}>
   ![Animated demo of selecting an organization from the dropdown](./assets/OrgSelector.gif)

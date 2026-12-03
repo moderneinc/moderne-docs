@@ -127,7 +127,7 @@ Once your agent is connected, you don't need to explicitly call the tools by nam
 
 * "Find me a recipe to upgrade my repositories to the latest version of Spring Boot."
 * "What options does that recipe take, and what data tables does it produce?"
-* "Use the Moderne MCP to find all the places the `java.util.List` type is used across the Default organization."
+* "Use the Moderne MCP to find all the places the `java.util.List` type is used across the Sample Estate organization."
 * "Run the unused-imports cleanup recipe across my cool cats organization, then tell me which repositories changed the most."
 
 Because most tools run against an organization, the agent may ask which one to use when you haven't named it. See [choosing an organization](#choosing-an-organization) for how to identify yours.

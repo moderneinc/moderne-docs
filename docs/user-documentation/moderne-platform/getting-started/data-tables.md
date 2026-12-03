@@ -36,13 +36,13 @@ The third type of data table, the recipe-specific one, is the one you'll get the
 
 Let's take a look at a recipe that attempts to fix security vulnerabilities and then produces a data table with detailed information about the repositories and their vulnerabilities.
 
-To get started, make sure you've selected the `Default` organization and then run the [check for dependency vulnerabilities](https://app.moderne.io/recipes/org.openrewrite.java.dependencies.DependencyVulnerabilityCheck?) recipe:
+To get started, make sure you've selected the `Sample Estate` organization and then run the [check for dependency vulnerabilities](https://app.moderne.io/recipes/org.openrewrite.java.dependencies.DependencyVulnerabilityCheck?) recipe:
 
 ![Find and fix vulnerable dependencies recipe page with description and options](./assets/find-fix-vuln-dep.png)
 
 You will then be taken to the recipe results page:
 
-![Recipe results showing a pom.xml diff upgrading netty-handler version to fix a vulnerability](./assets/find-vuln-dep-results.png)
+![Recipe results for Sample Estate showing build.gradle diffs that upgrade thymeleaf-spring6 to fix a vulnerability](./assets/find-vuln-dep-results.png)
 
 If the recipe can fix a security vulnerability, it will do so. You can view the diffs and commit the results as you would in any other recipe. In most situations, however, this recipe will identify that there is a security vulnerability rather than fix it. If there are security vulnerabilities identified, the recipe will produce a detailed data table.
 

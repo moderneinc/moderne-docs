@@ -89,26 +89,27 @@ mod config moderne organizations show
 The full tree is long, so you may want to filter it:
 
 ```bash
-mod config moderne organizations show | grep -A 9 "Sample Estate"
+mod config moderne organizations show | grep -A 10 "Sample Estate"
 ```
 
-`Legacy Java Apps` exists under the `Open Source` -> `Sample Estate` -> `Java Estate` organization:
+`Legacy Java Apps` exists under the `Open Source` -> `Sample Estate` -> `Java Estate` -> `Java Apps` organization:
 
 ```bash
-  ALL (56608)
+  ALL (57664)
     ...
-    Open Source (2235)
+    Open Source (2306)
       ...
-      Sample Estate (27)
-        Java Estate (8)
-          Java Services (4)
-          Legacy Java Apps (5)
-        JavaScript Estate (8)
-          JavaScript Services (5)
-          Legacy JavaScript Apps (4)
-        Python Estate (11)
-          Legacy Python Apps (6)
-          Python Services (6)
+      Sample Estate (96)
+        C# Estate (12)
+          C# Core (11)
+          C# Pomelo (1)
+        Java Estate (50)
+          Java Apps (23)
+            Legacy Java Apps (5)
+        JavaScript Estate (14)
+        Python Estate (20)
+          Python Core (14)
+          Python Data (6)
 ```
 
 </details>
@@ -284,9 +285,9 @@ The exact steps vary from one session to the next, because the agent decides for
 Rather than starting by opening files or cloning repositories, the agent began by asking Moderne what was already underway in that organization. It then looked at what the Java 25 recipe would change, and checked which build tools the five repositories used:
 
 ```bash
-mod graphql -f org="ALL/Open Source/Sample Estate/Java Estate/Legacy Java Apps" '...changesets(first: 20)...'
+mod graphql -f org="ALL/Open Source/Sample Estate/Java Estate/Java Apps/Legacy Java Apps" '...changesets(first: 20)...'
 mod config recipes tree org.openrewrite.java.migrate.UpgradeToJava25
-mod search "moderne://ALL/Open Source/Sample Estate/Java Estate/Legacy Java Apps" "file:pom.xml OR file:build.gradle OR file:build.gradle.kts" --output=summary
+mod search "moderne://ALL/Open Source/Sample Estate/Java Estate/Java Apps/Legacy Java Apps" "file:pom.xml OR file:build.gradle OR file:build.gradle.kts" --output=summary
 ```
 
 <figure style={{maxWidth: '800px', margin: '0 auto'}}>
@@ -297,7 +298,7 @@ mod search "moderne://ALL/Open Source/Sample Estate/Java Estate/Legacy Java Apps
 It compared two candidates. `UpgradeToJava25` updates the build files and replaces APIs that Java 25 removed. `JavaBestPractices` includes that upgrade and also modernizes the code itself: `var`, text blocks, pattern matching, switch expressions. As the prompt asked for code written for Java 25, not just code that compiles on it, the agent picked `JavaBestPractices` and ran it across the whole organization in Moderne:
 
 ```bash
-mod run "moderne://ALL/Open Source/Sample Estate/Java Estate/Legacy Java Apps" \
+mod run "moderne://ALL/Open Source/Sample Estate/Java Estate/Java Apps/Legacy Java Apps" \
   --recipe org.openrewrite.java.migrate.JavaBestPractices
 ```
 

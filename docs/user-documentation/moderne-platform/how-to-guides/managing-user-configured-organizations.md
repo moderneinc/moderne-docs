@@ -19,65 +19,56 @@ To help you get started with user-configured organizations, in this guide you wi
 1. In the top nav bar, you will see an organization selector:
 
 <figure style={{maxWidth: '800px'}}>
-  ![Marketplace page with Default organization selector highlighted in the top nav bar](./assets/org-selector.png)
+  ![Marketplace page with the Sample Estate organization selector highlighted in the top nav bar](./assets/org-selector.png)
   <figcaption></figcaption>
 </figure>
 
-2. If you click on that, the Organizations modal will appear. Press the `Create User Organization` button in the bottom-left corner:
+2. If you click on that, the Organizations modal will appear. Press the **Manage user organizations** button in the bottom-right corner:
 
 <figure style={{maxWidth: '800px'}}>
-  ![Organizations modal with arrow pointing to Create user organization button](./assets/create-org-button.png)
+  ![Organizations modal with the Manage user organizations button highlighted in the bottom-right corner](./assets/create-org-button.png)
   <figcaption></figcaption>
 </figure>
 
-3. You will be taken to the user-configured organization creation page:
+3. You will be taken to the **User organizations** tab. This page lists every user-configured organization you have created, along with its repository count. Click **Create** and then **Create new...**:
 
 <figure style={{maxWidth: '800px'}}>
-  ![New user organization page with name field, repository search, and selection panels](./assets/create-org.png)
+  ![User organizations tab in account settings listing existing organizations with Export, Edit, and Delete actions, and a Create button](./assets/user-organizations-tab.png)
   <figcaption></figcaption>
 </figure>
 
-4. At the top, you should enter a descriptive name for the user organization. This will be the identifier you'll see when you go to select which organization you want to run a recipe on.
-5. Once you've entered a name for your organization, it's time to select the repositories you want to be included in this organization. You can use the search box to look for repositories that contain your search term anywhere in their origin, organization, name, or branch –– you'd then click the checkbox next to all the ones you want to use in your org. You can also choose to copy all the repos from a specific organization if you have one you want to start from.
-6. Once you've selected all the repositories you want to be in the organization, click on the `Save` button in the bottom right to create the user-configured organization. You will be redirected back to the Organizations page. At the bottom of that page, you will find your organizations under the `My organizations` heading.
-
-<figure>
-  ![Organizations list with My organizations section expanded showing custom organization](./assets/user-org.png)
+<figure style={{maxWidth: '300px'}}>
+  ![Create dropdown with Create new, Create from selection, and Import user organization options](./assets/create-org-dropdown.png)
   <figcaption></figcaption>
 </figure>
 
-7. Now, when you go to run any recipe, you can click on the `Organizations` icon and select the organization you want to run the recipe on.
+4. You will be taken to the **New user organization** modal:
+
+<figure style={{maxWidth: '800px'}}>
+  ![New user organization dialog with a name field, a copy-from-existing-organization field, and a searchable table of available repositories with checkboxes](./assets/create-org.png)
+  <figcaption></figcaption>
+</figure>
+
+5. At the top, you should enter a descriptive name for the user organization. This will be the identifier you'll see when you go to select which organization you want to run a recipe on.
+6. Once you've entered a name for your organization, it's time to select the repositories you want to be included in this organization. You can use the search box to look for repositories that contain your search term anywhere in their origin, organization, name, or branch, and then click the checkbox next to all the ones you want to use in your org. You can also start from an existing organization by picking it in the **Copy from existing organization** field, which selects all of its repositories for you.
+7. Once you've selected all the repositories you want to be in the organization, click on the **Save** button in the bottom right to create the user-configured organization. Your new organization will appear in the list on the **User organizations** tab.
+8. Now, when you go to run any recipe, you can open the organization selector and pick your organization from under the **My organizations** heading.
 
 ## How to modify or delete existing user-configured organizations
 
-1. From any page, click on the organization box under the search box:
+1. Open the organization selector in the top nav bar and press **Manage user organizations**. You will be taken to the **User organizations** tab, which lists your organizations:
 
-<figure>
-  ![Marketplace page with Default organization selector highlighted in the top nav bar](./assets/org-selector.png)
+<figure style={{maxWidth: '800px'}}>
+  ![User organizations tab in account settings listing existing organizations with Export, Edit, and Delete actions, and a Create button](./assets/user-organizations-tab.png)
   <figcaption></figcaption>
 </figure>
 
-2. This will take you to the list of organizations or user-configured organizations to select:
-
-<figure>
-  ![Organizations modal listing available organizations and custom user organizations](./assets/organizations.png)
-  <figcaption></figcaption>
-</figure>
-
-3. To modify a user-configured organization, mouse over the org and select the pencil icon:
-
-<figure>
-  ![Context menu with Update, Copy, Delete, and Export organization options](./assets/update-org.png)
-  <figcaption></figcaption>
-</figure>
-
-4. You will be redirected to a page that allows you to select repositories.
-
-5. To remove a user-configured organization, click on the trash can icon.
+2. To modify a user-configured organization, click **Edit** on its row. You will be taken to the same dialog you used to create it, where you can rename it and change which repositories it contains.
+3. To remove a user-configured organization, click **Delete** on its row.
 
 ## How to export user-configured organization JSON
 
-Follow the same instructions as above, but click on the download button.
+Follow the same instructions as above, but click **Export** on the organization's row. To bring an exported organization back in, click **Create** and then **Import user organization**.
 
 ## Who can see your user-configured organizations
 
