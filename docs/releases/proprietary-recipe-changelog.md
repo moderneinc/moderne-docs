@@ -10,6 +10,44 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 3, 2026
+
+#### recipes-javascript - 0.34.0
+
+* Add syslog-client to syslog-pro migration recipe
+
+#### rewrite-elastic - 0.41.0
+
+* Give RenameApiField and ChangeApiNumericFieldType distinct instance names
+
+#### rewrite-java-security - 3.76.0
+
+* OpenRewrite recipe best practices
+* GitHub advisories and endoflife.date data as of 2026-12-02T1709
+* Name the secret in FindSecretsByPattern instance names
+
+#### rewrite-kubernetes - 3.52.0
+
+* Give ChangeApiVersion distinct instance names
+
+#### rewrite-nodejs - 0.84.0
+
+* GitHub advisories as of 2026-12-02T1709
+
+#### rewrite-program-analysis - 0.52.0
+
+* Reach a fixpoint in the forward and backward data-flow solvers
+* Compare taint types in TaintedValue equality
+* Merge taint types per variable name when handing taint to the next pipeline stage
+* Visit every reachable block in SCC order in the path-sensitive solver
+* Key pipeline stage handoff by variable, not simple name
+* Keep long path conditions cheap to compare, merge and share
+
+#### rewrite-sql - 2.52.0
+
+* Add the `review-recipe-pr` skill
+* Distinct instance names for ConvertDataType, ChangeFunctionName and ReplaceFunctionCall
+
 ## December 2, 2026
 
 #### recipes-csharp - 0.40.0
