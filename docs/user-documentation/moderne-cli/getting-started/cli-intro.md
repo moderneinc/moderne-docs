@@ -70,7 +70,7 @@ On its first run, the wrapper [downloads the CLI distribution for your platform 
 ```bash
 ➜ mod
 
-Moderne CLI 4.14.4
+Moderne CLI 4.14.5
 
 Usage:
 
@@ -353,7 +353,7 @@ mod config moderne organizations show
 <summary>You should see something like this:</summary>
 
 ```bash
-Moderne CLI 4.14.4
+Moderne CLI 4.14.5
 
 ⏺ Retrieving the configured organizations
 
@@ -419,7 +419,7 @@ mod config moderne organizations show
 <summary>You should see something that looks similar to this (it will have your organizations instead):</summary>
 
 ```bash
-Moderne CLI 4.14.4
+Moderne CLI 4.14.5
 
 ⏺ Retrieving the configured organizations
 
