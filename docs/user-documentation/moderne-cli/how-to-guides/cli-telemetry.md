@@ -346,10 +346,10 @@ repo3/.moderne/build/trace.json ─┘
 
 The CSV adds columns that don't exist in the JSON:
 
-| Column      | When      | Source                  | Description                                                                                                                                                                                                              |
-|-------------|-----------|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `developer` | Always    | Local git configuration | The git email of the developer who ran the command (`git config user.email`), or empty if it cannot be determined. It appears as the fourth common column, after `origin`, `path`, and `branch`.                         |
-| `tag.<key>` | On demand | `--trace-tag key=value` | One column per tag you supply on the command (e.g., `--trace-tag team=payments` adds a `tag.team` column). Repeat the option to add multiple tags. Useful for slicing telemetry by CI pipeline, team, or migration wave. |
+| Column      | When   | Source                  | Description                                                                                                                                                                                                                                                      |
+|-------------|--------|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `developer` | Always | Local git configuration | The git email of the developer who ran the command (`git config user.email`), or empty if it cannot be determined. It appears as the fourth common column, after `origin`, `path`, and `branch`.                                                                 |
+| `tags`      | Always | `--trace-tag key=value` | The tags you supply on the command, as a JSON object (e.g., `--trace-tag team=payments` gives `{"team":"payments"}`), or empty if you supply none. Repeat the option to add multiple tags. Useful for slicing telemetry by CI pipeline, team, or migration wave. |
 
 The CSV also reshapes or omits some JSON fields:
 

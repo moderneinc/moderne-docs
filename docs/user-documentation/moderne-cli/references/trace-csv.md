@@ -13,7 +13,7 @@ This page is the field reference for those rows.
 
 * **Columns are grouped by stage.** A stage is one step of the CLI workflow - such as sync, build, or run. Each stage's columns start with its name as a prefix. For example, build stage's columns are `buildOutcome`, `buildStartTime`, and so on.
 * **Traces are hierarchical.** Each command writes its own stage plus every earlier stage in the workflow. A `mod run` row therefore has the sync, build, and run columns, while a `mod git commit` row has everything through commit. A stage a command didn't reach is left empty.
-* **`organization` is the last of the stage columns.** Because each command type writes a different set of stages, the row width and the position of `organization` differ by type. If you use [trace tags](../how-to-guides/cli-telemetry.md), one `tag.<key>` column per tag is appended *after* `organization`, so it is not the last column in that case.
+* **`organization` is the last of the stage columns.** Because each command type writes a different set of stages, the row width and the position of `organization` differ by type. [Trace tags](../how-to-guides/cli-telemetry.md) go in a `tags` column right after `organization`.
 * **Every field is written as text.** The **Type** column below is the *logical* type of the value (what it represents), not a storage type. A CSV field is always text until you cast it.
 * **Column headers are mixed-case** in the file (`runStartTime`). Query engines that fold identifiers to lowercase (Athena, Trino) will expose them lowercased (`runstarttime`).
 * **Every `*Outcome` column holds one of `Succeeded`, `Failed`, `Canceled`, or `Skipped`.**
@@ -266,7 +266,7 @@ Populated by Moderne MCP server tool calls. MCP rows are standalone: they have t
 
 ## Agent fields
 
-Populated by [`mod <agent> chat`](../../agent-tools/agent-chat.md), one row per agent session. Agent rows have `developer`, `cliVersion`, and the agent columns, with no repository columns, no `organization`, and no trace tags. The session columns (`agentSessionId` through `agentCostUnit`) come from the agent's own transcript and are empty for agents whose transcript the CLI does not read.
+Populated by [`mod <agent> chat`](../../agent-tools/agent-chat.md), one row per agent session. Agent rows have `developer`, `cliVersion`, the agent columns, and an empty `tags` column, with no repository columns and no `organization`. The session columns (`agentSessionId` through `agentCostUnit`) come from the agent's own transcript and are empty for agents whose transcript the CLI does not read.
 
 :::warning
 `agentPrompt` records the full text of the session's initial prompt. Don't put credentials or other sensitive values in a prompt.
@@ -420,10 +420,11 @@ If there are more combinations than Moderne can keep track of, Moderne will coun
 |----------------|--------|---------------------------------------------|--------------------|
 | `organization` | string | Moderne organization the command ran within | `ALL/Company/Team` |
 
-If you run a command with [trace tags](../how-to-guides/cli-telemetry.md), each tag adds one column named `tag.<key>`, appended after `organization`. Running `mod exec --trace-tag team=docs` produces a row ending:
+If you run a command with [trace tags](../how-to-guides/cli-telemetry.md), they're written as a JSON object to a `tags` column, appended after `organization`. Running `mod exec --trace-tag team=docs` produces a row ending:
 
 ```
-...,execElapsedTimeMs,organization,tag.team
+...,execElapsedTimeMs,organization,tags
+...,12043,ALL/Company/Team,"{""team"":""docs""}"
 ```
 
-Tag columns vary by who ran the command and with what tags, so treat them as optional and read them by name.
+When a command has no tags, `tags` is empty.
