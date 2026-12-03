@@ -17,9 +17,9 @@ LSTs stop being useful in three situations:
 * A repository received new commits. Moderne only uses the latest LST for each branch of a repository. The older LSTs take up space for nothing.
 * A repository was archived or removed from Moderne. Its LSTs keep showing up in Moderne. Recipes run against them can fail.
 
-`mod publish` uploads each LST to your artifact repository. It also keeps a central `repos-lock.csv` file there. That file lists every LST that Moderne and the Moderne CLI can use. Any LST that isn't in that file is unused. You can safely delete it.
+`mod publish` uploads each LST to your artifact repository. It also keeps a central `repos-lock.csv` file there. That file lists every LST that Moderne and the Moderne CLI can use. Any LST that isn't in that file is unreferenced. You can safely delete it.
 
-In this guide, you will remove merged branches and archived repositories from your ingestion, and then run a script that deletes the unused LSTs.
+In this guide, you will remove merged branches and archived repositories from your ingestion, and then run a script that deletes the unreferenced LSTs.
 
 ## Removing merged branches and archived repositories
 
@@ -29,7 +29,7 @@ To clean up the LSTs of a merged branch or an archived repository, you will need
 
 1. Remove the row for that repository and branch from your `repos.csv` file.
 2. Let the next ingestion finish. It writes a new `repos-lock.csv` file without that row.
-3. [Run the cleanup script for your storage](#deleting-unused-lsts).
+3. [Run the cleanup script for your storage](#deleting-unreferenced-lsts).
 
 You can skip these steps for LSTs that were replaced by newer ones. Those are already missing from `repos-lock.csv`.
 
@@ -158,6 +158,43 @@ Once the list looks right, add `--execute` to delete the files:
 python3 s3-lst-cleanup.py s3://my-lst-bucket/repos-lock.csv --execute
 ```
 
+#### Freeing up storage
+
+With versioning turned on for your bucket, S3 keeps each deleted LST as a noncurrent version. It also keeps the old copy of `repos.csv` and `repos-lock.csv` every time one of them is overwritten. These old versions use storage until a lifecycle rule removes them.
+
+The lifecycle configuration in the `s3.json` file applies to the whole bucket. It will:
+
+* Delete noncurrent versions three days after they become noncurrent.
+* Remove delete markers once no versions of their object are left.
+* Cancel multipart uploads that are still unfinished three days after they started.
+
+```json
+{
+  "Rules": [
+    {
+      "ID": "expire-noncurrent-lst-versions-example",
+      "Status": "Disabled",
+      "Filter": {},
+      "NoncurrentVersionExpiration": {"NoncurrentDays": 3},
+      "Expiration": {"ExpiredObjectDeleteMarker": true},
+      "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 3}
+    }
+  ]
+}
+```
+
+You can apply it with the AWS CLI:
+
+```bash
+aws s3api put-bucket-lifecycle-configuration --bucket my-lst-bucket --lifecycle-configuration file://s3.json
+```
+
+:::warning
+This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `s3.json` file before you run it.
+:::
+
+S3 has no soft delete period on top of these rules. Once a rule removes a version, it stops using storage. With versioning turned off, a deleted LST stops using storage right away.
+
 </TabItem>
 
 <TabItem value="gcs" label="Google Cloud Storage">
@@ -272,6 +309,49 @@ Once the list looks right, add `--execute` to delete the files:
 python3 gcs-lst-cleanup.py gs://my-lst-bucket/repos-lock.csv --execute
 ```
 
+#### Freeing up storage
+
+With Object Versioning turned on for your bucket, Cloud Storage keeps each deleted LST as a noncurrent version. It also keeps the old copy of `repos.csv` and `repos-lock.csv` every time one of them is overwritten. These old versions use storage until a lifecycle rule removes them.
+
+The lifecycle configuration in the `gcs.json` file will:
+
+* Delete noncurrent versions three days after they become noncurrent.
+* Cancel multipart uploads made through the XML API that are still unfinished three days after they started.
+
+```json
+{
+  "rule": [
+    {
+      "action": {"type": "Delete"},
+      "condition": {
+        "isLive": false,
+        "daysSinceNoncurrentTime": 3
+      }
+    },
+    {
+      "action": {"type": "AbortIncompleteMultipartUpload"},
+      "condition": {"age": 3}
+    }
+  ]
+}
+```
+
+You can apply it with the Google Cloud CLI:
+
+```bash
+gcloud storage buckets update gs://my-lst-bucket --lifecycle-file=gcs.json
+```
+
+:::warning
+This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `gcs.json` file before you run it.
+:::
+
+Deleted LSTs can stay on your bill after these rules run. If soft delete is turned on for your bucket, Cloud Storage keeps every deleted object for the bucket's soft delete period. You are charged for soft-deleted objects like any other stored object.
+
+With Object Versioning turned on, a deleted LST goes through both periods. It stays a noncurrent version for three days. After that, it stays soft-deleted for the full soft delete period. With Object Versioning turned off, a deleted LST goes straight into soft delete.
+
+If you need deleted LSTs off your bill within a few days, you will need to add both periods together. Soft delete keeps objects for at least seven days whenever it is turned on.
+
 </TabItem>
 
 <TabItem value="azure_blob_store" label="Azure Blob Storage">
@@ -382,6 +462,44 @@ Once the list looks right, add `--execute` to delete the files:
 ```bash
 python3 azure-lst-cleanup.py https://myaccount.blob.core.windows.net/my-container/repos-lock.csv --execute
 ```
+
+#### Freeing up storage
+
+With blob versioning turned on for your storage account, Azure keeps each deleted LST as a previous version. It also keeps the old copy of `repos.csv` and `repos-lock.csv` every time one of them is overwritten. These previous versions use storage until a lifecycle policy removes them.
+
+The lifecycle policy in the `azure.json` file will delete previous versions of block blobs in your LST container. It deletes each version three days after the version was created. Those three days count from when the LST was first written, not from when it became a previous version. An LST that is already older than three days can be removed soon after the script deletes it.
+
+```json
+{
+  "rules": [
+    {
+      "enabled": false,
+      "name": "expire-previous-lst-versions-example",
+      "type": "Lifecycle",
+      "definition": {
+        "filters": {"blobTypes": ["blockBlob"], "prefixMatch": ["YOUR_CONTAINER/"]},
+        "actions": {"version": {"delete": {"daysAfterCreationGreaterThan": 3}}}
+      }
+    }
+  ]
+}
+```
+
+Before you apply the policy, replace `YOUR_CONTAINER` with the name of your LST container. The policy only covers block blobs. Check that your LSTs are stored as block blobs.
+
+You can apply it with the Azure CLI:
+
+```bash
+az storage account management-policy create --account-name myaccount --resource-group my-resource-group --policy @azure.json
+```
+
+:::warning
+A storage account has a single lifecycle policy. This command replaces it. Copy the rules you want to keep into the `azure.json` file before you run it.
+:::
+
+Deleted LSTs can stay on your bill after the policy runs. If blob soft delete is turned on for your storage account, Azure keeps every version the policy deletes for the account's soft delete period. You are charged for soft-deleted blobs like any other stored blob. The policy doesn't change the account's soft delete period.
+
+With blob versioning turned off, a deleted LST goes straight into soft delete.
 
 </TabItem>
 
