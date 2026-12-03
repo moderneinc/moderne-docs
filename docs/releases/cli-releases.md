@@ -15,6 +15,25 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.14.4 (2026-12-03) {/* #v4.14.4 */}
+
+_Based on [OpenRewrite 8.123.0](https://github.com/openrewrite/rewrite/releases/tag/v8.123.0)_
+
+#### What's Changed
+* Let --non-proxy-hosts be separated by commas so Windows shells don't pipe it
+* Link the CLI's runtime from Zulu 25.0.5.1 to pick up the fix for CVE-2026-114938
+* Add Claude Code GitHub Workflow
+
+### CLI v4.14.3 (2026-12-02) {/* #v4.14.3 */}
+
+_Based on [OpenRewrite 8.123.0](https://github.com/openrewrite/rewrite/releases/tag/v8.123.0)_
+
+#### What's Changed
+* Honor the tenant's --skip-ssl when logging in to its auth server
+* Expect the tenant's skipSsl on its own npm registry
+* Pin the Gradle build root so test fixtures are not built as independent subprojects
+* Start new Copilot chats on Copilot Fusion
+
 ### CLI v4.14.2 (2026-12-01) {/* #v4.14.2 */}
 
 _Based on [OpenRewrite 8.122.0](https://github.com/openrewrite/rewrite/releases/tag/v8.122.0)_
