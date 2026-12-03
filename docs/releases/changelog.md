@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v14.66.0 (2026/12/03)
+
+- SCM authorization in the search statement, not a banner
+
 ### UI v14.65.0 (2026/12/01)
 
 - card for code searches the chat ran
