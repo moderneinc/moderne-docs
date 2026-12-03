@@ -15,6 +15,17 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.14.6 (2026-12-03) {/* #v4.14.6 */}
+
+_Based on [OpenRewrite 8.124.3](https://github.com/openrewrite/rewrite/releases/tag/v8.124.3)_
+
+#### What's Changed
+* Support fast recursive path globs in Trigrep
+* Bundle the .NET runtime's type tables and leave them out of published LSTs
+* Write each C# file as it is parsed instead of after a directory's whole solution
+* Print the `extends` clause in the ColdFusion corpus census through its cursor
+* Keep one npm recipe registry entry per URL and scope
+
 ### CLI v4.14.5 (2026-12-03) {/* #v4.14.5 */}
 
 _Based on [OpenRewrite 8.124.2](https://github.com/openrewrite/rewrite/releases/tag/v8.124.2)_
