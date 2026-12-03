@@ -15,6 +15,28 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.14.5 (2026-12-03) {/* #v4.14.5 */}
+
+_Based on [OpenRewrite 8.124.2](https://github.com/openrewrite/rewrite/releases/tag/v8.124.2)_
+
+#### What's Changed
+* Reach Claude Code and Copilot chats that run in a sandbox
+* Index C# declarations under the kinds code search already has
+* Navigate C# names to the dependency that declares them
+* Index a field or property used by its name alone as a field access
+* Index a member or module variable used by its name alone in Scala, Python and ColdFusion
+* Let Liquibase drop a primary key without its name on pglite
+* Navigate a .NET runtime name to the runtime's own sources
+* Give Bazel-built Python targets the pip type tables PythonBuildStep writes
+* Index the C# uses rewrite now attributes: operators, indexers, queries, base calls and crefs
+* Resolve every navigation hop in the source set it started from
+* Look up a doc comment's reference as any declaration of its name
+* Upgrade mutative to 2.0.2
+* Navigate with the anchor Moderne names, print its refusal alone, and read a package's file at the version given
+* Keep a null @Nullable list apart from an empty one in V3 trees
+* Narrow wildcard name segments through the segment postings
+* Let an npm recipe registry serve several scopes
+
 ### CLI v4.14.4 (2026-12-03) {/* #v4.14.4 */}
 
 _Based on [OpenRewrite 8.123.0](https://github.com/openrewrite/rewrite/releases/tag/v8.123.0)_
