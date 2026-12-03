@@ -86,7 +86,7 @@ Building LSTs for the whole `Sample Estate` takes 30 minutes to an hour, because
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.14.3
+Moderne CLI 4.14.5
 
 ● Reading organization
 
@@ -204,7 +204,7 @@ The `-P` flag sets a recipe option at runtime, similarly to how you set options 
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.14.3
+Moderne CLI 4.14.5
 
 ● Reading organization
 
@@ -313,7 +313,7 @@ mod study . --last-recipe-run --data-table MethodCalls
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.14.3
+Moderne CLI 4.14.5
 
 ● Reading organization
 

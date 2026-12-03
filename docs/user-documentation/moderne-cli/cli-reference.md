@@ -3315,7 +3315,7 @@ mod config build bazel timeout show
 (INCUBATING) Configure Bazel persistent workers for LST mini-builds.
 
 
-When enabled, Bazel serves the per-target mini-builds that produce LSTs from long-lived worker JVMs instead of starting a JVM per target. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action. Disabled by default. The number of JVM workers of each kind and of Python source-set workers Bazel runs at once can each be limited.
+When enabled, Bazel serves the per-target mini-builds that produce LSTs from long-lived worker JVMs instead of starting a JVM per target. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action. Disabled by default. The number of JVM workers and of Python workers of each kind Bazel runs at once can each be limited.
 
 ### Usage
 
@@ -3369,7 +3369,7 @@ mod config build bazel workers edit
 | `--enabled` |  Whether to use persistent workers. |
 | `--jvm-max-instances` |  The most JVM workers Bazel runs at once, applied separately to source-set and type-table workers. Bazel's default applies when unset. |
 | `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
-| `--python-max-instances` |  The most Python source-set workers Bazel runs at once. Bazel's default applies when unset. |
+| `--python-max-instances` |  The most Python workers Bazel runs at once, applied separately to source-set and type-table workers. Bazel's default applies when unset. |
 | `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
 
 
@@ -6711,7 +6711,7 @@ mod config http proxy edit
 | Name | Description |
 | ---- | ----------- |
 | `--host`, `--proxy-host` |  |
-| `--non-proxy-hosts` |  A list of hosts that should be reached directly, bypassing the proxy. This is a list of patterns separated by '\|'. The patterns may start or end with a '\*' for wildcards. Any host matching one of these patterns will be reached through a direct connection instead of through a proxy. 'localhost' is always reached directly. <br/>Example: "\*.company.com\|10.30.2.4" |
+| `--non-proxy-hosts` |  A list of hosts that should be reached directly, bypassing the proxy. This is a list of patterns separated by ',' or '\|'. The patterns may start or end with a '\*' for wildcards. Any host matching one of these patterns will be reached through a direct connection instead of through a proxy. 'localhost' is always reached directly. <br/>Example: "\*.company.com,10.30.2.4" |
 | `--password` |  The password to authenticate with. |
 | `--port`, `--proxy-port` |  |
 | `--user` |  The user to authenticate with. |
@@ -9608,7 +9608,7 @@ mod config recipes artifacts npm [subcommands]
 Configures an npm registry that recipes will be resolved from.
 
 
-If a registry with the same URL already exists, it will be updated. Otherwise, the registry will be appended to the list of npm registries.
+If a registry with the same URL already exists, it will be updated, and its scopes replaced with the ones given. Otherwise, the registry will be appended to the list of npm registries.
 
 ### Usage
 
@@ -9619,7 +9619,7 @@ mod config recipes artifacts npm add [parameters]
 ### Examples
 
 ```
-mod config recipes artifacts npm add <registry-url> --scope @myorg --user <user> --password <password>
+mod config recipes artifacts npm add <registry-url> --scope @myorg --scope @myotherorg --user <user> --password <password>
 ```
 
 ### Parameters
@@ -9634,7 +9634,7 @@ mod config recipes artifacts npm add <registry-url> --scope @myorg --user <user>
 | ---- | ----------- | ---------- |
 | `--authorization` |  The authorization header value to use. | `Bearer XXXXX` |
 | `--password` |  The password to authenticate with. |  |
-| `--scope` |  The npm package scope (e.g. @myorg) that this registry serves. If omitted, this registry is configured as the default for unscoped packages. | `@myorg` |
+| `--scope` |  An npm package scope (e.g. @myorg) that this registry serves. Repeat it for a registry that serves several scopes. If omitted, this registry is configured as the default for unscoped packages. | `@myorg` |
 | `--skip-ssl` |  If this parameter is included, SSL verification will be skipped. |  |
 | `--user` |  The user to authenticate with. |  |
 
@@ -13006,6 +13006,8 @@ The symbol is named as search results and **mod navigate symbols** print it. Wit
 
 In a working set, the file's repository answers first. A name that comes from a dependency or the language's SDK is then asked of Moderne. After that the working set's other repositories answer. Moderne answers for the rest of the organization last.
 
+Each answer names its anchor. That is the source set the lookup started in. A dependency's name resolves to the version that source set's build resolved. A name of the language's SDK resolves to the runtime it runs on.
+
 ### Usage
 
 ```
@@ -13039,6 +13041,7 @@ mod navigate definition . addAttribute --at spring-projects/spring-petclinic/src
 
 | Name | Description |
 | ---- | ----------- |
+| `--anchor` |  The source set to resolve names in, as an answer names it: **github.com/acme/app@main:main**. A dependency's name resolves to the version that source set's build resolved. A name of the language's SDK resolves to the runtime it runs on. Without it, the source set of the file **--at** names. |
 | `--at` |  A file and the line the name is on. The symbol is then looked up from that file. Without a symbol, any line in a declaration, and that declaration is read. In a working set, the path from the working set's root or from inside the file's repository. |
 | `--callee-lines` |  With --depth, also print the first n lines of each method it follows, under its row, so that what happens along a chain is read in one command. |
 | `--depth` |  Follow the calls --references lists into the methods they are declared in: 2 lists what each of them calls, 3 what those call, to 5. Implies --references. |
@@ -13433,7 +13436,8 @@ Names may be qualified, simple (List) or patterns (java.util.\* or \*..List), an
 match in any case as text does; case:yes keeps the case. An index an earlier CLI
 built matches names as written until the repository is built again.
 select:symbol.\<kind> keeps one kind of declaration: class, interface, enum,
-record, annotation, method, constructor or field. A class is not an interface.
+record, value, annotation, method, constructor, field or enum-member. A class
+is not an interface.
 select:symbol.\<path> also narrows the targets of ref: and call:.
 
 ```
@@ -13461,6 +13465,29 @@ declaration filter, would have to match a single symbol, so the search finds
 nothing. Search for each with select:file and intersect the files.
 dependency: is the exception: beside a call: or ref: it keeps the ones that
 resolved to that dependency.
+
+**C# declarations**
+
+lang:csharp is C#. Its declarations take the kinds Java's nearest ones have.
+A struct is value, as is a record struct. A record class is record. A
+property or an event is a field. An enum's member is an enum-member. An
+indexer is a method named Item. An operator is a method named as .NET names
+it, such as op\_Addition or op\_Implicit. A delegate is a class. Calling it
+calls its Invoke method. A constructor is \<init>, as in Java. A static
+constructor is .cctor. An argument list or returns: may write a built-in
+type as C# or Java writes it, or by its .NET name. bool, boolean and
+System.Boolean all find the same parameters:
+
+```
+mod search . 'call:Acme.Store.FindAsync(string, bool, *)'
+```
+
+annotated: takes the attribute's class name, so annotated:ObsoleteAttribute
+finds [Obsolete]. dependency: takes a NuGet id, as in
+dependency:Newtonsoft.Json:13.x. The .NET runtime belongs to no dependency.
+C# declares no thrown types, so ref.new:System.ArgumentNullException finds
+where one is created. A name leaves out type arguments, so List\<string> is
+ref:System.Collections.Generic.List.
 
 **Dependency usages and versions**
 
@@ -13830,10 +13857,11 @@ for a range, its captures and its symbol within one snapshot and commit, and
 can change when the repository is indexed again.
 
 enclosing\_class\_id is the innermost type holding the match: a class,
-interface, enum, record or COBOL program. enclosing\_method\_id is the innermost
-method, constructor, paragraph or section inside it, or the innermost of those
-when no type holds the match. Both are NULL for a file whose index records no
-declarations. ast\_node\_kind is NULL.
+interface, enum, record, C# struct (value) or COBOL program.
+enclosing\_method\_id is the innermost method, constructor, C# property,
+paragraph or section inside it, or the innermost of those when no type holds
+the match. Both are NULL for a file whose index records no declarations.
+ast\_node\_kind is NULL.
 
 For a mainframe.db2.table/ref symbol, symbol\_access holds C, R, U and D, in
 that order, for what the statement does to the table: INSERT, SELECT or a
@@ -14691,8 +14719,8 @@ mod copilot chat /path/to/working-set --resume
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
-| `-m`, `--model` |  The model Copilot runs with. |  |
+| `--effort` |  How hard the model reasons, such as medium, high or xhigh. Copilot Fusion sets its own. A session given an effort starts on Copilot's default model unless --model names another. |  |
+| `-m`, `--model` |  The model Copilot runs with. A new session starts on Copilot Fusion. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
