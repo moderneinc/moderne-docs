@@ -21,7 +21,7 @@ You'll want to have the following installed:
 If you use IntelliJ IDEA, the [OpenRewrite plugin](https://plugins.jetbrains.com/plugin/23814-openrewrite) can improve the experience by letting you run and write YAML recipes, but it isn't required to complete this workshop.
 
 :::warning
-If you have not already completed the [Introduction to OpenRewrite course](../introduction/workshop-overview.md), go there first and complete at least Module 1 before continuing. The exercises in this workshop assume that module has been completed - meaning that the Moderne CLI is working and that you have a `~/moderne-workshop` directory with the `Default` org synced.
+If you have not already completed the [Introduction to OpenRewrite course](../introduction/workshop-overview.md), go there first and complete at least Module 1 before continuing. The exercises in this workshop assume that module has been completed - meaning that the Moderne CLI is working and that you have a `~/moderne-workshop` directory with the `Sample Estate` org synced.
 :::
 
 ## Exercise 1-1: Create and test your own recipe module

@@ -40,7 +40,7 @@ In this module, you will run the Spring Boot 4 migration recipe in the Moderne P
 2. Confirm that **Moderne - Training** is selected in the organization dropdown.
 
 <figure>
-  ![Organization dropdown with Moderne - Training selected](./assets/moderne-training-org.png)
+  ![Organization selector with Moderne - Training selected under the Moderne group](./assets/moderne-training-org.png)
   <figcaption>_'Moderne - Training' org_</figcaption>
 </figure>
 

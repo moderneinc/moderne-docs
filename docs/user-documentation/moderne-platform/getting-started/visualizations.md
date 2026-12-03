@@ -18,7 +18,7 @@ In this guide, we will explain everything you need to know to find, use, and cre
 
 If a recipe produces a visualization, you can find it in the `Visualizations` tab:
 
-![Visualizations button](./assets/visualizations-tab.png)
+![Recipe results page with the Visualizations tab highlighted](./assets/visualizations-tab.png)
 
 The visualizations page will often include multiple visualizations. Find the one you want to run and, if it has options to fill out, fill them in as needed. 
 
@@ -66,7 +66,7 @@ Reports the distribution of Gradle wrapper versions in use. Useful when planning
 
 Reports the tool which produced the LST and the version of that tool. Useful for evaluating whether or not you can expect to see the latest features and bug fixes in action.
 
-![Plugin versions used to build LSTs](./assets/plugin-version-lsts.png)
+![Bar chart of CLI versions that built the LSTs, with most repositories on the latest snapshot](./assets/plugin-version-lsts.png)
 
 ### Find uses of method in code
 

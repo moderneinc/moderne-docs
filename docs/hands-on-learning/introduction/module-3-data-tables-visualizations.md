@@ -67,14 +67,14 @@ In this exercise, you'll run search-oriented recipes with the CLI and learn how 
 cd ~/moderne-workshop
 ```
 
-2. In the first module, you synced the source code from the `Default` organization and applied some changes to it from a recipe run. Because of that, your LSTs no longer accurately reflect the current code state. To make sure you have the most up-to-date LSTs, run the following command to build them locally:
+2. In the first module, you synced the source code from the `Sample Estate` organization and applied some changes to it from a recipe run. Because of that, your LSTs no longer accurately reflect the current code state. To make sure you have the most up-to-date LSTs, run the following command to build them locally:
 
 ```bash
 mod build .
 ```
 
 :::info
-Building LSTs may take a few minutes to complete. It also requires a local JDK installation because the CLI uses your build tooling to parse and type-attribute the code. If you run into JDK-related errors, verify `java -version` works and that your environment is using a supported JDK (Java 17+ recommended for this workshop).
+Building LSTs for the whole `Sample Estate` takes 30 minutes to an hour, because the CLI runs each repository's own build tooling to parse and type-attribute the code. The estate contains C#, Java, JavaScript, and Python repositories, so you will need the .NET SDK, a JDK, Node.js, and Python installed. If you run into JDK-related errors, verify that `java -version` works and that your environment is using a supported JDK.
 :::
 
 <details>
@@ -88,109 +88,92 @@ Building LSTs may take a few minutes to complete. It also requires a local JDK i
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
+Found 11 organizations containing 96 git repositories (1s)
 
-⏺ Building LST(s)
+● Building LST(s)
 
-▶ apache/maven-doxia@master
-    Build output will be written to build.log
-    > Download from Moderne
-        ⚠ Failed to download the LST from Moderne. Proceeding to build the LST locally
-    > Step 1 - build with Maven
-        Selected the 1.8.0_462-zulu JDK for maven-doxia
-    > Step 2 - build resources
-        Selected the 25.0.1-tem JDK for maven-doxia
-    ✓ Built maven-doxia-20260105160736327-ast.jar
-    Cleaned 1 older builds
-▶ awslabs/aws-saas-boost@main
-    Build output will be written to build.log
-    > Download from Moderne
-        ⚠ Failed to download the LST from Moderne. Proceeding to build the LST locally
-    > Step 1 - build with Maven
-        Selected the 25.0.1-tem JDK for aws-saas-boost
-    > Step 2 - build resources
-        ⚠ 18 sources produced parse errors
-    ✓ Built aws-saas-boost-20260105160812125-ast.jar
-    Cleaned 1 older builds
-▶ finos/messageml-utils@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Maven
-        Selected the 1.8.0_462-zulu JDK for messageml-utils
-        ⚠ 1 source produced parse errors
-    > Step 2 - build resources
-    ✓ Built messageml-utils-20260105160823563-ast.jar
-    Cleaned 1 older builds
-▶ finos/spring-bot@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Maven
-        Selected the 17.0.12-tem JDK for spring-bot
-    > Step 2 - build resources
-    ✓ Built spring-bot-20260105160848195-ast.jar
-    Cleaned 1 older builds
-▶ finos/symphony-bdk-java@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Gradle
-        Selected the 17.0.12-tem JDK for symphony-bdk-java
-    ✗ Failed to build an LST.
-▶ finos/symphony-wdk@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Gradle
-        Selected the 17.0.12-tem JDK for symphony-wdk
-        ⚠ 2 sources produced parse errors
-    > Step 2 - build resources
-    ✓ Built symphony-wdk-20260105161010794-ast.jar
-    Cleaned 1 older builds
-▶ Netflix/photon@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Gradle
-        Selected the 21.0.7-tem JDK for photon
-    > Step 2 - build resources
-    ✓ Built photon-20260105161032281-ast.jar
-    Cleaned 1 older builds
-▶ Netflix/ribbon@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Gradle
-        Selected the 1.8.0_462-zulu JDK for ribbon
-    ✗ Failed to build an LST.
-▶ openrewrite/rewrite-recipe-bom@main
-    Build output will be written to build.log
-    > Download from Moderne
-        ⚠ Failed to download the LST from Moderne. Proceeding to build the LST locally
-    > Step 1 - build with Gradle
-        Selected the 21.0.7-tem JDK for rewrite-recipe-bom
-    > Step 2 - build resources
-    ✓ Built rewrite-recipe-bom-20260105161316582-ast.jar
-    Cleaned 1 older builds
-▶ spring-projects/spring-data-commons@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Maven
-        Selected the 25.0.1-tem JDK for spring-data-commons
-    ✗ Failed to build an LST.
-▶ spring-projects/spring-petclinic@refactor/common-static-analysis
-    Build output will be written to build.log
-    > Step 1 - build with Gradle
-        Selected the 17.0.12-tem JDK for spring-petclinic
-    > Step 2 - build resources
-    ✓ Built spring-petclinic-20260105161438545-ast.jar
-    Cleaned 1 older builds
-Done (7m 33s)
+▶ ardalis/ApiEndpoints@refactor/common-static-analysis
+    Build output will be written to file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/ardalis/ApiEndpoints/.moderne/build/20261202181752-D7FFj/build.log
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/ardalis/ApiEndpoints/Ardalis.ApiEndpoints.sln
+    Discovered 69 files to parse
+    ✓ .NET (15s)
+▶ danielgerlag/workflow-core@refactor/common-static-analysis
+    Build output will be written to file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/danielgerlag/workflow-core/.moderne/build/20261202181752-D7FFj/build.log
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/danielgerlag/workflow-core/WorkflowCore.sln
+    Discovered 776 files to parse
+    ✓ .NET (1m)
+▶ ElectronNET/Electron.NET@refactor/common-static-analysis
+    Build output will be written to file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/ElectronNET/Electron.NET/.moderne/build/20261202181752-D7FFj/build.log
+    Starting project parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/ElectronNET/Electron.NET/src/ElectronNET.WebApp/ElectronHostHook
+    Discovered 10 files to parse
+    Starting project parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/ElectronNET/Electron.NET/src/ElectronNET.Host
+    Discovered 60 files to parse
+    Starting project parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/ElectronNET/Electron.NET/src/ElectronNET.Samples.ElectronHostHook/ElectronHostHook
+    Discovered 5 files to parse
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/ElectronNET/Electron.NET/nuke/_build.csproj
+    Discovered 8 files to parse
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/ElectronNET/Electron.NET/src/ElectronNET.Lean.sln
+    Discovered 208 files to parse
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/ElectronNET/Electron.NET/src/ElectronNET.sln
+    Discovered 286 files to parse
+    ✓ JavaScript (45s)
+▶ fluentscheduler/FluentScheduler@refactor/common-static-analysis
+    Build output will be written to file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/fluentscheduler/FluentScheduler/.moderne/build/20261202181752-D7FFj/build.log
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/fluentscheduler/FluentScheduler/FluentScheduler.sln
+    Discovered 74 files to parse
+    ✓ .NET (6s)
+▶ genaray/Arch@refactor/common-static-analysis
+    Build output will be written to file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/genaray/Arch/.moderne/build/20261202181752-D7FFj/build.log
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/genaray/Arch/Arch.sln
+    Discovered 149 files to parse
+    ✓ .NET (23s)
+▶ loic-sharma/BaGet@refactor/common-static-analysis
+    Build output will be written to file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/loic-sharma/BaGet/.moderne/build/20261202181752-D7FFj/build.log
+    Starting C# solution parsing: /Users/somebody/moderne-workshop/C# Estate/C# Core/loic-sharma/BaGet/BaGet.sln
+    Discovered 322 files to parse
+    ✓ .NET (20s)
+... (90 more repositories)
+Done (28m 46s)
 
-Built 8 repositories.
+Built 78 repositories.
 
-⏺ What to do next
-    > Run mod run . --recipe FindParseFailures to analyze the parse errors
+● What to do next
     > Run mod run . --recipe=<RecipeName>
     > Analyze build results with mod trace builds analyze . --last-build
     > Run mod log builds add . logs.zip --last-build to aggregate build logs
 
-MOD PARTIALLY SUCCEEDED in (7m 33s)
+PARTIAL SUCCESS: mod partially succeeded with an exception
+
+● Cause:
+src/test/java/org/rrd4j/graph/TemplateTest.java:[41,6] incompatible types: org.rrd4j.graph.Rule cannot be converted to java.lang.annotation.Annotation
+
+● What went wrong:
+18 repositories failed to build. The first failure was on rrd4j/rrd4j@refactor/common-static-analysis, as shown above.
+
+Failures by reason:
+  3  (use -source 8 or higher to enable lambda expressions)
+  1  'java.lang.String org.gradle.api.artifacts.Configuration.getUploadTaskName()'
+  1  'java.util.Set org.gradle.api.artifacts.LenientConfiguration.getArtifacts(org.gradle.api.specs.Spec)'
+  1  (see https://errorprone.info/bugpattern/NullArgumentForNonNullParameter)
+  1  An unknown compilation problem occurred
+  1  Could not transfer artifact from/to com.springsource.repository.bundles.external (https://repository.springsource.com/maven/bundles/external): repository.springsource.com
+  1  both method addAll(java.util.Collection<? extends E>) in java.util.ArrayList and method addAll(java.util.List<java.lang.String>) in org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardRow match
+  1  both method registerMessageListener(org.apache.rocketmq.client.consumer.listener.MessageListenerConcurrently) in org.apache.rocketmq.client.consumer.DefaultMQPushConsumer and method registerMessageListener(org.apache.rocketmq.client.consumer.listener.MessageListenerOrderly) in org.apache.rocketmq.cl
+  1  core/common/src/test/java/com/alipay/sofa/rpc/common/utils/ClassTypeUtilsTest.java:[35,24] incompatible types: java.lang.Object is not a functional interface
+  1  findsecbugs-samples-deps/src/main/java/android/os/Parcel.java:[565,9] unreachable statement
+  and 6 other reasons
+
+● Try:
+▶ Report to support@moderne.io
+
+MOD PARTIALLY SUCCEEDED in (28m 46s)
 ```
 
 </details>
 
-This may take several minutes. Feel free to continue to the next exercise and come back once it finishes.
+This may take an hour or more. Feel free to continue to the next exercise and come back once it finishes.
 
 :::warning
 You might still see `The latest LST is not up to date` for some repositories even after running `mod build .` (for example, if a repo failed to build, the checkout changed after the build, or the CLI used a downloaded LST that doesn’t match your local sources). You may also see some repositories fail to build the LST. In either case, recipes can still run on repos with LSTs, so you can safely continue the exercise.
@@ -205,17 +188,98 @@ By default, `mod build` may try to download LSTs from Moderne if they’re avail
 1. Run a search recipe to find specific method calls:
 
 ```bash
-mod run . --recipe FindMethods -PmethodPattern="java.util.List add(..)"
+mod run . --recipe org.openrewrite.java.search.FindMethods -PmethodPattern="java.util.List add(..)"
 ```
 
 :::tip
 The `-P` flag sets a recipe option at runtime, similarly to how you set options under a recipe in YAML in Module 2. Here, we’re setting the `methodPattern` option for `FindMethods` to target a specific method signature. For more detail on the pattern syntax, see the OpenRewrite [method patterns reference](../../user-documentation/recipes/authoring-recipes/references/method-patterns.md).
 :::
 
+<details>
+<summary>Reference output</summary>
+
+```text
+   ▛▀▀▚▖  ▗▄▟▜
+   ▌   ▜▄▟▀  ▐
+   ▛▀▀█▀▛▀▀▀▀▜
+   ▌▟▀  ▛▀▀▀▀▜
+   ▀▀▀▀▀▀▀▀▀▀▀
+Moderne CLI 4.14.5
+
+● Reading organization
+
+Found 11 organizations containing 96 git repositories (1s)
+
+● Running recipe org.openrewrite.java.search.FindMethods
+
+▶ naveenchr/SeleniumTDD@refactor/common-static-analysis
+    ● Update(src/main/java/com/test/framework/BaseClass.java)
+        196           logger.debug(testCaseID);
+        197   
+        198           List<Long> testRunInfo = new ArrayList<>();
+        199           testRunInfo.add(tcStartTime);
+        200           testRunInfo.add(tcEndTime);
+        201           if (executionStatus) {
+        202               testRunInfo.add(1L);
+        203           } else {
+        204               testRunInfo.add(0L);
+        205           }
+        206   
+        207           logger.debug("testRunInfo :{} ", testRunInfo);
+        208   
+    
+    ✓ Recipe run complete
+▶ techa03/goodsKill@refactor/common-static-analysis
+    ● Update(goodskill-spring-boot-starter/src/main/java/com/goodskill/autoconfigure/oauth2/OAuth2LoginConfig.java)
+         47           OAuth2ClientPropertiesMapper oAuth2ClientPropertiesMapper = new OAuth2ClientPropertiesMapper(properties);
+         48           Collection<ClientRegistration> values = oAuth2ClientPropertiesMapper.asClientRegistrations().values();
+         49           List<ClientRegistration> registrations = new ArrayList<>(values);
+         50           registrations.add(giteeClientRegistration());
+         51           registrations.add(goodskillClientRegistration());
+         52           return new InMemoryClientRegistrationRepository(registrations);
+         53       }
+         54   
+         55   
+    
+    ✓ Recipe run complete
+▶ paulc4/microservices-demo@refactor/common-static-analysis
+    ● Update(src/test/java/io/pivotal/microservices/accounts/AccountsControllerTests.java)
+         26               List<Account> accounts = new ArrayList<Account>();
+         27   
+         28               if (ACCOUNT_1_NAME.toLowerCase().indexOf(partialName.toLowerCase()) != -1)
+         29                   accounts.add(theAccount);
+         30   
+         31               return accounts;
+         32           }
+         33   
+    
+    ✓ Recipe run complete
+... (93 more repositories)
+Done (42s)
+
+43m 3s saved by using previously built LSTs
+91h 15m saved by using recipes
+
+Produced results for 96 repositories.
+
+● What to do next
+    > Run mod study to examine the following data tables produced by this recipe:
+          > mod study . --last-recipe-run --data-table MethodCalls
+          > mod study . --last-recipe-run --data-table RecipeRunStats
+          > mod study . --last-recipe-run --data-table SearchResults
+          > mod study . --last-recipe-run --data-table SourcesFileResults
+    > Run mod trace runs analyze . --last-run to launch an interactive trace analyzer for this recipe run
+    > Run mod log runs add . logs.zip --last-recipe-run to aggregate run logs
+    > Examine run telemetry at file:///Users/somebody/moderne-workshop/.moderne/run/20261202184641-4ndwH/trace.csv
+
+MOD SUCCEEDED in 43s
+```
+
+</details>
+
 This is a search-only recipe and should not modify source code.
 
-2. Examine the output and open the fix results diff for any repositories that produced results.
-   * If search markers are present, matches will be highlighted in the diff output (for example `~~>`).
+2. Examine the output. For each repository with matches, the CLI prints the matching lines under an `● Update(<file>)` heading. A search recipe produces no patch to apply, so there is no `Fix results` link.
    * If the recipe produced data tables, you’ll see suggested `mod study` commands you can run next.
 
 #### Step 3: Export data tables with `mod study`
@@ -223,13 +287,15 @@ This is a search-only recipe and should not modify source code.
 After running a recipe, the CLI will suggest commands to view data tables:
 
 ```bash
-⏺ What to do next
-    > Click on one of the patch links above to view the changes on a particular repository
+● What to do next
     > Run mod study to examine the following data tables produced by this recipe:
           > mod study . --last-recipe-run --data-table MethodCalls
           > mod study . --last-recipe-run --data-table RecipeRunStats
           > mod study . --last-recipe-run --data-table SearchResults
           > mod study . --last-recipe-run --data-table SourcesFileResults
+    > Run mod trace runs analyze . --last-run to launch an interactive trace analyzer for this recipe run
+    > Run mod log runs add . logs.zip --last-recipe-run to aggregate run logs
+    > Examine run telemetry at file:///Users/somebody/moderne-workshop/.moderne/run/20261202184641-4ndwH/trace.csv
 ```
 
 1. Export the `MethodCalls` data table:
@@ -249,33 +315,45 @@ mod study . --last-recipe-run --data-table MethodCalls
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
-Found recipe run 20260105161657-MFFqf
+Found 11 organizations containing 96 git repositories (1s)
+Found recipe run 20261202184641-4ndwH
 
+● Building CSV output for each organization
 
-⏺ Building CSV output for each organization
-
-▶ Default
-    ✓ Data table produced
+▶ C# Core
+    No data table output for this organization
+▶ C# Pomelo
+    No data table output for this organization
+▶ C# Estate
+    No data table output for this organization
+▶ Legacy Java Apps
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/Legacy%20Java%20Apps/.moderne/run/20261202184641-4ndwH/datatables/org.openrewrite.java.table.MethodCalls.csv
+▶ Java Apps
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/.moderne/run/20261202184641-4ndwH/datatables/org.openrewrite.java.table.MethodCalls.csv
+▶ Java Estate
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/.moderne/run/20261202184641-4ndwH/datatables/org.openrewrite.java.table.MethodCalls.csv
+▶ JavaScript Estate
+    No data table output for this organization
+▶ Python Core
+    No data table output for this organization
+▶ Python Data
+    No data table output for this organization
+▶ Python Estate
+    No data table output for this organization
+▶ Sample Estate
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/.moderne/run/20261202184641-4ndwH/datatables/org.openrewrite.java.table.MethodCalls.csv
 Done (1s)
-
-⏺ Converting to Excel for each organization
-
-▶ Default
-    ✓ Added 662 rows
-    ✓ Data table produced
-Done (3s)
 
 Data tables for each organization with rows are linked above
 
-MOD SUCCEEDED in 3s
+MOD SUCCEEDED in 1s
 ```
 
 </details>
 
-This creates both a CSV and Excel file that lists the method calls found by the recipe. Open and explore either one (or both) for one of the repositories by using ctrl-click (Windows), command-click (Mac), or copying the path. You can use whatever spreadsheet application you prefer (Excel, Google Sheets, etc.).
+This creates a CSV file for each organization that produced rows, listing the method calls found by the recipe. Open one by using ctrl-click (Windows), command-click (Mac), or copying the path, in whatever spreadsheet application you prefer. If you'd rather have an Excel file, pass `--output-file` with a path ending in `.xlsx`.
 
 2. Export `SearchResults` data table:
 
@@ -306,7 +384,7 @@ In this exercise, you'll run recipes in the Moderne Platform and use the `Data T
 #### Step 1: Run a recipe and open its results
 
 1. Navigate to [app.moderne.io](https://app.moderne.io/) and sign in if you're not already.
-2. Make sure the Default organization is still selected.
+2. Make sure the `Sample Estate` organization is still selected.
 3. From the Marketplace, search for and select `Dependency insight for Gradle and Maven`.
 4. Configure the options using a broad pattern to get results across many repositories:
    * **Group pattern:** `*`
@@ -331,16 +409,16 @@ In this exercise, you'll run recipes in the Moderne Platform and use the `Data T
 1. From the recipe results page, open the `Visualizations` tab and run the `Dependency usage` visualization.
 
 <figure>
-![Visualizations tab with Dependency usage violin chart and Run visualization button](./assets/run-dependency-usage-visualization.png)
-<figcaption>_Click **Run Visualization** to see the violin chart._</figcaption>
+![Visualizations tab with Dependency usage selected, showing a sample preview of the violin chart and a Run button](./assets/run-dependency-usage-visualization.png)
+<figcaption>_Click **Run** to see the violin chart for your data._</figcaption>
 </figure>
 
 2. Once it renders, you will see a **violin chart** showing the version distribution for the specified libraries across repositories.
 3. Now return to the results screen and open the `Data Tables` tab. Download the `Dependencies in use` table as a CSV or Excel file and open it in your preferred application for deeper analysis. This table is what's driving the underlying data for the visualization you just saw.
 
 <figure>
-![Data tables tab listing Dependencies in use with CSV and XLS download options](./assets/download-dependency-usage-data-table.png)
-<figcaption>_Click on CSV or XLS to download the data table in the desired format._</figcaption>
+![Data tables tab listing the five tables the recipe produced, each with Inspect and Download CSV buttons](./assets/download-dependency-usage-data-table.png)
+<figcaption>_Click **Download CSV**, or open the dropdown next to it to pick another format._</figcaption>
 </figure>
 
 #### Step 3: Run a recipe that produces a vulnerability report

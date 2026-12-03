@@ -36,7 +36,7 @@ With the preconditions being done, the core recipe you're wanting to run will th
 
 ## How to use preconditions in the Moderne Platform
 
-From the [recipe marketplace](https://app.moderne.io/marketplace), find the recipe you'd like to use as a precondition. Once you've found it, click on the `Add to Builder` button and then select the `Add as a precondition` checkbox:
+From the [recipe marketplace](https://app.moderne.io/marketplace), find the recipe you'd like to use as a precondition. Once you've found it, click on the **Add to Builder** button and then select the **Add as a precondition** checkbox:
 
 <figure>
   ![Find files recipe page with Add to Builder button highlighted](./assets/precondition1.png)

@@ -213,10 +213,10 @@ mkdir ~/moderne-workshop
 cd ~/moderne-workshop
 ```
 
-2. An **organization** in Moderne is a logical grouping of repositories. Orgs may contain nested sub-organizations which get mirrored as subdirectories when you sync with the CLI. For this exercise, you will use the flat `Default` org that just contains public repos. To sync this `Default` organization to the current working directory, run the following command:
+2. An **organization** in Moderne is a logical grouping of repositories. Orgs may contain nested sub-organizations which get mirrored as subdirectories when you sync with the CLI. For this exercise, you will use the public `Sample Estate` org. To sync it to the current working directory, run the following command:
 
 ```bash
-mod git sync moderne . --organization "Default" --with-sources
+mod git sync moderne . --organization "Sample Estate" --with-sources
 ```
 
 :::info
@@ -236,103 +236,83 @@ You'll also need the source if there are no pre-existing LSTs to download. In th
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Retrieving organization from Moderne
+● Retrieving organization from Moderne
 
-Found organization ALL/Default
+Found organization ALL/Open Source/Sample Estate
 Organization written to disk at file:///Users/somebody/moderne-workshop/.moderne/repos.csv
 
-⏺ Analyzing organization structure
+● Analyzing organization structure
 
 Done (1s)
 
-Selected organization ALL/Default
+Selected organization ALL/Open Source/Sample Estate
 
-⏺ Synchronizing organization directory structure
+● Synchronizing organization directory structure
 
-Found 1 organization containing 11 repositories
+Found 96 repositories in 11 organizations
 
-Organization directory structure was already in sync. (1s)
+Adding organization Sample Estate
+Adding organization C# Estate
+Adding organization C# Core
+Adding organization C# Pomelo
+Adding organization Java Estate
+Adding organization Java Apps
+Adding organization Legacy Java Apps
+Adding organization JavaScript Estate
+Adding organization Python Estate
+Adding organization Python Core
+Adding organization Python Data
+Adjusted 11 organization directories. (1s)
 
-⏺ Performing Git operations on repositories
+● Performing Git operations on repositories
 
-▶ openrewrite/rewrite-recipe-bom@main
-    ✓ Checked out 1f526cc on branch main
-▶ spring-projects/spring-petclinic@main
-    ✓ Checked out 5c2a318 on branch main
-▶ finos/messageml-utils@main
-    ✓ Checked out 7eb5ddc on branch main
-▶ Netflix/photon@master
-    ✓ Checked out 0316085 on branch master
-▶ apache/maven-doxia@master
-    ✓ Checked out 475a7a7 on branch master
-▶ Netflix/ribbon@master
-    ✓ Checked out 1a15631 on branch master
-▶ spring-projects/spring-data-commons@main
-    ✓ Checked out 0167534 on branch main
-▶ finos/symphony-wdk@master
-    ✓ Checked out 27f7ec6 on branch master
-▶ finos/spring-bot@spring-bot-master
-    ✓ Checked out a3c151f on branch spring-bot-master
-▶ finos/symphony-bdk-java@main
-    ✓ Checked out afb1ad5 on branch main
-▶ awslabs/aws-saas-boost@main
-    ✓ Checked out f709bca on branch main
-Done (1s)
+▶ Yelp/pyramid_zipkin@master
+    ✓ Checked out 7409c1f on branch master
+▶ davlgd/site2md@main
+    ✓ Checked out 19b1f4d on branch main
+▶ ibigbug/dawarich-cleaner@master
+    ✓ Checked out dd0c979 on branch master
+▶ ardalis/ApiEndpoints@main
+    ✓ Checked out 98206e8 on branch main
+▶ Zyphra/Zonos@main
+    ✓ Checked out bc40d98 on branch main
+▶ hauxir/rapidbay@master
+    ✓ Checked out 6b02a4b on branch master
+... (90 more repositories)
+Done (55s)
 
-⏺ Downloading LSTs for repositories
+● Downloading LSTs for repositories
 
-▶ awslabs/aws-saas-boost@main
-    ✗ Failed to download LST: The artifact repository responded with HTTP status 404
-▶ apache/maven-doxia@master
-    ✗ Failed to download LST: The artifact repository responded with HTTP status 404
-▶ openrewrite/rewrite-recipe-bom@main
-    ✗ Failed to download LST: The artifact repository responded with HTTP status 401
-▶ finos/messageml-utils@main
-    Cleaned 1 older builds
-    ✓ Downloaded messageml-utils-20260105000935564-ast.jar
-▶ spring-projects/spring-petclinic@main
-    Cleaned 1 older builds
-    ✓ Downloaded spring-petclinic-20260105001152032-ast.jar
-▶ Netflix/photon@master
-    Cleaned 1 older builds
-    ✓ Downloaded photon-20260105002439746-ast.jar
-▶ Netflix/ribbon@master
-    Cleaned 3 older builds
-    ✓ Downloaded ribbon-20260105002738645-ast.jar
-▶ finos/symphony-wdk@master
-    Cleaned 1 older builds
-    ✓ Downloaded symphony-wdk-20260105002330113-ast.jar
-▶ spring-projects/spring-data-commons@main
-    Cleaned 3 older builds
-    ✓ Downloaded spring-data-commons-20260105003247435-ast.jar
-▶ finos/spring-bot@spring-bot-master
-    Cleaned 1 older builds
-    ✓ Downloaded spring-bot-20260105001042852-ast.jar
-▶ finos/symphony-bdk-java@main
-    Cleaned 3 older builds
-    ✓ Downloaded symphony-bdk-java-20260105001946413-ast.jar
-Done (3s)
+▶ ardalis/ApiEndpoints@main
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201111426-8pHag.jar
+▶ Yelp/pyramid_zipkin@master
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1202/20261202033431-xzgi7.jar
+▶ ibigbug/dawarich-cleaner@master
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201060727-JGIGV.jar
+▶ Zyphra/Zonos@main
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201091655-JbsKh.jar
+▶ davlgd/site2md@main
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201125307-UPxrO.jar
+▶ hauxir/rapidbay@master
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201042247-n7ong.jar
+... (90 more repositories)
+Done (14s)
 
-Synced 11 repositories.
+Synced 96 repositories in 11 organizations.
 
-PARTIAL SUCCESS: mod partially succeeded with an exception
+● What to do next
+    > Run mod build . to build LSTs from the synced sources
+    > Run mod log syncs add . syncs.zip --last-sync to aggregate sync logs
+    > Examine clone telemetry at file:///Users/somebody/moderne-workshop/.moderne/sync/20261202181330-kBi47/trace.csv
+    > Read what synced and what failed in file:///Users/somebody/moderne-workshop/.moderne/sync/20261202181330-kBi47/receipt.json
 
-⏺ Cause:
-Failed to download LST: The artifact repository responded with HTTP status 404
-
-⏺ What went wrong:
-3 repositories failed to sync. The exception for the failure on apache/maven-doxia@master is shown above.
-
-⏺ Try:
-▶ Report to support@moderne.io
-
-MOD PARTIALLY SUCCEEDED in (4s)
+MOD SUCCEEDED in 1m 11s
 ```
 
 </details>
 
 :::info
-It's okay if some LSTs fail to download. As long as you have a few repositories with LSTs available, you can continue the exercise and run recipes against those repositories. 
+If some LSTs fail to download, you can still continue the exercise. Recipes run against every repository that has an LST available.
 :::
 
 3. To confirm the repositories were synced, list the repositories and their LST status:
@@ -351,27 +331,24 @@ mod list .
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
+Found 11 organizations containing 96 git repositories (1s)
 
-⏺ Listing repositories
+● Listing partitions
 
-▶ apache/maven-doxia@master
-▶ awslabs/aws-saas-boost@main
-▶ finos/messageml-utils@refactor/common-static-analysis
-▶ finos/spring-bot@refactor/common-static-analysis
-▶ finos/symphony-bdk-java@refactor/common-static-analysis
-▶ finos/symphony-wdk@refactor/common-static-analysis
-▶ Netflix/photon@refactor/common-static-analysis
-▶ Netflix/ribbon@refactor/common-static-analysis
-▶ openrewrite/rewrite-recipe-bom@main
-▶ spring-projects/spring-data-commons@refactor/common-static-analysis
-▶ spring-projects/spring-petclinic@refactor/common-static-analysis
+▶ ardalis/ApiEndpoints@main
+▶ danielgerlag/workflow-core@master
+▶ ElectronNET/Electron.NET@main
+▶ fluentscheduler/FluentScheduler@version-5
+▶ genaray/Arch@master
+▶ loic-sharma/BaGet@main
+... (90 more repositories)
 Done (1s)
 
-Listed 11 repositories.
+Listed 96 partitions.
 
+MOD SUCCEEDED in 1s
 ```
 </details>
 
@@ -399,67 +376,83 @@ If you don't know the exact name of the recipe you want to run, you can use `mod
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
+Found 11 organizations containing 96 git repositories (1s)
 
-⏺ Running recipe org.openrewrite.staticanalysis.CommonStaticAnalysis
+● Running recipe org.openrewrite.staticanalysis.CommonStaticAnalysis
 
-▶ openrewrite/rewrite-recipe-bom@main
+▶ fhsinchy/movieist@master
+    ● Update(src/main/java/dev/farhan/movieist/movies/MovieController.java)
+         17   
+         18       @GetMapping
+         19       public ResponseEntity<List<Movie>> getMovies() {
+         20 -         return new ResponseEntity<List<Movie>>(service.findAllMovies(), HttpStatus.OK);
+         20 +         return new ResponseEntity<>(service.findAllMovies(), HttpStatus.OK);
+         21       }
+         22   
+         23       @GetMapping("/{imdbId}")
+         24       public ResponseEntity<Optional<Movie>> getSingleMovie(@PathVariable String imdbId){
+         25 -         return new ResponseEntity<Optional<Movie>>(service.findMovieByImdbId(imdbId), HttpStatus.OK);
+         25 +         return new ResponseEntity<>(service.findMovieByImdbId(imdbId), HttpStatus.OK);
+         26       }
+         27   }
+         28   
+    
+    ● Update(src/main/java/dev/farhan/movieist/movies/ReviewController.java)
+         17       @PostMapping()
+         18       public ResponseEntity<Review> createReview(@RequestBody Map<String, String> payload) {
+         19   
+         20 -         return new ResponseEntity<Review>(service.createReview(payload.get("reviewBody"), payload.get("imdbId")), HttpStatus.OK);
+         20 +         return new ResponseEntity<>(service.createReview(payload.get("reviewBody"), payload.get("imdbId")), HttpStatus.OK);
+         21       }
+         22   }
+         23   
+    
+    Fix results at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/fhsinchy/movieist/.moderne/run/20261202181448-s20uE/fix.patch
+    ✓ Recipe run complete
+▶ davlgd/site2md@main
+    ● Update(src/site2md/api.py)
+        169                   favicon_path = f"{settings.static_dir}/favicon.ico"
+        170                   if os.path.exists(favicon_path):
+        171                       return FileResponse(favicon_path)
+        172 -                 else:
+        173 -                     raise HTTPException(status_code=404, detail="Favicon not found")
+        172 +                 raise HTTPException(status_code=404, detail="Favicon not found")
+        173   
+        174           if settings.rate_limiter:
+        175               client_ip = get_client_ip(request, settings.trusted_proxies)
+        176   
+    
+    Fix results at file:///Users/somebody/moderne-workshop/Python%20Estate/Python%20Data/davlgd/site2md/.moderne/run/20261202181448-s20uE/fix.patch
+    ✓ Recipe run complete
+▶ eniklas/gamatrix@master
     No changes
     ✓ Recipe run complete
-▶ spring-projects/spring-petclinic@main
-    Fix results
+▶ hauxir/rapidbay@master
+    No changes
     ✓ Recipe run complete
-▶ apache/maven-doxia@master
-    Fix results
-    ✓ Recipe run complete
-▶ finos/messageml-utils@main
-    Fix results
-    ✓ Recipe run complete
-▶ Netflix/ribbon@master
-    Fix results
-    ✓ Recipe run complete
-▶ Netflix/photon@master
-    Fix results
-    ✓ Recipe run complete
-▶ finos/symphony-bdk-java@main
-    Fix results
-    ✓ Recipe run complete
-▶ spring-projects/spring-data-commons@main
-    Fix results
-    ✓ Recipe run complete
-▶ finos/spring-bot@spring-bot-master
-    Fix results
-    ✓ Recipe run complete
-▶ finos/symphony-wdk@master
-    ⚠ The latest LST is not up to date
-    Fix results
-    ✓ Recipe run complete
-▶ awslabs/aws-saas-boost@main
-    Fix results
-    ✓ Recipe run complete
-Done (44s)
+... (92 more repositories)
+Done (1m 9s)
 
-26m 41s saved by using previously built LSTs
-65h 46m saved by using recipes
+1h 56m saved by using previously built LSTs
+553h 37m saved by using recipes
 
-Produced results for 11 repositories.
+Produced results for 96 repositories.
 
-⏺ What to do next
-    > A repository's source code doesn't match its LST. Run mod build to update the LSTs.
-    > Click on one of the patch links above to view the changes on a particular repository
+● What to do next
     > Run mod study to examine the following data tables produced by this recipe:
+          > mod study . --last-recipe-run --data-table AnonymousFunctionalInterfaceImplementations
           > mod study . --last-recipe-run --data-table RecipeRunStats
-          > mod study . --last-recipe-run --data-table SourcesFileErrors
           > mod study . --last-recipe-run --data-table SourcesFileResults
     > Run mod git checkout . -b refactor/CommonStaticAnalysis --last-recipe-run to prepare a refactor/CommonStaticAnalysis branch for applying the changes
     > Run mod git apply . --last-recipe-run to apply the changes
-    > Run mod git apply . --recipe-run 20260105155239-ejNeJ to apply the changes
+    > Run mod git apply . --recipe-run 20261202181448-s20uE to apply the changes
+    > Run mod trace runs analyze . --last-run to launch an interactive trace analyzer for this recipe run
     > Run mod log runs add . logs.zip --last-recipe-run to aggregate run logs
-    > Examine run telemetry
+    > Examine run telemetry at file:///Users/somebody/moderne-workshop/.moderne/run/20261202181448-s20uE/trace.csv
 
-MOD SUCCEEDED in 44s
+MOD SUCCEEDED in 1m 9s
 ```
 
 </details>
@@ -468,11 +461,13 @@ The CLI will run the recipe against the downloaded LSTs for all repositories in 
 
 :::warning
 You might see `The latest LST is not up to date` or `Skipped recipe run because no LST was found` for some repositories, meaning the downloaded LST is stale or doesn't exist. Don't worry, you can still move on and continue the exercise with the repositories that do have LSTs.
+
+A repository can also fail with an exception. The run then ends with `PARTIAL SUCCESS`. The results for every other repository are still usable.
 :::
 
 #### Step 5: View and apply changes
 
-After the recipe completes, the CLI output will include a `Fix results` link. Open it to review the diffs and see exactly what would change in each repository. (From a terminal, you can use command-click on Mac or ctrl-click on Windows to open the files.)
+As the recipe runs, the CLI prints the diff for each repository it would change, followed by a `Fix results` link to the patch file. Open the link to review the full diff for that repository. (From a terminal, you can use command-click on Mac or ctrl-click on Windows to open the files.)
 
 Right now, the CLI has only generated a patch for each repository, so no code has been modified yet. You'll still need to apply the patch to make changes to the code. While you could choose to do that directly on whatever branch is currently checked out, it's generally best practice to create a new branch first so you can review, test, and submit a PR cleanly.
 
@@ -493,42 +488,33 @@ mod git checkout . -b refactor/common-static-analysis --last-recipe-run
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
-Found recipe run 20260105155239-ejNeJ
+Found 11 organizations containing 96 git repositories (1s)
+Found recipe run 20261202181448-s20uE
 
-⏺ Executing git checkout
+● Executing git checkout
 
-Command output will be written to log
+Command output will be written to file:///Users/somebody/moderne-workshop/.moderne/git-checkout.log. Each repository's git output will be written to .moderne/checkout/20261202181559-verep/git-checkout.log in the repository.
 
-▶ apache/maven-doxia@master
-    ✓ Switched to branch refactor/common-static-analysis
-▶ awslabs/aws-saas-boost@main
-    ✓ Switched to branch refactor/common-static-analysis
-▶ finos/messageml-utils@main
-    ✓ Switched to branch refactor/common-static-analysis
-▶ finos/spring-bot@spring-bot-master
-    ✓ Switched to branch refactor/common-static-analysis
-▶ finos/symphony-bdk-java@main
-    ✓ Switched to branch refactor/common-static-analysis
-▶ finos/symphony-wdk@master
-    ✓ Switched to branch refactor/common-static-analysis
-▶ Netflix/photon@master
-    ✓ Switched to branch refactor/common-static-analysis
-▶ Netflix/ribbon@master
-    ✓ Switched to branch refactor/common-static-analysis
-▶ openrewrite/rewrite-recipe-bom@main
+▶ themesberg/volt-react-dashboard@master
     Skipped because there are no results to commit
-▶ spring-projects/spring-data-commons@main
-    ✓ Switched to branch refactor/common-static-analysis
-▶ spring-projects/spring-petclinic@main
-    ✓ Switched to branch refactor/common-static-analysis
+▶ sidhantpanda/docker-express-typescript-boilerplate@master
+    Skipped because there are no results to commit
+▶ zaughterCoding/OrderWeave@main
+    Skipped because there are no results to commit
+▶ Saluki/nestjs-template@master
+    Skipped because there are no results to commit
+▶ NarrativeScience-old/log.io@master
+    Skipped because there are no results to commit
+▶ mkosir/typeorm-express-typescript@main
+    Skipped because there are no results to commit
+... (90 more repositories)
 Done (1s)
 
-Checked out 10 repositories.
+Checked out 81 repositories.
 
-⏺ What to do next
+● What to do next
     > Run mod git apply . --last-recipe-run to apply the changes
     > Commit your changes using mod git commit . -m "commit message" --last-recipe-run.
 
@@ -554,49 +540,44 @@ mod git apply . --last-recipe-run
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
-Found recipe run 20260105155949-7G4PX
+Found 11 organizations containing 96 git repositories (1s)
+Found recipe run 20261202181448-s20uE
 
-⏺ Executing git apply
+● Executing git apply
 
-Command output will be written to log
+Command output will be written to file:///Users/somebody/moderne-workshop/.moderne/git-apply.log
 
-▶ apache/maven-doxia@master
-    Skipped because there was no patch to apply.
-▶ awslabs/aws-saas-boost@main
-    Skipped because there was no patch to apply.
-▶ finos/messageml-utils@refactor/common-static-analysis
-    ✓ Applied patch
-▶ finos/spring-bot@refactor/common-static-analysis
-    ✓ Applied patch
-▶ finos/symphony-bdk-java@refactor/common-static-analysis
-    ✓ Applied patch
-▶ finos/symphony-wdk@refactor/common-static-analysis
-    ✓ Applied patch
-▶ Netflix/photon@refactor/common-static-analysis
-    ✓ Applied patch
-▶ Netflix/ribbon@refactor/common-static-analysis
-    ✓ Applied patch
-▶ openrewrite/rewrite-recipe-bom@main
-    Skipped because there was no patch to apply.
-▶ spring-projects/spring-data-commons@refactor/common-static-analysis
-    ✓ Applied patch
-▶ spring-projects/spring-petclinic@refactor/common-static-analysis
-    ✓ Applied patch
-Done (2s)
+▶ ardalis/ApiEndpoints@refactor/common-static-analysis
+    ✓ Applied file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/ardalis/ApiEndpoints/.moderne/run/20261202181448-s20uE/fix.patch
+▶ danielgerlag/workflow-core@refactor/common-static-analysis
+    ✓ Applied file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/danielgerlag/workflow-core/.moderne/run/20261202181448-s20uE/fix.patch
+▶ ElectronNET/Electron.NET@refactor/common-static-analysis
+    ✓ Applied file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/ElectronNET/Electron.NET/.moderne/run/20261202181448-s20uE/fix.patch
+▶ fluentscheduler/FluentScheduler@refactor/common-static-analysis
+    ✓ Applied file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/fluentscheduler/FluentScheduler/.moderne/run/20261202181448-s20uE/fix.patch
+▶ genaray/Arch@refactor/common-static-analysis
+    ✓ Applied file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/genaray/Arch/.moderne/run/20261202181448-s20uE/fix.patch
+▶ loic-sharma/BaGet@refactor/common-static-analysis
+    ✓ Applied file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/loic-sharma/BaGet/.moderne/run/20261202181448-s20uE/fix.patch
+... (90 more repositories)
+Done (8s)
 
-Applied patches to 8 repositories.
+Applied patches to 81 repositories.
 
-⏺ What to do next
+● What to do next
     > Run mod git add . --last-recipe-run to add the changes to the index
     > Run mod exec . --last-recipe-run MODERNE_BUILD_TOOL_CHECK to verify the changes locally
 
-MOD SUCCEEDED in 2s
+MOD SUCCEEDED in 9s
 ```
 
 </details>
+
+:::info
+If a patch no longer applies to a repository, for example because a file changed after its LST was built, the CLI reports `PARTIAL SUCCESS` and still applies the patches for every other repository.
+:::
 
 3. Now you can navigate to any repository folder and run `git status`, or use `mod git status .` to check all repositories at once, to confirm there are local unstaged, uncommitted modifications. Before committing, you would normally make sure the changes didn't break the build and that all tests still pass successfully. In this exercise, assume that is the case and move on to adding and committing the changes in each repository:
 
@@ -620,46 +601,37 @@ mod git commit . -m "Test common static analysis changes" --last-recipe-run
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
-Found recipe run 20260105155949-7G4PX
+Found 11 organizations containing 96 git repositories (1s)
+Found recipe run 20261202181448-s20uE
 
-⏺ Executing git add
+● Executing git add
 
-Command output will be written to log
+Command output will be written to file:///Users/somebody/moderne-workshop/.moderne/git-add.log
 
-▶ apache/maven-doxia@master
-    Skipped because there are no recipe results to add to index
-▶ awslabs/aws-saas-boost@main
-    Skipped because there are no recipe results to add to index
-▶ finos/messageml-utils@refactor/common-static-analysis
-    ✓ Added 67 files to index
-▶ finos/spring-bot@refactor/common-static-analysis
-    ✓ Added 161 files to index
-▶ finos/symphony-bdk-java@refactor/common-static-analysis
-    ✓ Added 46 files to index
-▶ finos/symphony-wdk@refactor/common-static-analysis
-    ✓ Added 62 files to index
-▶ Netflix/photon@refactor/common-static-analysis
-    ✓ Added 111 files to index
-▶ Netflix/ribbon@refactor/common-static-analysis
-    ✓ Added 137 files to index
-▶ openrewrite/rewrite-recipe-bom@main
-    Skipped because there are no recipe results to add to index
-▶ spring-projects/spring-data-commons@refactor/common-static-analysis
-    ✓ Added 203 files to index
-▶ spring-projects/spring-petclinic@refactor/common-static-analysis
-    ✓ Added 30 files to index
-Done (5s)
+▶ ardalis/ApiEndpoints@refactor/common-static-analysis
+    ✓ Added 7 files to index
+▶ danielgerlag/workflow-core@refactor/common-static-analysis
+    ✓ Added 142 files to index
+▶ ElectronNET/Electron.NET@refactor/common-static-analysis
+    ✓ Added 25 files to index
+▶ fluentscheduler/FluentScheduler@refactor/common-static-analysis
+    ✓ Added 10 files to index
+▶ genaray/Arch@refactor/common-static-analysis
+    ✓ Added 12 files to index
+▶ loic-sharma/BaGet@refactor/common-static-analysis
+    ✓ Added 33 files to index
+... (90 more repositories)
+Done (35s)
 
-Added files for 8 repositories.
+Added files for 81 repositories.
 
-⏺ What to do next
+● What to do next
     > Run mod git checkout . <branch-name> -b --last-recipe-run to create a new branch for your changes
-    > Run mod git commit <path> --last-recipe-run to commit your changes to the current branch
+    > Run mod git commit . --last-recipe-run --message '<message>' to commit your changes to the current branch
 
-MOD SUCCEEDED in 6s
+MOD SUCCEEDED in 35s
 
    ▛▀▀▚▖  ▗▄▟▜
    ▌   ▜▄▟▀  ▐
@@ -668,44 +640,37 @@ MOD SUCCEEDED in 6s
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
-Found recipe run 20260105155949-7G4PX
+Found 11 organizations containing 96 git repositories (1s)
+Found recipe run 20261202181448-s20uE
 
-⏺ Executing git commit
+● Executing git commit
 
-Command output will be written to log
+Command output will be written to file:///Users/somebody/moderne-workshop/.moderne/git-commit.log
 
-▶ apache/maven-doxia@master
-    Skipped because there are no recipe results to commit
-▶ awslabs/aws-saas-boost@main
-    Skipped because there are no recipe results to commit
-▶ finos/messageml-utils@refactor/common-static-analysis
+▶ ardalis/ApiEndpoints@refactor/common-static-analysis
     ✓ Committed changes.
-▶ finos/spring-bot@refactor/common-static-analysis
+▶ danielgerlag/workflow-core@refactor/common-static-analysis
     ✓ Committed changes.
-▶ finos/symphony-bdk-java@refactor/common-static-analysis
+▶ ElectronNET/Electron.NET@refactor/common-static-analysis
     ✓ Committed changes.
-▶ finos/symphony-wdk@refactor/common-static-analysis
+▶ fluentscheduler/FluentScheduler@refactor/common-static-analysis
     ✓ Committed changes.
-▶ Netflix/photon@refactor/common-static-analysis
+▶ genaray/Arch@refactor/common-static-analysis
     ✓ Committed changes.
-▶ Netflix/ribbon@refactor/common-static-analysis
+▶ loic-sharma/BaGet@refactor/common-static-analysis
     ✓ Committed changes.
-▶ openrewrite/rewrite-recipe-bom@main
-    Skipped because there are no recipe results to commit
-▶ spring-projects/spring-data-commons@refactor/common-static-analysis
-    ✓ Committed changes.
-▶ spring-projects/spring-petclinic@refactor/common-static-analysis
-    ✓ Committed changes.
-Done (1s)
+... (90 more repositories)
+Done (3s)
 
-Committed changes for 8 repositories.
+Committed changes for 81 repositories.
 
-⏺ What to do next
+● What to do next
     > Run mod git push . --last-recipe-run to push the changes to your remote repository
     > Run mod git push . --last-recipe-run --set-upstream to push and track the changes to your remote repository
+
+MOD SUCCEEDED in 3s
 ```
 
 </details>
@@ -747,10 +712,10 @@ In addition to the CLI, you can run recipes using the Moderne Platform.
 #### Step 1: Find the recipe in the Marketplace
 
 1. Navigate to [app.moderne.io](https://app.moderne.io/) and sign in. Use "Sign in with GitHub" if you have an account there since most of the open-source repositories in the platform are from GitHub.
-2. Make sure the `Default` organization is selected in the organization dropdown. If this is your first time logging in, this should already be selected.
+2. Make sure the `Sample Estate` organization is selected in the organization dropdown.
 
 <figure>
-![Organization selector showing Default selected](./assets/default-org.png)
+![Organization selector showing Sample Estate selected](./assets/sample-estate-org.png)
 <figcaption>_The organization selector in the upper left of the screen._</figcaption>
 </figure>
 
@@ -764,7 +729,7 @@ In addition to the CLI, you can run recipes using the Moderne Platform.
 
 #### Step 2: Run a dry run and review results
 
-1. Click **Dry Run** to run the recipe against the Default organization's repositories.
+1. Click **Dry Run** to run the recipe against the `Sample Estate` organization's repositories.
 
 ![Common static analysis issues recipe with Dry run button and action options](./assets/csa-dry-run.png)
 

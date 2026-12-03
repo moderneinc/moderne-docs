@@ -76,7 +76,7 @@ In this exercise, you'll explore a DevCenter dashboard in the Moderne Platform.
 #### Step 1: Explore a DevCenter dashboard in the Platform
 
 1. Navigate to [app.moderne.io](https://app.moderne.io/) and sign in if you need to.
-2. You can stick with the `Default` organization, or pick another one from the dropdown. (Not all organizations have a DevCenter dashboard configured.)
+2. You can stick with the `Sample Estate` organization, or pick another one from the dropdown. (Not all organizations have a DevCenter dashboard configured.)
 3. Click on `DevCenter` in the left navigation.
 
 <figure>
@@ -87,8 +87,8 @@ In this exercise, you'll explore a DevCenter dashboard in the Moderne Platform.
 4. If the organization has a DevCenter dashboard configured, you'll see organizational metrics, change campaign cards, and security information.
 
 <figure>
-  ![DevCenter dashboard showing org metrics, change campaign cards, and security section](./assets/devcenter-example-default.png)
-  <figcaption>_DevCenter example for Default organization_</figcaption>
+  ![DevCenter dashboard showing organizational ownership metrics and change campaign cards](./assets/devcenter-example-sample-estate.png)
+  <figcaption>_DevCenter example for the Sample Estate organization_</figcaption>
 </figure>
 
 #### Step 2: Understand the organizational overview
@@ -105,7 +105,7 @@ This gives you a quick snapshot of your organization's codebase.
 
 Look at the change campaign cards in the middle:
 
-1. Each card represents a specific upgrade or migration goal (e.g., "Move to Java 25")
+1. Each card represents a specific upgrade or migration goal (e.g., "Move to Spring Boot 4.2")
 2. The card shows the current status:
    * Percentage of repositories that meet the target
    * Number of repositories that need updates, by category (e.g. version)
@@ -120,6 +120,11 @@ If the recipe was recently run, clicking `Dry Run` will take you to the latest r
 #### Step 4: Explore security cards
 
 Look at the security section at the bottom:
+
+<figure>
+  ![Security section listing OWASP vulnerabilities with a radar chart and occurrence counts](../../user-documentation/moderne-platform/getting-started/assets/security-card.png)
+  <figcaption>_The security section of the Sample Estate DevCenter_</figcaption>
+</figure>
 
 1. The security card shows a list of vulnerabilities identified in the DevCenter recipe along with a radar chart indicating how many occurrences of each vulnerability appear in the codebase.
 2. Click on a vulnerability in the list or on a section of the radar chart to get more information about the vulnerability and the number of occurrences.
@@ -156,7 +161,7 @@ mod config recipes jar install io.moderne.recipe:rewrite-devcenter
 
 You can run the DevCenter starter recipe as-is using `mod run . --recipe io.moderne.devcenter.DevCenterStarter`, but you should expect a dashboard similar to what you saw in the Platform. For the CLI workflow, let's customize it to:
 
-  * Track a different library that’s more likely to show up across the Default organization.
+  * Track a different library that’s more likely to show up across the `Sample Estate` organization.
   * Remove some of the vulnerabilities from the security list that you might not want to track, and add one that you do.
 
 1. Create a file called `mydevcenter.yml` with the following contents:
@@ -246,35 +251,67 @@ The CLI will output a path to an HTML file. Open it in your browser to view the 
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
-Found recipe run 20260105162438-sMM9s
+Found 11 organizations containing 96 git repositories (1s)
+Found recipe run 20261202184730-eNdWL
 
+● Building CSV for upgrades and migrations
 
-⏺ Building CSV for upgrades and migrations
-
-▶ Default
-    ✓ Data table produced
+▶ C# Core
+    No data table output for this organization
+▶ C# Pomelo
+    No data table output for this organization
+▶ C# Estate
+    No data table output for this organization
+▶ Legacy Java Apps
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/Legacy%20Java%20Apps/.moderne/run/20261202184730-eNdWL/datatables/io.moderne.devcenter.table.UpgradesAndMigrations--io-moderne-devcenter-04a0.csv
+▶ Java Apps
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/.moderne/run/20261202184730-eNdWL/datatables/io.moderne.devcenter.table.UpgradesAndMigrations--io-moderne-devcenter-04a0.csv
+▶ Java Estate
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/.moderne/run/20261202184730-eNdWL/datatables/io.moderne.devcenter.table.UpgradesAndMigrations--io-moderne-devcenter-04a0.csv
+... (5 more organizations)
 Done (1s)
 
-⏺ Building CSV for security issues
+● Building CSV for security issues
 
-▶ Default
-    ✓ Data table produced
+▶ C# Core
+    No data table output for this organization
+▶ C# Pomelo
+    No data table output for this organization
+▶ C# Estate
+    No data table output for this organization
+▶ Legacy Java Apps
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/Legacy%20Java%20Apps/.moderne/run/20261202184730-eNdWL/datatables/io.moderne.devcenter.table.SecurityIssues.csv
+▶ Java Apps
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/.moderne/run/20261202184730-eNdWL/datatables/io.moderne.devcenter.table.SecurityIssues.csv
+▶ Java Estate
+    ✓ Data table produced at file:///Users/somebody/moderne-workshop/Java%20Estate/.moderne/run/20261202184730-eNdWL/datatables/io.moderne.devcenter.table.SecurityIssues.csv
+... (5 more organizations)
 Done (1s)
 
-⏺ Generate DevCenter dashboard
+● Generate DevCenter dashboard
 
-Full DevCenter log
+Full DevCenter log at file:///Users/somebody/moderne-workshop/.moderne/run/20261202184730-eNdWL/devcenter.log
 
-▶ Default
-    ✓ Generated dashboard
-Done (4s)
+▶ Sample Estate
+    ✓ Generated dashboard at file:///Users/somebody/moderne-workshop/.moderne/run/20261202184730-eNdWL/devcenter.html
+▶ C# Estate
+    ✓ Generated dashboard at file:///Users/somebody/moderne-workshop/C%23%20Estate/.moderne/run/20261202184730-eNdWL/devcenter.html
+▶ C# Core
+    ✓ Generated dashboard at file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Core/.moderne/run/20261202184730-eNdWL/devcenter.html
+▶ C# Pomelo
+    ✓ Generated dashboard at file:///Users/somebody/moderne-workshop/C%23%20Estate/C%23%20Pomelo/.moderne/run/20261202184730-eNdWL/devcenter.html
+▶ Java Estate
+    ✓ Generated dashboard at file:///Users/somebody/moderne-workshop/Java%20Estate/.moderne/run/20261202184730-eNdWL/devcenter.html
+▶ Java Apps
+    ✓ Generated dashboard at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/.moderne/run/20261202184730-eNdWL/devcenter.html
+... (5 more organizations)
+Done (1s)
 
 DevCenter generated
 
-MOD SUCCEEDED in 5s
+MOD SUCCEEDED in 1s
 ```
 </details>
 

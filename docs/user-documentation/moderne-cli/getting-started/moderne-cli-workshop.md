@@ -62,58 +62,59 @@ Moderne CLI 4.14.5
 
 ● Retrieving organization from Moderne
 
-Found organization ALL/Open Source/Sample Estate/Java Estate/Legacy Java Apps
+Found organization ALL/Open Source/Sample Estate/Java Estate/Java Apps/Legacy Java Apps
 Organization written to disk at file:///path/to/workshop/.moderne/repos.csv
 
 ● Analyzing organization structure
 
-Done
+Done (1s)
 
-Selected organization ALL/Open Source/Sample Estate/Java Estate/Legacy Java Apps
+Selected organization ALL/Open Source/Sample Estate/Java Estate/Java Apps/Legacy Java Apps
 
 ● Synchronizing organization directory structure
 
-Found 1 organization containing 5 repositories
+Found 5 repositories in 1 organization
 
 Adding organization Legacy Java Apps
-Adjusted 1 organization directory.
+Adjusted 1 organization directory. (1s)
 
 ● Performing Git operations on repositories
 
-▶ spring-projects/spring-petclinic@main
-    ✓ Checked out 500158f on branch main
-▶ rrd4j/rrd4j@master
-    ✓ Checked out d928916 on branch master
 ▶ naveenchr/SeleniumTDD@master
     ✓ Checked out 7535b36 on branch master
-▶ zendesk/maxwell@master
-    ✓ Checked out f9d96be on branch master
 ▶ CSPF-Founder/JavaVulnerableLab@master
     ✓ Checked out 626a106 on branch master
-Done
+▶ rrd4j/rrd4j@master
+    ✓ Checked out 9d345c3 on branch master
+▶ zendesk/maxwell@master
+    ✓ Checked out ee01abd on branch master
+▶ spring-projects/spring-petclinic@main
+    ✓ Checked out 6b2ad3e on branch main
+Done (5s)
 
 ● Downloading LSTs for repositories
 
 ▶ CSPF-Founder/JavaVulnerableLab@master
-    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1014/20261014170826-XsUqc.jar
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201111427-PNHqa.jar
 ▶ naveenchr/SeleniumTDD@master
-    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1014/20261014085954-z4rW9.jar
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201062355-IzLJ8.jar
 ▶ rrd4j/rrd4j@master
-    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1014/20261014085954-dmMVO.jar
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201062527-VFPub.jar
 ▶ spring-projects/spring-petclinic@main
-    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1015/20261015072859-LYb50.jar
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1202/20261202040636-Omcsn.jar
 ▶ zendesk/maxwell@master
-    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1014/20261014170827-XcXuk.jar
-Done
+    ✓ Downloaded LST from https://api.app.moderne.io/organizations/lsts/2026/1201/20261201092827-svgdg.jar
+Done (1s)
 
-Synced 5 repositories.
+Synced 5 repositories in 1 organization.
 
 ● What to do next
     > Run mod build . to build LSTs from the synced sources
     > Run mod log syncs add . syncs.zip --last-sync to aggregate sync logs
-    > Examine clone telemetry at file:///path/to/workshop/.moderne/sync/20261015082500-p0bA3/trace.csv
+    > Examine clone telemetry at file:///path/to/workshop/.moderne/sync/20261202185203-lnqmS/trace.csv
+    > Read what synced and what failed in file:///path/to/workshop/.moderne/sync/20261202185203-lnqmS/receipt.json
 
-MOD SUCCEEDED in 6s
+MOD SUCCEEDED in 7s
 ```
 
 </details>

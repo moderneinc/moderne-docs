@@ -96,10 +96,10 @@ Recipes you compose or customize in the builder are declarative YAML recipes, wh
 
 ## How to create or add recipes from the marketplace
 
-From any recipe in the marketplace, you can click on the `Add to builder` button:
+From any recipe in the marketplace, you can click on the **Add to Builder** button:
 
 <figure>
-  ![Marketplace recipe page with Add to Builder button highlighted](./assets/add-to-builder-button.png)
+  ![Recipe action buttons with Add to Builder highlighted, above the line saying the recipe will run on the Sample Estate organization](./assets/add-to-builder-button.png)
   <figcaption>_Add to builder button_</figcaption>
 </figure>
 

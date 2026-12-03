@@ -35,17 +35,17 @@ You will arrive at a page asking you to configure a DevCenter (presuming nobody 
 Click on the `Configure DevCenter` button. You will be taken to a page that lists out all of the DevCenter recipes deployed to your Moderne instance. If you [followed the instructions to create and deploy a DevCenter recipe](./creating-a-devcenter-recipe.md), you should see your recipe in this list.
 
 <figure>
-  ![Configure DevCenter page listing available recipes with Run DevCenter button](./assets/example-devcenter-recipes.png)
+  ![Configure DevCenter page listing the available recipes, describing the selected recipe's cards, with a Save and Run button](./assets/example-devcenter-recipes.png)
   <figcaption></figcaption>
 </figure>
 
 ### Step 3: Select which recipe should be associated with the organization
 
-When you've decided on which DevCenter recipe you want to use, you will need to decide if you want to apply it to all sub organizations **before** you press the `Run DevCenter` button. Applying the recipe to all sub organizations will result in DevCenters being generated for all of those organizations whenever you generate the current (parent) DevCenter.
+Select a recipe from the list on the left. The pane on the right will describe each card that the recipe produces. The recipe will apply to the current organization and to every organization configured under it, so DevCenters will be generated for all of those sub organizations whenever you generate the current (parent) DevCenter.
 
-Once you've decided which DevCenter recipe you want associated with your organization (or sub organizations), press the `Run DevCenter` button.
+Once you've decided which DevCenter recipe you want, press the **Save and Run** button. This will replace any DevCenter configuration the organization already has.
 
-This will take you to the new DevCenter page and begin running a recipe to populate the DevCenter with data.
+You will be taken to the new DevCenter page, and a recipe will begin running to populate the DevCenter with data.
 
 Below is an example of what this might look like:
 

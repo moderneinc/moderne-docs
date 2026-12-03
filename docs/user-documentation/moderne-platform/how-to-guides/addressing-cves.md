@@ -16,7 +16,7 @@ In this guide, we'll walk you through how to respond to this situation using Mod
 
 This guide assumes that you are already familiar with running recipes on specific repositories in the Moderne Platform. If you aren't, please check out our [getting started guide](../getting-started/running-your-first-recipe.md) before working through this guide.
 
-In this guide, we will use the `Default` organization in the Moderne Platform. That being said, as code is constantly changing, your results may differ from the ones you see here.
+In this guide, we will use the `Sample Estate` organization in the Moderne Platform. That being said, as code is constantly changing, your results may differ from the ones you see here.
 
 ## The hypothetical CVE
 
@@ -59,7 +59,7 @@ Once you've filled out the fields, press **Dry Run** to run the recipe.
 After the recipe completes, navigate to the **Visualizations** tab and run the **Dependency usage violin** visualization. This gives us an immediate picture of our exposure:
 
 <figure style={{maxWidth: '600px', margin: '0 auto'}}>
-  ![Jackson usage visualization](./assets/cve-jackson-versions.png)
+  ![Violin chart of Jackson versions in use across Sample Estate repositories, from 2.12 up to 2.23](./assets/cve-jackson-versions.png)
   <figcaption>_Violin chart showing Jackson versions in use - we can immediately see which versions need attention._</figcaption>
 </figure>
 

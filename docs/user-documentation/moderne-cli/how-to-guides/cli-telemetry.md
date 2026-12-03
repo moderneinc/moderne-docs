@@ -73,7 +73,7 @@ As you run subsequent commands, each `trace.json` file will include telemetry fr
     "outcome": "Succeeded",
     "startTime": "2025-10-02T14:37:20.68234-04:00",
     "endTime": "2025-10-02T14:37:34.715203-04:00",
-    "log": "file:///Users/matt/workspaces/app.moderne.io/Default/awslabs/aws-saas-boost/.moderne/run/20251002143646-F5Tor/run.log",
+    "log": "file:///Users/matt/workspaces/app.moderne.io/Sample Estate/awslabs/aws-saas-boost/.moderne/run/20251002143646-F5Tor/run.log",
     "id": "20251002143646-F5Tor",
     "unlicensedAttempt": false,
     "streaming": false,
@@ -150,7 +150,7 @@ Every `trace.json` file includes repository and organization metadata to identif
 
 | Field                  | Type        | Description                                        |
 |------------------------|-------------|----------------------------------------------------|
-| `org`                  | string      | Organizational hierarchy (e.g., `ALL/Default`)     |
+| `org`                  | string      | Organizational hierarchy (e.g., `ALL/Open Source/Sample Estate`)     |
 | `repository.origin`    | string      | Source control platform (e.g., `github.com`)       |
 | `repository.path`      | string      | Repository path (e.g., `apache/maven-doxia`)       |
 | `repository.branch`    | string      | Branch name (e.g., `master`, `main`)               |

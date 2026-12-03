@@ -35,7 +35,7 @@ Let's walk through how to find and use this recipe so you can be more confident 
 * Once you've configured the recipe as you want, press the `Dry run` button and Moderne will begin searching for sensitive APIs. You'll be redirected to a page that looks like this. On the right side of the page, you'll see what APIs returned sensitive information.
 
 <figure>
-  ![Recipe results showing repositories with sensitive API endpoints detected](./assets/find-sensitive-results.png)
+  ![Recipe results for Sample Estate, with spring-petclinic selected and the VetController showResourcesVetList method highlighted as a sensitive endpoint](./assets/find-sensitive-results.png)
   <figcaption>_Recipe results_</figcaption>
 </figure>
 

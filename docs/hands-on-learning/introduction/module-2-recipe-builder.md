@@ -68,7 +68,7 @@ In this exercise, you'll create a custom migration recipe that replaces Spring's
 #### Step 1: Open the recipe builder
 
 1. Navigate to [app.moderne.io](https://app.moderne.io/) and sign in if you haven't already.
-2. Make sure the Default organization is still selected.
+2. Make sure the `Sample Estate` organization is still selected.
 3. Click on `Builder` in the left navigation.
 4. Now click the `+ New recipe` at the bottom of the "Manage my recipes" screen, or if the Builder is already showing a recipe, click the recipe name in the upper left and select `New`.
 
@@ -212,14 +212,17 @@ mod config recipes yaml install ~/moderne-workshop/stringutils.yml
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Installing recipes from YAML files
+● Installing recipes from YAML files
 
-▶ /Users/somebody/moderne-workshop/stringutils.yml
+▶ file:///Users/somebody/moderne-workshop/stringutils.yml
     Found 1 recipes
-    ✓ Installed recipes.
+    ✓ Installed YAML
 Done (1s)
 
 Installed 1 YAML file.
+
+● What to do next
+    > Run mod run <working-set> --recipe com.yourorg.UseApacheStringUtils to run the recipe
 
 MOD SUCCEEDED in 1s
 ```
@@ -233,10 +236,6 @@ MOD SUCCEEDED in 1s
 mod run ~/moderne-workshop --recipe com.yourorg.UseApacheStringUtils
 ```
 
-:::warning
-Again, you may see `The latest LST is not up to date` messages for some repositories because you applied changes from a recipe in the last module but didn't rebuild the LSTs. You'll see how to rebuild LSTs in the next module, but for now you can ignore these warnings since you won't be applying these changes anyway.
-:::
-
 <details>
 <summary>Reference output</summary>
 
@@ -248,70 +247,137 @@ Again, you may see `The latest LST is not up to date` messages for some reposito
    ▀▀▀▀▀▀▀▀▀▀▀
 Moderne CLI 4.14.5
 
-⏺ Reading organization
+● Reading organization
 
-Found 1 organization containing 11 repositories (1s)
+Found 11 organizations containing 96 git repositories (1s)
 
-⏺ Running recipe com.yourorg.UseApacheStringUtils
+● Running recipe com.yourorg.UseApacheStringUtils
 
-▶ openrewrite/rewrite-recipe-bom@main (no LST)
-    Skipped recipe run because no LST was found
-▶ awslabs/aws-saas-boost@main (no LST)
-    Skipped recipe run because no LST was found
-▶ apache/maven-doxia@master (no LST)
-    Skipped recipe run because no LST was found
-▶ finos/messageml-utils@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    No changes
-    ✓ Recipe run complete
 ▶ spring-projects/spring-petclinic@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    Fix results
+    ● Update(src/main/java/org/springframework/samples/petclinic/owner/PetController.java)
+         19   import java.util.Collection;
+         20   import java.util.Objects;
+         21   import java.util.Optional;
+         22 - 
+         22 + import org.apache.commons.lang3.StringUtils;
+         23   import org.springframework.dao.DataIntegrityViolationException;
+         24   import org.springframework.stereotype.Controller;
+         25   import org.springframework.ui.ModelMap;
+         26   import org.springframework.util.Assert;
+         27 - import org.springframework.util.StringUtils;
+         27   import org.springframework.validation.BindingResult;
+         28   import org.springframework.web.bind.WebDataBinder;
+         29   import org.springframework.web.bind.annotation.GetMapping;
+         30   
+    
+    ● Update(src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java)
+         15    */
+         16   package org.springframework.samples.petclinic.owner;
+         17   
+         18 - import org.springframework.util.StringUtils;
+         18 + import org.apache.commons.lang3.StringUtils;
+         19   import org.springframework.validation.Errors;
+         20   import org.springframework.validation.Validator;
+         21   
+         22   
+    
+    Fix results at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/Legacy%20Java%20Apps/spring-projects/spring-petclinic/.moderne/run/20261202181655-qY97Q/fix.patch
     ✓ Recipe run complete
-▶ Netflix/photon@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    No changes
+▶ RameshMF/springboot-blog-rest-api@refactor/common-static-analysis
+    ● Update(pom.xml)
+         75               <artifactId>jjwt-api</artifactId>
+         76               <version>0.12.3</version>
+         77           </dependency>
+         78 +         <dependency>
+         79 +             <groupId>org.apache.commons</groupId>
+         80 +             <artifactId>commons-lang3</artifactId>
+         81 +         </dependency>
+         82           <!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-jackson -->
+         83           <dependency>
+         84               <groupId>io.jsonwebtoken</groupId>
+         85   
+    
+    ● Update(src/main/java/com/springboot/blog/security/JwtAuthenticationFilter.java)
+          4   import jakarta.servlet.ServletException;
+          5   import jakarta.servlet.http.HttpServletRequest;
+          6   import jakarta.servlet.http.HttpServletResponse;
+          7 + import org.apache.commons.lang3.StringUtils;
+          8   import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+          9   import org.springframework.security.core.context.SecurityContextHolder;
+         10   import org.springframework.security.core.userdetails.UserDetails;
+         11   import org.springframework.security.core.userdetails.UserDetailsService;
+         12   import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+         13   import org.springframework.stereotype.Component;
+         13 - import org.springframework.util.StringUtils;
+         14   import org.springframework.web.filter.OncePerRequestFilter;
+         15   
+         16   import java.io.IOException;
+         17   
+    
+    Fix results at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/RameshMF/springboot-blog-rest-api/.moderne/run/20261202181655-qY97Q/fix.patch
     ✓ Recipe run complete
-▶ Netflix/ribbon@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    No changes
+▶ szerhusenBC/jwt-spring-security-demo@refactor/common-static-analysis
+    ● Update(pom.xml)
+         67            <artifactId>jjwt-jackson</artifactId>
+         68            <version>${jjwt.version}</version>
+         69         </dependency>
+         70 +       <dependency>
+         71 +          <groupId>org.apache.commons</groupId>
+         72 +          <artifactId>commons-lang3</artifactId>
+         73 +       </dependency>
+         74   
+         75         <dependency>
+         76            <groupId>org.springframework.boot</groupId>
+         77   
+    
+    ● Update(src/main/java/org/zerhusen/security/jwt/JWTFilter.java)
+          1   package org.zerhusen.security.jwt;
+          2   
+          3 + import org.apache.commons.lang3.StringUtils;
+          4   import org.slf4j.Logger;
+          5   import org.slf4j.LoggerFactory;
+          6   import org.springframework.security.core.Authentication;
+          7   import org.springframework.security.core.context.SecurityContextHolder;
+          7 - import org.springframework.util.StringUtils;
+          8   import org.springframework.web.filter.GenericFilterBean;
+          9   
+         10   import javax.servlet.FilterChain;
+         11   
+    
+    Fix results at file:///Users/somebody/moderne-workshop/Java%20Estate/Java%20Apps/szerhusenBC/jwt-spring-security-demo/.moderne/run/20261202181655-qY97Q/fix.patch
     ✓ Recipe run complete
-▶ finos/symphony-wdk@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    No changes
+▶ find-sec-bugs/find-sec-bugs@refactor/common-static-analysis
+    ● Update(findsecbugs-samples-deps/src/main/java/org/apache/commons/lang3/StringUtils.java)
+          1 - package org.springframework.util;
+          1 + package org.apache.commons.lang3;
+          2   
+          3   public abstract class StringUtils {
+          4   }
+          5   
+    
+    Fix results at file:///Users/somebody/moderne-workshop/Java%20Estate/find-sec-bugs/find-sec-bugs/.moderne/run/20261202181655-qY97Q/fix.patch
     ✓ Recipe run complete
-▶ finos/symphony-bdk-java@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    No changes
-    ✓ Recipe run complete
-▶ finos/spring-bot@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    Fix results
-    ✓ Recipe run complete
-▶ spring-projects/spring-data-commons@refactor/common-static-analysis
-    ⚠ The latest LST is not up to date
-    Fix results
-    ✓ Recipe run complete
-Done (16s)
+... (92 more repositories)
+Done (55s)
 
-21m 32s saved by using previously built LSTs
-6h 25m saved by using recipes
+1h 57m saved by using previously built LSTs
+6h 45m saved by using recipes
 
-Produced results for 8 repositories.
+Produced results for 96 repositories.
 
-⏺ What to do next
-    > A repository's source code doesn't match its LST. Run mod build to update the LSTs.
-    > Click on one of the patch links above to view the changes on a particular repository
+● What to do next
     > Run mod study to examine the following data tables produced by this recipe:
-          > mod study /Users/somebody/moderne-workshop --last-recipe-run --data-table RecipeRunStats
-          > mod study /Users/somebody/moderne-workshop --last-recipe-run --data-table SourcesFileResults
-    > Run mod git checkout /Users/somebody/moderne-workshop -b refactor/UseApacheStringUtils --last-recipe-run to prepare a refactor/UseApacheStringUtils branch for applying the changes
-    > Run mod git apply /Users/somebody/moderne-workshop --last-recipe-run to apply the changes
-    > Run mod git apply /Users/somebody/moderne-workshop --recipe-run 20260105160406-B7BQB to apply the changes
-    > Run mod log runs add /Users/somebody/moderne-workshop logs.zip --last-recipe-run to aggregate run logs
-    > Examine run telemetry
+          > mod study . --last-recipe-run --data-table MavenMetadataFailures
+          > mod study . --last-recipe-run --data-table RecipeRunStats
+          > mod study . --last-recipe-run --data-table SourcesFileResults
+    > Run mod git checkout . -b refactor/UseApacheStringUtils --last-recipe-run to prepare a refactor/UseApacheStringUtils branch for applying the changes
+    > Run mod git apply . --last-recipe-run to apply the changes
+    > Run mod git apply . --recipe-run 20261202181655-qY97Q to apply the changes
+    > Run mod trace runs analyze . --last-run to launch an interactive trace analyzer for this recipe run
+    > Run mod log runs add . logs.zip --last-recipe-run to aggregate run logs
+    > Examine run telemetry at file:///Users/somebody/moderne-workshop/.moderne/run/20261202181655-qY97Q/trace.csv
 
-MOD SUCCEEDED in 17s
+MOD SUCCEEDED in 55s
 ```
 </details>
 
