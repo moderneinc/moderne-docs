@@ -9608,7 +9608,7 @@ mod config recipes artifacts npm [subcommands]
 Configures an npm registry that recipes will be resolved from.
 
 
-If a registry with the same URL already exists, it will be updated, and its scopes replaced with the ones given. Otherwise, the registry will be appended to the list of npm registries.
+If a registry with the same URL and scope already exists, it will be updated. Otherwise, the registry will be appended to the list of npm registries. To serve several scopes from one URL, add it once per scope.
 
 ### Usage
 
@@ -9619,7 +9619,7 @@ mod config recipes artifacts npm add [parameters]
 ### Examples
 
 ```
-mod config recipes artifacts npm add <registry-url> --scope @myorg --scope @myotherorg --user <user> --password <password>
+mod config recipes artifacts npm add <registry-url> --scope @myorg --user <user> --password <password>
 ```
 
 ### Parameters
@@ -9634,7 +9634,7 @@ mod config recipes artifacts npm add <registry-url> --scope @myorg --scope @myot
 | ---- | ----------- | ---------- |
 | `--authorization` |  The authorization header value to use. | `Bearer XXXXX` |
 | `--password` |  The password to authenticate with. |  |
-| `--scope` |  An npm package scope (e.g. @myorg) that this registry serves. Repeat it for a registry that serves several scopes. If omitted, this registry is configured as the default for unscoped packages. | `@myorg` |
+| `--scope` |  The npm package scope (e.g. @myorg) that this registry serves. If omitted, this registry is configured as the default for unscoped packages. | `@myorg` |
 | `--skip-ssl` |  If this parameter is included, SSL verification will be skipped. |  |
 | `--user` |  The user to authenticate with. |  |
 
@@ -9644,7 +9644,7 @@ mod config recipes artifacts npm add <registry-url> --scope @myorg --scope @myot
 Removes an npm registry from the recipe artifact repository configuration.
 
 
-If a URL is provided, only that registry is removed. Otherwise, all npm registries are removed.
+If a URL is provided, that registry is removed for every scope it was added with, or only for the one given by --scope. Otherwise, all npm registries are removed.
 
 ### Usage
 
@@ -9658,6 +9658,11 @@ mod config recipes artifacts npm delete [parameters]
 | ---- | ----------- |
 | `url` |  The URL of the repository to remove. If not provided, all repositories of this type are removed. |
 
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--scope` |  Remove the registry only for this npm package scope (e.g. @myorg), leaving any other scopes configured for the same URL in place. Requires the URL. | `@myorg` |
 
 
 ## mod config recipes artifacts npm show
@@ -13398,6 +13403,9 @@ mod search . '"two words"'
 
 file:src/test matches part of a file's path, repo:payments part of a
 repository's origin/path, and lang:java or lang:cobol a file's language.
+In a bare file: or repo: filter, an unescaped \*\* selects glob syntax. A \*\*/
+segment spans zero or more directories. Use file:\*\*/test/\*\*/\*.py$ for .py
+files directly under test/ or deeper.
 select:file returns matching files without their lines. Beside a text or
 symbol term, file: only says which files to search, so CLMREC file:cbl/ finds
 the CLMREC lines in cbl/; alone, or with only other filters, it matches each
