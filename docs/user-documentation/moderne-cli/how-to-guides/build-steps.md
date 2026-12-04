@@ -185,7 +185,7 @@ build:
         **/*
 ```
 
-If your `moderne.yml` file looked like the above, Gradle would no longer run in the `deploy` folder. The trailing `resource` step _would_ still parse the files in that folder (without type attribution).
+If your `moderne.yml` file looked like the above, Gradle would no longer run in the `deploy` folder. The trailing `resource` step _would_ still parse the files in that folder (without type attribution). Make sure that the resource step comes last. This is because a file parsed by one step will be skipped by every step after it.
 
 :::warning
 Do not skip a folder by putting a `resource` step for it before the `gradle` or `maven` step. The build tool still runs in that folder. If the project there fails, the build still fails.
