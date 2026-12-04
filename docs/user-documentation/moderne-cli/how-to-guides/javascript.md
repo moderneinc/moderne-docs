@@ -156,7 +156,7 @@ In order to run recipes, you'll need to make sure the recipes are installed on y
 You can install a specific JavaScript recipe module by running a command like:
 
 ```bash
-mod config recipes npm install @openrewrite/recipes-nodejs
+mod config recipes npm install @moderneinc/recipes-nodejs
 ```
 
 ## Step 5: Run recipes
@@ -164,7 +164,7 @@ mod config recipes npm install @openrewrite/recipes-nodejs
 With the LSTs built and recipes installed, you can now run recipes against your JavaScript repositories. You can either specify the full recipe path for running such as in:
 
 ```bash
-mod run . --recipe=org.openrewrite.node.migrate.util.use-native-type-checking-methods
+mod run . --recipe=io.moderne.javascript.migrate.node.UseNativeTypeCheckingMethods
 ```
 
 Or, you can search for a specific recipe and set it as the active recipe to run:
@@ -172,8 +172,8 @@ Or, you can search for a specific recipe and set it as the active recipe to run:
 ```bash
 ➜ mod config recipes search util.isX
 
-Replace deprecated `util.isX()` methods with native JavaScript
-The `util` module's type-checking methods have been removed in Node 22.
+Replace `util.isX()` type checks with native JavaScript
+Node.js 22 runtime-deprecated the `util` type checks such as `util.isArray()` and `util.isString()`, and Node.js 23 removed all but `util.isArray()` (DEP0044–DEP0058). Each becomes the native check that tests the same: `Array.isArray(x)`, `typeof x === 'string'`, `x instanceof Date`, `x === null`, and so on, keeping a leading `!` as the opposite comparison. A `util` binding left unused is removed.
 
 Options
  -
