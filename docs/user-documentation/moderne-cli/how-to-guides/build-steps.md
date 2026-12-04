@@ -168,7 +168,7 @@ When you add a step, start from the default list above and add to it rather than
 
 The CLI runs the build tool for every project it finds in a repository. Sometimes that includes a project you don't want built. For example, a `deploy` folder might hold a Gradle build that only works during a deployment. If that build fails, the whole LST build fails.
 
-To skip a folder, add a line starting with `!` to the step's `inclusion` pattern. The pattern works like a `.gitignore` file in reverse. It lists the files the step should parse. Later lines override earlier ones. Put `**/*` first and your exclusions after it.
+To skip a folder, add a line starting with `!` to the step's `inclusion` pattern. The pattern works like a `.gitignore` file in reverse. It lists the files the step should parse. Each line adds the files it matches to the step. A line starting with `!` removes them again. When several lines match a file, the last one decides. Start with `**/*` to include everything, then add a `!` line for each folder to skip. Without the `**/*` line, the step includes nothing.
 
 If every repository you build has the same `deploy` folder, you can skip it in the global `~/.moderne/cli/moderne.yml` file:
 
