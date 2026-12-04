@@ -13494,8 +13494,16 @@ annotated: takes the attribute's class name, so annotated:ObsoleteAttribute
 finds [Obsolete]. dependency: takes a NuGet id, as in
 dependency:Newtonsoft.Json:13.x. The .NET runtime belongs to no dependency.
 C# declares no thrown types, so ref.new:System.ArgumentNullException finds
-where one is created. A name leaves out type arguments, so List\<string> is
-ref:System.Collections.Generic.List.
+where one is created.
+
+.NET names a generic type with its arity. Task\<TResult> is
+System.Threading.Tasks.Task\`1. A name without an arity is only the type
+without type parameters. In C# files, type arguments in a name give it their
+arity. ref:System.Threading.Tasks.Task\<T> finds Task\<TResult> and not Task.
+In files of other languages, a name's type arguments are left out.
+ref:java.util.List\<String> finds java.util.List. Output shows Task\`1 as
+Task\<TResult>. An older index, which doesn't record type parameters, shows
+Task\<T>.
 
 **Dependency usages and versions**
 
