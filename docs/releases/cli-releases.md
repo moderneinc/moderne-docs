@@ -15,6 +15,13 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.14.8 (2026-12-04) {/* #v4.14.8 */}
+
+_Based on [OpenRewrite 8.125.2](https://github.com/openrewrite/rewrite/releases/tag/v8.125.2)_
+
+#### What's Changed
+* Take a class from the compiler when a file the source set writes declares it
+
 ### CLI v4.14.7 (2026-12-04) {/* #v4.14.7 */}
 
 _Based on [OpenRewrite 8.125.1](https://github.com/openrewrite/rewrite/releases/tag/v8.125.1)_
