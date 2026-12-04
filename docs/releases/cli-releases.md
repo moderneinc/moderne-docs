@@ -15,6 +15,19 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.14.7 (2026-12-04) {/* #v4.14.7 */}
+
+_Based on [OpenRewrite 8.125.1](https://github.com/openrewrite/rewrite/releases/tag/v8.125.1)_
+
+#### What's Changed
+* Run Claude PR review with pr-review-toolkit on Sonnet 5.5
+* Keep the classes a JVM source set declares, though a dependency has their names
+* Find and show C# generic types by names that carry their arity
+* Show C# generic types with the type parameters the index records for them
+* Keep Claude Code Review from ending before its agents finish
+* Use `getBuildscript().getMavenRepositories()` instead of the deprecated `getMavenPluginRepositories()`
+* Don't read directories named like LST or style files as such files
+
 ### CLI v4.14.6 (2026-12-03) {/* #v4.14.6 */}
 
 _Based on [OpenRewrite 8.124.3](https://github.com/openrewrite/rewrite/releases/tag/v8.124.3)_
