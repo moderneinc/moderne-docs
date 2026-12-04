@@ -9,317 +9,636 @@ import TabItem from '@theme/TabItem';
 
 # LST cleanup
 
-As your team develops new code, LSTs will be created and added to your artifact repository. Over time, however, many of these LSTs will no longer be useful and should be removed to save space.
+As your team develops new code, ingestion publishes new Lossless Semantic Trees (LSTs) to your artifact repository. Over time, many of these LSTs stop being useful. You should delete them to save space.
 
-There are two common scenarios where LSTs need to be manually cleaned up:
+LSTs stop being useful in three situations:
 
-1. When people work in feature branches that then get merged in or deleted – all LSTs for those branches serve no purpose as any changes made on them can't be merged in at that point.
-2. When people work in feature branches that are continuously updated – all old LSTs for those branches serve no purpose as they aren't accessible from Moderne anymore (as Moderne only grabs the latest ones).
+* A feature branch was merged or deleted. Its LSTs are no longer needed, because you can't merge recipe changes into a branch that is gone.
+* A repository received new commits. Moderne only uses the latest LST for each branch of a repository. The older LSTs take up space for nothing.
+* A repository was archived or removed from Moderne. Its LSTs keep showing up in Moderne. Recipes run against them can fail.
 
-While those two scenarios are similar, the behavior in Moderne and the cleanup process for the LSTs are slightly different. Let's walk through what you'll need to do in both of these situations.
+`mod publish` uploads each LST to your artifact repository. It also keeps a central `repos-lock.csv` file there. That file lists every LST that Moderne and the Moderne CLI can use. Any LST that isn't in that file is unreferenced. You can safely delete it.
 
-## Cleaning up LSTs for merged/deleted branches
+In this guide, you will remove merged branches and archived repositories from your ingestion, and then run a script that deletes the unreferenced LSTs.
 
-In this scenario, when you go to run a recipe in Moderne, you will be able to run recipes against the repository + branch combination that no longer exists – which is a waste of time as you won't be able to merge in the results.
+## Removing merged branches and archived repositories
 
-To fix this, you will **first** need to remove the old LSTs from your artifact repository. [We strongly recommend setting up some form of automation for this](#automating-lst-cleanup-in-your-artifact-repository).
+LSTs stay listed in `repos-lock.csv` as long as their repository and branch have a row in your `repos.csv` file. The cleanup script will not delete them until you remove that row.
 
-**After the LSTs have been removed from your artifact repository**, you will need to perform some action to let Moderne know about these changes. This is because Moderne **does not** poll for artifacts being deleted. Once Moderne has downloaded an LST, it will continue to allow you to run recipes on it – even if those artifacts no longer exist in your artifact repository.
+To clean up the LSTs of a merged branch or an archived repository, you will need to:
 
-To address this issue, you have two main options:
+1. Remove the row for that repository and branch from your `repos.csv` file.
+2. Let the next ingestion finish. It writes a new `repos-lock.csv` file without that row.
+3. [Run the cleanup script for your storage](#deleting-unreferenced-lsts).
 
-1. Run a GraphQL cleanup query to sync all LSTs
-2. Write custom, more targeted code to sync specific LSTs
+You can skip these steps for LSTs that were replaced by newer ones. Those are already missing from `repos-lock.csv`.
 
-### GraphQL cleanup query
+## Deleting unreferenced LSTs
 
-:::danger
-Be very careful before running the GraphQL query mentioned in this section. Depending on the parameters provided, it can cause some LSTs to be unavailable for up to 24 hours. There is no way to cancel or stop this query once it has been started.
+There is one script for each storage service. Select the tab for yours below. Every script needs Python 3.9 or later.
+
+:::warning
+Do not run the script while an ingestion is in progress. An ingestion can upload new LSTs before it adds them to `repos-lock.csv`. The script would treat those new LSTs as unreferenced and delete them.
 :::
 
-Moderne provides a [GraphQL reindex query that you can run to force a sync of all LSTs](https://app.moderne.io/graphql?url=https%253A%252F%252Fapi.app.moderne.io%252Fgraphql\&query=bXV0YXRpb24gcmVpbmRleCB7CiAgaW5kZXgoZm9yY2VVcGRhdGU6IHRydWUsIG1vZGlmaWVkQWZ0ZXI6ICIyMDIzLTAxLTAxVDAwOjAwWiIpIHsKICAgIGNvdW50CiAgfQp9).
+Each script runs as a dry run by default. It prints every file it would delete, marked `WOULD DELETE`, and deletes nothing. Check that list first. Then run the script again with `--execute` to delete the files.
 
-<Tabs>
-<TabItem value="reindex-mutation" label="Reindex mutation">
-
-```graphql
-mutation reindex {
-  index(forceUpdate: true, modifiedAfter: "2023-01-01T00:00Z") {
-    count
-  }
-}
-```
-</TabItem>
-
-<TabItem value="curl" label="cURL">
-
-
-```bash
-curl -X POST https://api.app.moderne.io/graphql \
-    -H 'Authorization: Bearer <session token or Moderne PAT here>' \
-    -H 'Content-Type: application/json' \
-    -d '{ "query": "mutation reindex {\n  index(forceUpdate: true, modifiedAfter: \"2023-01-01T00:00Z\") {\n    count\n  }\n}" }'
-```
-
-</TabItem>
-</Tabs>
-
-Running this `reindex` query will cause the Connector to reach out to your artifact repository and ask for all available LSTs. It will then download the metadata for each of these. After all of the metadata has been downloaded, the old LSTs will effectively be removed from the platform. Moderne will then begin downloading the latest LSTs for each repository. As this runs, you will see repositories begin appearing in the platform again.
-
-While you can still run recipes on the LSTs that are coming in, all of the LSTs won't be available for a significant amount of time (up to 24 hours depending on the number of repositories you have). Because of that, you should strongly consider only running this query during off-hours or on a weekend when there won't be much traffic.
-
-### More targeted, custom code
-
-If you want to ensure Moderne removes old LSTs without incurring any downtime, you can write custom code to interact with the Moderne GraphQL APIs. This code would probably take the form of:
-
-* Get the set of all artifacts for all repositories that exist in Moderne
-* Ask your artifact repository if those still exist over there
-* If they don't, make a request to remove those LSTs from the Moderne Platform
-
-You could then run this custom script once a week or so.
-
-## Cleaning up old LSTs for branches that still exist
-
-In this scenario, you won't notice any issues in Moderne. You will still be able to run recipes against the latest LSTs and commit the results from said recipes. However, your artifact repository will begin to fill up with old LSTs that are no longer needed.
-
-To fix this issue, we encourage you to write some form of automation that removes old LSTs from your artifact repository (perhaps by deleting all LSTs that haven't been updated in over a week). See [our examples below](#automating-lst-cleanup-in-your-artifact-repository) for what this might look like.
-
-Unlike the scenario where a branch is deleted, you **do not need to make any API calls to Moderne**.
-
-## Automating LST cleanup in your artifact repository
-
-LST cleanup will look different depending on your artifact storage solution. Select the appropriate tab below for guidance based on your environment.
+If the script can't read `repos-lock.csv`, or the file lists no LSTs in your storage, it stops without deleting anything.
 
 <Tabs>
 <TabItem value="s3" label="Amazon S3">
 
-For most S3 users, we recommend using [AWS S3 Lifecycle Rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html) to automatically delete old LST versions. This approach requires no custom scripting.
+You will need to install the `boto3` library:
 
-Due to how S3 handles different object types, we recommend creating three lifecycle rules:
-
-#### Rule 1: current-versions
-
-This rule handles all LST artifacts and build logs. Each of these is uploaded with a new object key, which means from an S3 standpoint they are all "current" versions.
-
-| Setting                        | Value                                        |
-|--------------------------------|----------------------------------------------|
-| **Rule name**                  | `current-versions`                           |
-| **Rule scope**                 | Apply to all objects in the bucket           |
-| **Lifecycle rule actions**     | Expire current versions of objects           |
-| **Days after object creation** | 3 (adjust based on your ingestion frequency) |
-
-#### Rule 2: noncurrent-versions
-
-This rule handles old versions of `repos.csv` and `repos-lock.csv`. These files will get overwritten when:
-
-* You store a new version directly on top of them
-* `mod publish` writes new changes into the `repos-lock.csv` file
-
-:::note
-This rule only applies if S3 versioning is enabled on your bucket. If versioning is not enabled, S3 will allow you to create the rule - but it will be skipped at evaluation time.
-:::
-
-| Setting                                  | Value                                                                                   |
-|------------------------------------------|-----------------------------------------------------------------------------------------|
-| **Rule name**                            | `noncurrent-versions`                                                                   |
-| **Rule scope**                           | Apply to all objects in the bucket                                                      |
-| **Lifecycle rule actions**               | * Permanently delete noncurrent versions of objects <br/> * Delete expired object delete markers |
-| **Days after objects become noncurrent** | 3 (adjust based on your ingestion frequency)                                            |
-
-#### Rule 3: cleanup
-
-This rule handles incomplete uploads from mass-ingest - which would occur if a node is terminated in the middle of uploading. This _should_ be rare, but it serves as a catch-all to prevent orphaned partial uploads from accumulating.
-
-| Setting                                 | Value                                                                |
-|-----------------------------------------|----------------------------------------------------------------------|
-| **Rule name**                           | `cleanup`                                                            |
-| **Rule scope**                          | Apply to all objects in the bucket                                   |
-| **Lifecycle rule actions**              | Delete expired object delete markers or incomplete multipart uploads |
-| **Delete incomplete multipart uploads** | Yes                                                                  |
-| **Number of days**                      | 1                                                                    |
-
-#### Retention period guidance
-
-The retention period (days) should at least match how often you build LSTs:
-
-* **Daily ingestion**: 3 days retention
-* **Weekly ingestion**: 10 days retention
-* **Less frequent ingestion**: Adjust accordingly, but ensure retention exceeds your build frequency
-
-#### Custom cleanup script
-
-For cases where lifecycle rules are insufficient (e.g., keeping LSTs for specific branches longer or targeting cleanup to specific date ranges), you can use the following script with the AWS CLI. It targets the date-based key structure used by `mod publish` when the CLI writes LST artifacts to S3:
-
-```
-s3://my-lst-bucket/
-└── YYYY/
-    └── MM/
-        └── DD/
-            └── HH/
-                └── <ULID>.jar
+```bash
+pip install 'boto3>=1.36.0,<2'
 ```
 
-The script only deletes objects whose keys match this `YYYY/MM/DD/HH/` prefix pattern, so files like `repos.csv` or `repos-lock.csv` at the bucket root are left alone.
+The script uses your default AWS credentials. These can come from environment variables, the `~/.aws/credentials` file, or an AWS Identity and Access Management (IAM) role. The credentials need the `s3:GetObject`, `s3:ListBucket`, and `s3:DeleteObject` permissions on your LST bucket.
+
+The script only checks LSTs stored under the date-based `YYYY/MM/DD/HH/<id>.jar` keys that `mod publish` writes. It leaves every other file in the bucket alone, including `repos.csv` and `repos-lock.csv`.
+
+```python title="s3-lst-cleanup.py"
+#!/usr/bin/env python3
+"""Find unreferenced Moderne LST archives in an object storage bucket/container."""
+import argparse
+import csv
+import io
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+
+def location(uri):
+    p = urlsplit(uri)
+    if p.query or p.fragment or p.username or p.password or p.port:
+        raise ValueError(f'URI must not contain credentials, query, or fragment: {uri!r}')
+    if p.scheme == 's3' and p.netloc:
+        return p.netloc, unquote(p.path.removeprefix('/'))
+    if p.scheme == 'https' and p.hostname:
+        host = p.hostname.lower()
+        match = re.fullmatch(r'(.+)\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com(?:\.cn)?', host)
+        if match:
+            return match.group(1), unquote(p.path.removeprefix('/'))
+        if re.fullmatch(r's3(?:[.-][a-z0-9-]+)?\.amazonaws\.com(?:\.cn)?', host):
+            bucket, sep, key = p.path.removeprefix('/').partition('/')
+            if sep:
+                return bucket, unquote(key)
+    raise ValueError(f'Unsupported S3 URI: {uri!r}')
+
+
+def references(data, target):
+    reader = csv.DictReader(io.StringIO(data.decode('utf-8-sig'), newline=''), strict=True)
+    fields = reader.fieldnames or []
+    if len(fields) != len(set(fields)) or 'publishUri' not in fields:
+        raise ValueError('CSV must have a unique publishUri column and unique headers')
+    columns = [f for f in fields if f == 'publishUri' or re.fullmatch(r'alternatePublishUri\d+', f)]
+    refs = set()
+    for row in reader:
+        if None in row or any(v is None for v in row.values()):
+            raise ValueError(f'Malformed CSV row near line {reader.line_num}')
+        for column in columns:
+            uri = row[column].strip()
+            if uri:
+                bucket, key = location(uri)
+                if bucket == target:
+                    refs.add(key)
+    if not refs:
+        raise ValueError('CSV has no rows or no references to this bucket; refusing cleanup')
+    return refs
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('lock_uri', help='Root repos-lock.csv URI')
+    parser.add_argument('--execute', action='store_true', help='Delete candidates; default is dry run')
+    args = parser.parse_args()
+
+    try:
+        bucket, key = location(args.lock_uri)
+        if key != 'repos-lock.csv':
+            raise ValueError('lock URI must point to repos-lock.csv at the bucket/container root')
+        import boto3
+        client = boto3.client('s3')
+        data = client.get_object(Bucket=bucket, Key='repos-lock.csv')['Body'].read()
+        refs = references(data, bucket)
+        pages = client.get_paginator('list_objects_v2').paginate(Bucket=bucket)
+        objects = ((obj['Key'], obj['ETag']) for page in pages for obj in page.get('Contents', []))
+
+        candidates = [(key, version) for key, version in objects
+                      if re.fullmatch(r'\d{4}/\d{2}/\d{2}/\d{2}/[0-7][0-9A-HJKMNP-TV-Z]{25}\.jar', key, re.IGNORECASE)
+                      and key not in refs]
+        for key, _ in candidates:
+            print(('CANDIDATE' if args.execute else 'WOULD DELETE') + ' ' + repr(key), flush=True)
+        print(f'{len(refs)} referenced objects; {len(candidates)} candidates', flush=True)
+        if args.execute:
+            for key, version in candidates:
+                client.delete_object(Bucket=bucket, Key=key, IfMatch=version)
+                print('DELETED ' + repr(key), flush=True)
+            print(f'Deleted {len(candidates)} objects', flush=True)
+    except Exception as exc:
+        print(f'Error: {exc}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+
+To do a dry run, pass the URI of the `repos-lock.csv` file at the root of your bucket:
+
+```bash
+python3 s3-lst-cleanup.py s3://my-lst-bucket/repos-lock.csv
+```
+
+Once the list looks right, add `--execute` to delete the files:
+
+```bash
+python3 s3-lst-cleanup.py s3://my-lst-bucket/repos-lock.csv --execute
+```
+
+#### Freeing up storage
+
+With versioning turned on for your bucket, S3 keeps each deleted LST as a noncurrent version. It also keeps the old copy of `repos.csv` and `repos-lock.csv` every time one of them is overwritten. These old versions use storage until a lifecycle rule removes them.
+
+The lifecycle configuration in the `s3.json` file applies to the whole bucket. It will:
+
+* Delete noncurrent versions three days after they become noncurrent.
+* Remove delete markers once no versions of their object are left.
+* Cancel multipart uploads that are still unfinished three days after they started.
+
+```json
+{
+  "Rules": [
+    {
+      "ID": "expire-noncurrent-lst-versions-example",
+      "Status": "Disabled",
+      "Filter": {},
+      "NoncurrentVersionExpiration": {"NoncurrentDays": 3},
+      "Expiration": {"ExpiredObjectDeleteMarker": true},
+      "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 3}
+    }
+  ]
+}
+```
+
+You can apply it with the AWS CLI:
+
+```bash
+aws s3api put-bucket-lifecycle-configuration --bucket my-lst-bucket --lifecycle-configuration file://s3.json
+```
 
 :::warning
-Always run the script in dry run mode first (the default) to verify which objects will be deleted before performing actual deletion.
+This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `s3.json` file before you run it.
 :::
 
-```bash title="s3-lst-cleanup.sh"
-#!/bin/bash
-
-# S3 LST Cleanup Script
-# Deletes LST artifacts older than the specified retention period.
-# Only targets date-prefixed objects (YYYY/MM/DD/HH/); files like
-# repos.csv and repos-lock.csv at the bucket root are not affected.
-
-set -euo pipefail
-export AWS_PAGER=""
-
-# --- Configuration ---
-BUCKET="${BUCKET:-s3://my-lst-bucket}"
-RETENTION_DAYS="${RETENTION_DAYS:-3}"
-DRY_RUN="${DRY_RUN:-true}"
-
-# Strip the s3:// prefix for API calls
-BUCKET_NAME="${BUCKET#s3://}"
-
-# --- Validate bucket ---
-if ! aws s3api head-bucket --bucket "$BUCKET_NAME" 2>/dev/null; then
-  echo "Error: Bucket '$BUCKET' not found or not accessible."
-  exit 1
-fi
-
-# --- Calculate cutoff date ---
-if date -v -1d > /dev/null 2>&1; then
-  # macOS
-  CUTOFF_DATE=$(date -v "-${RETENTION_DAYS}d" +%Y/%m/%d)
-else
-  # Linux
-  CUTOFF_DATE=$(date -d "-${RETENTION_DAYS} days" +%Y/%m/%d)
-fi
-
-echo "Bucket:         $BUCKET"
-echo "Retention days: $RETENTION_DAYS"
-echo "Cutoff date:    $CUTOFF_DATE"
-echo "Dry run:        $DRY_RUN"
-echo "---"
-echo "Searching for objects older than $CUTOFF_DATE ..."
-
-# --- List and filter objects ---
-KEYS_TO_DELETE=()
-
-while read -r line; do
-  # Each line: 2024-03-15 14:22:01  12345678 2024/03/15/14/01ARZ3NDEKTSV4RRFFQ69G5FAV.jar
-  object_key=$(echo "$line" | awk '{print $4}')
-
-  # Only process date-prefixed keys (YYYY/MM/DD/)
-  if [[ ! "$object_key" =~ ^[0-9]{4}/[0-9]{2}/[0-9]{2}/ ]]; then
-    continue
-  fi
-
-  # Extract the date prefix (YYYY/MM/DD)
-  object_date="${object_key:0:10}"
-
-  # Compare dates lexicographically (works because of YYYY/MM/DD format)
-  if [[ "$object_date" < "$CUTOFF_DATE" ]]; then
-    KEYS_TO_DELETE+=("$object_key")
-  fi
-done < <(aws s3 ls "$BUCKET/" --recursive)
-
-TOTAL=${#KEYS_TO_DELETE[@]}
-echo "Found $TOTAL object(s) to delete."
-
-if [[ "$TOTAL" -eq 0 ]]; then
-  echo "Nothing to clean up."
-  exit 0
-fi
-
-# --- Delete objects in batches of 1000 (S3 API limit) ---
-BATCH_SIZE=1000
-DELETED=0
-
-for ((i = 0; i < TOTAL; i += BATCH_SIZE)); do
-  BATCH=("${KEYS_TO_DELETE[@]:i:BATCH_SIZE}")
-
-  if [[ "$DRY_RUN" == "true" ]]; then
-    for key in "${BATCH[@]}"; do
-      echo "[dry run] Would delete: $BUCKET/$key"
-    done
-  else
-    # Build the JSON delete request
-    OBJECTS_JSON=$(printf '{"Key":"%s"},' "${BATCH[@]}")
-    OBJECTS_JSON="{\"Objects\":[${OBJECTS_JSON%,}],\"Quiet\":true}"
-
-    aws s3api delete-objects \
-      --bucket "$BUCKET_NAME" \
-      --delete "$OBJECTS_JSON"
-
-    echo "Deleted batch of ${#BATCH[@]} object(s)."
-  fi
-
-  DELETED=$((DELETED + ${#BATCH[@]}))
-done
-
-echo "---"
-if [[ "$DRY_RUN" == "true" ]]; then
-  echo "Dry run complete. $TOTAL object(s) would be deleted."
-  echo "Set DRY_RUN=false to perform actual deletion."
-else
-  echo "Cleanup complete. $DELETED object(s) deleted."
-fi
-```
-
-##### Usage
-
-First, do a dry run to preview what would be deleted:
-
-```bash
-BUCKET=s3://my-lst-bucket RETENTION_DAYS=3 ./s3-lst-cleanup.sh
-```
-
-When you are satisfied with the results, set `DRY_RUN=false` to perform the actual cleanup:
-
-```bash
-BUCKET=s3://my-lst-bucket RETENTION_DAYS=3 DRY_RUN=false ./s3-lst-cleanup.sh
-```
-
-##### Scheduling
-
-To run this cleanup automatically, add it to a cron job:
-
-```bash
-# Run daily at 2 AM, deleting LSTs older than 3 days
-0 2 * * * BUCKET=s3://my-lst-bucket RETENTION_DAYS=3 DRY_RUN=false /path/to/s3-lst-cleanup.sh >> /var/log/lst-cleanup.log 2>&1
-```
-
-:::note
-This script requires `s3:ListBucket`, `s3:DeleteObject`, and `s3:HeadBucket` permissions on the LST bucket. These are the credentials used to _run the cleanup script_ — they are separate from the credentials the Connector uses to fetch a CSV from S3 (covered in the [S3 organization source guide](./connector-configuration/configure-a-connector-with-s3-access.md)).
-:::
-
-:::tip
-This script only targets objects stored under date-prefixed keys (`YYYY/MM/DD/HH/`). Files at the bucket root such as `repos.csv` and `repos-lock.csv` are not affected.
-:::
+S3 has no soft delete period on top of these rules. Once a rule removes a version, it stops using storage. With versioning turned off, a deleted LST stops using storage right away.
 
 </TabItem>
-<TabItem value="artifactory" label="Artifactory">
 
-For Artifactory, you can use AQL (Artifactory Query Language) queries to find and clean up old LSTs. Below are example queries to help you get started.
+<TabItem value="gcs" label="Google Cloud Storage">
 
-#### Example AQL queries for finding old LSTs
-
-```aql
-items.find({
-    "repo":{"$match":"ingest-repo"},
-    "path":{"$match":"some-org/some-repo*"},
-    "created":{"$last" : "1d"}
-}).limit(10000)
-```
+You will need to install the `google-cloud-storage` library:
 
 ```bash
-curl -X POST -H 'Content-Type: text/plain' -u user:password <artifactory url>/api/search/aql -d 'items.find({"repo":{"$match":"ingest-repo"},"modified":{"$gt":"2023-06-16T18:00:00.000000-04:00"}  ,"modified":{"$gt":"2024-04-17T16:48:50.00860443Z"}}).include("name","repo","path","modified").limit(100)'
+pip install 'google-cloud-storage>=2.18.0,<4'
+```
+
+The script uses Application Default Credentials. You can set them up with `gcloud auth application-default login` or with a service account. The credentials need the `storage.objects.get`, `storage.objects.list`, and `storage.objects.delete` permissions on your LST bucket.
+
+The script only checks LSTs stored under the date-based `YYYY/MM/DD/HH/<id>.jar` keys that `mod publish` writes. It leaves every other file in the bucket alone, including `repos.csv` and `repos-lock.csv`.
+
+```python title="gcs-lst-cleanup.py"
+#!/usr/bin/env python3
+"""Find unreferenced Moderne LST archives in an object storage bucket/container."""
+import argparse
+import csv
+import io
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+
+def location(uri):
+    p = urlsplit(uri)
+    if p.query or p.fragment or p.username or p.password or p.port:
+        raise ValueError(f'URI must not contain credentials, query, or fragment: {uri!r}')
+    if p.scheme == 'gs' and p.netloc:
+        return p.netloc, unquote(p.path.removeprefix('/'))
+    if p.scheme == 'https' and p.hostname:
+        host = p.hostname.lower()
+        if host == 'storage.googleapis.com':
+            bucket, sep, key = p.path.removeprefix('/').partition('/')
+            if sep:
+                return bucket, unquote(key)
+        if host.endswith('.storage.googleapis.com'):
+            return host[:-len('.storage.googleapis.com')], unquote(p.path.removeprefix('/'))
+    raise ValueError(f'Unsupported GCS URI: {uri!r}')
+
+
+def references(data, target):
+    reader = csv.DictReader(io.StringIO(data.decode('utf-8-sig'), newline=''), strict=True)
+    fields = reader.fieldnames or []
+    if len(fields) != len(set(fields)) or 'publishUri' not in fields:
+        raise ValueError('CSV must have a unique publishUri column and unique headers')
+    columns = [f for f in fields if f == 'publishUri' or re.fullmatch(r'alternatePublishUri\d+', f)]
+    refs = set()
+    for row in reader:
+        if None in row or any(v is None for v in row.values()):
+            raise ValueError(f'Malformed CSV row near line {reader.line_num}')
+        for column in columns:
+            uri = row[column].strip()
+            if uri:
+                bucket, key = location(uri)
+                if bucket == target:
+                    refs.add(key)
+    if not refs:
+        raise ValueError('CSV has no rows or no references to this bucket; refusing cleanup')
+    return refs
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('lock_uri', help='Root repos-lock.csv URI')
+    parser.add_argument('--execute', action='store_true', help='Delete candidates; default is dry run')
+    args = parser.parse_args()
+
+    try:
+        bucket, key = location(args.lock_uri)
+        if key != 'repos-lock.csv':
+            raise ValueError('lock URI must point to repos-lock.csv at the bucket/container root')
+        from google.cloud import storage
+        client = storage.Client().bucket(bucket)
+        lock = client.blob('repos-lock.csv')
+        lock.reload()
+        data = lock.download_as_bytes(if_generation_match=lock.generation)
+        refs = references(data, bucket)
+        objects = ((blob.name, blob.generation) for blob in client.list_blobs())
+
+        candidates = [(key, version) for key, version in objects
+                      if re.fullmatch(r'\d{4}/\d{2}/\d{2}/\d{2}/[0-7][0-9A-HJKMNP-TV-Z]{25}\.jar', key, re.IGNORECASE)
+                      and key not in refs]
+        for key, _ in candidates:
+            print(('CANDIDATE' if args.execute else 'WOULD DELETE') + ' ' + repr(key), flush=True)
+        print(f'{len(refs)} referenced objects; {len(candidates)} candidates', flush=True)
+        if args.execute:
+            for key, version in candidates:
+                client.blob(key).delete(if_generation_match=version)
+                print('DELETED ' + repr(key), flush=True)
+            print(f'Deleted {len(candidates)} objects', flush=True)
+    except Exception as exc:
+        print(f'Error: {exc}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+
+To do a dry run, pass the URI of the `repos-lock.csv` file at the root of your bucket:
+
+```bash
+python3 gcs-lst-cleanup.py gs://my-lst-bucket/repos-lock.csv
+```
+
+Once the list looks right, add `--execute` to delete the files:
+
+```bash
+python3 gcs-lst-cleanup.py gs://my-lst-bucket/repos-lock.csv --execute
+```
+
+#### Freeing up storage
+
+With Object Versioning turned on for your bucket, Cloud Storage keeps each deleted LST as a noncurrent version. It also keeps the old copy of `repos.csv` and `repos-lock.csv` every time one of them is overwritten. These old versions use storage until a lifecycle rule removes them.
+
+The lifecycle configuration in the `gcs.json` file will:
+
+* Delete noncurrent versions three days after they become noncurrent.
+* Cancel multipart uploads made through the XML API that are still unfinished three days after they started.
+
+```json
+{
+  "rule": [
+    {
+      "action": {"type": "Delete"},
+      "condition": {
+        "isLive": false,
+        "daysSinceNoncurrentTime": 3
+      }
+    },
+    {
+      "action": {"type": "AbortIncompleteMultipartUpload"},
+      "condition": {"age": 3}
+    }
+  ]
+}
+```
+
+You can apply it with the Google Cloud CLI:
+
+```bash
+gcloud storage buckets update gs://my-lst-bucket --lifecycle-file=gcs.json
+```
+
+:::warning
+This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `gcs.json` file before you run it.
+:::
+
+Deleted LSTs can stay on your bill after these rules run. If soft delete is turned on for your bucket, Cloud Storage keeps every deleted object for the bucket's soft delete period. You are charged for soft-deleted objects like any other stored object.
+
+With Object Versioning turned on, a deleted LST goes through both periods. It stays a noncurrent version for three days. After that, it stays soft-deleted for the full soft delete period. With Object Versioning turned off, a deleted LST goes straight into soft delete.
+
+If you need deleted LSTs off your bill within a few days, you will need to add both periods together. Soft delete keeps objects for at least seven days whenever it is turned on.
+
+</TabItem>
+
+<TabItem value="azure_blob_store" label="Azure Blob Storage">
+
+You will need to install the `azure-identity` and `azure-storage-blob` libraries:
+
+```bash
+pip install 'azure-identity>=1.19.0,<2' 'azure-storage-blob>=12.23.0,<13'
+```
+
+The script signs in with `DefaultAzureCredential`. It picks up environment variables, a managed identity, or your Azure CLI login from `az login`. The identity needs the **Storage Blob Data Contributor** role on your LST container.
+
+The script only checks LSTs stored under the date-based `YYYY/MM/DD/HH/<id>.jar` blob names that `mod publish` writes. It leaves every other blob in the container alone, including `repos.csv` and `repos-lock.csv`.
+
+```python title="azure-lst-cleanup.py"
+#!/usr/bin/env python3
+"""Find unreferenced Moderne LST archives in an object storage bucket/container."""
+import argparse
+import csv
+import io
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+
+def location(uri):
+    p = urlsplit(uri)
+    if p.query or p.fragment or p.username or p.password or p.port:
+        raise ValueError(f'URI must not contain credentials, query, or fragment: {uri!r}')
+    if p.scheme == 'https' and p.hostname and p.hostname.lower().endswith('.blob.core.windows.net'):
+        container, sep, key = p.path.removeprefix('/').partition('/')
+        if sep:
+            return p.hostname.lower() + '/' + container, unquote(key)
+    raise ValueError(f'Unsupported Azure Blob URI: {uri!r}')
+
+
+def references(data, target):
+    reader = csv.DictReader(io.StringIO(data.decode('utf-8-sig'), newline=''), strict=True)
+    fields = reader.fieldnames or []
+    if len(fields) != len(set(fields)) or 'publishUri' not in fields:
+        raise ValueError('CSV must have a unique publishUri column and unique headers')
+    columns = [f for f in fields if f == 'publishUri' or re.fullmatch(r'alternatePublishUri\d+', f)]
+    refs = set()
+    for row in reader:
+        if None in row or any(v is None for v in row.values()):
+            raise ValueError(f'Malformed CSV row near line {reader.line_num}')
+        for column in columns:
+            uri = row[column].strip()
+            if uri:
+                bucket, key = location(uri)
+                if bucket == target:
+                    refs.add(key)
+    if not refs:
+        raise ValueError('CSV has no rows or no references to this bucket; refusing cleanup')
+    return refs
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('lock_uri', help='Root repos-lock.csv URI')
+    parser.add_argument('--execute', action='store_true', help='Delete candidates; default is dry run')
+    args = parser.parse_args()
+
+    try:
+        bucket, key = location(args.lock_uri)
+        if key != 'repos-lock.csv':
+            raise ValueError('lock URI must point to repos-lock.csv at the bucket/container root')
+        from azure.core import MatchConditions
+        from azure.identity import DefaultAzureCredential
+        from azure.storage.blob import BlobServiceClient
+        host, container = bucket.split('/', 1)
+        client = BlobServiceClient('https://' + host, credential=DefaultAzureCredential()).get_container_client(container)
+        lock = client.get_blob_client('repos-lock.csv')
+        properties = lock.get_blob_properties()
+        data = lock.download_blob(etag=properties.etag, match_condition=MatchConditions.IfNotModified).readall()
+        refs = references(data, bucket)
+        objects = ((blob.name, blob.etag) for blob in client.list_blobs())
+
+        candidates = [(key, version) for key, version in objects
+                      if re.fullmatch(r'\d{4}/\d{2}/\d{2}/\d{2}/[0-7][0-9A-HJKMNP-TV-Z]{25}\.jar', key, re.IGNORECASE)
+                      and key not in refs]
+        for key, _ in candidates:
+            print(('CANDIDATE' if args.execute else 'WOULD DELETE') + ' ' + repr(key), flush=True)
+        print(f'{len(refs)} referenced objects; {len(candidates)} candidates', flush=True)
+        if args.execute:
+            for key, version in candidates:
+                client.delete_blob(key, etag=version, match_condition=MatchConditions.IfNotModified)
+                print('DELETED ' + repr(key), flush=True)
+            print(f'Deleted {len(candidates)} objects', flush=True)
+    except Exception as exc:
+        print(f'Error: {exc}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+
+To do a dry run, pass the URI of the `repos-lock.csv` file at the root of your container:
+
+```bash
+python3 azure-lst-cleanup.py https://myaccount.blob.core.windows.net/my-container/repos-lock.csv
+```
+
+Once the list looks right, add `--execute` to delete the files:
+
+```bash
+python3 azure-lst-cleanup.py https://myaccount.blob.core.windows.net/my-container/repos-lock.csv --execute
+```
+
+#### Freeing up storage
+
+With blob versioning turned on for your storage account, Azure keeps each deleted LST as a previous version. It also keeps the old copy of `repos.csv` and `repos-lock.csv` every time one of them is overwritten. These previous versions use storage until a lifecycle policy removes them.
+
+The lifecycle policy in the `azure.json` file will delete previous versions of block blobs in your LST container. It deletes each version three days after the version was created. Those three days count from when the LST was first written, not from when it became a previous version. An LST that is already older than three days can be removed soon after the script deletes it.
+
+```json
+{
+  "rules": [
+    {
+      "enabled": false,
+      "name": "expire-previous-lst-versions-example",
+      "type": "Lifecycle",
+      "definition": {
+        "filters": {"blobTypes": ["blockBlob"], "prefixMatch": ["YOUR_CONTAINER/"]},
+        "actions": {"version": {"delete": {"daysAfterCreationGreaterThan": 3}}}
+      }
+    }
+  ]
+}
+```
+
+Before you apply the policy, replace `YOUR_CONTAINER` with the name of your LST container. The policy only covers block blobs. Check that your LSTs are stored as block blobs.
+
+You can apply it with the Azure CLI:
+
+```bash
+az storage account management-policy create --account-name myaccount --resource-group my-resource-group --policy @azure.json
+```
+
+:::warning
+A storage account has a single lifecycle policy. This command replaces it. Copy the rules you want to keep into the `azure.json` file before you run it.
+:::
+
+Deleted LSTs can stay on your bill after the policy runs. If blob soft delete is turned on for your storage account, Azure keeps every version the policy deletes for the account's soft delete period. You are charged for soft-deleted blobs like any other stored blob. The policy doesn't change the account's soft delete period.
+
+With blob versioning turned off, a deleted LST goes straight into soft delete.
+
+</TabItem>
+
+<TabItem value="artifactory" label="Artifactory">
+
+You will need to install the `requests` library:
+
+```bash
+pip install 'requests>=2.31.0,<3'
+```
+
+You will also need an Artifactory access token with read and delete permissions on your LST repository. The script reads the token from the `ARTIFACTORY_TOKEN` environment variable.
+
+The script only checks LSTs whose file names end in `-ast.jar`. It leaves every other file in the repository alone, including `repos.csv` and `repos-lock.csv`.
+
+```python title="artifactory-lst-cleanup.py"
+#!/usr/bin/env python3
+"""Find unreferenced LST archives in an Artifactory repository."""
+import argparse
+import csv
+import io
+import json
+import os
+import re
+import sys
+from urllib.parse import quote, unquote, urlsplit
+
+import requests
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('lock_url', help='HTTPS URL to the root or Maven-layout repos-lock CSV')
+    parser.add_argument('--execute', action='store_true', help='Delete candidates; default is dry run')
+    args = parser.parse_args()
+
+    try:
+        url = urlsplit(args.lock_url)
+        if url.scheme != 'https' or not url.netloc or url.username or url.password or url.query or url.fragment:
+            raise ValueError('lock URL must be HTTPS without credentials, query, or fragment')
+        root_lock = '/repos-lock.csv'
+        maven_lock = '/io/moderne/organization/sources/repos-lock/1.0.0/repos-lock-1.0.0.csv'
+        if url.path.endswith(maven_lock):
+            repo_path = url.path.removesuffix(maven_lock)
+        elif url.path.endswith(root_lock):
+            repo_path = url.path.removesuffix(root_lock)
+        else:
+            raise ValueError('lock URL must use the root or Maven-layout repos-lock path')
+        base_path, separator, repo_key = repo_path.rpartition('/')
+        if not separator or not repo_key:
+            raise ValueError('lock URL must include an Artifactory repository key')
+        repo = unquote(repo_key)
+        if '/' in repo or repo in ('.', '..'):
+            raise ValueError('invalid repository key')
+        base = f'{url.scheme}://{url.netloc}' + base_path
+        repo_url = base + '/' + quote(repo, safe='') + '/'
+        token = os.environ.get('ARTIFACTORY_TOKEN')
+        if not token:
+            raise ValueError('set ARTIFACTORY_TOKEN to an Artifactory access token')
+        session = requests.Session()
+        session.headers.update({'Authorization': 'Bearer ' + token})
+
+        response = session.get(args.lock_url, timeout=60, allow_redirects=False)
+        if response.status_code != 200:
+            raise ValueError(f'lock file request returned HTTP {response.status_code}')
+        reader = csv.DictReader(io.StringIO(response.content.decode('utf-8-sig'), newline=''), strict=True)
+        fields = reader.fieldnames or []
+        if len(fields) != len(set(fields)) or 'publishUri' not in fields:
+            raise ValueError('CSV must have a unique publishUri column and unique headers')
+        columns = [f for f in fields if f == 'publishUri' or re.fullmatch(r'alternatePublishUri\d+', f)]
+        refs = set()
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f'Malformed CSV row near line {reader.line_num}')
+            for column in columns:
+                uri = row[column].strip()
+                if uri:
+                    parsed = urlsplit(uri)
+                    if (parsed.scheme, parsed.netloc) != (url.scheme, url.netloc) or parsed.query or parsed.fragment:
+                        raise ValueError(f'Unsupported reference URI: {uri!r}')
+                    if uri.startswith(repo_url):
+                        refs.add(unquote(uri[len(repo_url):]))
+        if not refs:
+            raise ValueError('CSV has no references to this repository; refusing cleanup')
+
+        criteria = json.dumps({'repo': repo, 'type': 'file', 'name': {'$match': '*-ast.jar'}})
+        query = f'items.find({criteria}).include("repo","path","name")'
+        response = session.post(base + '/api/search/aql', data=query,
+                                headers={'Content-Type': 'text/plain'}, timeout=300, allow_redirects=False)
+        if response.status_code != 200:
+            raise ValueError(f'AQL request returned HTTP {response.status_code}')
+        result = response.json()
+        result_range = result['range']
+        if (result_range.get('notification') or result_range['start_pos'] != 0 or
+                result_range['total'] > len(result['results'])):
+            raise ValueError('AQL results were truncated or incomplete; refusing cleanup')
+        candidates = []
+        for item in result['results']:
+            path, name = item['path'], item['name']
+            if (item['repo'] != repo or not name.endswith('-ast.jar') or '/' in name or
+                    any(part in ('', '.', '..') for part in path.split('/')) and path != '.'):
+                raise ValueError('Unexpected item in AQL results')
+            key = name if path == '.' else path + '/' + name
+            if key not in refs:
+                candidates.append(key)
+        for key in candidates:
+            print(('CANDIDATE' if args.execute else 'WOULD DELETE') + ' ' + repr(key), flush=True)
+        print(f'{len(refs)} referenced objects; {len(candidates)} candidates', flush=True)
+        if args.execute:
+            for key in candidates:
+                response = session.delete(repo_url + quote(key, safe='/'), timeout=60, allow_redirects=False)
+                if response.status_code not in (200, 202, 204):
+                    raise ValueError(f'delete of {key!r} returned HTTP {response.status_code}')
+                print('DELETED ' + repr(key), flush=True)
+            print(f'Deleted {len(candidates)} objects', flush=True)
+    except (ValueError, KeyError, requests.RequestException) as exc:
+        print(f'Error: {exc}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+
+To do a dry run, set the token and pass the URL of the `repos-lock.csv` file at the root of your repository:
+
+```bash
+export ARTIFACTORY_TOKEN='<your access token>'
+python3 artifactory-lst-cleanup.py https://artifactory.company.com/artifactory/moderne-ingest/repos-lock.csv
+```
+
+If you publish to a Maven-layout repository, `mod publish` [stores the file under a Maven coordinate](../../../user-documentation/moderne-cli/how-to-guides/repos-lock-csv.md#4-configure-an-artifact-repository-and-run-mod-publish) instead. Pass that URL, which ends in `io/moderne/organization/sources/repos-lock/1.0.0/repos-lock-1.0.0.csv`.
+
+Once the list looks right, add `--execute` to delete the files:
+
+```bash
+python3 artifactory-lst-cleanup.py https://artifactory.company.com/artifactory/moderne-ingest/repos-lock.csv --execute
 ```
 
 </TabItem>
 </Tabs>
-
