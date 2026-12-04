@@ -10,6 +10,83 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 4, 2026
+
+#### recipes-javascript - 0.35.0
+
+* Migrate scoped Joi packages to Joi 17
+* Code quality: run original and rewritten programs in recipe tests
+* `MigrateErrorStackParser` recipe to move from`error-stack-parser` to `error-stack-parser-es`
+* Replace private parenthesis unwrapping helpers with `Expression.unwrap`
+* Add ProtractorToPlaywright: migrate Protractor E2E specs to Playwright alongside Protractor
+
+#### rewrite-devcenter - 1.66.0
+
+* Render interpolated Ruby heredoc bodies through `RubyPrinter`
+* Add a Deprecations DevCenter card
+* Point the Node.js card at `UpgradeToNode26` in recipes-javascript
+* Point the npm vulnerability cards at `org.openrewrite.node.dependencies`
+
+#### rewrite-dropwizard - 0.41.0
+
+* Use non-deprecated `GradleDependencyConfiguration` and `MethodMatcher` API
+
+#### rewrite-elastic - 0.42.0
+
+* Use `recipeQualityValidation` instead of the deprecated `afterTypeValidationOptions`
+* Migrate the Elasticsearch 7 high level REST client to the Elasticsearch 8 Java API Client
+
+#### rewrite-jasperreports - 0.40.0
+
+* Migrate JasperReports 6 to 7
+
+#### rewrite-java-security - 3.77.0
+
+* Use `recipeQualityValidation` instead of the deprecated `afterTypeValidationOptions`
+* Move npm vulnerability recipes from rewrite-nodejs
+
+#### rewrite-migrate-kotlin - 0.43.0
+
+* Use `AnnotationService` to get all annotations
+* Use `recipeQualityValidation` instead of the deprecated `afterTypeValidationOptions`
+
+#### rewrite-nodejs - 0.85.0
+
+* Remove npm vulnerability recipes, moved to rewrite-java-security
+
+#### rewrite-nullability - 0.41.0
+
+* Pass an explicit printer to printTrimmed() instead of the deprecated no-arg overload
+* Match `@Builder` option names structurally instead of printing them
+
+#### rewrite-prethink - 0.51.0
+
+* Get data table rows by class
+* Print expressions in `Find*Declarations` through their source file instead of `printTrimmed()`
+* Use `getCaseLabels()` instead of the deprecated `J.Case.getPattern()` and `getExpressions()`
+
+#### rewrite-program-analysis - 0.53.0
+
+* Use `getCaseLabels()` instead of the deprecated `J.Case.getPattern()` and `getExpressions()`
+
+#### rewrite-reactive-streams - 0.54.0
+
+* Use `recipeQualityValidation` instead of the deprecated `afterTypeValidationOptions`
+
+#### rewrite-spring - 0.78.0
+
+* Use `recipeQualityValidation` instead of the deprecated `afterTypeValidationOptions`
+* Use `AnnotationService` to get all annotations
+* Print Spring migration trees through their source file or cursor instead of `printTrimmed()`
+* Use non-deprecated OpenRewrite API
+
+#### rewrite-static-analysis - 0.35.0
+
+* Skip non-Java files when collecting FindUnwrittenField candidates
+* Use `AnnotationService` to get all annotations
+* Use `recipeQualityValidation` instead of the deprecated `afterTypeValidationOptions`
+* Read the `@Test` argument name in `FindCallThatThrows` without `printTrimmed()`
+
 ## December 3, 2026
 
 #### recipes-javascript - 0.34.0
