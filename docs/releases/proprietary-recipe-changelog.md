@@ -8872,36 +8872,3 @@ First release.
 
 * Updated repository to use OpenRewrite version v8.68.1
 
-#### rewrite-devcenter - 1.13.0
-
-* Expect a SearchResult marker from DependencyInsight
-
-#### rewrite-hibernate - 0.15.1
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-java-security - 3.23.0
-
-* Update DependencyInsight for spring-security-config
-* Align test cases to better reason about Maven vs. Gradle behavior
-* Proper ordering of Maven comments required test fixes
-* Add documentation for customizing vulnerabilities in DependencyVulnerabilityCheck recipe
-* Update for compatibility with rework of DependencyGraph
-
-#### rewrite-spring - 0.18.0
-
-* Add `spring-boot-jackson` dependencies
-* Recipe for deprecated StandardMongoClientSettingsBuilderCustomizer ctor
-* Add ReplaceDeprecatedThreadPoolTaskSchedulerBuilderApi
-* Replace deprecated org.springframework.boot.buildpack.platform.docker API
-* Missing Migration from Spring Pet Clinic
-* Drop milestone repositories now that RCs are in Maven Central
-* AssertJ best practices
-* Recipes to upgrade to `org.springframework.orm.hibernate5`
-* Add additional guards
-* Add MongoDB representation properties
-* Use separate properties workflows for Spring Boot vs Spring Cloud
-* Migrate spring-retry to Spring Framework's Resilience where possible
-* Remove Classic Uber-Jar class loader
-* Add `@SpringBootApplication` to projects that do not have one yet
-
