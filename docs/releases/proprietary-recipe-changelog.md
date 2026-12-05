@@ -10,6 +10,64 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 5, 2026
+
+#### recipes-csharp - 0.43.0
+
+* Install Core recipes once by keeping a single activator
+* Use getDataTableRows(SourcesFileErrors.class) in the lock framework probe
+
+#### recipes-javascript - 0.36.0
+
+* Use `RegenerateLockFiles` in existing recipes
+
+#### recipes-mainframe - 0.34.0
+
+* Remove column lineage from the mainframe Prethink context
+
+#### rewrite-devcenter - 1.67.0
+
+* Expect a major upgrade delta for spring-web 6.2.7 vulnerabilities
+
+#### rewrite-java-security - 3.78.0
+
+* GitHub advisories and endoflife.date data as of 2026-12-04T1613
+* Skip an `@` in a URL path or query in `FindPasswordInUrlSecrets`
+* Skip literal commands and correct the message in `FindCommandInjection`
+
+#### rewrite-migrate-python - 0.50.0
+
+* Rewrite `Union`/`Optional` to `X | Y` only where a type is expected
+* Add `review-recipe-pr` skill adapted from rewrite-spring
+* Add `UpgradeToPython37` with `ReplaceOsErrno`, and run it first from `UpgradeToPython38`
+* Replace `raise StopIteration` in a generator with `return` (PEP 479)
+
+#### rewrite-prethink - 0.52.0
+
+* Read C# generic type names with their arity
+
+#### rewrite-program-analysis - 0.54.0
+
+* Move Scope and ScopeService here from rewrite-java
+* Fix `Scope` binding kinds and effective finality in three shapes
+* Resolve locals with Scope in the data-flow analyses
+
+#### rewrite-spring - 0.79.0
+
+* Use `Scope` from rewrite-program-analysis
+* Pin Spring Boot 4.0 migration's added starters to 4.0.x
+* Pin Spring WS and Spring Cloud Azure to their Boot 4.0 lines
+* Let `AddValidationStarterDependency` edit the build file
+* Relocate `SkipPropertyMapping` to `PropertyMapping.Skip` under its real Spring Boot 3 name
+* Bring the update-relocations skill up to date with Spring Boot 4.2 and the last run
+* Relocate the Spring Boot 3 types that Spring Boot 4 renamed without a migration guide entry
+* Relocate `JacksonProperties` and `EndpointObjectMapper` to their Jackson 3 successors
+
+#### rewrite-static-analysis - 0.36.0
+
+* Use `AnnotationService` instead of the deprecated `J.VariableDeclarations.getAllAnnotations()`
+* Use `Scope` and `ScopeRules` from rewrite-program-analysis
+
 ## December 4, 2026
 
 #### recipes-javascript - 0.35.0
@@ -8810,26 +8868,6 @@ First release.
 
 ## December 5, 2025
 
-#### rewrite-android - 0.15.1
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-angular - 0.1.1
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-circleci - 3.9.2
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-compiled-analysis - 0.11.1
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-concourse - 3.9.2
-
-* Updated repository to use OpenRewrite version v8.68.1
-
 #### rewrite-cryptography - 0.11.3
 
 * Updated repository to use OpenRewrite version v8.68.1
@@ -8838,21 +8876,9 @@ First release.
 
 * Expect a SearchResult marker from DependencyInsight
 
-#### rewrite-dotnet - 0.14.2
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-elastic - 0.4.2
-
-* Updated repository to use OpenRewrite version v8.68.1
-
 #### rewrite-hibernate - 0.15.1
 
 * Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-jasperreports - 0.2.0
-
-* Correctly remove the `JRExporterParameter` imports by swapping traversal order
 
 #### rewrite-java-security - 3.23.0
 
@@ -8861,43 +8887,6 @@ First release.
 * Proper ordering of Maven comments required test fixes
 * Add documentation for customizing vulnerabilities in DependencyVulnerabilityCheck recipe
 * Update for compatibility with rework of DependencyGraph
-
-#### rewrite-kafka - 0.4.2
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-kubernetes - 3.14.0
-
-* AssertJ best practices
-
-#### rewrite-nodejs - 0.35.0
-
-* `ReplaceCryptoFips` recipe
-* `ReplaceSlowBuffer` recipe
-* `ReplaceFsAccessConstants` recipe
-* `RemovePromisifyOnPromise` recipe
-* `AvoidImplicitCoercionOfExitCode` recipe
-* `ReplaceDirentPath` recipe
-* AssertJ best practices
-* `ReplaceIsWebAssemblyCompiledModule` recipe
-* `ReplaceZlibBytesRead` recipe
-* Composite recipes for Node22 and Node24 upgrades
-* `ReplaceFsTruncateWithFd` recipe
-* `ReplaceOutgoingMessageHeaders` recipe
-* `ReplaceFsStatsConstructor` recipe
-
-#### rewrite-program-analysis - 0.7.0
-
-* AssertJ best practices
-* JSpecify best practices
-
-#### rewrite-react - 0.1.1
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-reactive-streams - 0.18.2
-
-* Updated repository to use OpenRewrite version v8.68.1
 
 #### rewrite-spring - 0.18.0
 
@@ -8915,16 +8904,4 @@ First release.
 * Migrate spring-retry to Spring Framework's Resilience where possible
 * Remove Classic Uber-Jar class loader
 * Add `@SpringBootApplication` to projects that do not have one yet
-
-#### rewrite-sql - 2.8.2
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-struts - 0.23.2
-
-* Updated repository to use OpenRewrite version v8.68.1
-
-#### rewrite-terraform - 3.11.2
-
-* Updated repository to use OpenRewrite version v8.68.1
 
