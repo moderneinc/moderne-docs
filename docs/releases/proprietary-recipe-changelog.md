@@ -8866,9 +8866,3 @@ First release.
 
 * Updated repository to use OpenRewrite version v8.69.0
 
-## December 5, 2025
-
-#### rewrite-cryptography - 0.11.3
-
-* Updated repository to use OpenRewrite version v8.68.1
-
