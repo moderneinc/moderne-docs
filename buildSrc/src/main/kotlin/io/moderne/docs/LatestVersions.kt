@@ -122,12 +122,16 @@ class LatestVersions(
 
     companion object {
         /// Modules listed for their version alone, as they ship no recipes to install.
-        val VERSION_ONLY_MODULES = setOf("rewrite-polyglot", "rewrite-templating")
+        val VERSION_ONLY_MODULES = setOf(
+            "rewrite-polyglot",
+            "rewrite-templating",
+            // Its Maven artifact is empty, and its Go module is in a private repository the Go module proxy cannot fetch.
+            "recipes-go-security",
+        )
 
         val PIP_PACKAGES = mapOf(
             "rewrite-python" to "openrewrite",
             "rewrite-migrate-python" to "openrewrite-migrate-python",
-            "rewrite-static-analysis-python" to "openrewrite-static-analysis",
         )
 
         val NPM_PACKAGES = mapOf(

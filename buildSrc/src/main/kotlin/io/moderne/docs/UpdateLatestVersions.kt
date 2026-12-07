@@ -44,14 +44,15 @@ abstract class UpdateLatestVersions : DefaultTask() {
 
     @TaskAction
     fun update() {
-        val registries = PackageRegistries(codegenomeUsername.get(), codegenomePassword.get())
+        val registryModules = PackageRegistries(codegenomeUsername.get(), codegenomePassword.get()).modules(logger::warn)
+        val registryCoordinates = registryModules.mapTo(mutableSetOf(), Module::coordinates)
         val latestVersions = LatestVersions(
             rewriteBom = version(rewriteBomPom),
             rewriteRecipeBom = version(rewriteRecipeBomPom),
             moderneRecipeBom = version(moderneRecipeBomPom),
             gradlePlugin = version(gradlePluginPom),
             mavenPlugin = version(mavenPluginPom),
-            modules = modulePoms.map { Module.of(Pom.parse(it)) } + registries.modules(logger::warn),
+            modules = modulePoms.map { Module.of(Pom.parse(it)) }.filterNot { it.coordinates in registryCoordinates } + registryModules,
         )
         markdownFile.get().asFile.writeText(latestVersions.markdown())
         javascriptFile.get().asFile.writeText(latestVersions.javascript())
