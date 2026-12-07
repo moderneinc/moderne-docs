@@ -20,7 +20,9 @@ This page covers how to connect your coding agents to the remote server, how to 
 
 ## Before you begin
 
-In order to authenticate with the Moderne MCP server, you will need to use a Moderne personal access token. The remote MCP server authenticates with the same token you would use for the [Moderne API](../../moderne-platform/how-to-guides/accessing-the-moderne-api.md), so if you already have one, you can reuse it. Otherwise, you can [create a new access token](../../moderne-platform/how-to-guides/create-api-access-tokens.md).
+If you use Claude Code, you don't need a token. Claude Code signs you in through your browser instead. Browser sign-in only works with Claude Code for now.
+
+For any other agent, you will need to use a Moderne personal access token. The remote MCP server authenticates with the same token you would use for the [Moderne API](../../moderne-platform/how-to-guides/accessing-the-moderne-api.md), so if you already have one, you can reuse it. Otherwise, you can [create a new access token](../../moderne-platform/how-to-guides/create-api-access-tokens.md).
 
 The token carries the same permissions as your account, so an agent that uses it can only act on the organizations and repositories you can already access.
 
@@ -28,7 +30,7 @@ The token carries the same permissions as your account, so an agent that uses it
 
 Your coding agent can't use Moderne's recipes or results until it knows the remote server exists. Connecting it registers the server's tools with the agent, so you can ask, in plain language, to find a recipe, run it across an organization, and explore the results - without leaving your editor or opening the platform. You only need to do this once per agent. Afterwards, the tools are available in every session.
 
-Whichever agent you use, register the remote server as a streamable HTTP MCP server at `https://api.<tenant>.moderne.io/mcp` with an `Authorization: Bearer <your-moderne-access-token>` header.
+Whichever agent you use, register the remote server as a streamable HTTP MCP server at `https://api.<tenant>.moderne.io/mcp` with an `Authorization: Bearer <your-moderne-access-token>` header. Claude Code doesn't need the header.
 
 :::info
 Don't forget to replace `<tenant>` with your tenant's subdomain.
@@ -40,11 +42,22 @@ If you want to connect to the public Moderne instance, please use the following 
 <TabItem value="claude-code" label="Claude Code">
 
 ```bash
+claude mcp add --scope user --transport http modernesaasv2 https://api.<tenant>.moderne.io/mcp
+```
+
+Then run `/mcp` inside a session, select `modernesaasv2`, and choose **Authenticate**. Your browser opens the same sign-in page you use for the Moderne Platform. Once you sign in, `/mcp` shows the server and its tools.
+
+You will need to sign in again after seven days, or sooner if you don't use the server for a day.
+
+:::tip
+If Claude Code runs where it can't open a browser, such as in a CI pipeline, add the server with a personal access token instead:
+
+```bash
 claude mcp add --scope user --transport http modernesaasv2 https://api.<tenant>.moderne.io/mcp \
   --header "Authorization: Bearer <your-moderne-access-token>"
 ```
 
-Verify the connection with `claude mcp list`, or run `/mcp` inside a session to see the server and its tools.
+:::
 
 </TabItem>
 <TabItem value="codex" label="Codex">
@@ -619,7 +632,7 @@ If you specify an `id` that does not match any user organizations, the tool will
 
 The remote MCP server has the same security posture as the [Moderne API](../../moderne-platform/how-to-guides/accessing-the-moderne-api.md). It is served from the same host as the GraphQL API, authenticates with the same personal access tokens, and enforces the same access scoping:
 
-* **Authentication**: every request from outside the platform requires a valid Moderne personal access token. There is no anonymous access.
+* **Authentication**: every request from outside the platform requires a valid Moderne personal access token, or a token from signing in through your browser. There is no anonymous access.
 * **Identity**: the server derives your identity from your token. An agent cannot impersonate another user, because any caller-supplied identity is ignored and replaced with the verified token identity.
 * **Authorization**: your token carries your account's permissions, so an agent can only search, run recipes, and read results for organizations and repositories you can already access.
 
