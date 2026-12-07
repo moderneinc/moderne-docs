@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test
 class LatestVersionsTest {
     private val rewrite = "https://github.com/openrewrite/rewrite"
     private val recipesCsharp = "https://github.com/moderneinc/recipes-csharp"
+    private val codegenome = PackageRegistries.CODEGENOME
     private val released = LocalDate.of(2026, 12, 7)
     private val latestVersions = LatestVersions(
         rewriteBom = Module("org.openrewrite", "rewrite-bom", "8.95.0", License.Apache2, rewrite, released = released),
@@ -60,7 +61,7 @@ class LatestVersionsTest {
             "| [**org.openrewrite:rewrite-maven-plugin**](https://github.com/openrewrite/rewrite-maven-plugin) | **[6.52.0](https://github.com/openrewrite/rewrite-maven-plugin/releases/tag/v6.52.0)** |  | ${License.Apache2.markdown()} |",
             "| [**org.openrewrite:rewrite-gradle-plugin**](https://github.com/openrewrite/rewrite-gradle-plugin) | **[7.44.1](https://github.com/openrewrite/rewrite-gradle-plugin/releases/tag/v7.44.1)** |  | ${License.Apache2.markdown()} |",
             "| [**org.openrewrite.recipe:rewrite-recipe-bom**](https://github.com/openrewrite/rewrite-recipe-bom) | **[3.43.0](https://github.com/openrewrite/rewrite-recipe-bom/releases/tag/v3.43.0)** |  | ${License.Apache2.markdown()} |",
-            "| **io.moderne.recipe:moderne-recipe-bom** | **0.48.0** |  | ${License.Proprietary.markdown()} |",
+            "| [**io.moderne.recipe:moderne-recipe-bom**]($codegenome/maven/io/moderne/recipe/moderne-recipe-bom/) | **[0.48.0]($codegenome/maven/io/moderne/recipe/moderne-recipe-bom/0.48.0/)** |  | ${License.Proprietary.markdown()} |",
         )
     }
 
@@ -73,7 +74,7 @@ class LatestVersionsTest {
         assertThat(sections).containsExactly(
             entry(
                 "Maven",
-                "| io.moderne.recipe:rewrite-spring | 0.46.0 |  | ${License.Proprietary.markdown()} |",
+                "| [io.moderne.recipe:rewrite-spring]($codegenome/maven/io/moderne/recipe/rewrite-spring/) | [0.46.0]($codegenome/maven/io/moderne/recipe/rewrite-spring/0.46.0/) |  | ${License.Proprietary.markdown()} |",
                 "| [org.openrewrite:rewrite-core]($rewrite) | [8.95.0]($rewrite/releases/tag/v8.95.0) |  | ${License.Apache2.markdown()} |",
                 "| [org.openrewrite:rewrite-python]($rewrite) | [8.95.0]($rewrite/releases/tag/v8.95.0) | 2026-12-07 | ${License.MSAL.markdown()} |",
                 "| [org.openrewrite:rewrite-templating](https://github.com/openrewrite/rewrite-templating) | [1.48.0](https://github.com/openrewrite/rewrite-templating/releases/tag/v1.48.0) |  | ${License.Apache2.markdown()} |",
@@ -83,7 +84,7 @@ class LatestVersionsTest {
                 "| [openrewrite]($rewrite) | [8.95.0]($rewrite/releases/tag/v8.95.0) | 2026-12-07 | ${License.MSAL.markdown()} |",
                 "| [openrewrite-python-security](https://github.com/moderneinc/recipes-python-security) | [0.15.0](https://github.com/moderneinc/recipes-python-security/releases/tag/v0.15.0) |  | ${License.Proprietary.markdown()} |",
             ),
-            entry("npm", "| @moderneinc/recipes-code-quality | 0.5.0 |  | ${License.Proprietary.markdown()} |"),
+            entry("npm", "| [@moderneinc/recipes-code-quality]($codegenome/npm/@moderneinc/recipes-code-quality/) | [0.5.0]($codegenome/npm/@moderneinc/recipes-code-quality/0.5.0/) |  | ${License.Proprietary.markdown()} |"),
             entry("NuGet", "| [OpenRewrite.Recipes.CSharp.CodeQuality]($recipesCsharp) | [0.11.0]($recipesCsharp/releases/tag/v0.11.0) |  | ${License.Proprietary.markdown()} |"),
             entry("Go", "| [github.com/moderneinc/recipes-go](https://github.com/moderneinc/recipes-go) | [0.14.0](https://github.com/moderneinc/recipes-go/releases/tag/v0.14.0) |  | ${License.Proprietary.markdown()} |"),
         )

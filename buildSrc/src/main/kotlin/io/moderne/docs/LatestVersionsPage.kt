@@ -35,7 +35,7 @@ internal val RECIPE_MODULES = """
 
 Each table lists the packages you install from one package ecosystem.
 A module that ships for more than one ecosystem, such as `rewrite-python`, appears in each of them.
-Modules built from private repositories are listed without a link to GitHub.
+Each package links to its GitHub repository, or to its versions in the Code Genome Project when its source is not public.
 """.removePrefix("\n")
 
 //language=markdown

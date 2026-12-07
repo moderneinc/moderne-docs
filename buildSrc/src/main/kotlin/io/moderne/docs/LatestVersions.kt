@@ -18,6 +18,15 @@ enum class Ecosystem(val cli: String, val title: String) {
     }
 
     fun latest(packageName: String) = if (this == Maven) "$packageName:LATEST" else packageName
+
+    /// The Code Genome Project page listing every version of a package, which anyone can browse.
+    fun listing(module: Module, packageName: String): String? = when (this) {
+        Maven -> "${PackageRegistries.CODEGENOME}/maven/${module.groupId.replace('.', '/')}/${module.artifactId}/"
+        Pip -> "${PackageRegistries.CODEGENOME}/pypi/$packageName/"
+        Npm -> "${PackageRegistries.CODEGENOME}/npm/$packageName/"
+        NuGet -> "${PackageRegistries.CODEGENOME}/nuget/${packageName.lowercase()}/"
+        Go -> null
+    }
 }
 
 data class Module(
@@ -86,7 +95,7 @@ class LatestVersions(
     fun markdown(): String = buildString {
         append(HEADER)
         for (module in listOf(rewriteBom, mavenPlugin, gradlePlugin, rewriteRecipeBom, moderneRecipeBom)) {
-            appendLine(row(module, module.packageName, bold = true))
+            appendLine(row(module, Ecosystem.Maven, module.packageName, bold = true))
         }
         append(RECIPE_MODULES)
         for ((ecosystem, rows) in packages.groupBy(Package::ecosystem)) {
@@ -96,7 +105,7 @@ class LatestVersions(
             appendLine("| Package | Version | Released | License |")
             appendLine("| ------- | ------- | -------- | ------- |")
             for (pkg in rows) {
-                appendLine(row(pkg.module, pkg.name))
+                appendLine(row(pkg.module, pkg.ecosystem, pkg.name))
             }
         }
         append(CLI_INSTALLATION)
@@ -108,12 +117,17 @@ class LatestVersions(
         append(MARKETPLACE_SYNC)
     }
 
-    private fun row(module: Module, name: String, bold: Boolean = false): String {
-        val repository = module.repository
+    /// Links to the GitHub repository and release when its source is public, or else to the Code Genome Project listing.
+    private fun row(module: Module, ecosystem: Ecosystem, name: String, bold: Boolean = false): String {
+        val (nameUrl, versionUrl) = if (module.repository.isNotEmpty()) {
+            module.repository to "${module.repository}/releases/tag/v${module.version}"
+        } else {
+            ecosystem.listing(module, name)?.let { it to "$it${module.version}/" } ?: (null to null)
+        }
         val emphasis = if (bold) "**" else ""
         val label = "$emphasis$name$emphasis"
-        val version = if (repository.isEmpty()) module.version else "[${module.version}]($repository/releases/tag/v${module.version})"
-        val linked = if (repository.isEmpty()) label else "[$label]($repository)"
+        val linked = if (nameUrl == null) label else "[$label]($nameUrl)"
+        val version = if (versionUrl == null) module.version else "[${module.version}]($versionUrl)"
         return "| $linked | $emphasis$version$emphasis | ${module.released ?: ""} | ${module.license.markdown()} |"
     }
 

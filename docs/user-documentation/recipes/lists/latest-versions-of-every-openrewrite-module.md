@@ -26,47 +26,47 @@ With a BOM in place, you only need to set the versions of the BOM and the build 
 | [**org.openrewrite:rewrite-maven-plugin**](https://github.com/openrewrite/rewrite-maven-plugin) | **[6.86.0](https://github.com/openrewrite/rewrite-maven-plugin/releases/tag/v6.86.0)** | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [**org.openrewrite:rewrite-gradle-plugin**](https://github.com/openrewrite/rewrite-gradle-plugin) | **[7.44.1](https://github.com/openrewrite/rewrite-gradle-plugin/releases/tag/v7.44.1)** | 2026-10-15 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [**org.openrewrite.recipe:rewrite-recipe-bom**](https://github.com/openrewrite/rewrite-recipe-bom) | **[3.76.0](https://github.com/openrewrite/rewrite-recipe-bom/releases/tag/v3.76.0)** | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| **io.moderne.recipe:moderne-recipe-bom** | **0.82.0** | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [**io.moderne.recipe:moderne-recipe-bom**](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/moderne-recipe-bom/) | **[0.82.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/moderne-recipe-bom/0.82.0/)** | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 
 ## Recipe modules
 
 Each table lists the packages you install from one package ecosystem.
 A module that ships for more than one ecosystem, such as `rewrite-python`, appears in each of them.
-Modules built from private repositories are listed without a link to GitHub.
+Each package links to its GitHub repository, or to its versions in the Code Genome Project when its source is not public.
 
 ### Maven
 
 | Package | Version | Released | License |
 | ------- | ------- | -------- | ------- |
-| io.moderne.recipe:recipes-go-security | 0.16.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:recipes-kotlin | 0.43.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:recipes-mainframe | 0.36.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:recipes-scala | 0.42.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-ai | 0.41.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-angular | 1.50.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-axon | 0.4.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-camunda | 0.4.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-cassandra | 0.4.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-cryptography | 0.53.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:recipes-go-security](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-go-security/) | [0.16.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-go-security/0.16.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:recipes-kotlin](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-kotlin/) | [0.43.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-kotlin/0.43.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:recipes-mainframe](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-mainframe/) | [0.36.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-mainframe/0.36.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:recipes-scala](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-scala/) | [0.42.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/recipes-scala/0.42.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-ai](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-ai/) | [0.41.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-ai/0.41.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-angular](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-angular/) | [1.50.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-angular/1.50.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-axon](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-axon/) | [0.4.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-axon/0.4.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-camunda](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-camunda/) | [0.4.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-camunda/0.4.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-cassandra](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-cassandra/) | [0.4.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-cassandra/0.4.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-cryptography](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-cryptography/) | [0.53.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-cryptography/0.53.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [io.moderne.recipe:rewrite-cve-2026-22732](https://github.com/moderneinc/cve-2026-22732) | [0.3.0](https://github.com/moderneinc/cve-2026-22732/releases/tag/v0.3.0) |  | [Proprietary](../../../licensing/overview.md) |
 | [io.moderne.recipe:rewrite-devcenter](https://github.com/moderneinc/rewrite-devcenter) | [1.69.0](https://github.com/moderneinc/rewrite-devcenter/releases/tag/v1.69.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| io.moderne.recipe:rewrite-dropwizard | 0.44.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-ehcache | 0.4.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-elastic | 0.45.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-hibernate | 0.66.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-jasperreports | 0.43.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-java-application-server | 0.47.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-kafka | 0.44.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-mybatis | 0.4.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-nullability | 0.44.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-prethink | 0.54.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-primefaces | 0.26.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-program-analysis | 0.56.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-react | 0.44.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-spring | 0.81.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-static-analysis | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-tapestry | 0.43.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| io.moderne.recipe:rewrite-vertx | 0.5.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-dropwizard](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-dropwizard/) | [0.44.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-dropwizard/0.44.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-ehcache](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-ehcache/) | [0.4.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-ehcache/0.4.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-elastic](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-elastic/) | [0.45.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-elastic/0.45.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-hibernate](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-hibernate/) | [0.66.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-hibernate/0.66.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-jasperreports](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-jasperreports/) | [0.43.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-jasperreports/0.43.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-java-application-server](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-java-application-server/) | [0.47.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-java-application-server/0.47.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-kafka](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-kafka/) | [0.44.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-kafka/0.44.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-mybatis](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-mybatis/) | [0.4.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-mybatis/0.4.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-nullability](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-nullability/) | [0.44.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-nullability/0.44.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-prethink](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-prethink/) | [0.54.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-prethink/0.54.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-primefaces](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-primefaces/) | [0.26.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-primefaces/0.26.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-program-analysis](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-program-analysis/) | [0.56.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-program-analysis/0.56.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-react](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-react/) | [0.44.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-react/0.44.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-spring](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-spring/) | [0.81.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-spring/0.81.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-static-analysis](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-static-analysis/) | [0.38.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-static-analysis/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-tapestry](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-tapestry/) | [0.43.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-tapestry/0.43.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [io.moderne.recipe:rewrite-vertx](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-vertx/) | [0.5.0](https://artifacts.codegenomeproject.org/maven/io/moderne/recipe/rewrite-vertx/0.5.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite:rewrite-android](https://github.com/openrewrite/rewrite) | [8.128.0](https://github.com/openrewrite/rewrite/releases/tag/v8.128.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite:rewrite-coldfusion](https://github.com/openrewrite/rewrite) | [8.128.0](https://github.com/openrewrite/rewrite/releases/tag/v8.128.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite:rewrite-core](https://github.com/openrewrite/rewrite) | [8.128.0](https://github.com/openrewrite/rewrite/releases/tag/v8.128.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
@@ -93,45 +93,45 @@ Modules built from private repositories are listed without a link to GitHub.
 | [org.openrewrite:rewrite-xml](https://github.com/openrewrite/rewrite) | [8.128.0](https://github.com/openrewrite/rewrite/releases/tag/v8.128.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [org.openrewrite:rewrite-yaml](https://github.com/openrewrite/rewrite) | [8.128.0](https://github.com/openrewrite/rewrite/releases/tag/v8.128.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [org.openrewrite.recipe:rewrite-all](https://github.com/openrewrite/rewrite-all) | [1.66.0](https://github.com/openrewrite/rewrite-all/releases/tag/v1.66.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| org.openrewrite.recipe:rewrite-android | 0.56.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-android](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-android/) | [0.56.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-android/0.56.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-apache](https://github.com/openrewrite/rewrite-apache) | [2.70.0](https://github.com/openrewrite/rewrite-apache/releases/tag/v2.70.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| org.openrewrite.recipe:rewrite-circleci | 3.49.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| org.openrewrite.recipe:rewrite-compiled-analysis | 0.52.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| org.openrewrite.recipe:rewrite-concourse | 3.48.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-circleci](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-circleci/) | [3.49.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-circleci/3.49.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-compiled-analysis](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-compiled-analysis/) | [0.52.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-compiled-analysis/0.52.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-concourse](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-concourse/) | [3.48.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-concourse/3.48.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-cucumber-jvm](https://github.com/openrewrite/rewrite-cucumber-jvm) | [2.56.0](https://github.com/openrewrite/rewrite-cucumber-jvm/releases/tag/v2.56.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| org.openrewrite.recipe:rewrite-dotnet | 0.54.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-dotnet](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-dotnet/) | [0.54.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-dotnet/0.54.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-github-actions](https://github.com/openrewrite/rewrite-github-actions) | [3.69.0](https://github.com/openrewrite/rewrite-github-actions/releases/tag/v3.69.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-gitlab](https://github.com/openrewrite/rewrite-gitlab) | [0.61.0](https://github.com/openrewrite/rewrite-gitlab/releases/tag/v0.61.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-hibernate](https://github.com/openrewrite/rewrite-hibernate) | [2.63.0](https://github.com/openrewrite/rewrite-hibernate/releases/tag/v2.63.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-jackson](https://github.com/openrewrite/rewrite-jackson) | [1.67.0](https://github.com/openrewrite/rewrite-jackson/releases/tag/v1.67.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [org.openrewrite.recipe:rewrite-java-dependencies](https://github.com/openrewrite/rewrite-java-dependencies) | [1.100.0](https://github.com/openrewrite/rewrite-java-dependencies/releases/tag/v1.100.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| org.openrewrite.recipe:rewrite-java-security | 3.80.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-java-security](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-java-security/) | [3.80.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-java-security/3.80.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-jenkins](https://github.com/openrewrite/rewrite-jenkins) | [0.74.0](https://github.com/openrewrite/rewrite-jenkins/releases/tag/v0.74.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-joda](https://github.com/openrewrite/rewrite-joda) | [0.48.0](https://github.com/openrewrite/rewrite-joda/releases/tag/v0.48.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| org.openrewrite.recipe:rewrite-kubernetes | 3.56.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-kubernetes](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-kubernetes/) | [3.56.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-kubernetes/3.56.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-liberty](https://github.com/openrewrite/rewrite-liberty) | [1.64.0](https://github.com/openrewrite/rewrite-liberty/releases/tag/v1.64.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [org.openrewrite.recipe:rewrite-logging-frameworks](https://github.com/openrewrite/rewrite-logging-frameworks) | [3.70.0](https://github.com/openrewrite/rewrite-logging-frameworks/releases/tag/v3.70.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-micrometer](https://github.com/openrewrite/rewrite-micrometer) | [0.67.0](https://github.com/openrewrite/rewrite-micrometer/releases/tag/v0.67.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-micronaut](https://github.com/openrewrite/rewrite-micronaut) | [2.75.0](https://github.com/openrewrite/rewrite-micronaut/releases/tag/v2.75.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [org.openrewrite.recipe:rewrite-migrate-gradle](https://github.com/openrewrite/rewrite-migrate-gradle) | [0.33.0](https://github.com/openrewrite/rewrite-migrate-gradle/releases/tag/v0.33.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-migrate-java](https://github.com/openrewrite/rewrite-migrate-java) | [3.82.0](https://github.com/openrewrite/rewrite-migrate-java/releases/tag/v3.82.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| org.openrewrite.recipe:rewrite-migrate-kotlin | 0.46.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| org.openrewrite.recipe:rewrite-migrate-python | 0.52.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-migrate-kotlin](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-migrate-kotlin/) | [0.46.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-migrate-kotlin/0.46.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-migrate-python](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-migrate-python/) | [0.52.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-migrate-python/0.52.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-netty](https://github.com/openrewrite/rewrite-netty) | [0.49.0](https://github.com/openrewrite/rewrite-netty/releases/tag/v0.49.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| org.openrewrite.recipe:rewrite-nodejs | 0.88.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-nodejs](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-nodejs/) | [0.88.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-nodejs/0.88.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-okhttp](https://github.com/openrewrite/rewrite-okhttp) | [0.61.0](https://github.com/openrewrite/rewrite-okhttp/releases/tag/v0.61.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-openapi](https://github.com/openrewrite/rewrite-openapi) | [0.71.0](https://github.com/openrewrite/rewrite-openapi/releases/tag/v0.71.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [org.openrewrite.recipe:rewrite-pmd](https://github.com/openrewrite/rewrite-pmd) | [0.37.0](https://github.com/openrewrite/rewrite-pmd/releases/tag/v0.37.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-prethink](https://github.com/openrewrite/rewrite-prethink) | [1.42.0](https://github.com/openrewrite/rewrite-prethink/releases/tag/v1.42.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-quarkus](https://github.com/openrewrite/rewrite-quarkus) | [2.72.0](https://github.com/openrewrite/rewrite-quarkus/releases/tag/v2.72.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| org.openrewrite.recipe:rewrite-reactive-streams | 0.57.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-reactive-streams](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-reactive-streams/) | [0.57.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-reactive-streams/0.57.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-rewrite](https://github.com/openrewrite/rewrite-rewrite) | [0.71.0](https://github.com/openrewrite/rewrite-rewrite/releases/tag/v0.71.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-spring](https://github.com/openrewrite/rewrite-spring) | [6.77.0](https://github.com/openrewrite/rewrite-spring/releases/tag/v6.77.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-spring-to-quarkus](https://github.com/openrewrite/rewrite-spring-to-quarkus) | [0.49.0](https://github.com/openrewrite/rewrite-spring-to-quarkus/releases/tag/v0.49.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| org.openrewrite.recipe:rewrite-sql | 2.56.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-sql](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-sql/) | [2.56.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-sql/2.56.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-static-analysis](https://github.com/openrewrite/rewrite-static-analysis) | [2.81.0](https://github.com/openrewrite/rewrite-static-analysis/releases/tag/v2.81.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| org.openrewrite.recipe:rewrite-struts | 0.66.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| org.openrewrite.recipe:rewrite-terraform | 3.52.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-struts](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-struts/) | [0.66.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-struts/0.66.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [org.openrewrite.recipe:rewrite-terraform](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-terraform/) | [3.52.0](https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe/rewrite-terraform/3.52.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [org.openrewrite.recipe:rewrite-testing-frameworks](https://github.com/openrewrite/rewrite-testing-frameworks) | [3.85.0](https://github.com/openrewrite/rewrite-testing-frameworks/releases/tag/v3.85.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 | [org.openrewrite.recipe:rewrite-third-party](https://github.com/openrewrite/rewrite-third-party) | [0.85.0](https://github.com/openrewrite/rewrite-third-party/releases/tag/v0.85.0) | 2026-12-07 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
@@ -140,41 +140,41 @@ Modules built from private repositories are listed without a link to GitHub.
 | Package | Version | Released | License |
 | ------- | ------- | -------- | ------- |
 | [openrewrite](https://github.com/openrewrite/rewrite) | [8.128.0](https://github.com/openrewrite/rewrite/releases/tag/v8.128.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
-| openrewrite-migrate-python | 0.52.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| openrewrite-python-security | 0.15.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| openrewrite-static-analysis | 0.3.0 | 2026-10-27 | [Proprietary](../../../licensing/overview.md) |
+| [openrewrite-migrate-python](https://artifacts.codegenomeproject.org/pypi/openrewrite-migrate-python/) | [0.52.0](https://artifacts.codegenomeproject.org/pypi/openrewrite-migrate-python/0.52.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [openrewrite-python-security](https://artifacts.codegenomeproject.org/pypi/openrewrite-python-security/) | [0.15.0](https://artifacts.codegenomeproject.org/pypi/openrewrite-python-security/0.15.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [openrewrite-static-analysis](https://artifacts.codegenomeproject.org/pypi/openrewrite-static-analysis/) | [0.3.0](https://artifacts.codegenomeproject.org/pypi/openrewrite-static-analysis/0.3.0/) | 2026-10-27 | [Proprietary](../../../licensing/overview.md) |
 
 ### npm
 
 | Package | Version | Released | License |
 | ------- | ------- | -------- | ------- |
-| @moderneinc/recipes-code-quality | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-date-libraries | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-esm | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-express | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-fastify | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-lodash | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-nodejs | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-playwright | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-primeng | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-testing | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-typescript | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @moderneinc/recipes-ui5 | 0.38.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @openrewrite/recipes-angular | 1.50.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @openrewrite/recipes-javascript-security | 0.15.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @openrewrite/recipes-nodejs | 0.88.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| @openrewrite/recipes-react | 0.44.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-code-quality](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-code-quality/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-code-quality/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-date-libraries](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-date-libraries/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-date-libraries/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-esm](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-esm/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-esm/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-express](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-express/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-express/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-fastify](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-fastify/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-fastify/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-lodash](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-lodash/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-lodash/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-nodejs](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-nodejs/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-nodejs/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-playwright](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-playwright/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-playwright/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-primeng](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-primeng/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-primeng/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-testing](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-testing/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-testing/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-typescript](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-typescript/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-typescript/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@moderneinc/recipes-ui5](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-ui5/) | [0.38.0](https://artifacts.codegenomeproject.org/npm/@moderneinc/recipes-ui5/0.38.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@openrewrite/recipes-angular](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-angular/) | [1.50.0](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-angular/1.50.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@openrewrite/recipes-javascript-security](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-javascript-security/) | [0.15.0](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-javascript-security/0.15.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@openrewrite/recipes-nodejs](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-nodejs/) | [0.88.0](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-nodejs/0.88.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [@openrewrite/recipes-react](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-react/) | [0.44.0](https://artifacts.codegenomeproject.org/npm/@openrewrite/recipes-react/0.44.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 | [@openrewrite/rewrite](https://github.com/openrewrite/rewrite) | [8.128.0](https://github.com/openrewrite/rewrite/releases/tag/v8.128.0) | 2026-12-07 | [Source Available](../../../licensing/moderne-source-available-license.md) |
 
 ### NuGet
 
 | Package | Version | Released | License |
 | ------- | ------- | -------- | ------- |
-| OpenRewrite.Recipes.CSharp.CodeQuality | 0.45.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| OpenRewrite.Recipes.CSharp.Core | 0.45.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| OpenRewrite.Recipes.CSharp.Migration.Dotnet | 0.45.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| OpenRewrite.Recipes.CSharp.Migration.TUnit | 0.45.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
-| OpenRewrite.Recipes.CSharp.Security | 0.15.0 | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [OpenRewrite.Recipes.CSharp.CodeQuality](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.codequality/) | [0.45.0](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.codequality/0.45.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [OpenRewrite.Recipes.CSharp.Core](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.core/) | [0.45.0](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.core/0.45.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [OpenRewrite.Recipes.CSharp.Migration.Dotnet](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.migration.dotnet/) | [0.45.0](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.migration.dotnet/0.45.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [OpenRewrite.Recipes.CSharp.Migration.TUnit](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.migration.tunit/) | [0.45.0](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.migration.tunit/0.45.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
+| [OpenRewrite.Recipes.CSharp.Security](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.security/) | [0.15.0](https://artifacts.codegenomeproject.org/nuget/openrewrite.recipes.csharp.security/0.15.0/) | 2026-12-07 | [Proprietary](../../../licensing/overview.md) |
 
 ### Go
 
