@@ -22,6 +22,14 @@ enum class License(val title: String, val url: String) {
             url.endsWith("/licensing/overview") -> Proprietary
             else -> Unknown
         }
+
+        fun named(name: String?): License = when {
+            name == null -> Unknown
+            "Apache" in name -> Apache2
+            "Source Available" in name -> MSAL
+            "Proprietary" in name -> Proprietary
+            else -> Unknown
+        }
     }
 }
 
@@ -41,7 +49,7 @@ class Pom(
     val coordinates get() = "$groupId:$artifactId"
 
     companion object {
-        private val GITHUB_REPOSITORY = Regex("https://github\\.com/[^/]+/[^/]+?(?=\\.git|/|$)")
+        internal val GITHUB_REPOSITORY = Regex("https://github\\.com/[^/]+/[^/]+?(?=\\.git|/|$)")
 
         fun parse(file: File): Pom = file.inputStream().use(::parse)
 

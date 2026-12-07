@@ -19,6 +19,7 @@ class LatestVersionsTest {
             Module("io.moderne.recipe", "rewrite-spring", "0.46.0", License.Proprietary, "https://github.com/moderneinc/rewrite-spring"),
             Module("io.moderne.recipe", "recipes-code-quality", "0.11.0", License.Proprietary, recipesCsharp, Ecosystem.NuGet, "OpenRewrite.Recipes.CSharp.CodeQuality"),
             Module("io.moderne.recipe", "recipes-javascript-code-quality", "0.5.0", License.Proprietary, "https://github.com/moderneinc/recipes-javascript", Ecosystem.Npm, "@moderneinc/recipes-code-quality"),
+            Module("pypi", "openrewrite-python-security", "0.15.0", License.Proprietary, "https://github.com/moderneinc/recipes-python-security", Ecosystem.Pip, "openrewrite-python-security"),
             Module("org.openrewrite.recipe", "recipes-go", "0.14.0", License.Proprietary, "https://github.com/moderneinc/recipes-go", Ecosystem.Go, "github.com/moderneinc/recipes-go"),
         ),
     )
@@ -38,6 +39,7 @@ class LatestVersionsTest {
               "{{VERSION_ORG_OPENREWRITE_REWRITE_PYTHON}}": "8.95.0",
               "{{VERSION_ORG_OPENREWRITE_REWRITE_TEMPLATING}}": "1.48.0",
               "{{VERSION_ORG_OPENREWRITE_RECIPE_RECIPES_GO}}": "0.14.0",
+              "{{VERSION_PYPI_OPENREWRITE_PYTHON_SECURITY}}": "0.15.0",
             };
             export default latestVersions;
 
@@ -62,6 +64,7 @@ class LatestVersionsTest {
             "| [org.openrewrite:rewrite-python]($rewrite) | [8.95.0]($rewrite/releases/tag/v8.95.0) | ${License.MSAL.markdown()} |",
             "| [org.openrewrite:rewrite-templating](https://github.com/openrewrite/rewrite-templating) | [1.48.0](https://github.com/openrewrite/rewrite-templating/releases/tag/v1.48.0) | ${License.Apache2.markdown()} |",
             "| [github.com/moderneinc/recipes-go](https://github.com/moderneinc/recipes-go) | [0.14.0](https://github.com/moderneinc/recipes-go/releases/tag/v0.14.0) | ${License.Proprietary.markdown()} |",
+            "| [openrewrite-python-security](https://github.com/moderneinc/recipes-python-security) | [0.15.0](https://github.com/moderneinc/recipes-python-security/releases/tag/v0.15.0) | ${License.Proprietary.markdown()} |",
         )
     }
 
@@ -71,12 +74,12 @@ class LatestVersionsTest {
 
         assertThat(installs).containsExactly(
             "mod config recipes jar install io.moderne.recipe:rewrite-spring:{{VERSION_IO_MODERNE_RECIPE_REWRITE_SPRING}} org.openrewrite:rewrite-core:{{VERSION_ORG_OPENREWRITE_REWRITE_CORE}} org.openrewrite:rewrite-python:{{VERSION_ORG_OPENREWRITE_REWRITE_PYTHON}}",
-            "mod config recipes pip install openrewrite=={{VERSION_ORG_OPENREWRITE_REWRITE_PYTHON}}",
+            "mod config recipes pip install openrewrite=={{VERSION_ORG_OPENREWRITE_REWRITE_PYTHON}} openrewrite-python-security=={{VERSION_PYPI_OPENREWRITE_PYTHON_SECURITY}}",
             "mod config recipes npm install @moderneinc/recipes-code-quality@{{VERSION_IO_MODERNE_RECIPE_RECIPES_JAVASCRIPT_CODE_QUALITY}}",
             "mod config recipes nuget install OpenRewrite.Recipes.CSharp.CodeQuality@{{VERSION_IO_MODERNE_RECIPE_RECIPES_CODE_QUALITY}}",
             "mod config recipes go install github.com/moderneinc/recipes-go@v{{VERSION_ORG_OPENREWRITE_RECIPE_RECIPES_GO}}",
             "mod config recipes jar install io.moderne.recipe:rewrite-spring:LATEST org.openrewrite:rewrite-core:LATEST org.openrewrite:rewrite-python:LATEST",
-            "mod config recipes pip install openrewrite",
+            "mod config recipes pip install openrewrite openrewrite-python-security",
             "mod config recipes npm install @moderneinc/recipes-code-quality",
             "mod config recipes nuget install OpenRewrite.Recipes.CSharp.CodeQuality",
             "mod config recipes go install github.com/moderneinc/recipes-go",
@@ -94,6 +97,7 @@ class LatestVersionsTest {
             "  load_org_openrewrite_rewrite_core: installRecipesUniversal(bundle: { maven: { groupId: \"org.openrewrite\", artifactId: \"rewrite-core\", version: \"LATEST\" } }) {",
             "  load_org_openrewrite_rewrite_python: installRecipesUniversal(bundle: { maven: { groupId: \"org.openrewrite\", artifactId: \"rewrite-python\", version: \"LATEST\" } }) {",
             "  load_org_openrewrite_recipe_recipes_go: installRecipesUniversal(bundle: { go: { packageName: \"github.com/moderneinc/recipes-go\" } }) {",
+            "  load_pypi_openrewrite_python_security: installRecipesUniversal(bundle: { pip: { packageName: \"openrewrite-python-security\" } }) {",
         )
     }
 }

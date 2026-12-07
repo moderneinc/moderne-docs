@@ -23,6 +23,12 @@ val nonRecipeBomModules = setOf("org.openrewrite:plugin", "org.openrewrite:rewri
 // Parsers, Lombok support and test harness for rewrite-java
 val javaSupportModule = Regex("org\\.openrewrite:rewrite-java-.+")
 val modulesOutsideBom = setOf("io.moderne.recipe:rewrite-cve-2026-22732")
+// Empty jars standing in for recipes published to npm, NuGet and PyPI, which PackageRegistries resolves instead
+val placeholderModules = setOf(
+    "io.moderne.recipe:recipes-csharp-security",
+    "io.moderne.recipe:recipes-javascript-security",
+    "io.moderne.recipe:recipes-python-security",
+)
 
 // Each module at its latest release rather than the version the BOM pins, so the docs show its latest patch release.
 val recipeModulePoms = configurations.create("recipeModulePoms") {
@@ -30,7 +36,7 @@ val recipeModulePoms = configurations.create("recipeModulePoms") {
     withDependencies {
         (bomModules("$moderneRecipeBom:latest.release") + modulesOutsideBom)
             .filter { it.substringBefore(':') in recipeBomGroups }
-            .filterNot { it in nonRecipeBomModules || javaSupportModule.matches(it) }
+            .filterNot { it in nonRecipeBomModules || it in placeholderModules || javaSupportModule.matches(it) }
             .forEach { add(project.dependencies.create("$it:latest.release@pom")) }
     }
 }
