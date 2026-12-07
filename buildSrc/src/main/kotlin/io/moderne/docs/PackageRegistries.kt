@@ -1,9 +1,12 @@
 package io.moderne.docs
 
+import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.zip.ZipInputStream
 
 /// Resolves the recipe modules published to npm, NuGet, PyPI or as Go modules alone, which have no Maven artifact
-/// with their recipes to resolve a version from.
+/// with their recipes to resolve a version from, and the day each module was released.
 class PackageRegistries(codegenomeUsername: String, codegenomePassword: String) {
     private enum class Registry(val ecosystem: Ecosystem) {
         CodeGenomeNpm(Ecosystem.Npm),
@@ -13,29 +16,53 @@ class PackageRegistries(codegenomeUsername: String, codegenomePassword: String) 
 
     private class Package(val groupId: String, val artifactId: String, val name: String, val repository: String, val registry: Registry)
 
+    private class Release(val version: String, val date: LocalDate?)
+
     private val codegenomeAuthorization = basicAuthorization(codegenomeUsername, codegenomePassword)
 
     fun modules(warn: (String) -> Unit): List<Module> = PACKAGES.mapNotNull { pkg ->
-        runCatching { latestVersion(pkg) }
+        runCatching { latestRelease(pkg, warn) }
             .onFailure { warn("Could not resolve the latest version of ${pkg.name}: ${it.message}") }
             .getOrNull()
-            ?.let { Module(pkg.groupId, pkg.artifactId, it, License.Proprietary, pkg.repository, pkg.registry.ecosystem, pkg.name) }
+            ?.let { Module(pkg.groupId, pkg.artifactId, it.version, License.Proprietary, pkg.repository, pkg.registry.ecosystem, pkg.name, it.date) }
     } + pypiModules(warn)
 
-    private fun latestVersion(pkg: Package): String? = when (pkg.registry) {
+    /// The day [module]'s Maven artifact was published to the Code Genome Project, or `null` when that is unknown.
+    fun mavenReleaseDate(module: Module, warn: (String) -> Unit): LocalDate? {
+        val path = "${module.groupId.replace('.', '/')}/${module.artifactId}/${module.version}/${module.artifactId}-${module.version}.pom"
+        return releaseDate("$CODEGENOME/maven/$path", module.coordinates, warn)
+    }
+
+    private fun latestRelease(pkg: Package, warn: (String) -> Unit): Release? = when (pkg.registry) {
         // moderneinc/recipes-javascript stopped publishing to registry.npmjs.org at 0.1.2.
-        Registry.CodeGenomeNpm ->
-            (codegenomeJson("npm/${pkg.name}")["dist-tags"] as Map<*, *>)["latest"] as String?
+        Registry.CodeGenomeNpm -> {
+            val packument = codegenomeJson("npm/${pkg.name}")
+            ((packument["dist-tags"] as Map<*, *>)["latest"] as String?)?.let { version ->
+                val dist = ((packument["versions"] as Map<*, *>)[version] as Map<*, *>)["dist"] as Map<*, *>
+                Release(version, releaseDate(dist["tarball"] as String, pkg.name, warn))
+            }
+        }
         // The Code Genome Project replaces nuget.org as the registry these are published to.
-        Registry.CodeGenomeNuGet ->
-            (codegenomeJson("nuget/v3/flatcontainer/${pkg.name.lowercase()}/index.json")["versions"] as List<*>)
+        Registry.CodeGenomeNuGet -> {
+            val id = pkg.name.lowercase()
+            (codegenomeJson("nuget/v3/flatcontainer/$id/index.json")["versions"] as List<*>)
                 .map { it as String }
                 .lastOrNull { '-' !in it }
+                ?.let { Release(it, releaseDate("$CODEGENOME/nuget/v3/flatcontainer/$id/$it/$id.$it.nupkg", pkg.name, warn)) }
+        }
         Registry.Go -> {
             val escaped = pkg.name.replace(Regex("[A-Z]")) { "!" + it.value.lowercase() }
-            (json("https://proxy.golang.org/$escaped/@latest")["Version"] as String).removePrefix("v").takeIf { '-' !in it }
+            val latest = json("https://proxy.golang.org/$escaped/@latest")
+            (latest["Version"] as String).removePrefix("v").takeIf { '-' !in it }?.let {
+                Release(it, OffsetDateTime.parse(latest["Time"] as String).withOffsetSameInstant(ZoneOffset.UTC).toLocalDate())
+            }
         }
     }
+
+    private fun releaseDate(url: String, name: String, warn: (String) -> Unit): LocalDate? =
+        runCatching { httpLastModified(url, if (url.startsWith(CODEGENOME)) mapOf("Authorization" to codegenomeAuthorization) else emptyMap()) }
+            .onFailure { warn("Could not resolve the release date of $name: ${it.message}") }
+            .getOrNull()
 
     /// Every project the Code Genome Project hosts on PyPI, except those installed alongside their Maven artifact.
     private fun pypiModules(warn: (String) -> Unit): List<Module> =
@@ -44,19 +71,20 @@ class PackageRegistries(codegenomeUsername: String, codegenomePassword: String) 
             .getOrDefault(emptyList())
             .filterNot { it in LatestVersions.PIP_PACKAGES.values || it in PYPI_NON_RECIPE_PROJECTS }
             .mapNotNull { project ->
-                runCatching { pypiModule(project) }
+                runCatching { pypiModule(project, warn) }
                     .onFailure { warn("Could not resolve the latest version of $project: ${it.message}") }
                     .getOrNull()
             }
 
-    private fun pypiModule(project: String): Module? {
+    private fun pypiModule(project: String, warn: (String) -> Unit): Module? {
         val (version, wheelPath) = (pypiJson("$project/")["files"] as List<*>)
             .map { it as Map<*, *> }
             .mapNotNull { file -> FINAL_WHEEL.find(file["filename"] as String)?.let { it.groupValues[1] to file["url"] as String } }
             .maxWithOrNull(compareBy(VERSION_ORDER) { it.first })
             ?: return null
         val metadata = WheelMetadata.parse(wheelMetadata("$CODEGENOME$wheelPath"))
-        return Module("pypi", project, version, metadata.license, metadata.repository, Ecosystem.Pip, project)
+        val released = releaseDate("$CODEGENOME$wheelPath", project, warn)
+        return Module("pypi", project, version, metadata.license, metadata.repository, Ecosystem.Pip, project, released)
     }
 
     private fun wheelMetadata(url: String): String {

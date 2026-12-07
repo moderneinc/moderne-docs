@@ -45,17 +45,40 @@ abstract class UpdateLatestVersions : DefaultTask() {
     @TaskAction
     fun update() {
         val registries = PackageRegistries(codegenomeUsername.get(), codegenomePassword.get())
+        val rewriteBom = headline(rewriteBomPom, "org.openrewrite:rewrite-bom", "https://github.com/openrewrite/rewrite", License.Apache2)
+        val mavenPlugin = headline(mavenPluginPom, "org.openrewrite:rewrite-maven-plugin", "https://github.com/openrewrite/rewrite-maven-plugin", License.Apache2)
+        val gradlePlugin = headline(gradlePluginPom, "org.openrewrite:rewrite-gradle-plugin", "https://github.com/openrewrite/rewrite-gradle-plugin", License.Apache2)
+        val rewriteRecipeBom = headline(rewriteRecipeBomPom, "org.openrewrite.recipe:rewrite-recipe-bom", "https://github.com/openrewrite/rewrite-recipe-bom", License.Apache2)
+        val moderneRecipeBom = headline(moderneRecipeBomPom, "io.moderne.recipe:moderne-recipe-bom", "https://github.com/moderneinc/moderne-recipe-bom", License.Proprietary)
+        val modules = modulePoms.map { Module.of(Pom.parse(it)) } + registries.modules(logger::warn)
+
+        val headlines = listOf(rewriteBom, mavenPlugin, gradlePlugin, rewriteRecipeBom, moderneRecipeBom)
+        val publicRepository = (headlines + modules).map(Module::repository).filter(String::isNotEmpty).distinct().associateWith { repository ->
+            // Keep the link when GitHub cannot say, rather than drop every link on a bad night.
+            runCatching { isPublicRepository(repository) }
+                .onFailure { logger.warn("Could not tell whether $repository is public: ${it.message}") }
+                .getOrDefault(true)
+        }
+        val published = { module: Module ->
+            module.copy(
+                released = module.released
+                    ?: module.takeIf { it.ecosystem == Ecosystem.Maven }?.let { registries.mavenReleaseDate(it, logger::warn) },
+                repository = module.repository.takeIf { publicRepository[it] == true }.orEmpty(),
+            )
+        }
+
         val latestVersions = LatestVersions(
-            rewriteBom = version(rewriteBomPom),
-            rewriteRecipeBom = version(rewriteRecipeBomPom),
-            moderneRecipeBom = version(moderneRecipeBomPom),
-            gradlePlugin = version(gradlePluginPom),
-            mavenPlugin = version(mavenPluginPom),
-            modules = modulePoms.map { Module.of(Pom.parse(it)) } + registries.modules(logger::warn),
+            rewriteBom = published(rewriteBom),
+            mavenPlugin = published(mavenPlugin),
+            gradlePlugin = published(gradlePlugin),
+            rewriteRecipeBom = published(rewriteRecipeBom),
+            moderneRecipeBom = published(moderneRecipeBom),
+            modules = modules.map(published),
         )
         markdownFile.get().asFile.writeText(latestVersions.markdown())
         javascriptFile.get().asFile.writeText(latestVersions.javascript())
     }
 
-    private fun version(pom: ConfigurableFileCollection) = Pom.parse(pom.singleFile).version
+    private fun headline(pom: ConfigurableFileCollection, name: String, repository: String, license: License) =
+        Module.of(Pom.parse(pom.singleFile)).copy(license = license, repository = repository, packageName = name)
 }
