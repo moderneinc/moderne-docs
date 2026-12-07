@@ -669,6 +669,102 @@ class MigrateUtilFunctionsVisitor extends JavaScriptVisitor<ExecutionContext> {
 
 Now that your recipe is complete, you should test it on real code. To do this, follow along with the instructions for [testing recipes locally in our JavaScript recipe development environment guide](../set-up/javascript-recipe-development-environment.md#testing-recipes-locally).
 
+## Combining recipes into a composite recipe
+
+A migration is often several smaller recipes run in order. In Java, you would combine them in a [declarative YAML recipe](./types-of-recipes.md#declarative-recipes). In JavaScript, you will write a small TypeScript class instead.
+
+A composite recipe extends `Recipe` like any other recipe. Rather than an `editor()` method, it overrides `recipeList()` and returns the recipes to run. Here is a minimal example that runs the `MigrateUtilFunctions` recipe from this guide, then upgrades `@types/node`:
+
+```typescript title="modernize-node-util.ts"
+import { Recipe } from '@openrewrite/rewrite';
+import { upgradeDependencyVersion } from '@openrewrite/rewrite/javascript';
+import { MigrateUtilFunctions } from './migrate-util-functions';
+
+export class ModernizeNodeUtil extends Recipe {
+    readonly name = "com.yourorg.ModernizeNodeUtil";
+    readonly displayName = "Modernize Node.js util usage";
+    readonly description = "Replace deprecated `util.isX()` methods and upgrade `@types/node`.";
+
+    async recipeList(): Promise<Recipe[]> {
+        return [
+            new MigrateUtilFunctions(),
+            await upgradeDependencyVersion({ packageName: '@types/node', newVersion: '^22.0.0' }),
+        ];
+    }
+}
+```
+
+For comparison, this is the same composite written as a declarative YAML recipe in Java:
+
+```yaml
+type: specs.openrewrite.org/v1beta/recipe
+name: com.yourorg.ModernizeNodeUtil
+displayName: Modernize Node.js util usage
+description: Replace deprecated `util.isX()` methods and upgrade `@types/node`.
+recipeList:
+  - com.yourorg.MigrateUtilFunctions
+  - org.openrewrite.javascript.UpgradeDependencyVersion:
+      packageName: '@types/node'
+      newVersion: ^22.0.0
+```
+
+The recipes in the list run in the order you return them. You can add three kinds of recipes to the list:
+
+* Your own TypeScript recipes, created with `new`. A recipe that takes options receives them in its constructor, such as `new IncreaseNodeEngineVersion({ version: "26" })`.
+* Helpers from `@openrewrite/rewrite/javascript`, such as `upgradeDependencyVersion()`, `addDependency()`, and `changeDependency()`. These return a promise, so you will need to `await` them.
+* Any Java recipe, which you can [call by name with `prepareJavaRecipe()`](#calling-java-recipes-from-javascript).
+
+A composite can also include other composites. This lets you build a version upgrade on top of the previous one. For a real-world example, check out the [Node.js 26 upgrade recipe](https://github.com/moderneinc/rewrite-nodejs/blob/main/recipes-nodejs/src/migrate/upgrade-node-26.ts). It runs the whole Node.js 24 upgrade, then adds the Node.js 25 and 26 changes.
+
+You will need to register a composite in your `activate()` function, just like any other recipe:
+
+```typescript title="index.ts"
+export async function activate(marketplace: RecipeMarketplace): Promise<void> {
+    await marketplace.install(MigrateUtilFunctions, MyPackage);
+    await marketplace.install(ModernizeNodeUtil, MyPackage);
+}
+```
+
+## Calling Java recipes from JavaScript
+
+You don't need to rewrite a recipe in TypeScript when one already exists in Java. Many general-purpose recipes, such as `org.openrewrite.text.FindAndReplace`, are written in Java. You can call any of them from your JavaScript recipe with `prepareJavaRecipe()` from `@openrewrite/rewrite/rpc`.
+
+`prepareJavaRecipe()` takes the Java recipe's fully qualified name and, optionally, its options. It returns a recipe you can add to a composite's `recipeList()`:
+
+```typescript title="rename-legacy-api.ts"
+import { Recipe } from '@openrewrite/rewrite';
+import { prepareJavaRecipe } from '@openrewrite/rewrite/rpc';
+import { MigrateUtilFunctions } from './migrate-util-functions';
+
+export class RenameLegacyApi extends Recipe {
+    readonly name = "com.yourorg.RenameLegacyApi";
+    readonly displayName = "Rename the legacy API";
+    readonly description = "Migrate `util` type checks, then rename `legacyApi` to `modernApi` in every file.";
+
+    async recipeList(): Promise<Recipe[]> {
+        return [
+            new MigrateUtilFunctions(),
+            await prepareJavaRecipe("org.openrewrite.text.FindAndReplace", {
+                find: "legacyApi",
+                replace: "modernApi",
+            }),
+        ];
+    }
+}
+```
+
+Write each option with the name the Java recipe uses. The names are passed through as is, so a Java option such as `oldFullyQualifiedTypeName` keeps its camelCase.
+
+The Java recipe runs in a separate Java process, not in Node.js. The Moderne CLI starts that process and finds the recipe by name when it runs your recipe. If the CLI can't find a recipe with that name, the run fails with a `no recipe found in marketplace` error.
+
+:::note
+Python recipes do the same thing with `RpcRecipe`. In JavaScript, use `prepareJavaRecipe()` instead. The JavaScript `RpcRecipe` class is created by the framework and isn't meant to be constructed in your own code.
+:::
+
+:::tip
+A unit test can't run a Java recipe without a Java process. You can test your own TypeScript recipes on their own, and use `mod run` to [test the full composite on real code](../set-up/javascript-recipe-development-environment.md#testing-recipes-locally).
+:::
+
 ## Next steps
 
 Congratulations on creating your first JavaScript recipe! You may find it useful to:
