@@ -710,11 +710,11 @@ recipeList:
 
 The recipes in the list run in the order you return them. You can add three kinds of recipes to the list:
 
-* Your own TypeScript recipes, created with `new`. A recipe that takes options receives them in its constructor, such as `new IncreaseNodeEngineVersion({ version: "26" })`.
+* Your own TypeScript recipes, created with `new`. A recipe that takes options receives them in its constructor, such as `new SetNodeVersion({ version: "22" })`.
 * Helpers from `@openrewrite/rewrite/javascript`, such as `upgradeDependencyVersion()`, `addDependency()`, and `changeDependency()`. These return a promise, so you will need to `await` them.
 * Any Java recipe, which you can [call by name with `prepareJavaRecipe()`](#calling-java-recipes-from-javascript).
 
-A composite can also include other composites. This lets you build a version upgrade on top of the previous one. For a real-world example, check out the [Node.js 26 upgrade recipe](https://github.com/moderneinc/rewrite-nodejs/blob/main/recipes-nodejs/src/migrate/upgrade-node-26.ts). It runs the whole Node.js 24 upgrade, then adds the Node.js 25 and 26 changes.
+A composite can also include other composites. This lets you build a version upgrade on top of the previous one. For example, an `UpgradeToV3` composite can list `new UpgradeToV2()` first, then add only the changes that are new in version 3.
 
 You will need to register a composite in your `activate()` function, just like any other recipe:
 
