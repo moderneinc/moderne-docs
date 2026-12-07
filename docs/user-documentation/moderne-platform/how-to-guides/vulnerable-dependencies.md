@@ -89,24 +89,15 @@ Click on the `Data tables` tab at the top of the recipe results page and then do
   <figcaption>_Vulnerability report download_</figcaption>
 </figure>
 
-The downloaded data table provides the following columns:
+Each row in the data table is one Common Vulnerabilities and Exposures (CVE) record in one dependency of one project. You can find the full recipe reference on the [Code Genome Project page for the find and fix vulnerable dependencies recipe](https://codegenomeproject.org/recipes/org.openrewrite.java.dependencies.DependencyVulnerabilityCheck).
 
-* `repositoryOrigin`
-* `repositoryPath`
-* `repositoryBranch`
-* `scmType`
-* `repositoryLink`
-* `projectName`
-* `cve`
-* `groupId`
-* `artifactId`
-* `version`
-* `fixedVersion`
-* `fixWithVersionUpdateOnly`
-* `summary`
-* `severity`
-* `depth`
-* `CWEs`
+These columns help the most when you plan your fixes:
+
+* `severity` shows how serious the vulnerability is.
+* `fixedVersion` is the first version without the vulnerability. `lastAffectedVersion` is the last version that has it.
+* `depth` is `0` for a direct dependency. A higher number means another dependency pulls it in transitively.
+* `epss` is the Exploit Prediction Scoring System (EPSS) score. It estimates how likely the vulnerability is to be exploited, from 0.0 to 1.0.
+* `source` shows where the advisory came from. Most rows come from the `GitHub Advisory Database`. Rows marked `CVE List` come from CVE records that GitHub hasn't reviewed yet.
 
 With this information, you can easily extract critical data about your services to create an action plan for how you'll fix these issues.
 
