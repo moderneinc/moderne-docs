@@ -132,9 +132,3 @@ If you want to save the search so that other people can see it, add the `--save`
 Agents can also take advantage of Code Search via our [remote MCP server](../../agent-tools/mcp/remote-server.md). The MCP server has access to the LST search index, scoped to whatever organizations and repositories your token can read. Along with `codeSearch`, it has tools for common lookups, like the callers of a method or the classes that implement an interface. Once a search turns something up, the agent can use the [`readFile` tool](../../agent-tools/mcp/remote-server.md#readfile) to pull up more of that file around the match. If it needs to count search results or get a breakdown by repository rather than a list of matches, it can use our [SQL tool](../../agent-tools/mcp/remote-server.md#codesearchsql). An agent can save a search too, which creates the same changeset as **Save and export**.
 
 If your agent can't reach the remote MCP server, it can still run the same searches [through the CLI](#searching-from-the-cli), as long as the CLI is installed and logged in to the Platform.
-
-## When to use a recipe instead
-
-In some situations, you'll find that search won't be able to answer your questions. For example, a search can't follow a value from one line to another. In situations like those, you'll want to run a recipe instead.
-
-For more details about what search can or can't do, check out our [Code Search reference](../../agent-tools/code-search.md#limitations-and-when-to-use-recipes).

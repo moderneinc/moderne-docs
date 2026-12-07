@@ -15,7 +15,7 @@ You can also [save a search and run a recipe on just the repositories it matched
 
 You can use Code Search from the [Code search page](../moderne-platform/getting-started/code-search.md) in the Moderne Platform, the CLI's `mod search` command, or the search tools on the [remote](./mcp/remote-server.md) and [local](./mcp/overview.md) MCP servers. Agents can use it to find every call to a method or use of a library across an organization in a single search, instead of grepping and reading files one at a time.
 
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=FuOaGA7JYTc' controls="true" />
+<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=jAJRUJHLtoo' controls="true" />
 
 ## Why use Code Search
 
@@ -546,11 +546,7 @@ These holes require the `struct:` prefix (see [structural pattern matching](#str
 | `:[name:1..100]`  | Constrains to numeric range                |
 | `...` or `:[_]`   | Matches without capturing                  |
 
-## Limitations and when to use recipes
-
-A search can answer most questions about where code lives and what it calls or depends on. To trace how a value moves through the code, you'll need a recipe that uses [data flow](../../openrewrite-advanced-program-analysis/data-flow/introduction.md) or [taint analysis](../../openrewrite-advanced-program-analysis/taint-analysis/introduction.md).
-
-### When to start with search
+## When to start with search
 
 Code Search is a useful first step in many workflows. You can use it to gauge the scope of a migration before writing or running a recipe. For example, a quick search for `extends:AbstractController` tells you how many classes inherit from a base class you plan to refactor.
 
