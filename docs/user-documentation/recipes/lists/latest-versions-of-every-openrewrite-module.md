@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # Latest versions of every OpenRewrite module
 
-OpenRewrite and Moderne recipe modules are published to the [Code Genome Project](https://artifacts.codegenomeproject.org/maven/org/openrewrite/).
+OpenRewrite and Moderne recipe modules are published to the [Code Genome Project](https://codegenomeproject.org/).
 You will need credentials to download them, as described in [configuring the Code Genome Project repository](#configure-the-code-genome-project-repository).
 Keep Maven Central in your build as well. OpenRewrite's own dependencies still resolve from there.
 
