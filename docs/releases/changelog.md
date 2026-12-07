@@ -1,4 +1,9 @@
 # Platform changelog
+### UI v14.67.0 (2026/12/07)
+
+- restyle Deploy artifacts as a list like the Changelog
+- single-column summary on the deploy table
+
 ### UI v14.66.0 (2026/12/03)
 
 - SCM authorization in the search statement, not a banner
