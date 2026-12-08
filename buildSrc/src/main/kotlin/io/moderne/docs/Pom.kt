@@ -24,12 +24,15 @@ enum class License(val title: String, val url: String) {
             else -> Unknown
         }
 
-        fun named(name: String?): License = when {
-            name == null -> Unknown
-            "Apache" in name -> Apache2
-            "Source Available" in name -> MSAL
-            "Proprietary" in name -> Proprietary
-            else -> Unknown
+        /// Matches a license by name, as an SPDX expression such as `LicenseRef-Moderne-Source-Available` or as prose.
+        fun named(name: String?): License {
+            val words = name?.replace('-', ' ') ?: return Unknown
+            return when {
+                "Apache" in words -> Apache2
+                "Source Available" in words -> MSAL
+                "Proprietary" in words -> Proprietary
+                else -> Unknown
+            }
         }
     }
 }

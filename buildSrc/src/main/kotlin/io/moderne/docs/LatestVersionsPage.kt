@@ -18,11 +18,12 @@ Keep Maven Central in your build as well. OpenRewrite's own dependencies still r
 The Gradle plugin is published to the Code Genome Project too, not to the Gradle Plugin Portal.
 The [Gradle plugin configuration](https://docs.openrewrite.org/reference/gradle-plugin-configuration) shows how to resolve it.
 
-## Bills of materials and build plugins
+## Bills of materials and build tools
 
 You should align your module versions with a bill of materials (BOM) rather than pin each module.
 Use `moderne-recipe-bom` when you depend on Moderne recipe modules, or `rewrite-recipe-bom` when you only use open source OpenRewrite modules.
 With a BOM in place, you only need to set the versions of the BOM and the build plugin.
+If you write Refaster-style recipes, you will also need `rewrite-templating` as an annotation processor.
 
 | Module | Version | Released | License |
 | ------ | ------- | -------- | ------- |
@@ -33,8 +34,8 @@ internal val RECIPE_MODULES = """
 
 ## Recipe modules
 
-Each table lists the packages you install from one package ecosystem.
-A module that ships for more than one ecosystem, such as `rewrite-python`, appears in each of them.
+These tables list every package in the [Code Genome Project recipe catalog](https://codegenomeproject.org/recipes), grouped by the package ecosystem you install it from.
+A module that ships for more than one ecosystem, such as `rewrite-python`, appears in each of them under its own package name.
 Each package links to its GitHub repository, or to its versions in the Code Genome Project when its source is not public.
 """.removePrefix("\n")
 

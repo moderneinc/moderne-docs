@@ -30,7 +30,12 @@ internal fun httpHead(url: String, headers: Map<String, String> = emptyMap()): H
 internal fun httpLastModified(url: String, headers: Map<String, String> = emptyMap()): LocalDate {
     val response = httpHead(url, headers)
     check(response.statusCode() == 200) { "HEAD $url returned ${response.statusCode()}" }
-    val lastModified = response.headers().firstValue("Last-Modified").orElseThrow { IllegalStateException("HEAD $url has no Last-Modified") }
+    return lastModified(response)
+}
+
+internal fun lastModified(response: HttpResponse<*>): LocalDate {
+    val lastModified = response.headers().firstValue("Last-Modified")
+        .orElseThrow { IllegalStateException("${response.uri()} has no Last-Modified") }
     return ZonedDateTime.parse(lastModified, DateTimeFormatter.RFC_1123_DATE_TIME).withZoneSameInstant(ZoneOffset.UTC).toLocalDate()
 }
 

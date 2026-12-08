@@ -3,12 +3,12 @@ package io.moderne.docs
 import java.time.LocalDate
 
 /// Where a module's recipes install from, named after the `mod config recipes` subcommand that installs them.
-enum class Ecosystem(val cli: String, val title: String) {
-    Maven("jar", "Maven"),
-    Pip("pip", "PyPI"),
-    Npm("npm", "npm"),
-    NuGet("nuget", "NuGet"),
-    Go("go", "Go");
+enum class Ecosystem(val cli: String, val title: String, val catalog: String) {
+    Maven("jar", "Maven", "maven"),
+    Pip("pip", "PyPI", "pip"),
+    Npm("npm", "npm", "npm"),
+    NuGet("nuget", "NuGet", "nuget"),
+    Go("go", "Go", "go");
 
     fun pinned(packageName: String, version: String) = when (this) {
         Maven -> "$packageName:$version"
@@ -20,12 +20,16 @@ enum class Ecosystem(val cli: String, val title: String) {
     fun latest(packageName: String) = if (this == Maven) "$packageName:LATEST" else packageName
 
     /// The Code Genome Project page listing every version of a package, which anyone can browse.
-    fun listing(module: Module, packageName: String): String? = when (this) {
+    fun listing(module: Module): String? = when (this) {
         Maven -> "${PackageRegistries.CODEGENOME}/maven/${module.groupId.replace('.', '/')}/${module.artifactId}/"
-        Pip -> "${PackageRegistries.CODEGENOME}/pypi/$packageName/"
-        Npm -> "${PackageRegistries.CODEGENOME}/npm/$packageName/"
-        NuGet -> "${PackageRegistries.CODEGENOME}/nuget/${packageName.lowercase()}/"
+        Pip -> "${PackageRegistries.CODEGENOME}/pypi/${module.packageName}/"
+        Npm -> "${PackageRegistries.CODEGENOME}/npm/${module.packageName}/"
+        NuGet -> "${PackageRegistries.CODEGENOME}/nuget/${module.packageName.lowercase()}/"
         Go -> null
+    }
+
+    companion object {
+        fun ofCatalog(name: String): Ecosystem? = entries.firstOrNull { it.catalog == name }
     }
 }
 
@@ -43,10 +47,17 @@ data class Module(
 ) {
     val coordinates get() = "$groupId:$artifactId"
 
-    val versionToken get() = "{{VERSION_${groupId}_$artifactId}}".uppercase().replace('-', '_').replace('.', '_')
+    val versionToken get() = "{{${identifier("VERSION")}}}"
+
+    /// A name made of word characters only, as the docs site recognizes `{{VERSION_...}}` tokens by `\w+`.
+    fun identifier(prefix: String) = "${prefix}_${groupId}_$artifactId".uppercase().replace(Regex("[^A-Z0-9]+"), "_")
 
     companion object {
         fun of(pom: Pom) = Module(pom.groupId, pom.artifactId, pom.version, pom.license, pom.repository)
+
+        /// A package with no Maven coordinates, named by its ecosystem and package name instead.
+        fun of(ecosystem: Ecosystem, packageName: String, version: String, license: License, repository: String, released: LocalDate?) =
+            Module(ecosystem.catalog, packageName, version, license, repository, ecosystem, packageName, released)
     }
 }
 
@@ -56,36 +67,20 @@ class LatestVersions(
     val gradlePlugin: Module,
     val rewriteRecipeBom: Module,
     val moderneRecipeBom: Module,
+    val rewriteTemplating: Module,
     modules: Collection<Module>,
 ) {
-    val modules = modules.sortedWith(compareBy(Module::groupId, Module::artifactId))
+    private val headlines = listOf(rewriteBom, mavenPlugin, gradlePlugin, rewriteRecipeBom, moderneRecipeBom, rewriteTemplating)
 
-    /// A name to install a module's recipes by from one ecosystem.
-    private class Package(val module: Module, val ecosystem: Ecosystem, val name: String)
-
-    private val packages = this.modules
-        .flatMap { module ->
-            if (module.ecosystem != Ecosystem.Maven) {
-                listOf(Package(module, module.ecosystem, module.packageName))
-            } else {
-                listOfNotNull(
-                    Package(module, Ecosystem.Maven, module.coordinates),
-                    PIP_PACKAGES[module.artifactId]?.let { Package(module, Ecosystem.Pip, it) },
-                    NPM_PACKAGES[module.artifactId]?.let { Package(module, Ecosystem.Npm, it) },
-                )
-            }
-        }
-        // By group first, so `org.openrewrite:` sorts ahead of `org.openrewrite.recipe:`.
-        .sortedWith(compareBy({ it.ecosystem }, { it.name.substringBefore(':') }, { it.name }))
-
-    private val installs = packages.filter { it.module.artifactId !in VERSION_ONLY_MODULES }
+    // By group first, so `org.openrewrite:` sorts ahead of `org.openrewrite.recipe:`.
+    val modules = modules.sortedWith(compareBy({ it.ecosystem }, { it.packageName.substringBefore(':') }, { it.packageName }))
 
     fun javascript(): String = buildString {
         appendLine("const latestVersions = {")
         appendLine("  \"{{VERSION_REWRITE_RECIPE_BOM}}\": \"${rewriteRecipeBom.version}\",")
         appendLine("  \"{{VERSION_REWRITE_GRADLE_PLUGIN}}\": \"${gradlePlugin.version}\",")
         appendLine("  \"{{VERSION_REWRITE_MAVEN_PLUGIN}}\": \"${mavenPlugin.version}\",")
-        for (module in modules) {
+        for (module in headlines + modules) {
             appendLine("  \"${module.versionToken}\": \"${module.version}\",")
         }
         appendLine("};")
@@ -94,50 +89,50 @@ class LatestVersions(
 
     fun markdown(): String = buildString {
         append(HEADER)
-        for (module in listOf(rewriteBom, mavenPlugin, gradlePlugin, rewriteRecipeBom, moderneRecipeBom)) {
-            appendLine(row(module, Ecosystem.Maven, module.packageName, bold = true))
+        for (module in headlines) {
+            appendLine(row(module, bold = true))
         }
         append(RECIPE_MODULES)
-        for ((ecosystem, rows) in packages.groupBy(Package::ecosystem)) {
+        for ((ecosystem, rows) in modules.groupBy(Module::ecosystem)) {
             appendLine()
             appendLine("### ${ecosystem.title}")
             appendLine()
             appendLine("| Package | Version | Released | License |")
             appendLine("| ------- | ------- | -------- | ------- |")
-            for (pkg in rows) {
-                appendLine(row(pkg.module, pkg.ecosystem, pkg.name))
+            for (module in rows) {
+                appendLine(row(module))
             }
         }
         append(CLI_INSTALLATION)
-        appendLine(installCommands { install -> install.ecosystem.pinned(install.name, install.module.versionToken) })
+        appendLine(installCommands { it.ecosystem.pinned(it.packageName, it.versionToken) })
         append(LATEST_CLI_INSTALLATION)
-        appendLine(installCommands { install -> install.ecosystem.latest(install.name) })
+        appendLine(installCommands { it.ecosystem.latest(it.packageName) })
         append(MODERNE_INSTALLATION)
         append(installMutations())
         append(MARKETPLACE_SYNC)
     }
 
     /// Links to the GitHub repository and release when its source is public, or else to the Code Genome Project listing.
-    private fun row(module: Module, ecosystem: Ecosystem, name: String, bold: Boolean = false): String {
+    private fun row(module: Module, bold: Boolean = false): String {
         val (nameUrl, versionUrl) = if (module.repository.isNotEmpty()) {
             module.repository to "${module.repository}/releases/tag/v${module.version}"
         } else {
-            ecosystem.listing(module, name)?.let { it to "$it${module.version}/" } ?: (null to null)
+            module.ecosystem.listing(module)?.let { it to "$it${module.version}/" } ?: (null to null)
         }
         val emphasis = if (bold) "**" else ""
-        val label = "$emphasis$name$emphasis"
+        val label = "$emphasis${module.packageName}$emphasis"
         val linked = if (nameUrl == null) label else "[$label]($nameUrl)"
         val version = if (versionUrl == null) module.version else "[${module.version}]($versionUrl)"
         return "| $linked | $emphasis$version$emphasis | ${module.released ?: ""} | ${module.license.markdown()} |"
     }
 
-    private fun installCommands(packageReference: (Package) -> String): String =
-        installs.groupBy(Package::ecosystem).entries.joinToString("\n") { (ecosystem, packages) ->
+    private fun installCommands(packageReference: (Module) -> String): String =
+        modules.groupBy(Module::ecosystem).entries.joinToString("\n") { (ecosystem, packages) ->
             "mod config recipes ${ecosystem.cli} install ${packages.joinToString(" ", transform = packageReference)}"
         }
 
-    private fun installMutations(): String = installs.map(Package::module).distinct().joinToString("") { module ->
-        val alias = "load_${module.groupId}_${module.artifactId}".replace('-', '_').replace('.', '_')
+    private fun installMutations(): String = modules.joinToString("") { module ->
+        val alias = module.identifier("load").lowercase()
         val bundle = when (module.ecosystem) {
             Ecosystem.Maven ->
                 "maven: { groupId: \"${module.groupId}\", artifactId: \"${module.artifactId}\", version: \"LATEST\" }"
@@ -148,27 +143,5 @@ class LatestVersions(
             Ecosystem.Go -> "go: { packageName: \"${module.packageName}\" }"
         }
         "  $alias: installRecipesUniversal(bundle: { $bundle }) {\n    id\n  }\n"
-    }
-
-    companion object {
-        /// Modules listed for their version alone, as they ship no recipes to install.
-        val VERSION_ONLY_MODULES = setOf(
-            "rewrite-polyglot",
-            "rewrite-templating",
-            // Its Maven artifact is empty, and its Go module is in a private repository the Go module proxy cannot fetch.
-            "recipes-go-security",
-        )
-
-        val PIP_PACKAGES = mapOf(
-            "rewrite-python" to "openrewrite",
-            "rewrite-migrate-python" to "openrewrite-migrate-python",
-        )
-
-        val NPM_PACKAGES = mapOf(
-            "rewrite-javascript" to "@openrewrite/rewrite",
-            "rewrite-nodejs" to "@openrewrite/recipes-nodejs",
-            "rewrite-angular" to "@openrewrite/recipes-angular",
-            "rewrite-react" to "@openrewrite/recipes-react",
-        )
     }
 }
