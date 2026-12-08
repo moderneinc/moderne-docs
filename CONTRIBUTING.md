@@ -30,6 +30,9 @@ Write for a reviewer who will read the diff. Tell them why the change exists and
 
 * Lead with the problem, then what the change does, in a few sentences of plain prose.
 * Stay under 150 words unless the change genuinely needs more. Most docs PRs need one or two paragraphs.
+* Write at an 8th to 9th grade reading level, the same target as the docs themselves ([style guide rule 28](./STYLE_GUIDE.md#28-reading-level)). Use short sentences and everyday words.
+* Keep each paragraph to three or four sentences. Split a longer one, or turn it into a list if it is enumerating.
+* Follow the style guide's other prose rules (22-27) too. A PR description is read by people, so it needs the same plain writing as a docs page.
 * No headers or sections for a PR that touches a handful of pages.
 * Don't list the files you changed. The diff shows that.
 * Don't describe what the PR does not change, what you assumed, or how you verified it, unless a reviewer would otherwise have to ask.
@@ -40,9 +43,9 @@ If an AI tool drafts your description, give it these rules. Left alone it will p
 
 A good description for a change that redraws a diagram and touches four files:
 
-> The v2 architecture diagram showed a partial view of the platform, with generic "Moderne Worker" and "Recipe Execution" boxes and no indication that several services are only deployed when a tenant opts into a capability.
+> The v2 architecture diagram showed only part of the platform. It used generic "Moderne Worker" and "Recipe Execution" boxes. It also didn't show that some services are only deployed when a tenant turns on a capability.
 >
-> Redrew it from the per-service deploy files so each microservice appears by name, split into core services and optional ones gated behind a capability flag. Also published the diagram source as an editable .excalidraw file, matching what the v1 page already does.
+> I redrew it from the deploy file of each service, so every service now appears by name. Core services and optional ones are shown in separate groups. I also added the diagram source as an editable .excalidraw file, like the v1 page has.
 
 ## Commit messages
 
