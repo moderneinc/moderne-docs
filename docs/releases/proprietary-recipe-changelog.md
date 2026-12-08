@@ -10,6 +10,65 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 8, 2026
+
+#### recipes-javascript - 0.39.0
+
+* Re-use `isStringLiteral`, `present`, `moduleNameOf` and other helpers
+* Migrate npm global to native globals
+* Register `UseNativeTypeCheckingMethods` in the marketplace
+* Add recipes-solid: Solid 1 to 2 migration recipes
+* Add jQuery 3.8, 4.0 and 4.1 upgrade recipes
+
+#### rewrite-angular - 1.51.0
+
+* Stop crashing on enum member initializers in object literal recipes
+* Call migrated signal queries where `MigrateQueryToSignal` reads them
+
+#### rewrite-hibernate - 0.67.0
+
+* Add `MigrateToHibernateSearch90` for the removed automatic indexing API
+* Remove stale `@ExpectedToFail` from `RecipeLoadingTest`
+
+#### rewrite-java-security - 3.81.0
+
+* Include CVEs that GitHub hasn't reviewed yet from CVE records
+* Stop `FindAzureSecrets` from matching the end of longer base64 values
+* Scan each source file once in FindSecretsVisitor (continues #515)
+
+#### rewrite-kubernetes - 3.57.0
+
+* Add ChangeValuesImage to update images in Helm values files
+* Find PodSecurityPolicies, split out Config Connector practices, migrate ingress class annotation
+
+#### rewrite-migrate-python - 0.53.0
+
+* Match `datetime.today()` declared on either `date` or `datetime`
+
+#### rewrite-prethink - 0.55.0
+
+* Reduce accumulator memory retention in ExtractDependencyUsage
+* Measure classes one source file at a time in FindCodeSmells and FindClassMetrics
+
+#### rewrite-program-analysis - 0.57.0
+
+* Skip `@Cleanup`, no-op `close()` and memory streams in `FindUnclosedResources`
+
+#### rewrite-spring - 0.82.0
+
+* Migrate Spring Cloud Hoxton with Netflix Hystrix, Ribbon and Zuul to Spring Cloud 2020.0
+* Migrate Spring Cloud Stream annotations, the Kinesis binder and DynamoDB Local off end-of-life libraries
+* Migrate MappingJackson2MessageConverter to Jackson 3 and stop flagging beans that only register built-in modules
+
+#### rewrite-static-analysis - 0.39.0
+
+* `MakeFinalizeProtectedTest` - fix one test snippet
+
+#### rewrite-terraform - 3.53.0
+
+* Add Lambda runtime upgrade and deprecated runtime search recipes
+* Add TerraformInventory recipe with data tables
+
 ## December 5, 2026
 
 #### recipes-csharp - 0.43.0
