@@ -1,68 +1,96 @@
 package io.moderne.docs
 
+import java.io.InputStream
+import java.net.http.HttpResponse
+import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.zip.ZipInputStream
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
 
-/// Resolves the recipe modules published to npm, NuGet, PyPI or as Go modules alone, which have no Maven artifact
-/// with their recipes to resolve a version from.
+/// Looks up the license, source repository and release date of the packages in the recipe catalog, from the
+/// registry each one is published to.
 class PackageRegistries(codegenomeUsername: String, codegenomePassword: String) {
-    private enum class Registry(val ecosystem: Ecosystem) {
-        CodeGenomeNpm(Ecosystem.Npm),
-        CodeGenomeNuGet(Ecosystem.NuGet),
-        Go(Ecosystem.Go),
+    private val authorization = mapOf("Authorization" to basicAuthorization(codegenomeUsername, codegenomePassword))
+
+    fun module(pkg: CatalogPackage, warn: (String) -> Unit): Module = when (pkg.ecosystem) {
+        Ecosystem.Maven -> maven(pkg, warn)
+        Ecosystem.Npm -> npm(pkg, warn)
+        Ecosystem.NuGet -> nuget(pkg)
+        Ecosystem.Pip -> pip(pkg, warn)
+        Ecosystem.Go -> go(pkg, warn)
     }
 
-    private class Package(val groupId: String, val artifactId: String, val name: String, val repository: String, val registry: Registry)
+    /// The day [module]'s Maven artifact was published to the Code Genome Project, or `null` when that is unknown.
+    fun mavenReleaseDate(module: Module, warn: (String) -> Unit): LocalDate? =
+        releaseDate(pomUrl(module.groupId, module.artifactId, module.version), module.coordinates, warn)
 
-    private val codegenomeAuthorization = basicAuthorization(codegenomeUsername, codegenomePassword)
+    private fun maven(pkg: CatalogPackage, warn: (String) -> Unit): Module {
+        val (groupId, artifactId) = pkg.name.split(':', limit = 2)
+        val pom = codegenome(pomUrl(groupId, artifactId, pkg.version)).body().use(Pom::parse)
+        return Module.of(pom).copy(released = mavenReleaseDate(Module.of(pom), warn))
+    }
 
-    fun modules(warn: (String) -> Unit): List<Module> = PACKAGES.mapNotNull { pkg ->
-        runCatching { latestVersion(pkg) }
-            .onFailure { warn("Could not resolve the latest version of ${pkg.name}: ${it.message}") }
-            .getOrNull()
-            ?.let { Module(pkg.groupId, pkg.artifactId, it, License.Proprietary, pkg.repository, pkg.registry.ecosystem, pkg.name) }
-    } + pypiModules(warn)
-
-    private fun latestVersion(pkg: Package): String? = when (pkg.registry) {
-        // moderneinc/recipes-javascript stopped publishing to registry.npmjs.org at 0.1.2.
-        Registry.CodeGenomeNpm ->
-            (codegenomeJson("npm/${pkg.name}")["dist-tags"] as Map<*, *>)["latest"] as String?
-        // The Code Genome Project replaces nuget.org as the registry these are published to.
-        Registry.CodeGenomeNuGet ->
-            (codegenomeJson("nuget/v3/flatcontainer/${pkg.name.lowercase()}/index.json")["versions"] as List<*>)
-                .map { it as String }
-                .lastOrNull { '-' !in it }
-        Registry.Go -> {
-            val escaped = pkg.name.replace(Regex("[A-Z]")) { "!" + it.value.lowercase() }
-            (json("https://proxy.golang.org/$escaped/@latest")["Version"] as String).removePrefix("v").takeIf { '-' !in it }
+    // moderneinc/recipes-javascript stopped publishing to registry.npmjs.org at 0.1.2.
+    private fun npm(pkg: CatalogPackage, warn: (String) -> Unit): Module {
+        val manifest = (httpGetJson("$CODEGENOME/npm/${pkg.name}", authorization) as Map<*, *>)
+            .let { (it["versions"] as Map<*, *>)[pkg.version] as Map<*, *> }
+        val repository = when (val declared = manifest["repository"]) {
+            is Map<*, *> -> declared["url"] as String?
+            else -> declared as String?
         }
+        val tarball = (manifest["dist"] as Map<*, *>)["tarball"] as String
+        return Module.of(
+            Ecosystem.Npm, pkg.name, pkg.version, License.named(manifest["license"] as String?), github(repository),
+            releaseDate(tarball, pkg.name, warn),
+        )
     }
 
-    /// Every project the Code Genome Project hosts on PyPI, except those installed alongside their Maven artifact.
-    private fun pypiModules(warn: (String) -> Unit): List<Module> =
-        runCatching { (pypiJson("")["projects"] as List<*>).map { (it as Map<*, *>)["name"] as String } }
-            .onFailure { warn("Could not list the PyPI projects: ${it.message}") }
-            .getOrDefault(emptyList())
-            .filterNot { it in LatestVersions.PIP_PACKAGES.values || it in PYPI_NON_RECIPE_PROJECTS }
-            .mapNotNull { project ->
-                runCatching { pypiModule(project) }
-                    .onFailure { warn("Could not resolve the latest version of $project: ${it.message}") }
-                    .getOrNull()
-            }
+    // The Code Genome Project replaces nuget.org as the registry these are published to.
+    private fun nuget(pkg: CatalogPackage): Module {
+        val id = pkg.name.lowercase()
+        val response = codegenome("$CODEGENOME/nuget/v3/flatcontainer/$id/${pkg.version}/$id.${pkg.version}.nupkg")
+        val nupkg = ZipInputStream(response.body()).use { zip ->
+            generateSequence { zip.nextEntry }.filterNot { it.isDirectory }
+                .associate { it.name to zip.readAllBytes().toString(Charsets.UTF_8) }
+        }
+        val nuspec = Nuspec.parse(nupkg.entries.first { it.key.endsWith(".nuspec") }.value)
+        val license = nuspec.licenseExpression ?: nuspec.licenseFile?.let(nupkg::get)
+        return Module.of(Ecosystem.NuGet, pkg.name, pkg.version, License.named(license), github(nuspec.repository), lastModified(response))
+    }
 
-    private fun pypiModule(project: String): Module? {
-        val (version, wheelPath) = (pypiJson("$project/")["files"] as List<*>)
-            .map { it as Map<*, *> }
-            .mapNotNull { file -> FINAL_WHEEL.find(file["filename"] as String)?.let { it.groupValues[1] to file["url"] as String } }
-            .maxWithOrNull(compareBy(VERSION_ORDER) { it.first })
-            ?: return null
+    private fun pip(pkg: CatalogPackage, warn: (String) -> Unit): Module {
+        val wheelPath = (pypiJson("${pkg.name}/")["files"] as List<*>)
+            .map { (it as Map<*, *>)["filename"] as String to it["url"] as String }
+            .first { (filename, _) -> FINAL_WHEEL.find(filename)?.groupValues?.get(1) == pkg.version }
+            .second
         val metadata = WheelMetadata.parse(wheelMetadata("$CODEGENOME$wheelPath"))
-        return Module("pypi", project, version, metadata.license, metadata.repository, Ecosystem.Pip, project)
+        return Module.of(Ecosystem.Pip, pkg.name, pkg.version, metadata.license, metadata.repository, releaseDate("$CODEGENOME$wheelPath", pkg.name, warn))
     }
+
+    private fun go(pkg: CatalogPackage, warn: (String) -> Unit): Module {
+        val escaped = pkg.name.replace(Regex("[A-Z]")) { "!" + it.value.lowercase() }
+        val info = httpGetJson("https://proxy.golang.org/$escaped/@v/v${pkg.version}.info") as Map<*, *>
+        val origin = info["Origin"] as Map<*, *>?
+        val repository = github(origin?.get("URL") as String?)
+        // The module zip holds the LICENSE too, but runs to megabytes, so read it from the tagged source instead.
+        val license = repository.takeIf(String::isNotEmpty)?.let { github ->
+            runCatching { httpGetBody("${github.replace("github.com", "raw.githubusercontent.com")}/${origin!!["Ref"]}/LICENSE") }
+                .onFailure { warn("Could not read the license of ${pkg.name}: ${it.message}") }
+                .getOrNull()
+        }
+        val released = OffsetDateTime.parse(info["Time"] as String).withOffsetSameInstant(ZoneOffset.UTC).toLocalDate()
+        return Module.of(Ecosystem.Go, pkg.name, pkg.version, License.named(license), repository, released)
+    }
+
+    private fun releaseDate(url: String, name: String, warn: (String) -> Unit): LocalDate? =
+        runCatching { httpLastModified(url, if (url.startsWith(CODEGENOME)) authorization else emptyMap()) }
+            .onFailure { warn("Could not resolve the release date of $name: ${it.message}") }
+            .getOrNull()
 
     private fun wheelMetadata(url: String): String {
-        val response = httpGetStream(url, mapOf("Authorization" to codegenomeAuthorization))
-        check(response.statusCode() == 200) { "GET $url returned ${response.statusCode()}" }
-        ZipInputStream(response.body()).use { wheel ->
+        ZipInputStream(codegenome(url).body()).use { wheel ->
             generateSequence { wheel.nextEntry }.forEach { entry ->
                 if (entry.name.endsWith(".dist-info/METADATA")) return wheel.readAllBytes().toString(Charsets.UTF_8)
             }
@@ -70,46 +98,44 @@ class PackageRegistries(codegenomeUsername: String, codegenomePassword: String) 
         error("$url has no METADATA")
     }
 
+    private fun codegenome(url: String): HttpResponse<InputStream> {
+        val response = httpGetStream(url, authorization)
+        check(response.statusCode() == 200) { "GET $url returned ${response.statusCode()}" }
+        return response
+    }
+
     private fun pypiJson(path: String) =
-        codegenomeJson("pypi/simple/$path", mapOf("Accept" to "application/vnd.pypi.simple.v1+json"))
-
-    private fun codegenomeJson(path: String, headers: Map<String, String> = emptyMap()) =
-        json("$CODEGENOME/$path", headers + ("Authorization" to codegenomeAuthorization))
-
-    private fun json(url: String, headers: Map<String, String> = emptyMap()) = httpGetJson(url, headers) as Map<*, *>
+        httpGetJson("$CODEGENOME/pypi/simple/$path", authorization + ("Accept" to "application/vnd.pypi.simple.v1+json")) as Map<*, *>
 
     internal companion object {
         const val CODEGENOME = "https://artifacts.codegenomeproject.org"
-        const val RECIPES_JAVASCRIPT = "https://github.com/moderneinc/recipes-javascript"
-        const val RECIPES_CSHARP = "https://github.com/moderneinc/recipes-csharp"
-
-        val PYPI_NON_RECIPE_PROJECTS = setOf("moderne-visualizations-misc")
 
         /// A wheel file name with a final release version, leaving out dev, pre and post releases.
         val FINAL_WHEEL = Regex("^[^-]+-(\\d+(?:\\.\\d+)*)-.+\\.whl$")
 
-        val VERSION_ORDER = Comparator<String> { a, b ->
-            val left = a.split('.').map(String::toInt)
-            val right = b.split('.').map(String::toInt)
-            left.zip(right).map { (l, r) -> l.compareTo(r) }.firstOrNull { it != 0 } ?: left.size.compareTo(right.size)
+        fun pomUrl(groupId: String, artifactId: String, version: String) =
+            "$CODEGENOME/maven/${groupId.replace('.', '/')}/$artifactId/$version/$artifactId-$version.pom"
+
+        fun github(url: String?): String = url?.let { Pom.GITHUB_REPOSITORY.find(it)?.value }.orEmpty()
+    }
+}
+
+/// The license and source repository a `.nuspec` file declares.
+internal class Nuspec(val licenseExpression: String?, val licenseFile: String?, val repository: String?) {
+    companion object {
+        fun parse(xml: String): Nuspec {
+            val factory = DocumentBuilderFactory.newInstance()
+            val metadata = factory.newDocumentBuilder().parse(xml.trimStart('﻿').byteInputStream()).documentElement
+                .getElementsByTagName("metadata").item(0) as org.w3c.dom.Element
+            val license = metadata.getElementsByTagName("license").item(0) as org.w3c.dom.Element?
+            val repository = metadata.getElementsByTagName("repository").item(0) as org.w3c.dom.Element?
+            val licenseText = license?.textContent?.trim()
+            return Nuspec(
+                licenseExpression = licenseText.takeIf { license?.getAttribute("type") == "expression" },
+                licenseFile = licenseText.takeIf { license?.getAttribute("type") == "file" },
+                repository = repository?.getAttribute("url")?.takeIf(String::isNotEmpty),
+            )
         }
-
-        val RECIPES_JAVASCRIPT_PACKAGES = listOf(
-            "code-quality", "date-libraries", "esm", "express", "fastify", "lodash", "nodejs", "playwright", "primeng", "testing",
-            "typescript", "ui5",
-        )
-
-        private val PACKAGES = RECIPES_JAVASCRIPT_PACKAGES.map {
-            Package("io.moderne.recipe", "recipes-javascript-$it", "@moderneinc/recipes-$it", RECIPES_JAVASCRIPT, Registry.CodeGenomeNpm)
-        } + listOf(
-            Package("io.moderne.recipe", "recipes-code-quality", "OpenRewrite.Recipes.CSharp.CodeQuality", RECIPES_CSHARP, Registry.CodeGenomeNuGet),
-            Package("io.moderne.recipe", "recipes-migrate-dotnet", "OpenRewrite.Recipes.CSharp.Migration.Dotnet", RECIPES_CSHARP, Registry.CodeGenomeNuGet),
-            Package("io.moderne.recipe", "recipes-tunit", "OpenRewrite.Recipes.CSharp.Migration.TUnit", RECIPES_CSHARP, Registry.CodeGenomeNuGet),
-            Package("io.moderne.recipe", "recipes-csharp-core", "OpenRewrite.Recipes.CSharp.Core", RECIPES_CSHARP, Registry.CodeGenomeNuGet),
-            Package("org.openrewrite.recipe", "recipes-go", "github.com/moderneinc/recipes-go", "https://github.com/moderneinc/recipes-go", Registry.Go),
-            Package("io.moderne.recipe", "recipes-csharp-security", "OpenRewrite.Recipes.CSharp.Security", "https://github.com/moderneinc/recipes-csharp-security", Registry.CodeGenomeNuGet),
-            Package("io.moderne.recipe", "recipes-javascript-security", "@openrewrite/recipes-javascript-security", "https://github.com/moderneinc/recipes-javascript-security", Registry.CodeGenomeNpm),
-        )
     }
 }
 

@@ -6,11 +6,12 @@ import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element
 
 /// Moderne licenses link relative to the latest versions page, so the docs build checks them.
+/// Titles are kept short so the version tables fit without wrapping.
 enum class License(val title: String, val url: String) {
-    Apache2("Apache License Version 2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
-    MSAL("Moderne Source Available License", "../../../licensing/moderne-source-available-license.md"),
-    Proprietary("Moderne Proprietary License", "../../../licensing/overview.md"),
-    Unknown("License Unknown", "");
+    Apache2("Apache 2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
+    MSAL("Source Available", "../../../licensing/moderne-source-available-license.md"),
+    Proprietary("Proprietary", "../../../licensing/overview.md"),
+    Unknown("Unknown", "");
 
     fun markdown() = if (url.isEmpty()) title else "[$title]($url)"
 
@@ -23,12 +24,15 @@ enum class License(val title: String, val url: String) {
             else -> Unknown
         }
 
-        fun named(name: String?): License = when {
-            name == null -> Unknown
-            "Apache" in name -> Apache2
-            "Source Available" in name -> MSAL
-            "Proprietary" in name -> Proprietary
-            else -> Unknown
+        /// Matches a license by name, as an SPDX expression such as `LicenseRef-Moderne-Source-Available` or as prose.
+        fun named(name: String?): License {
+            val words = name?.replace('-', ' ') ?: return Unknown
+            return when {
+                "Apache" in words -> Apache2
+                "Source Available" in words -> MSAL
+                "Proprietary" in words -> Proprietary
+                else -> Unknown
+            }
         }
     }
 }
