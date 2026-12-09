@@ -10,6 +10,68 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 9, 2026
+
+#### recipes-csharp - 0.47.0
+
+* Declare the Moderne Proprietary license in the recipe NuGet packages
+* Make UpgradeToDotNet10 produce a buildable, complete .NET 10 migration
+* Gate CodeQuality recipes by language version and target framework
+* Make MakeFieldReadOnly add readonly only where every write is in a constructor
+* `UpgradeToNetFramework48Sdk` - keep build settings and produce projects that build
+* Keep comments and preprocessor directives in code quality recipes
+
+#### recipes-javascript - 0.40.0
+
+* Code quality: adopt `Expression.unwrapWithSpace` in parenthesis walkers
+* Add `recipes-storybook` with the Storybook 7 to 10 upgrades
+* Mark recipes-solid and recipes-express sources as Moderne Proprietary
+
+#### rewrite-compiled-analysis - 0.54.0
+
+* Remove unused Apache licenseHeader.txt
+
+#### rewrite-devcenter - 1.71.0
+
+* Ship the standard Moderne Source Available License text
+
+#### rewrite-java-security - 3.82.0
+
+* GitHub advisories and endoflife.date data as of 2026-12-08T0926
+
+#### rewrite-kubernetes - 3.58.0
+
+* Render Helm charts in tests before and after a recipe runs
+* Find unused and undefined Helm values, and rename a values key
+
+#### rewrite-mainframe - 3.41.0
+
+* Ship the standard Moderne Source Available License text
+
+#### rewrite-program-analysis - 0.58.0
+
+* Pass `JavaPrinter` to `printTrimmed()` in the taint fallbacks
+
+#### rewrite-react - 0.46.0
+
+* Give the Enzyme toolchain tests time to install old toolchains
+* Add Redux Toolkit 2.0 migration recipes
+* Enzyme to RTL: convert renders that a `describe`-level helper returns
+
+#### rewrite-spring - 0.83.0
+
+* Migrate more Jackson 2 message converter setups to Jackson 3 without leaving TODOs
+* Rely on `DeleteSpringProperty` removing nested and indexed child keys
+
+#### rewrite-struts - 0.68.0
+
+* Add the Moderne Proprietary license file
+
+#### rewrite-terraform - 3.54.0
+
+* Make S3 recipes provider-version aware and add AWS rules
+* Add UpgradeAwsProviderTo6, with To5 and To4 below it
+
 ## December 8, 2026
 
 #### recipes-javascript - 0.39.0
