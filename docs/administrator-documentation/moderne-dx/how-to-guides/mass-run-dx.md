@@ -13,6 +13,10 @@ With mass run, central teams and business unit leaders can do things like:
 * Push critical security fixes out to teams across the organization
 * Generate reports and DevCenter dashboards
 
+:::tip
+If you'd rather start recipe runs from the Moderne DX UI, you can [add self-hosted workers](./self-hosted-workers-dx.md) that run them for you.
+:::
+
 ## Prerequisites
 
 Before setting up mass run, you'll need to have [mass ingest](./mass-ingest-dx.md) configured and running.

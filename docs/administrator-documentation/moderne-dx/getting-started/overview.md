@@ -13,7 +13,7 @@ Because of that, you can try DX out on your own machine first. Once you're happy
 
 ## How DX fits with mass ingest and the CLI
 
-DX doesn't build LSTs, and it doesn't run recipes. Instead, it works alongside two things you already have:
+DX doesn't build LSTs, and it doesn't run recipes on its own. Instead, it works alongside two things you already have:
 
 * **[Mass ingest](../how-to-guides/mass-ingest-dx.md)** builds an [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) for every repository in your [`repos.csv` file](../how-to-guides/mass-ingest-dx.md#creating-the-reposcsv-file) and publishes it to your artifact repository. It also publishes a `repos-lock.csv` file that lists where each LST is.
 * **The [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-intro.md)** runs recipes on your developers' machines. It runs them against LSTs that it downloads from your artifact repository.
@@ -31,6 +31,7 @@ flowchart TB
         cli -->|recipes, sync, changesets| dx
         dx -.->|read access, optional| scm[("Your SCM")]
         dx -->|sign-in| idp[("Your identity provider")]
+        workers["Self-hosted workers, optional"] -.->|recipe runs| dx
     end
     dx -->|recipes, its host name and certificate| cgp["Code Genome Project"]
 ```
@@ -50,13 +51,13 @@ DX isn't a separate product. It's the Moderne Platform, configured to run a smal
 | Sign-in through your identity provider              |                        Yes                         |                  Yes                   |
 | A status page with every service's metrics and logs |                        Yes                         |                  Yes                   |
 | CLI telemetry for usage reporting                   |                        Yes                         |                  Yes                   |
-| Recipe runs started from the UI                     | No. The marketplace shows the CLI command instead. |                  Yes                   |
+| Recipe runs started from the UI                     |     On self-hosted workers, once you add them      |                  Yes                   |
 | Commits and pull requests made from the UI          |                         No                         |                  Yes                   |
 | Visualizations, DevCenter, and audit logs in the UI |                         No                         |                  Yes                   |
 | Moddy                                               |                         No                         |                  Yes                   |
 | Where it runs                                       |               A machine you control                | A single-tenant SaaS hosted by Moderne |
 
-In the recipe marketplace, the **Run with the CLI** button will give your developers the commands they need to sync an organization and run a recipe with the options they picked.
+DX doesn't come with anything to run recipes on. If you'd like your developers to start recipe runs from the UI, you will need to [add self-hosted workers](../how-to-guides/self-hosted-workers-dx.md). Until you do, a run started from the UI will wait for a worker to pick it up.
 
 ## Where to run DX
 
@@ -68,4 +69,5 @@ If you're just trying DX out, you can start it from a terminal on your own machi
 
 * [Install and configure Moderne DX](./installing-moderne-dx.md).
 * [Set up mass ingest](../how-to-guides/mass-ingest-dx.md) to build the LSTs that DX reads.
+* [Add self-hosted workers](../how-to-guides/self-hosted-workers-dx.md) to run recipes from the DX UI.
 * Look up a setting in the [`moderne.yml` reference](../references/moderne-yml-reference.md).
