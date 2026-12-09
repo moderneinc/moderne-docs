@@ -290,6 +290,7 @@ const dx = {
         'administrator-documentation/moderne-dx/how-to-guides/repository-access-control',
         'administrator-documentation/moderne-dx/how-to-guides/mass-ingest-dx',
         'administrator-documentation/moderne-dx/how-to-guides/mass-run-dx',
+        'administrator-documentation/moderne-dx/how-to-guides/self-hosted-workers-dx',
         'administrator-documentation/moderne-dx/how-to-guides/configure-telemetry-dx',
       ],
     },
