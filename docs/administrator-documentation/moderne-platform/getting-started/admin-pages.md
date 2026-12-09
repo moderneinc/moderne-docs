@@ -71,3 +71,8 @@ The users page lets you see who has access to your tenant along with their usern
   ![Users page](./assets/users-page.png)
   <figcaption>_Users page_</figcaption>
 </figure>
+## Apps page
+
+The apps page lets you create and manage [Moderne Apps](../how-to-guides/moderne-apps.md). An app is an account for automation, such as a CI pipeline or a coding agent. Each app has its own private key, scopes, and organizations. Click an app to open its details page. From there, you can change its scopes and organizations, rotate its keys, revoke its tokens, or disable it.
+
+{/* TODO screenshot: the Apps tab listing apps with their status, scopes, organizations, and keys */}

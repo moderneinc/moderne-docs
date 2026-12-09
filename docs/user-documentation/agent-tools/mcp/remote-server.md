@@ -189,6 +189,7 @@ Recipe runs are not allowed against the root organization (`ALL`). Pass a specif
 | `findImplementations`      | Finds the classes that extend or implement a type.                                                                                                            |
 | `usageExamples`            | Shows how a method, constructor, or program is usually called.                                                                                                |
 | `readFile`                 | Reads a file from a search result at the commit the search read.                                                                                              |
+| `codeNavigate`             | Finds where a symbol is declared, across repositories and into dependency sources, or lists what a file declares.                                             |
 | `listOrganizations`        | Lists the organizations you can see, to find the `organizationId` the other tools take.                                                                       |
 | `createUserOrganization`   | Creates a private organization from a list of repositories, so a recipe can run against just those.                                                           |
 | `updateUserOrganization`   | Renames one of your user organizations or replaces its repository list.                                                                                       |
@@ -196,7 +197,7 @@ Recipe runs are not allowed against the root organization (`ALL`). Pass a specif
 
 A typical recipe flow is to find a recipe with `searchForRecipe`, inspect it with `describeRecipeOptions` and `describeRecipeDataTables`, run it with `runRecipe`, and then query the results with `processDataTableSql`. A recipe run can take a little time, so your agent waits for it to finish before returning the results.
 
-A typical code search flow starts with `codeSearch` (which takes the same queries as the [Platform's Code search page](../../moderne-platform/getting-started/code-search.md)) or with one of the `find` tools for a common lookup. If a match looks interesting, `readFile` pulls up more of that file. If what the agent really wants is a number or a breakdown rather than a list of matches, the `codeSearchSql` tool is used. A `codeSearch` or `codeSearchSql` search can be saved as a [changeset](../../moderne-platform/references/changesets.md).
+A typical code search flow starts with `codeSearch` (which takes the same queries as the [Platform's Code search page](../../moderne-platform/getting-started/code-search.md)) or with one of the `find` tools for a common lookup. If a match looks interesting, `readFile` pulls up more of that file, and `codeNavigate` follows a symbol to its [definition](../code-navigation.md). If what the agent really wants is a number or a breakdown rather than a list of matches, the `codeSearchSql` tool is used. A `codeSearch` or `codeSearchSql` search can be saved as a [changeset](../../moderne-platform/references/changesets.md).
 
 The organization tools fit into either flow. An agent that hasn't been told which organization to use can find one with `listOrganizations`. Once a search or recipe has turned up a set of repositories, `createUserOrganization` groups them into an organization that `runRecipe` can target.
 

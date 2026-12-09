@@ -591,5 +591,6 @@ Since Code Search supports both Sourcegraph and Zoekt query syntax as well as Co
 
 ## Next steps
 
+* [Follow a match to its definition with code navigation](./code-navigation.md), across repositories and into dependency sources.
 * [Moderne CLI reference](../moderne-cli/cli-reference.md) for the full `mod search` command documentation.
 * [Getting started with Code Search](../moderne-platform/getting-started/code-search.md) to run the same searches from the Moderne Platform (no local sync required).

@@ -61,7 +61,7 @@ Each page of search results is capped at ten seconds. If the search runs out of 
 :::
 
 :::info
-A search only covers repositories you have permission to read. An empty result can mean no access as well as no match.
+A search only covers repositories you have permission to read in your source control system. An empty result can mean no access as well as no match. Administrators are the exception, since by default they can search every repository in their organizations.
 :::
 
 ### Seeing what a match resolved to
@@ -72,6 +72,24 @@ Some matches come with a note that explains why they matched, which opens in a p
   ![A Code search match with its note open in a popover, showing the dependency org.springframework:spring-web:5.1.8.RELEASE](./assets/code-search-match-note.png)
   <figcaption></figcaption>
 </figure>
+
+### Following a match to its definition
+
+Click a result to open the file in a tab. From there, you can go to a name's definition or find its references, even when they're in another repository or in a dependency. The [code navigation guide](../../agent-tools/code-navigation.md#navigating-in-the-moderne-platform) shows how.
+
+### Working with tabs
+
+Tabs work like preview tabs in VS Code:
+
+* The first tab is the search home, and it's always there.
+* A new search opens in the preview tab and replaces what it showed. To keep a tab open, double-click it.
+* A file you open from a kept tab goes to the preview tab, so the kept tab stays as it was.
+* To open a definition in a new tab instead, middle-click the name.
+* Each tab has back and forward arrows that step through what you've opened in that tab.
+
+:::tip
+Your browser still owns `Cmd+W` and `Ctrl+W`. Those shortcuts close the whole browser tab, not a tab in Moderne.
+:::
 
 ## Writing queries
 

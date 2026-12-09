@@ -20,7 +20,7 @@ In both cases the credential is yours, and Moderne acts as you. A token never gr
 * You will only see diffs for repositories you can read. If a recipe changed a repository you don't have access to, you will still see its file and change counts, but not the underlying changes.
 * A commit will only succeed for repositories you can push to.
 
-This applies to administrators too. Being an administrator in Moderne does not grant access to repositories your SCM account cannot reach. For more on how this interacts with the rest of the permission model, please read the [user roles reference](../../../administrator-documentation/moderne-platform/references/user-roles.md).
+Administrators see more by default. They can view diffs and Code Search matches for any repository in their organizations, even if their own SCM account can't open it. Committing still uses their own credentials, so administrators can only commit to repositories they can push to. For more on how this interacts with the rest of the permission model, please read the [user roles reference](../../../administrator-documentation/moderne-platform/references/user-roles.md).
 
 ## Connecting your SCM account
 
