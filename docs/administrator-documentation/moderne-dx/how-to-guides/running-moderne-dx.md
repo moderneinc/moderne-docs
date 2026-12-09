@@ -130,12 +130,6 @@ Then add the provider in Keycloak:
 5. If your identity provider requires Proof Key for Code Exchange (PKCE), turn on **Use PKCE** and set **PKCE Method** to `S256`.
 6. Set **Sync mode** to `Force` and click **Save**.
 
-You don't need mappers for each user's name and email address. Keycloak copies the standard `given_name`, `family_name`, and `email` claims for you.
-
-:::warning
-Every **Attribute Importer** mapper needs its **Claim** field filled in. A mapper with an empty **Claim** will make every sign-in through the provider fail.
-:::
-
 #### Choosing DX's administrators by group
 
 To grant access to administer DX, you will grant the `admin` realm role in Keycloak. To give that role to everyone in one of your identity provider's groups, we will set up a mapper, which will grant or remove the `admin` role each time the user logs in.
