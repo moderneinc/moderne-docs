@@ -210,7 +210,7 @@ mod config recipes yaml install ~/moderne-workshop/stringutils.yml
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.14.8
+Moderne CLI 4.14.9
 
 ● Installing recipes from YAML files
 
@@ -245,7 +245,7 @@ mod run ~/moderne-workshop --recipe com.yourorg.UseApacheStringUtils
    ▛▀▀█▀▛▀▀▀▀▜
    ▌▟▀  ▛▀▀▀▀▜
    ▀▀▀▀▀▀▀▀▀▀▀
-Moderne CLI 4.14.8
+Moderne CLI 4.14.9
 
 ● Reading organization
 

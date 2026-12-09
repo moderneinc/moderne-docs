@@ -1153,7 +1153,7 @@ mod config [subcommands]
 ### Examples
 
 ```
-mod config moderne edit --api <tenant-api-gateway> --token <token>
+mod config moderne edit <host>
 ```
 
 
@@ -6807,7 +6807,7 @@ mod config http trust-store edit system
 
 | Name | Description |
 | ---- | ----------- |
-| `--password` |  The password used to access the truststore. |
+| `--password` |  The password used to access the truststore. Ignored on Mac and Windows. |
 | `--stacktrace` |  Print the full stack trace on validation error |
 
 
@@ -7000,7 +7000,7 @@ mod config java [subcommands]
 * `download`: Configures where the CLI downloads JDKs from.
 * `installation`: Configures locations of JDKs that can be used by build tools.
 * `jdk`: (DEPRECATED) Use `installation` instead. Configures locations of JDKs that can be used by build tools.
-* `options`: Configures JVM options for use building LSTs and running recipes.
+* `options`: Configures JVM options for the build tools that build LSTs.
 * `version`: Configures the JDK to use.
 
 ## mod config java download
@@ -7236,10 +7236,10 @@ mod config java jdk list
 
 ## mod config java options
 
-Configures JVM options for use building LSTs and running recipes.
+Configures JVM options for the build tools that build LSTs.
 
 
-Must be configured before you can run the build command if non-standard VM options are required.
+Must be configured before you can run the build command if non-standard VM options are required. These options do not reach the JVM of mod itself, which runs recipes: set its options, such as -Xmx, in the MODERNE\_OPTS environment variable.
 
 ### Usage
 
@@ -7250,16 +7250,16 @@ mod config java options [subcommands]
 
 ### Subcommands
 
-* `edit`: Configures JVM options for use building LSTs and running recipes.
+* `edit`: Configures JVM options for the build tools that build LSTs.
 * `delete`: Removes configured JVM options. The CLI will no longer use custom JVM options.
 * `show`: Displays the configured JVM options.
 
 ## mod config java options edit
 
-Configures JVM options for use building LSTs and running recipes.
+Configures JVM options for the build tools that build LSTs.
 
 
-Must be configured before you can run the build command if non-standard VM options are required.
+Must be configured before you can run the build command if non-standard VM options are required. These options do not reach the JVM of mod itself, which runs recipes: set its options, such as -Xmx, in the MODERNE\_OPTS environment variable.
 
 ### Usage
 
@@ -8442,7 +8442,7 @@ mod config moderne edit [parameters]
 ### Examples
 
 ```
-mod config moderne edit <host> --token <token>
+mod config moderne edit <host>
 
 mod config moderne edit <host> --app <client-id> --key-file <path>
 ```
@@ -9959,7 +9959,7 @@ mod config recipes artifacts go show
 Pack the build of a recipe project into a zip that runs as it is wherever it is put.
 
 
-The zip holds the project's jars and everything they run with, the recipes they provide, and what built them. Put it in another working set's **.moderne/recipes/** to run its recipes there in place of any published under the same names, or push it to Moderne to run it once. Only the build of a Gradle or Maven recipe project can be bundled.
+The zip holds the project's jars and everything they run with, the recipes they provide, and what built them. Put it in another working set's **.moderne/recipes/** to run its recipes there in place of any published under the same names, or push it to Moderne to run it once. A pip project's zip holds its sdist in place of jars, and the sdist is built wherever the zip is put. An npm project cannot be bundled.
 
 ### Usage
 
@@ -9979,7 +9979,7 @@ mod config recipes bundle push .moderne/recipes/rewrite-spring
 
 | Name | Description |
 | ---- | ----------- |
-| `project` |  The directory of a Gradle or Maven recipe project. It is built first when its source changed. |
+| `project` |  The directory of a Gradle, Maven or pip recipe project. It is built first when its source changed. |
 
 ### Options
 
@@ -10015,7 +10015,7 @@ mod config recipes bundle push .moderne/recipes/rewrite-spring
 
 | Name | Description |
 | ---- | ----------- |
-| `project` |  The directory of a Gradle or Maven recipe project. It is built first when its source changed. |
+| `project` |  The directory of a Gradle, Maven or pip recipe project. It is built first when its source changed. |
 
 
 
@@ -12557,6 +12557,7 @@ mod git sync csv /path/to/working-set github://github.com/openrewrite
 | `--limit` |  (DEPRECATED) Has no effect. |  |
 | `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |  |
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |  |
+| `--recurse-submodules` |  Equivalent to the **git clone --recurse-submodules** option. |  |
 | `--repository` |  Sync only this repository. Name it by its path in Moderne. Repositories already in the working set stay. Repeat to name more. | `acme/billing` |
 | `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |  |
 | `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. |  |
@@ -12608,6 +12609,7 @@ mod git sync moderne /path/to/working-set --changeset 20260924153000-Ab1cD --org
 | `--limit` |  (DEPRECATED) Has no effect. |  |
 | `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |  |
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |  |
+| `--recurse-submodules` |  Equivalent to the **git clone --recurse-submodules** option. |  |
 | `--repository` |  Sync only this repository. Name it by its path in Moderne. Repositories already in the working set stay. Repeat to name more. | `acme/billing` |
 | `--save` |  If the CSV has per repository configuration like custom build tool options, JVM configuration, etc. save that configuration in a **.moderne/moderne.yml** which can be committed to source control. |  |
 | `--shard` |  Sync only shard i of M. For example 3/8. This splits the repositories across M working sets. Each repository always lands in the same shard. i counts from 1. |  |
@@ -14555,6 +14557,7 @@ mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
@@ -14613,6 +14616,7 @@ mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
 | `-m`, `--model` |  The model Claude Code runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
@@ -14674,6 +14678,7 @@ mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
 | `-m`, `--model` |  The model Codex runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
@@ -14735,6 +14740,7 @@ mod copilot chat /path/to/working-set --resume
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. Copilot Fusion sets its own. A session given an effort starts on Copilot's default model unless --model names another. |  |
 | `-m`, `--model` |  The model Copilot runs with. A new session starts on Copilot Fusion. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
@@ -14794,6 +14800,7 @@ mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
@@ -14850,6 +14857,7 @@ mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-m`, `--model` |  The model Devin runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
@@ -14907,6 +14915,7 @@ mod grok chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-m`, `--model` |  The model Grok runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
@@ -14964,6 +14973,7 @@ mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
 | `-m`, `--model` |  The model Kiro runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
@@ -15009,6 +15019,8 @@ mod opencode chat [parameters]
 
 ```
 mod opencode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod opencode chat /path/to/working-set --detached
 ```
 
 ### Parameters
@@ -15022,6 +15034,7 @@ mod opencode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
@@ -15078,6 +15091,7 @@ mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
@@ -15134,6 +15148,7 @@ mod vscode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
