@@ -290,7 +290,7 @@ mod config recipes tree org.openrewrite.java.migrate.UpgradeToJava25
 mod search "moderne://ALL/Open Source/Sample Estate/Java Estate/Java Apps/Legacy Java Apps" "file:pom.xml OR file:build.gradle OR file:build.gradle.kts" --output=summary
 ```
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![The agent's first commands, all run against the organization in Moderne](./assets/agent-first-commands.png)
   <figcaption>_The agent reached for Moderne before it reached for any files. Nothing was cloned until it had a changeset to work on._</figcaption>
 </figure>
@@ -322,7 +322,7 @@ mod exec . MODERNE_BUILD_TOOL_COMPILE --dry-run --json
 
 Three of the five compiled. rrd4j and maxwell did not.
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![The agent syncs the changeset and runs each repository's compile command](./assets/agent-syncs-changeset.png)
   <figcaption>_The agent syncs the changeset, asks the CLI for each repository's compile command, and finds the first failure._</figcaption>
 </figure>
@@ -331,7 +331,7 @@ Three of the five compiled. rrd4j and maxwell did not.
 
 Both compile failures had the same cause. The recipe had added JSpecify `@Nullable` annotations without adding the `org.jspecify:jspecify` dependency that declares them. While the agent could have quickly fixed the two `pom.xml` files, it decided to create a recipe so that the dependency is added wherever the upgrade runs:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![The agent diagnoses the missing JSpecify dependency and creates a recipe project to fix it](./assets/agent-fixes-recipe.png)
   <figcaption>_Rather than edit two build files by hand, the agent fixes the recipe._</figcaption>
 </figure>
@@ -343,7 +343,7 @@ mod run . --recipe org.openrewrite.recipe.java25legacy.ModernizeToJava25
 mod git compare . --last-recipe-run
 ```
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![The agent runs its composite recipe locally and compares the result with the original run](./assets/agent-runs-fixed-recipe.png)
   <figcaption>_The agent proves the fix with a test, runs the composite recipe locally, and compares the result with the original run._</figcaption>
 </figure>
@@ -372,12 +372,12 @@ rrd4j and SeleniumTDD had failures, so the agent ran the same tests on each one'
 
 After an hour, the agent reported this:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![The opening of the agent's final report](./assets/agent-summary.png)
   <figcaption>_The opening of the agent's closing report._</figcaption>
 </figure>
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![The six recipe defects the agent fixed, from its final report](./assets/agent-recipe-defects.png)
   <figcaption>_The six recipe defects the agent fixed, each with a failing test first._</figcaption>
 </figure>
@@ -390,7 +390,7 @@ The agent commits its changes in each repository and pushes them to the changese
 
 Each push is added to the changeset as a new revision. The agent also posts status updates to the changeset's message board and saves data tables of its work. You can see both on the changeset's **Agent team** tab in the Platform:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![The Agent team tab of the changeset in the Moderne Platform, with the agent's pushes, recipe repositories, and status posts](./assets/changeset-agent-team.png)
   <figcaption>_The changeset's Agent team tab: the session, its pushes, the recipe repositories it fixed, and its status posts._</figcaption>
 </figure>

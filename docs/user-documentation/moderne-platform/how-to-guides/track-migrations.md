@@ -22,7 +22,7 @@ All dependencies can be defined with a combination of their group ID, artifact I
 
 For the group pattern and artifact pattern, you can use the regex `*` to match anything. For instance, if you wanted to search for all `com.fasterxml.jackson` modules (e.g., `com.fasterxml.jackson.dataformat`), you could enter `com.fasterxml.jackson.*` into the group pattern. If you wanted to search for all artifacts in said group, you could enter `*` as the artifact pattern. Here's what this looks like:
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Dependency insight recipe form with group pattern, artifact pattern, and version fields](./assets/dep-insight-recipe.png)
 </figure>
 

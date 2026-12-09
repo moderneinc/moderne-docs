@@ -151,14 +151,14 @@ Because most tools run against an organization, the agent may ask which one to u
 
 If you want to browse the available tools or test a call without configuring an agent, use the MCP explorer built into the Moderne Platform. Click the help icon (**?**) in the top-right corner and select **MCP explorer** under **Tools**:
 
-<figure style={{maxWidth: '400px', margin: '0 auto'}}>
+<figure style={{maxWidth: '400px'}}>
   ![The Moderne Platform help menu with MCP explorer highlighted under the Tools section](./assets/mcp-explorer-menu.png)
   <figcaption>_Opening the MCP explorer from the help menu_</figcaption>
 </figure>
 
 The explorer lists the server's tools and lets you fill in each tool's parameters and run it, with the response shown inline. It is the quickest way to confirm your account can reach the server and to see what each tool returns:
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![The MCP explorer with the Tools tab open, listing sixteen tools and showing the codeSearch description and its organizationId and query parameters](./assets/mcp-explorer.png)
   <figcaption>_Browsing and running tools in the MCP explorer_</figcaption>
 </figure>

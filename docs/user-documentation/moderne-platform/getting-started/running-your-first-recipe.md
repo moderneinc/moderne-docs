@@ -16,7 +16,7 @@ By the end of this quickstart guide, you'll understand how to run recipes agains
 
 Go to [https://app.moderne.io](https://app.moderne.io) and sign in. We recommend signing in with GitHub as most of the open-source repositories in the Moderne Platform are in GitHub.
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Moderne Login Button](./assets/login-page.png)
   <figcaption>_The Moderne login screen_</figcaption>
 </figure>
@@ -29,7 +29,7 @@ The first time you sign in to Moderne, you will be presented with an authorizati
 For a better understanding of the permissions requested, please review our [GitHub permissions](../../../administrator-documentation/moderne-platform/references/github-permissions.md#github-oauth-app-permissions) reference documentation.
 :::
 
-<figure style={{maxWidth: '300px', margin: '0 auto'}}>
+<figure style={{maxWidth: '300px'}}>
   ![GitHub login permissions](./assets/authentication-github-signin.png)
   <figcaption>_An example of what the GitHub permission request might look like._</figcaption>
 </figure>
@@ -40,7 +40,7 @@ Make sure the `Sample Estate` organization is selected in the `Organization` sel
 
 If you'd prefer to run against a different group of repositories, click on the selector and choose the organization you'd like:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![Animated demo of selecting an organization from the dropdown](./assets/OrgSelector.gif)
   <figcaption>_Choosing an organization._</figcaption>
 </figure>
@@ -53,7 +53,7 @@ It's also possible to [create your own organization](../how-to-guides/managing-u
 
 There are over 7000 recipes available in the Moderne Platform. While you are welcome to try out any of them, let's start by running the common static analysis recipe. To do so, click on the search bar in the marketplace and type `common static`. Then click on the first recipe that appears:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![Animated demo of searching for the common static analysis recipe](./assets/RecipeSearch.gif)
   <figcaption>_Finding the common static analysis recipe._</figcaption>
 </figure>
@@ -66,7 +66,7 @@ Once you've found the recipe, click _Dry run_ to begin running the recipe. You m
 Running a recipe _does not_ automatically update the code in the selected repositories. You will be able to view the results and decide what you want to commit and how you want to commit it (e.g., via a PR, in a branch, etc.). We'll walk through these options later on in this guide.
 :::
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![Dry run selection](./assets/dry-run.png)
   <figcaption>_Click on the dry run button to run the recipe._</figcaption>
 </figure>
@@ -79,14 +79,14 @@ Runs against organizations with more than 100 repositories take a slower queue s
 
 After pressing _Dry run_, you will be taken to a page that shows a summary of the recipe status, a list of all of the repositories where results were found, and a code block section that shows some of the changes that were made by the recipe:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![Example results](./assets/recipe-results.png)
   <figcaption>_Example results_</figcaption>
 </figure>
 
 If you want to learn more about why a change was made, you can click on the **change reason** label next to the file name:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![Animated demo of viewing why a specific code change was made](./assets/WhyDidThisChange.gif)
   <figcaption>_Understanding why the code was changed_</figcaption>
 </figure>
@@ -101,14 +101,14 @@ Depending on what organization you ran the recipe against, you may not have acce
 
 In the results view, select the repositories you want to commit, and then click on the _Commit selected results_ button:
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![Recipe results list with repositories selected and Commit selected results button](./assets/commit-selected-results.png)
   <figcaption>_Selecting what repositories we want to commit the changes to._</figcaption>
 </figure>
 
 This will open a modal that allows you to select different actions such as committing directly, opening a pull request, etc:
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Commit modal with strategy dropdown, commit title, and commit options](./assets/commit-modal.png)
   <figcaption>_Selecting what repositories we want to commit the changes to._</figcaption>
 </figure>

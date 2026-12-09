@@ -49,7 +49,7 @@ You will be taken to the new DevCenter page, and a recipe will begin running to 
 
 Below is an example of what this might look like:
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![DevCenter dashboard showing repository stats, migration progress, and security findings](./assets/example-devcenter.png)
   <figcaption></figcaption>
 </figure>

@@ -31,7 +31,7 @@ To access Moddy in the Moderne Platform, click on the Moddy button in the sideba
 
 This will take you to the chat window where you can ask it a variety of useful questions about your code. You can also see what repositories it will evaluate as part of your questions.
 
-<figure style={{maxWidth: '400px', margin: '0 auto'}}>
+<figure style={{maxWidth: '400px'}}>
   ![Moddy chat interface with prompt suggestions and repository count for the Sample Estate organization](./assets/moddy-chat.png)
   <figcaption></figcaption>
 </figure>

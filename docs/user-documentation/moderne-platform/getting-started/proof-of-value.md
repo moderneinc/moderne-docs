@@ -128,7 +128,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Code diff showing static analysis fixes adding curly braces to if statements](./assets/code-quality-saas.png)
   <figcaption>_Static analysis fixes_</figcaption>
 </figure>
@@ -153,7 +153,7 @@ A better way to search for code is with Moderne [Code Search](./code-search.md).
 
 To try it in the Moderne Platform, navigate to your tenant and click on **Code search** in the left nav bar. Ensure you've selected the organization you want to search and type in a query (or select one of the examples).
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Navigating to Code Search and searching for code](./assets/FullCodeSearch.gif)
   <figcaption>_Navigating to Code Search and searching for code_</figcaption>
 </figure>
@@ -196,7 +196,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Language composition visualization showing the breakdown of programming languages and data file formats across repositories](./assets/language-composition-example.png)
   <figcaption>_Understanding the language composition of your repositories_</figcaption>
 </figure>
@@ -214,12 +214,12 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Spring controller with highlighted Owner return type on findOwner endpoint](./assets/find-sensitive-api-endpoints-1.png)
   <figcaption>_Identifying sensitive API endpoints for security review_</figcaption>
 </figure>
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Search result popup showing Person getLastName and getFirstName as sensitive fields](./assets/find-sensitive-api-endpoints-2.png)
   <figcaption>_Sensitive values can be found on super classes of types used in API endpoints_</figcaption>
 </figure>
@@ -237,7 +237,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Java code with highlighted SQL SELECT statements in JPA named query annotations](./assets/find-sql-example.png)
   <figcaption>_Discovering SQL statements across the codebase_</figcaption>
 </figure>
@@ -255,7 +255,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![JSON call graph data table showing caller and callee method relationships](./assets/call-graph.png)
   <figcaption>_Example call graph._</figcaption>
 </figure>
@@ -273,7 +273,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Spring controller with highlighted GetMapping and PostMapping endpoint annotations](./assets/spring-api-endpoints.png)
   <figcaption>_Finding Spring API endpoints._</figcaption>
 </figure>
@@ -291,7 +291,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Generated CycloneDX XML SBOM file showing component metadata and dependencies](./assets/sbom-example.png)
   <figcaption>_Example of an SBOM file created from the recipe._</figcaption>
 </figure>
@@ -309,7 +309,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Java code with highlighted cryptographic usage patterns flagged for post-quantum review](./assets/post-quantum.png)
   <figcaption>_Identifying code that will be affected by post quantum cryptography._</figcaption>
 </figure>
@@ -334,7 +334,7 @@ This prompt asks about Jackson as an example. You can replace it with any librar
   <figcaption>_A data table that includes information about what repositories use the dependency we specified above._</figcaption>
 </figure>
 
-<figure style={{maxWidth: '400px', margin: '0 auto'}}>
+<figure style={{maxWidth: '400px'}}>
   ![Violin chart showing Jackson artifact version distribution across repositories](./assets/dep-insight-vis.png)
   <figcaption>_A visualization generated from the recipe results that shows the different versions of the specified dependencies across the selected repositories._</figcaption>
 </figure>
@@ -354,7 +354,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![Code diff replacing string concatenation in logger.debug with parameterized placeholders](./assets/parameterized-logging-saas.png)
   <figcaption>_Logging improvements_</figcaption>
 </figure>
@@ -372,7 +372,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![Code diff adding ioException parameter to log.warn for complete stack trace logging](./assets/complete-exception-saas.png)
   <figcaption>_Adding useful exceptions to logs_</figcaption>
 </figure>
@@ -410,7 +410,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![DevCenter dashboard showing organizational ownership, change campaigns, and security sections](./assets/large-devcenter.png)
   <figcaption>_Example DevCenter dashboard_</figcaption>
 </figure>
@@ -434,7 +434,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![Diff updating Gradle wrapper distributionUrl from 8.5 to 9.0.0 with new SHA-256 hash](./assets/gradle-wrapper-update-saas.png)
   <figcaption>_Updating the Gradle wrapper_</figcaption>
 </figure>
@@ -470,7 +470,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![Diff updating Maven wrapper properties with new distribution URL and SHA-256 hash](./assets/maven-wrapper-update.png)
   <figcaption>_Updating the Maven wrapper_</figcaption>
 </figure>
@@ -519,7 +519,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![Code diff replacing new Random with new SecureRandom and adding import](./assets/secure-random-example.png)
   <figcaption>_Example demonstrating `Random` being replaced with `SecureRandom`._</figcaption>
 </figure>
@@ -567,7 +567,7 @@ mod claude chat . --org "<your organization>" \
   </figure>
 </div>
 
-<figure style={{maxWidth: '400px', margin: '0 auto'}}>
+<figure style={{maxWidth: '400px'}}>
   ![Vulnerability report columns showing severity, depth, and CWE classifications](./assets/vuln-report-depth.png)
   <figcaption>_The vulnerability report also shows the severity of the CVE and the depth (transitivity) of the dependency. ~80% of vulnerable dependencies are transitive._</figcaption>
 </figure>
@@ -597,7 +597,7 @@ mod claude chat . --org "<your organization>" \
   </figure>
 </div>
 
-<figure style={{maxWidth: '400px', margin: '0 auto'}}>
+<figure style={{maxWidth: '400px'}}>
   ![Vulnerability report columns showing severity, depth, and CWE classifications](./assets/vuln-report-depth.png)
   <figcaption>_The vulnerability report also shows the severity of the CVE and the depth (transitivity) of the dependency. ~80% of vulnerable dependencies are transitive._</figcaption>
 </figure>
@@ -617,7 +617,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Code diff removing unused imports, dropping the test prefix from a method name, and replacing assertEquals with assertTrue and assertFalse](./assets/junit-best-practices-example.png)
   <figcaption>_Applying best practices to JUnit tests._</figcaption>
 </figure>
@@ -635,7 +635,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Code diff migrating from JUnit assertions to AssertJ assertThatThrownBy pattern](./assets/assertj-best-practices-example.png)
   <figcaption>_Applying AssertJ best practices to a test class._</figcaption>
 </figure>
@@ -695,7 +695,7 @@ mod claude chat . --org "<your organization>" \
 
 #### Results
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Code diff migrating javax to jakarta imports and updating Spring annotations](./assets/spring-boot-best-practice-example.png)
   <figcaption>_Applying Spring Boot best practices to a Java class._</figcaption>
 </figure>

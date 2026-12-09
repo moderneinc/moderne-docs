@@ -49,7 +49,7 @@ A project groups everything a single AI agent did. The row shows a changeset but
 
 If you click on the changeset button, the changesets will expand or collapse. If you click on the **Prompt** button, a popover will appear that shows you the agent tool and prompt that created this project.
 
-<figure style={{maxWidth: '480px', margin: '0 auto'}}>
+<figure style={{maxWidth: '480px'}}>
   ![The Prompt chip highlighted on a project row, with the popover open showing the chat's opening prompt, the tool that ran it, and a copy button](./assets/activity-prompt-chip.png)
   <figcaption></figcaption>
 </figure>
@@ -68,7 +68,7 @@ You can click on the changeset's name to see the results for each repository.
 
 When you commit a changeset or open pull requests from it, Moderne creates a commit job. Click the commit job's name to [track the commits and pull requests](../how-to-guides/track-commits.md) it created.
 
-<figure style={{maxWidth: '560px', margin: '0 auto'}}>
+<figure style={{maxWidth: '560px'}}>
   ![A finished recipe run with a line connecting it to the commit job row beneath it](./assets/activity-commit-job-row.png)
   <figcaption></figcaption>
 </figure>
@@ -79,7 +79,7 @@ Whenever you generate a data table or a visualization for a particular recipe ru
 
 Anyone who clicks on one of these rows will be able to immediately view or download the visualization/data table since it won't need to be generated again.
 
-<figure style={{maxWidth: '640px', margin: '0 auto'}}>
+<figure style={{maxWidth: '640px'}}>
   ![A finished recipe run with lines connecting it to two data table rows beneath it](./assets/activity-data-table-rows.png)
   <figcaption></figcaption>
 </figure>
@@ -88,17 +88,17 @@ Anyone who clicks on one of these rows will be able to immediately view or downl
 
 You can filter by name, type, status, run by, or the time the activity was run.
 
-<figure style={{maxWidth: '430px', margin: '0 auto'}}>
+<figure style={{maxWidth: '430px'}}>
   ![The Type button highlighted, with its menu open showing Project, Changeset, Commit, and Data Table and Visualization options](./assets/activity-type-filter.png)
   <figcaption></figcaption>
 </figure>
 
-<figure style={{maxWidth: '430px', margin: '0 auto'}}>
+<figure style={{maxWidth: '430px'}}>
   ![The Status button highlighted, with its menu open showing Running, Queued, Finished, Canceled, and Error options](./assets/activity-status-filter.png)
   <figcaption></figcaption>
 </figure>
 
-<figure style={{maxWidth: '300px', margin: '0 auto'}}>
+<figure style={{maxWidth: '300px'}}>
   ![The Any time button highlighted, with its menu open showing Any time, Last 24 hours, Last 7 days, Last 30 days, and Last 90 days](./assets/activity-started-filter.png)
   <figcaption></figcaption>
 </figure>
@@ -107,7 +107,7 @@ You can filter by name, type, status, run by, or the time the activity was run.
 
 By default, the activity view is sorted by start time. You can click on **Started** in the top-right corner to change it to be sorted by last updated time instead:
 
-<figure style={{maxWidth: '300px', margin: '0 auto'}}>
+<figure style={{maxWidth: '300px'}}>
   ![The Sort by menu with Started checked and Last updated as the other option](./assets/activity-sort-menu.png)
   <figcaption></figcaption>
 </figure>
@@ -120,7 +120,7 @@ Recipe runs are queued and sorted into fast and slow lanes. Runs against an orga
 
 When a run goes into the slow lane queue, a turtle icon will appear next to its name:
 
-<figure style={{maxWidth: '480px', margin: '0 auto'}}>
+<figure style={{maxWidth: '480px'}}>
   ![A running recipe run with a turtle icon beside its name and a tooltip explaining that it spans 100+ repositories and is taking the slow lane](./assets/slow-lane-indicator.png)
   <figcaption>_A slow lane run, with the tooltip explaining why it's queued behind smaller runs._</figcaption>
 </figure>
