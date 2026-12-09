@@ -15,6 +15,59 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.14.9 (2026-12-09) {/* #v4.14.9 */}
+
+_Based on [OpenRewrite 8.130.1](https://github.com/openrewrite/rewrite/releases/tag/v8.130.1)_
+
+#### What's Changed
+* Stop Claude Code Review from allowing every Bash command
+* Review pull requests with a pr-review skill that reads its earlier threads
+* Read a wheel in place when building its pip type table
+* Find a Python target's import roots by binary search
+* Find .NET's built-in types, indexer uses through ancestors, and a remote file's anchor
+* Relay the Agent Client Protocol from `mod opencode chat --detached`, on OpenCode 2
+* Look up a name segment of stars alone as written, not as a glob
+* Prefer a lower JDK for classpath-only Lombok builds (JDK 23+ fix)
+* Leave a Unity package's package.json out of the npm install
+* Run Bazel 7 for an unpinned workspace with a WORKSPACE file and no MODULE.bazel
+* Replace whitespace in organization directory names with underscores
+* Bundle a pip recipe project as its sdist
+* Say what each agent tool call did in Moderne, and send Copilot's spans as the session runs
+* Sync the pr-review skill with moderne-saas
+* Stop recipe resolution failing when a file: artifact store is configured with a tenant
+* Keep the definition lookup's type parameters field whole when the lookup also names a kind or dependencies
+* Record a nested type named by its own name as a use of the type, as Mode in Mode.FAST
+* Make each C# project a source set of its own, with the first framework it targets that names a runtime
+* Tell Moderne when an agent's next self-scheduled pass is due, and read whether agents work from Moderne
+* Build large Bazel monorepos whose classpaths use per-project version overrides
+* Ignore a USE_BAZEL_FALLBACK_VERSION naming no version
+* Leave git submodules out of mod build
+* Add `--recurse-submodules` to `mod git sync`
+* Store the C# calls of one method as one marker table entry, not one each
+* Record a C# attribute as a call of the constructor its arguments choose
+* Record C# uses of using aliases and of built-in types' .NET names, and the types qualifying a using's target
+* Navigate: keep a multi-line annotation or decorator in a declaration's header
+* Do not navigate a JVM member named ts, js or json as a JavaScript file
+* Answer a name on a line by what it names there, and say what else it names
+* ci: upload the Claude review execution log
+* Drop --token and --api from the mod config moderne edit examples
+* Trust the Windows root CA store, not the Personal store
+* Route lock regeneration requests through the proxy rewrite selects
+* Answer .NET 11 code's .NET names at .NET 11
+* Build Gradle builds nested below another build without listing their projects first
+* Keep the publish overrun check alive through an OutOfMemoryError, and always halt once it decides to
+* Give every file of a source set one proxy for its stored JavaSourceSet
+* Look for a .NET Framework project's .NET names in .NET Framework 4.8
+* Release what a recipe run holds for its results while they are written
+* Build a Bazel workspace that has no root BUILD file
+* Keep generated V3 tag dispatch methods under HotSpot's huge-method limit
+* Store no file times for the files a Bazel build writes beside its targets
+* Keep an unchanged incremental build from walking all of git history
+* Build each JVM type table once across a Bazel worker's requests and workers
+* Narrow V3 reads for UsesType preconditions on a package
+* Let a Bazel worker's heap shrink toward its live set
+* Fix main's cgp-windows: skip a file whose types-in-use walk overflows, and keep the wake message clean
+
 ### CLI v4.14.8 (2026-12-04) {/* #v4.14.8 */}
 
 _Based on [OpenRewrite 8.125.2](https://github.com/openrewrite/rewrite/releases/tag/v8.125.2)_
