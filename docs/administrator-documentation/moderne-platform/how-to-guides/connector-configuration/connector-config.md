@@ -48,7 +48,9 @@ This will return a `salt`, `key`, and `iv`. Please copy the `key` and save it fo
 Moderne offers two ways of running the Connector:
 
 1. An [OCI image](https://github.com/opencontainers/image-spec) that can be run using any OCI runtime (e.g., Docker, Podman)
-2. A Spring Boot executable JAR that can be run with Java
+2. A Spring Boot executable JAR that can be run with Java 25 or later
+
+The OCI image includes Java 25. To run the JAR, install Java 25 or later on the machine first.
 
 :::info
 Regardless of which one you pick, you'll want a minimum system spec of 2 CPU cores, 8 GB of memory, and at least 10 GB of persistent or local storage.
