@@ -47,7 +47,7 @@ Navigate to the [Dependency insight for Gradle and Maven recipe](https://app.mod
 * **Group pattern**: `*.jackson*`
 * **Artifact pattern**: `jackson*`
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Dependency insight recipe configuration](./assets/cve-dep-insight.png)
   <figcaption>_Searching for all Jackson dependencies across our organization_</figcaption>
 </figure>
@@ -58,7 +58,7 @@ Once you've filled out the fields, press **Dry Run** to run the recipe.
 
 After the recipe completes, navigate to the **Visualizations** tab and run the **Dependency usage violin** visualization. This gives us an immediate picture of our exposure:
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Violin chart of Jackson versions in use across Sample Estate repositories, from 2.12 up to 2.23](./assets/cve-jackson-versions.png)
   <figcaption>_Violin chart showing Jackson versions in use - we can immediately see which versions need attention._</figcaption>
 </figure>
@@ -93,7 +93,7 @@ Navigate to the [Upgrade dependency version recipe](https://app.moderne.io/recip
 * **New version**: `2.19.x` - The minimum safe version.
 * **Override managed version**: `True` - This is especially important! This ensures BOM-managed versions are also updated.
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Upgrade dependency version recipe configuration](./assets/cve-upgrade-version.png)
   <figcaption>_Options you should run this recipe with._</figcaption>
 </figure>

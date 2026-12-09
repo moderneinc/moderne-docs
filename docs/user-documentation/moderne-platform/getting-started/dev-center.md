@@ -25,7 +25,7 @@ DevCenters are created for specific organizations. Not all organizations will ha
 
 If the organization has a DevCenter, you will see a page like this:
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![DevCenter dashboard showing organizational ownership, change campaigns, and security sections](./assets/large-devcenter.png)
   <figcaption>_Example DevCenter_</figcaption>
 </figure>

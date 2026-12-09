@@ -35,7 +35,7 @@ To create a custom recipe you will need to:
 
 3. Regardless of which path you picked, you'll be met with a new modal for defining some basic details of your recipe:
 
-<figure style={{maxWidth: '500px', margin: '0 auto'}}>
+<figure style={{maxWidth: '500px'}}>
   ![New recipe modal with Name, ID, and Description fields](./assets/new-recipe-modal.png)
   <figcaption>_New recipe modal_</figcaption>
 </figure>
@@ -56,7 +56,7 @@ To create a custom recipe you will need to:
 
 6. In the modal that popped up, you can search for recipes to add. If the "Add as a precondition" box is checked, that recipe will be added as a [precondition](./preconditions.md). Otherwise, the recipe will be added to the list of recipes to run.
 
-<figure style={{maxWidth: '700px', margin: '0 auto'}}>
+<figure style={{maxWidth: '700px'}}>
   ![Add recipe modal with search field, recipe list, and precondition checkbox](./assets/add-recipe-modal.png)
   <figcaption>_Add recipe modal_</figcaption>
 </figure>

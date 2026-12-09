@@ -201,7 +201,7 @@ mod devcenter . --last-recipe-run
 
 #### Recipe results
 
-<figure style={{maxWidth: '800px', margin: '0 auto'}}>
+<figure style={{maxWidth: '800px'}}>
   ![DevCenter dashboard showing organizational ownership, change campaigns, and security sections](./assets/large-devcenter.png)
   <figcaption>_Example DevCenter dashboard_</figcaption>
 </figure>

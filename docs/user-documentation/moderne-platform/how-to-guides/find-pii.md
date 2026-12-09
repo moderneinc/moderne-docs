@@ -24,7 +24,7 @@ Let's walk through how to find and use this recipe so you can be more confident 
 
 * Once there, you'll want to come up with a list of field names that represent PII or secrets for your company. For the purposes of this guide, let's go with [these options](https://app.moderne.io/recipes/org.openrewrite.java.security.search.FindSensitiveApiEndpoints?defaults=W3sibmFtZSI6ImZpZWxkTmFtZXMiLCJ2YWx1ZSI6WyJiaXJ0aGRhdGUiLCJzc24iLCJkb2IiLCJkYXRlT2ZCaXJ0aCIsInN0cmVldEFkZHJlc3MiLCJmaXJzdE5hbWUiLCJsYXN0TmFtZSJdfSx7Im5hbWUiOiJ0cmFuc2l0aXZlIiwidmFsdWUiOiJUcnVlIn1d):
 
-<figure style={{maxWidth: '600px', margin: '0 auto'}}>
+<figure style={{maxWidth: '600px'}}>
   ![Find sensitive API endpoints recipe with PII field names configured](./assets/find-sensitive-recipe.png)
   <figcaption>_Sensitive recipe options_</figcaption>
 </figure>
