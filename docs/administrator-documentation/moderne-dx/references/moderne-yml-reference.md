@@ -147,6 +147,21 @@ If your LSTs are on a host that none of your organization sources use, you can a
 | `password`     |          | That user's password.                                  |
 | `bearer-token` |          | A token to send instead of a username and password.    |
 
+## Ingest service
+
+The ingest service builds the LSTs of your repositories on the DX machine, and DX serves them. It only runs when `moderne.build.repos-csv` is set. The [install guide](../getting-started/installing-moderne-dx.md#building-lsts-with-the-ingest-service) walks you through setting it up.
+
+| Setting                    | Default                    | Description                                                                                       |
+|----------------------------|----------------------------|---------------------------------------------------------------------------------------------------|
+| `moderne.build.repos-csv`  |                            | The repositories to build. This can be the full path or URL of a `repos.csv` file. It can also be `github://github.com/<organization>`, which builds every repository of that GitHub organization. |
+| `moderne.build.exclude`    |                            | Repositories of a `github://` organization to leave out, by name or as `<organization>/<name>`. You can use `*` to match any characters. |
+| `moderne.build.schedule`   | `0 0 2 * * *`              | When a run starts, as a six-field cron expression (seconds first) in the machine's time zone. The default is 2:00 AM each day. Set it to `-` to only run on start and when you ask. |
+| `moderne.build.lsts`       | `lsts` in `permanent-dir`  | The folder the service keeps the LSTs in, along with its `repos-lock.csv` file. A relative path is relative to the folder that holds `moderne.yml`. |
+| `moderne.build.workspace`  | `ingest` in `ephemeral-dir`| The folder the service clones and builds each repository in. You should use a full path.         |
+| `moderne.build.timeout`    | `1d`                       | How long one run can take before DX stops it.                                                     |
+
+The ingest service always builds V3 LSTs. You don't need to set `lst-version` for it.
+
 ## Repository access control
 
 By default, every user can read every repository. Once you configure an OAuth app for your source control management (SCM) system under `moderne.scm`, DX will only show that SCM's repositories to the users who can read them.
