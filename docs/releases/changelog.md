@@ -1,4 +1,12 @@
 # Platform changelog
+### UI v14.68.0 (2026/12/10)
+
+- combine Scopes and Apps into one Permissions tab
+- edit an artifact from its row menu
+- edit role and app scopes in one grouped list
+- responsive icon-only rail with show/hide toggle
+- simplify the Configure DevCenter page
+
 ### UI v14.67.0 (2026/12/07)
 
 - restyle Deploy artifacts as a list like the Changelog
