@@ -7,7 +7,7 @@ description: How to install and start Moderne DX on your own machine and connect
 
 If you'd like to try Moderne DX out, the quickest way is to run it on your own machine. You won't need to set up a domain name or a certificate to do that. The Code Genome Project (CGP) will give your DX a host name under `moderne.direct` (such as `https://acme.moderne.direct:8443`) and a certificate for that host name. Browsers and the Moderne CLI will trust that certificate without any extra setup.
 
-In this guide, we will walk you through how to download DX, configure it, start it, and connect the Moderne CLI to it. We will also cover how to build LSTs of your own repositories and how to run recipes with a worker.
+In this guide, we will walk you through how to download DX, configure it, start it, and connect the Moderne CLI to it. We will also cover how to have DX build the LSTs of your own repositories.
 
 Once you're ready to serve DX to your whole organization, check out our guide on [running Moderne DX for your organization](../how-to-guides/running-moderne-dx.md).
 
@@ -218,57 +218,11 @@ mod login
 
 You won't need to do anything to make the CLI trust DX's certificate. It already trusts certificates from Let's Encrypt.
 
-## Running recipes with a worker
+## Running recipes
 
-DX doesn't run recipes by itself. To run a recipe from the DX UI, you will need at least one worker. A worker is a process that asks DX for recipe runs, runs each one with the Moderne CLI, and sends the results back to DX.
+DX doesn't run recipes by itself. When someone starts a recipe from the DX UI, a worker that you host picks up the run. The worker runs the recipe with the Moderne CLI and sends the results back to DX.
 
-When you're trying DX out, you can run a worker on the same machine as DX. The worker will need the Moderne CLI 4.14.0 or later on the `PATH`. You will also need [`jq`](https://jqlang.org/) to run the commands below.
-
-### Creating the worker's app
-
-A worker signs in to DX as a Moderne App, which is an account for machines that uses a private key instead of a password. Only an administrator can create one.
-
-To create the app, run this command while the CLI is signed in to DX as the [first user](#the-first-user):
-
-```bash
-mod graphql 'mutation { createApp(name: "DX Worker", scopes: ["recipe:worker", "changeset:read"]) { app { clientId } key { privateKey } } }' > app.json
-```
-
-The `recipe:worker` scope lets the app claim recipe runs and send back their results. The `changeset:read` scope lets it download the LSTs that a run reads.
-
-Next, print the app's client ID:
-
-```bash
-jq -r .data.createApp.app.clientId app.json
-```
-
-This will print `dx-worker`. If it prints `null` instead, open the `app.json` file to see what went wrong.
-
-Then save the private key to its own file, and delete the `app.json` file:
-
-```bash
-jq -r .data.createApp.key.privateKey app.json > worker.pem
-chmod 600 worker.pem
-rm app.json
-```
-
-:::warning
-DX will only give you the private key this one time. Keep the `worker.pem` file as safe as you would a password.
-:::
-
-### Starting the worker
-
-Start the worker with the same `moderne-dx.jar` file that runs DX. You should start it in its own terminal, since it keeps running until you stop it:
-
-```bash
-java -jar moderne-dx.jar worker --url https://acme.moderne.direct:8443 --app dx-worker --key-file worker.pem --directory ~/moderne/worker
-```
-
-Replace `https://acme.moderne.direct:8443` with the URL that `start` printed. The worker will keep its workspaces and the LSTs it downloads in the folder that `--directory` names.
-
-To check that the worker is set up, start a recipe from the **Marketplace** in the DX UI. The worker will pick up the run, and its results will show up in DX.
-
-To run workers on other machines, run them as a service, or limit them to some organizations, check out our [self-hosted workers guide](../how-to-guides/self-hosted-workers-dx.md).
+Until you start a worker, recipes started from the DX UI won't run. To set up your first one, follow our [self-hosted workers guide](../how-to-guides/self-hosted-workers-dx.md). When you're trying DX out, the worker can run on the same machine as DX.
 
 ## Next steps
 
