@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 As your team develops new code, LSTs will be created and added to your LST store. Over time, however, many of these LSTs will no longer be useful and should be removed to save space.
 
-There are four common scenarios where LSTs get stale:
+LSTs become superseeded and candidates to removal due to different reasons:
 
 1. Ingested branches are merged or deleted. Recipe results are no longer applicable to the SCM and the LST is no longer needed.
 2. Whole projects get archived or deleted. LSTs represent a repository no longer of interest for your org, so the LST is also no longer of interest.
@@ -28,14 +28,13 @@ For scenario 1 and 2, ingested branches or whole repos are gone you have to remo
 
 Because a new CLI version requires a rebuild of the LST artifacts Moderne recommends to align the maximum age with the planned CLI update cycle. If you update your CLI every day removing LSTs that are older than 24h is safe.
 
-
  ## Automating LST cleanup in your artifact repository
 
 LST cleanup will look different depending on your artifact storage solution. Select the appropriate tab below for guidance based on your environment.
 
 <Tabs>
 <TabItem value="s3" label="Amazon S3">
-Three kinds of leftover data can use storage in your S3 LST bucket:
+Four kinds of leftover data can use storage in your S3 LST bucket:
 
 1. **Old LSTs:** LSTs are outdated after one CLI update cycle, all objects in the expected LST paths can be removed.
 2. **Noncurrent LSTs or CSVs:** Overwritten `repos.csv` and `repos-lock.csv` as well as expired LSTs leave noncurrent versions behind which can be removed same day.
@@ -77,14 +76,14 @@ Three kinds of leftover data can use storage in your S3 LST bucket:
 `repos.csv` and `repos-lock.csv` are marked as noncurrent by updating only, `DeleteNoncurrentVersions` rule deletes them permanently.
 `RemoveExpiredDeleteMarkers` rule removes also the delete marker of deleted objects.
 
-You can apply it with the Google Cloud CLI:
+You can apply it with the AWS CLI:
 
 ```bash
-gcloud storage buckets update gs://my-lst-bucket --lifecycle-file=gcs.json
+aws s3api put-bucket-lifecycle-configuration --bucket my-lst-bucket --lifecycle-configuration file://s3.json
 ```
 
 :::warning
-This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `gcs.json` file before you run it.
+This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `s3.json` file before you run it.
 :::
 
 Soft delete applies to everything the script and these rules delete. If soft delete is turned on for your bucket, Cloud Storage keeps each deleted object for the bucket's soft delete period. That period is at least seven days. You are charged for that storage. To get the space back sooner, turn off soft delete for your LST bucket.
@@ -144,7 +143,6 @@ Two kinds of leftover data can use storage in your LST container:
 
 * **Deleted LSTs.** With blob versioning turned on, Azure keeps a deleted LST as a previous version. The lifecycle policy deletes previous versions three days after they were first written. An LST that is already older than three days can be removed soon after the script deletes it.
 * **Old copies of `repos.csv` and `repos-lock.csv`.** These two files are overwritten whenever they change. LSTs never are. With blob versioning turned on, each overwrite keeps the previous copy as a previous version. The same policy deletes it.
-
 
 The following rules address the leftovers in the same order. If Azure blob soft delete is enabled, deleted artifacts and CSV versions remain recoverable and billable for the storage account’s configured recovery period. Check the period in your account settings.
 
