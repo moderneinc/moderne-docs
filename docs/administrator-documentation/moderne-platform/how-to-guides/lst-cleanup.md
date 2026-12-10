@@ -9,47 +9,38 @@ import TabItem from '@theme/TabItem';
 
 # LST cleanup
 
-As your team writes new code, the Moderne CLI publishes new Lossless Semantic Trees (LSTs) to your artifact repository. Over time, many of the older LSTs are no longer used. You should delete them to save storage.
+As your team develops new code, LSTs will be created and added to your LST store. Over time, however, many of these LSTs will no longer be useful and should be removed to save space.
 
-An LST goes stale in four common cases:
+There are four common scenarios where LSTs get stale:
 
-* **An ingested branch is merged or deleted.** You can no longer commit recipe results to that branch.
-* **A repository is archived or deleted.** Your organization no longer runs recipes against it.
-* **New commits land on the ingested branch.** The LST still shows the old code. Recipe results built from it no longer match the branch.
-* **You upgrade the Moderne CLI.** The new version has to rebuild every LST.
+1. Ingested branches are merged or deleted. Recipe results are no longer applicable to the SCM and the LST is no longer needed.
+2. Whole projects get archived or deleted. LSTs represent a repository no longer of interest for your org, so the LST is also no longer of interest.
+3. Commits are merged into the ingested branch. The source code has changed and the LST represents an old state. Recipe results are no longer applicable as the heads diverged.
+4. A new CLI version requires a rebuild of the LST artifacts.
 
-In every case, the stale LST first has to leave your [`repos-lock.csv` file](../../../user-documentation/moderne-cli/how-to-guides/repos-lock-csv.md). After that, you can delete its file from your artifact repository. In this guide, we will walk you through both steps.
+While all of these scenarios are fundamentally different, the handling is similar.
 
 ## Cleaning up LSTs
 
-How a stale LST leaves the `repos-lock.csv` file depends on why it went stale.
+For scenario 1 and 2, ingested branches or whole repos are gone you have to remove the respective lines from the `repos.csv` first. With the next ingestion run the `repos-lock.csv` is updated. For scenario 3 and 4 the Moderne CLI takes care of decision and `repos-lock.csv` updates automatically.
 
-* For a merged or deleted branch, or an archived or deleted repository, you will need to remove its row from your `repos.csv` file. The next [mass ingest](./mass-ingest.md) run then updates the `repos-lock.csv` file.
-* For new commits or a CLI upgrade, you don't need to do anything. The next mass ingest run rebuilds the LST and updates the `repos-lock.csv` file.
+ After the `repos-lock.csv` is updated old LSTs are no longer accessible by the Moderne CLI or Platform. The prior ingested LST artifacts still consume space. A lifecycle rule for your storage can vanish these artifacts safely.
 
-Once the `repos-lock.csv` file is updated, the Moderne CLI and the Moderne Platform no longer use the old LST. Its file still uses storage. You can [delete these files automatically](#automating-lst-cleanup-in-your-artifact-repository) with a lifecycle rule or a scheduled job.
+Because a new CLI version requires a rebuild of the LST artifacts Moderne recommends to align the maximum age with the planned CLI update cycle. If you update your CLI every day removing LSTs that are older than 24h is safe.
 
-How long you should keep LST files depends on how often you upgrade the CLI. A repository that hasn't changed is rebuilt only when the CLI version changes. Its LST can be as old as your last CLI upgrade.
 
-:::warning
-Set the maximum age longer than the time between CLI upgrades. The extra time covers the ingestion run that rebuilds each LST after an upgrade. A shorter age deletes LSTs that your `repos-lock.csv` file still lists. For example, if you upgrade the CLI every day, set the maximum age to 2 days, as the examples below do.
-:::
+ ## Automating LST cleanup in your artifact repository
 
-## Automating LST cleanup in your artifact repository
-
-Each artifact repository has its own way to delete old files. Select the tab for the one that stores your LSTs.
+LST cleanup will look different depending on your artifact storage solution. Select the appropriate tab below for guidance based on your environment.
 
 <Tabs>
 <TabItem value="s3" label="Amazon S3">
+Three kinds of leftover data can use storage in your S3 LST bucket:
 
-Four kinds of leftover data can use storage in your S3 LST bucket:
-
-1. **Old LSTs:** An LST is out of date after one CLI update cycle. The rules delete every object under the date-based LST folders.
-2. **Old copies of LSTs and CSV files:** With versioning turned on, an overwritten `repos.csv` or `repos-lock.csv` file leaves an old copy behind. An expired LST does too. The rules delete these noncurrent versions after one day.
-3. **Failed uploads:** A failed upload leaves an incomplete multipart upload behind. The rules delete it after one day.
-4. **Delete markers:** S3 leaves a delete marker when it deletes an object. Delete markers are small, but S3 still bills for them.
-
-The following rules address the leftovers in the same order.
+1. **Old LSTs:** LSTs are outdated after one CLI update cycle, all objects in the expected LST paths can be removed.
+2. **Noncurrent LSTs or CSVs:** Overwritten `repos.csv` and `repos-lock.csv` as well as expired LSTs leave noncurrent versions behind which can be removed same day.
+3. **Aborted Uploads:** Failed uploads leave incomplete multiparts behind, these can be removed same day.
+4. **Delete Markers:** S3 leaves a delete marker when an object is deleted. These are small but are billed and are not needed.
 
 ```json
 {
@@ -82,34 +73,32 @@ The following rules address the leftovers in the same order.
 }
 ```
 
-S3 lifecycle rules can't filter by file extension. Instead, the `ExpirePublishedLSTs` rule matches keys that start with `20`. These are the `YYYY/MM/DD/HH/` folders that LSTs are published under. The rule doesn't match `repos.csv` or `repos-lock.csv`.
+`ExpirePublishedLSTs` rule used the `"Prefix": "20"` filter to make sure only LSTs in the `YYYY/MM/DD/HH/` directories are marked as noncurrent after 2 days, `DeleteNoncurrentVersions` rule deletes them permanently.
+`repos.csv` and `repos-lock.csv` are marked as noncurrent by updating only, `DeleteNoncurrentVersions` rule deletes them permanently.
+`RemoveExpiredDeleteMarkers` rule removes also the delete marker of deleted objects.
 
-After 2 days, `ExpirePublishedLSTs` deletes each LST, or marks it as noncurrent if versioning is on. The `DeleteNoncurrentVersions` rule then deletes noncurrent LSTs permanently. Old copies of `repos.csv` and `repos-lock.csv` become noncurrent when a new copy overwrites them. The `DeleteNoncurrentVersions` rule deletes those too.
-
-The `RemoveExpiredDeleteMarkers` rule removes the delete markers that S3 leaves for deleted objects.
-
-You can apply it with the AWS CLI:
+You can apply it with the Google Cloud CLI:
 
 ```bash
-aws s3api put-bucket-lifecycle-configuration --bucket my-lst-bucket --lifecycle-configuration file://s3.json
+gcloud storage buckets update gs://my-lst-bucket --lifecycle-file=gcs.json
 ```
 
 :::warning
-This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `s3.json` file before you run it.
+This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `gcs.json` file before you run it.
 :::
+
+Soft delete applies to everything the script and these rules delete. If soft delete is turned on for your bucket, Cloud Storage keeps each deleted object for the bucket's soft delete period. That period is at least seven days. You are charged for that storage. To get the space back sooner, turn off soft delete for your LST bucket.
 
 </TabItem>
 <TabItem value="gcs" label="Google Cloud Storage">
 
 Three kinds of leftover data can use storage in your LST bucket:
 
-1. **Old LSTs:** An LST is out of date after one CLI update cycle. The rules delete every `.jar` file older than 2 days.
-2. **Old copies of `repos.csv` and `repos-lock.csv`:** With Object Versioning turned on, each overwrite keeps the old copy as a noncurrent version. The rules delete these copies after one day.
-3. **Failed uploads:** A failed upload leaves an incomplete multipart upload behind. The rules delete it after one day.
+1. **Old LSTs:** LSTs are outdated after one CLI update cycle, all `.jar` objects can be removed.
+2. **Old copies of `repos.csv` and `repos-lock.csv`:** Overwritten `repos.csv` and `repos-lock.csv` leave noncurrent versions behind which can be removed same day.
+3. **Failed uploads:** Failed uploads leave incomplete multiparts behind, these can be removed same day.
 
-If soft delete is turned on for your bucket, Cloud Storage keeps each deleted object for the soft delete period. That period is at least seven days. You pay for the storage until it ends. Cloud Storage then removes the objects on its own, and you don't need a rule for them. To get the space back sooner, you can turn off soft delete for your LST bucket.
-
-The following rules address the leftovers in the same order.
+The following rules address the leftovers in the same order. GCS automatically purges soft-deleted objects after the recovery window, so you don’t need another cleanup rule but should check the recovery window.
 
 ```json
 {
@@ -150,16 +139,14 @@ This command replaces every lifecycle rule your bucket already has. Copy the rul
 :::
 
 </TabItem>
-<TabItem value="azure" label="Azure Blob Storage">
-
+<TabItem value="azure" label="Azure Blob Store">
 Two kinds of leftover data can use storage in your LST container:
 
-1. **Old LSTs:** An LST is out of date after one CLI update cycle. The rules delete every LST under the date-based folders after 2 days. They also delete any previous versions and snapshots of those LSTs.
-2. **Old copies of `repos.csv` and `repos-lock.csv`:** These two files are overwritten whenever they change. With blob versioning turned on, each overwrite keeps the old copy as a previous version. The rules delete these copies after 2 days.
+* **Deleted LSTs.** With blob versioning turned on, Azure keeps a deleted LST as a previous version. The lifecycle policy deletes previous versions three days after they were first written. An LST that is already older than three days can be removed soon after the script deletes it.
+* **Old copies of `repos.csv` and `repos-lock.csv`.** These two files are overwritten whenever they change. LSTs never are. With blob versioning turned on, each overwrite keeps the previous copy as a previous version. The same policy deletes it.
 
-If blob soft delete is turned on, Azure keeps deleted LSTs and old CSV copies until the soft delete period ends. You pay for that storage until then. You can check the period in your storage account settings.
 
-The following rules address the leftovers in the same order.
+The following rules address the leftovers in the same order. If Azure blob soft delete is enabled, deleted artifacts and CSV versions remain recoverable and billable for the storage account’s configured recovery period. Check the period in your account settings.
 
 ```json
 {
@@ -219,48 +206,6 @@ az storage account management-policy create --account-name myaccount --resource-
 
 :::warning
 A storage account has a single lifecycle policy. This command replaces it. Copy the rules you want to keep into the `azure.json` file before you run it.
-:::
-
-</TabItem>
-<TabItem value="artifactory" label="Artifactory">
-
-For Artifactory, you can find old LSTs with an Artifactory Query Language (AQL) query. You can then delete them with the JFrog CLI.
-
-The following file spec selects every `.jar` file in the `moderne-ingest` repository that was created more than 2 days ago. Replace `moderne-ingest` with the name of your LST repository. The spec doesn't match `repos.csv` or `repos-lock.csv`.
-
-If the repository also holds `.jar` files that aren't LSTs, you will need to add a `path` filter to the spec. Otherwise, the cleanup deletes those files too.
-
-```json title="artifactory-cleanup.json"
-{
-  "files": [
-    {
-      "aql": {
-        "items.find": {
-          "repo": "moderne-ingest",
-          "name": { "$match": "*.jar" },
-          "created": { "$before": "2d" }
-        }
-      }
-    }
-  ]
-}
-```
-
-You should do a dry run first. It lists the files the spec matches without deleting them:
-
-```bash
-jf rt del --spec artifactory-cleanup.json --dry-run
-```
-
-When the list looks right, run the same command without `--dry-run`. To run the cleanup every day, add it to a cron job with the `--quiet` flag. That flag skips the confirmation prompt.
-
-```bash
-# Run daily at 2 AM, deleting LSTs older than 2 days
-0 2 * * * jf rt del --spec /path/to/artifactory-cleanup.json --quiet >> /var/log/lst-cleanup.log 2>&1
-```
-
-:::note
-If the Artifactory Trash Can is turned on, deleted LSTs move there first. They still use storage until the Trash Can's retention period ends.
 :::
 
 </TabItem>
