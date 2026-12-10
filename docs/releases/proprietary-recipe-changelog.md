@@ -10,6 +10,40 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 10, 2026
+
+#### recipes-csharp - 0.48.0
+
+* Keep preprocessor directives in ConvertCommentToDocComment
+
+#### recipes-javascript - 0.41.0
+
+* Migrate resize-observer-polyfill to native ResizeObserver
+* Add recipes that migrate Bootstrap 4 sites to Bootstrap 5
+* Migrate Bootstrap 4 scripts to Bootstrap 5
+
+#### rewrite-devcenter - 1.72.0
+
+* Inline calls to deprecated OpenRewrite methods
+* Count lines of JSON Lines documents parsed as `Json.Lines`
+
+#### rewrite-java-security - 3.83.0
+
+* Regenerate locks as the ported npm release in npm lock tests
+
+#### rewrite-prethink - 0.57.0
+
+* Use `J.Case.getCaseLabels()` instead of the deprecated `getExpressions()`
+* Use `DataTableStore.getRows(Class, String)` instead of the deprecated `getRows(String, String)`
+
+#### rewrite-spring - 0.84.0
+
+* Give Kotlin AWS migration test a Java parser
+
+#### rewrite-sql - 2.59.0
+
+* Add RSPEC-S6905 tag to FindSelectStar
+
 ## December 9, 2026
 
 #### recipes-csharp - 0.47.0
