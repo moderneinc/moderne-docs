@@ -31,13 +31,13 @@ Click on **Code search** in the left nav bar. You'll be taken to a page with a s
 We'd recommend starting by selecting the language you're interested in and reviewing the examples. If none of those meet your needs, click on the search box and begin typing what you want to search for (we'll cover [query formatting](#writing-queries) later on). The search box will suggest filters you can use:
 
 <figure>
-  ![Code search box with filters](./assets/code-search-box.png)
+  ![The Code search box with its filter suggestions open, listing filters such as call:, ref:, sym:, lang:, and file:](./assets/code-search-box.png)
   <figcaption></figcaption>
 </figure>
 
 Keep in mind that you can configure how you want the search to handle capitalization and regular expressions. On the right side of the search box:
 
-* **Aa** matches the exact case of the search and is on by default. If you want to ignore case, click on it to turn it off.
+* **Aa** matches the exact case of your search. It's off by default. If you want your search to be case-sensitive, click on it to turn it on.
 * **.\*** reads unquoted terms as regular expressions instead of literal text.
 
 <figure>
@@ -47,7 +47,13 @@ Keep in mind that you can configure how you want the search to handle capitaliza
 
 ## Reviewing results
 
-Results are grouped by repository and file, with each match highlighted. You can click on a repository, file, or line number to open it in your source control system.
+Moderne will group your results by repository and then by file. It will highlight each match. From the results, you can:
+
+* Click on a line or its line number to open the file at that line.
+* Click on a file name to open the file at the line that matched.
+* Click on a repository name to add that repository to your search.
+
+Once a file is open, you can click the **Open in** link next to its path to view it in your source control system. Files from a library or the JDK won't have one.
 
 <figure>
   ![Search results for System.out outside test directories, showing a matched file with highlighted lines](./assets/code-search-results.png)
@@ -66,12 +72,26 @@ A search only covers repositories you have permission to read. An empty result c
 
 ### Seeing what a match resolved to
 
-Some matches come with a note that explains why they matched, which opens in a popover. For example, the note on a `dependency:` match gives the version the code compiled against, such as `org.springframework:spring-web:5.1.8.RELEASE`. That version can differ from the one in the build file.
+Some matches come with a note that explains why they matched. To read it, click on the highlighted match and the note will open in a popover. For example, the note on a `dependency:` match gives the version the code compiled against, such as `com.fasterxml.jackson.core:jackson-databind:2.9.2`. That version can differ from the one in the build file.
 
 <figure>
-  ![A Code search match with its note open in a popover, showing the dependency org.springframework:spring-web:5.1.8.RELEASE](./assets/code-search-match-note.png)
+  ![Code search results for a dependency: query, with one match's note open in a popover that shows com.fasterxml.jackson.core:jackson-databind:2.9.2](./assets/code-search-match-note.png)
   <figcaption></figcaption>
 </figure>
+
+### Going to definitions and finding references
+
+In the results or in an open file, you can [go to a symbol's definition or find its references](../../agent-tools/code-navigation.md#code-navigation-in-the-moderne-platform), even when they're in another repository or in a dependency.
+
+### Working with tabs
+
+Tabs work like preview tabs in VS Code:
+
+* The first tab is the search home. It will always be there for you to jump back to.
+* When you search for something, the preview tab will show you what was found. You can tell it's a preview tab because the title will be in italics. If you want to keep it open, double-click on the tab.
+* If you click on a line in a tab that you've decided to keep, the file will be opened in a new preview tab.
+* If you want to open a definition in a new tab, middle-click on a symbol.
+* Each tab has back and forward arrows that step through what you've opened in that tab.
 
 ## Writing queries
 
