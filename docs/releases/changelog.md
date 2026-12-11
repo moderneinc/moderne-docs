@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v14.69.0 (2026/12/11)
+
+- filter contributors by several roles at once
+
 ### UI v14.68.0 (2026/12/10)
 
 - combine Scopes and Apps into one Permissions tab
