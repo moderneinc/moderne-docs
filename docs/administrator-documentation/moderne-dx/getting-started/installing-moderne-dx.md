@@ -155,19 +155,11 @@ Up. Sign in at https://acme.moderne.direct:8443 as admin with the password moder
 
 Open that URL and sign in.
 
-### Loading recipes
+### Recipes in the marketplace
 
-When you first sign in, the recipe marketplace will be empty. To fill it, you'll need to load recipes from the **Deploy** page:
+When you first sign in, the marketplace will already have recipes in it. DX will start with the recipes that the Code Genome Project publishes. Shortly after its first start, unless you have added or removed recipes by then, DX will also add any recipes published since your copy of DX was built.
 
-1. Click **Deploy** in the left sidebar.
-2. Click **Load recipes**.
-
-   <figure>
-     ![The Deploy page before any recipes are installed, with a Load recipes button in the middle of the page](./assets/dx-deploy-load-recipes.png)
-     <figcaption>_The Deploy page before any recipes are installed._</figcaption>
-   </figure>
-
-DX will then download and install each recipe bundle, one after another. This will take about 10 minutes. Once the bundles show a status of `Finished`, you'll find their recipes in the **Marketplace**.
+To add your own recipes, click **Deploy** in the left sidebar, then click **Add artifact**. The form works the same way as when you [import external recipes into the Moderne Platform](../../moderne-platform/how-to-guides/importing-external-recipes.md).
 
 ## Connecting the CLI
 
