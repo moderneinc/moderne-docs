@@ -82,13 +82,13 @@ During the POV, you'll get to see this for yourself, with your own agent and you
     mod config license edit <insert provided key here>
     ```
 
-5. **Install the recipes** – Install the recipe modules used by the recommended recipes below. This single command covers every recipe in this guide:
+5. **Install the recipes** – Sync your local recipe marketplace with every recipe in the Code Genome Project. This single command covers every recipe in this guide:
 
     ```bash
-    mod config recipes jar install org.openrewrite.recipe:rewrite-all:LATEST org.openrewrite.recipe:rewrite-static-analysis:LATEST org.openrewrite.recipe:rewrite-java-security:LATEST org.openrewrite.recipe:rewrite-java-dependencies:LATEST org.openrewrite.recipe:rewrite-sql:LATEST org.openrewrite.recipe:rewrite-spring:LATEST org.openrewrite.recipe:rewrite-logging-frameworks:LATEST org.openrewrite.recipe:rewrite-testing-frameworks:LATEST org.openrewrite.recipe:rewrite-migrate-java:LATEST io.moderne.recipe:rewrite-cryptography:LATEST io.moderne.recipe:rewrite-spring:LATEST io.moderne.recipe:rewrite-prethink:LATEST io.moderne.recipe:rewrite-devcenter:LATEST
+    mod config recipes csv sync https://artifacts.codegenomeproject.org/recipes.csv
     ```
 
-    * **Note**: This installs only the modules needed for the proof of value recipes. To install every available recipe module instead, copy and run the [Moderne CLI command under CLI installation](../../recipes/lists/latest-versions-of-every-openrewrite-module.md#cli-installation).
+    * **Note**: This updates your local marketplace with all available recipes. It does not download the recipe modules yet. The CLI installs each module the first time you run one of its recipes.
 
 6. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
