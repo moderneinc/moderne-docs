@@ -82,7 +82,7 @@ During the POV, you'll get to see this for yourself, with your own agent and you
     mod config license edit <insert provided key here>
     ```
 
-5. **Install the recipes** – Sync your local recipe marketplace with every recipe in the Code Genome Project. This single command covers every recipe in this guide:
+5. **Install the recipes** – Sync your local recipe marketplace with every recipe in the Code Genome Project:
 
     ```bash
     mod config recipes csv sync https://artifacts.codegenomeproject.org/recipes.csv
