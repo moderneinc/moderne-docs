@@ -157,7 +157,7 @@ Open that URL and sign in.
 
 ### Recipes in the marketplace
 
-When you first sign in, the marketplace will already have recipes in it. DX starts with the recipes that the Code Genome Project publishes. Shortly after its first start, unless you have added or removed recipes by then, DX will also add any recipes published since your copy of DX was built.
+When you first sign in, the marketplace will already have recipes in it. DX will start with the recipes that the Code Genome Project publishes. Shortly after its first start, unless you have added or removed recipes by then, DX will also add any recipes published since your copy of DX was built.
 
 To add your own recipes, click **Deploy** in the left sidebar, then click **Add artifact**. The form works the same way as when you [import external recipes into the Moderne Platform](../../moderne-platform/how-to-guides/importing-external-recipes.md).
 
