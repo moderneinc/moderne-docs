@@ -116,6 +116,10 @@ The setup described earlier in this doc needs containers and an artifact reposit
 If you run mass ingest on the DX machine, developers on other machines won't be able to sync the repositories it builds with their CLI. DX gives each LST's location as a path on its own machine. Other machines can't open that path.
 :::
 
+:::tip
+DX can also run mass ingest for you, on a schedule, with its [ingest service](../getting-started/installing-moderne-dx.md#building-lsts-with-the-ingest-service). Then you won't need to run the commands below yourself.
+:::
+
 Before you start, you will need a [`repos.csv` file](#creating-the-reposcsv-file) that lists the repositories to build. You will also need Moderne CLI 4.12.6 or later.
 
 ### Setting up the LST directory
