@@ -100,6 +100,7 @@ DX needs to know where to get recipes from. You can point it at the Code Genome 
 | `moderne.recipe.marketplace.repositories.code-genome-project.username` | Your Code Genome Project username.                                                                |
 | `moderne.recipe.marketplace.repositories.code-genome-project.token`    | Your Code Genome Project token. DX will use it to download recipes from the Code Genome Project. The CLI installer that DX serves at `/cli` will also use it to download the Moderne CLI. Without a token, the installer will download the CLI anonymously. |
 | `moderne.recipe.marketplace.repositories.maven`, `npm`, `pypi`, `nuget`, `go` | Your own recipe repositories. These use the same settings as the Moderne Connector's [recipe marketplace repositories](../../moderne-platform/how-to-guides/connector-configuration/configure-recipe-marketplace-repositories.md). |
+| `moderne.recipe.marketplace.starter.enabled` | Whether DX starts with the Code Genome Project's recipes in the marketplace. Defaults to `true`. It only affects a marketplace that has never had any recipes. |
 
 ## Organization sources
 
