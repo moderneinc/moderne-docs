@@ -442,6 +442,7 @@ const agentTools = {
     'user-documentation/agent-tools/agent-chat',
     'user-documentation/agent-tools/prethink',
     'user-documentation/agent-tools/code-search',
+    'user-documentation/agent-tools/code-navigation',
     'user-documentation/agent-tools/skills',
     {
       type: 'category' as const,
