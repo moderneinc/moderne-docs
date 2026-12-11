@@ -10,6 +10,220 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 11, 2026
+
+#### recipes-csharp - 0.49.0
+
+* Gate Migration.Dotnet API adoptions on every retained target framework
+* Restrict Where/ElementAt simplification and style recipes to LINQ calls
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Keep accessor modifiers and attributes in UseAutoProperty
+
+#### recipes-go - 0.52.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-javascript - 0.42.0
+
+* Match Buffer constructor calls attributed to the class's &lt;constructor&gt;
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-kotlin - 0.47.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-mainframe - 0.40.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-scala - 0.46.0
+
+* Mark whole catch and constructor parameter declarations, and share the ScalaTemplate misprint guard
+* Adapt to new wildcard parsing, rewrite `_` type wildcards to `?` in `UseQuestionMarkWildcard`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-ai - 0.45.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-android - 0.60.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-angular - 1.54.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Add a recipe to move off the deprecated `@angular/animations`
+
+#### rewrite-bazel - 0.1.0
+
+* Update SDKMan Java version
+* Slack notifications on failures
+* Remove the verify step
+* Add an initial selection of recipes
+* OpenRewrite recipe best practices
+* chore(ci): bump slackapi/slack-github-action from 2 to 3
+* chore(ci): bump gradle/actions from 5 to 6
+* OpenRewrite recipe best practices
+* Adopt shared recipe-module CI and publish to the Code Genome Project
+* Pass the renamed CODEGENOME_USERNAME/TOKEN secrets to gh-automation
+* Resolve org.openrewrite build plugins from the Code Genome Project
+* Expand README with parser, recipe, build, and testing details
+* Derive BazelModule from MODULE.bazel instead of keeping it as a marker
+* Upgrade to Gradle 9.8.2
+* Replace deprecated Kotlin DSL container delegates
+* Remove test Java parsers the build plugin provides
+* Upgrade Gradle wrapper to 9.9.0
+* Upgrade Gradle wrapper to 9.9.1
+* Refactor RewriteTest to use defaults method
+* Shorten fully qualified Java type references
+* Group no-change tests in a `@Nested class NoChange`
+* Remove GitHub Actions CI, now that CGP builds this repository
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-circleci - 3.53.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-compiled-analysis - 0.56.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-concourse - 3.52.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-cryptography - 0.57.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### rewrite-devcenter - 1.73.0
+
+* Count Scala type aliases through their structured LST
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-dotnet - 0.58.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-dropwizard - 0.48.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-elastic - 0.49.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-hibernate - 0.70.0
+
+* Migrate the real `Configurable.configure` signature to `GeneratorCreationContext`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-jasperreports - 0.47.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-java-application-server - 0.51.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### rewrite-java-security - 3.84.0
+
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-kafka - 0.48.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-kubernetes - 3.60.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-mainframe - 3.43.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-migrate-kotlin - 0.50.0
+
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-migrate-python - 0.56.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-nodejs - 0.92.0
+
+* Match constructor calls attributed to the class's &lt;constructor&gt;
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-nullability - 0.48.0
+
+* Use `J.Case.getCaseLabels()` instead of the deprecated `getExpressions()`
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-prethink - 0.58.0
+
+* Scan JS/TS tests in FindTestGaps regardless of scan order
+* Recognize Spock specifications and meta-annotated tests in FindTestGaps
+* Count exported JS/TS functions and default-public members as test gap candidates
+* Read test annotations written after modifiers in TestDetection
+* Test the archetype template pom skip against the ParseError XmlParser now returns
+* Count exported JS/TS arrow functions as test gap candidates
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Add RSPEC-S2925 tag to FindFlakyTestPatterns
+
+#### rewrite-primefaces - 0.30.0
+
+* Upgrade Gradle wrapper to 9.9.4
+* Keep the root-less page test parseable after XmlParser rejects text outside the root
+
+#### rewrite-program-analysis - 0.60.0
+
+* Use `J.Case.getCaseLabels()` instead of the deprecated `getExpressions()`
+* Fix switch statement edges: default and pattern labels, arrow-case bodies
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-react - 0.48.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-reactive-streams - 0.61.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-spring - 0.85.0
+
+* Match `Configurations.of`, `setFilter` and `sendAndReceive` on their declaring types
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Construct the generated SQS listener converter with the context's JsonMapper on Spring Cloud AWS 4
+* Keep an application's ObjectMapper bean in use on Spring Boot 4
+* Keep recipe scanning memory proportional to what the recipes use
+
+#### rewrite-sql - 2.60.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-static-analysis - 0.42.0
+
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Don't rely on MethodMatcher over-matching subtypes in ReplacePlatformThreadWithVirtualThread
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-struts - 0.70.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-tapestry - 0.47.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-terraform - 3.56.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
 ## December 10, 2026
 
 #### recipes-csharp - 0.48.0
