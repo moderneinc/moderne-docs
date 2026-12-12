@@ -38,10 +38,10 @@ The Moderne Connector:
 The Moderne Connector requires customers to create a hex-encoded 256-bit AES encryption key. This key will be used to encrypt LST and recipe artifacts before they are sent to your SaaS tenant. To generate a key, please run the following `openssl` command:
 
 ```bash
-openssl enc -aes-256-cbc -k secret -P
+openssl rand -hex 32
 ```
 
-This will return a `salt`, `key`, and `iv`. Please copy the `key` and save it for use in [step 3](#step-3-configure-the-connector-with-the-core-variablesarguments) as the `symmetric-key`.
+This will return a random key of 64 hexadecimal characters. Please copy it and save it for use in [step 3](#step-3-configure-the-connector-with-the-core-variablesarguments) as the `symmetric-key`.
 
 ### Step 2: Determine how you will run the Connector
 
