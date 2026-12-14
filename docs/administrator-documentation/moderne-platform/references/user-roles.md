@@ -1,33 +1,132 @@
 ---
-title: User roles
-sidebar_label: User roles
-description: Outlines what permissions different types of users have in the Moderne Platform.
+title: User roles and scopes
+sidebar_label: User roles and scopes
+description: Lists the scopes that users and administrators have in the Moderne Platform, what each scope allows, and how to change them.
 ---
 
-# User roles
+# User roles and scopes
 
-| Action                                                | Everyone                             | Administrators                       |
-| ----------------------------------------------------- | :----------------------------------: | :----------------------------------: |
-| Interact with DevCenter                               | Users with organization access       | :white_check_mark:                   |
-| View Marketplace                                      | :white_check_mark:                   | :white_check_mark:                   |
-| Build recipes                                         | :white_check_mark:                   | :white_check_mark:                   |
-| Create and use access tokens                          | :white_check_mark:                   | :white_check_mark:                   |
-| Deploy recipe and visualization artifacts             | :x:                                  | :white_check_mark:                   |
-| View list of repositories                             | Users with organization access       | :white_check_mark:                   |
-| View activity log                                     | Users with organization access       | :white_check_mark:                   |
-| Run recipes and visualizations                        | Users with organization access       | :white_check_mark:                   |
-| View recipe results                                   | [Users with SCM access](#scm-access) | [Users with SCM access](#scm-access) |
-| Commit recipe results                                 | [Users with SCM access](#scm-access) | [Users with SCM access](#scm-access) |
-| Download data tables                                  | Users with organization access       | :white_check_mark:                   |
-| View audit logs                                       | :x:                                  | :white_check_mark:                   |
-| View connected connectors and associated technologies | :white_check_mark:                   | :white_check_mark:                   |
-| [Manage Moddy organization prompts](#moddy-prompts)   | :x:                                  | :white_check_mark:                   |
-| View and delete user access tokens                    | :x:                                  | :white_check_mark:                   |
+The Moderne Platform uses scopes to control what you can do. A scope is permission to do one kind of thing. For example, `recipe:run` lets you run recipes and `audit:read` lets you download the audit log.
+
+You get your scopes from your role. There are two roles: **everyone** and **administrator**. The Moderne UI calls them **Non-admin users** and **Admin users**.
+
+On this page, you will find the scopes each role has by default. If you're an administrator, you will also learn how to change them.
+
+## Default scopes
+
+These tables show the scopes each role has **by default**. Your administrators may have changed them.
+
+### Everyone
+
+Some of these scopes are limited to [the organizations you have access to](#organization-access) or to [the repositories your source control management (SCM) account can read](#scm-access).
+
+| Scope               | Allows you to                                                                                                                                                                                                                                                                                                                                                    |
+|---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `recipe:run`        | Run recipes in the organizations you have access to. This includes the recipe that builds an organization's DevCenter.                                                                                                                                                                                                                                           |
+| `recipe:upload`     | Upload a recipe. Only you will be able to run it. <br/><br/> To make a recipe available to other people, you will need the [administrator-only](#administrators-only) `recipe:install` scope instead.                                                                                                                                                            |
+| `changeset:read`    | View recipe results, their diffs, [DevCenter](../../../user-documentation/moderne-platform/getting-started/dev-center.md), and coding agent sessions in the organizations you have access to. You will only see diffs for repositories your SCM account can read. The Moderne CLI also needs this scope to download Lossless Semantic Trees (LSTs) from Moderne. |
+| `data-table:read`   | Browse, query, and download data tables in the organizations you have access to. Also, lets you run [visualizations](../../../user-documentation/moderne-platform/getting-started/visualizations.md) on them.                                                                                                                                                    |
+| `code-search:query` | Search code with [Code Search](../../../user-documentation/moderne-platform/getting-started/code-search.md), open files, and go to definitions in the organizations you have access to. You will only see results from repositories your SCM account can read.                                                                                                   |
+| `changelog:read`    | Read the [changelog](../../../user-documentation/moderne-platform/getting-started/changelog.md) for the organizations you have access to. You will only see repositories your SCM account can read.                                                                                                                                                              |
+| `scm:commit`        | Commit recipe results and open pull requests. Commits use your own SCM credentials and only work on repositories you can push to.                                                                                                                                                                                                                                |
+| `scm:pull-request`  | Approve, merge, or close pull requests in bulk                                                                                                                                                                                                                                                                                                                   |
+
+### Administrators only
+
+Only administrators have these scopes by default. An administrator can [grant these scopes to everyone](#changing-a-roles-scopes).
+
+| Scope                          | Allows you to                                                                                                                                                                         |
+|--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `moddy:chat`                   | Chat with [Moddy](../../../user-documentation/moddy/moddy-platform.md)                                                                                                                |
+| `audit:read`                   | Download the [audit log](./audit-logging.md)                                                                                                                                          |
+| `user:read`                    | List users and see their SCM connections. Without it, other users' email addresses are partly hidden.                                                                                 |
+| `user:write`                   | Delete users, and revoke their access tokens and SCM tokens                                                                                                                           |
+| `recipe:install`               | Install or remove recipes for one organization or for everyone                                                                                                                        |
+| `team:read-prompts`            | Read the prompts other users gave their coding agents                                                                                                                                 |
+| `team:read-user-organizations` | See other users' [user-configured organizations](../../../user-documentation/moderne-platform/how-to-guides/managing-user-configured-organizations.md) and the recipe results in them |
+
+By default, administrators can also view diffs and Code Search results for [repositories their SCM account can't read](#scm-access).
+
+### Not granted by default
+
+| Scope         | Allows you to                                                                      |
+|---------------|------------------------------------------------------------------------------------|
+| `lst:publish` | Publish LSTs to the LST store of a Moderne DX deployment, and read from that store |
+
+### Tasks without a scope
+
+Everyone can browse the recipe marketplace, build recipes, and create their own access tokens.
+
+Only administrators can do these tasks. You can't give other users access to them:
+
+* Change a role's scopes
+* Use profiling
+* Reindex Code Search or the changelog
+* Refresh repository access
+
+## Changing a role's scopes
+
+You can change a role's scopes on the **Permissions** page. To get there, click the gear icon in the top-right corner and select **Permissions**.
+
+You will see two roles on the left. **Non-admin users** is the everyone role. **Admin users** is the administrator role.
+
+<figure>
+  ![The Permissions page with Non-admin users selected, showing a checkbox for each scope and columns for the SCM access check and the org membership check](./assets/permissions-non-admin-users.png)
+  <figcaption>_The scopes everyone has_</figcaption>
+</figure>
+
+To change a role's scopes:
+
+1. In the left panel, select **Non-admin users** or **Admin users**.
+2. Check the box next to each scope the role should have, and uncheck the rest.
+3. Some scopes have an **SCM access check** box or an **Org membership check** box. Uncheck one to turn off the [SCM access check](#scm-access) or the [organization access check](#organization-access) for that scope.
+4. Click **Save changes**.
+
+The change will take effect within a few seconds. Nobody will need to sign in again.
+
+If you would rather script these changes, you can call the `setScopes` mutation in the [Moderne API](../../../user-documentation/moderne-platform/how-to-guides/accessing-the-moderne-api.md).
+
+### How the two roles affect each other
+
+Administrators always have every scope that everyone has. That leads to a few rules:
+
+* A scope you give to **Non-admin users** will be given to **Admin users** too. Under **Admin users**, that scope will be greyed out and you won't be able to uncheck it.
+* Removing a scope from **Non-admin users** won't remove it from **Admin users**. If administrators shouldn't have it either, you will need to uncheck it there as well.
+* If you turn off the **SCM access check** or the **Org membership check** for **Non-admin users**, it will be off for **Admin users** too. You won't be able to turn it back on for administrators only.
+
+<figure>
+  ![The Permissions page with Admin users selected, where the scopes everyone has are greyed out and the SCM access check for data-table:read can't be changed](./assets/permissions-admin-users.png)
+  <figcaption>_The scopes administrators have_</figcaption>
+</figure>
+
+## Organization access
+
+These scopes will only work in the organizations you have access to:
+
+* `recipe:run`
+* `changeset:read`
+* `data-table:read`
+* `code-search:query`
+* `changelog:read`
+
+Your administrators [set up the organizations](../how-to-guides/connector-configuration/configure-organizations-hierarchy.md). They can also [limit which users see each organization](../how-to-guides/org-service.md).
+
+An administrator can turn this check off for a role by unchecking **Org membership check** on the [**Permissions** page](#changing-a-roles-scopes).
 
 ## SCM access
 
-In order to view recipe results or commit recipe results, users will need to have [SCM access to the repositories](./flow.md#integrating-with-scms). This restriction applies even for admins in Moderne. Viewing results is gated per repository: if you lack access to a given repository, you'll see the file and change counts but not the underlying diffs. Committing uses your own SCM credentials, so a commit will only succeed for repositories you can push to.
+Some scopes also need your SCM account to be able to read a repository. Moderne will [check your SCM access](./flow.md#integrating-with-scms) for each repository separately. This table shows who is checked by default:
 
-## Moddy prompts
+| Action                   | Scope               | Everyone                      | Administrators                |
+|--------------------------|---------------------|-------------------------------|-------------------------------|
+| View recipe result diffs | `changeset:read`    | Checked                       | Not checked                   |
+| See Code Search matches  | `code-search:query` | Checked                       | Not checked                   |
+| Read the changelog       | `changelog:read`    | Checked                       | Checked                       |
+| Read data tables         | `data-table:read`   | Not checked                   | Not checked                   |
+| Commit recipe results    | `scm:commit`        | Uses your own SCM credentials | Uses your own SCM credentials |
 
-Administrators can set the system prompt that steers [Moddy](../../../user-documentation/moddy/moddy-platform.md) for an entire organization, as well as the universal prompt that applies across the tenant. Any user can set their own personal prompt, which overrides the organization and universal prompts for that user.
+If you can't read a repository, recipe results will still show its file and change counts. You won't see its diffs. Code Search and the changelog will leave that repository out.
+
+A commit will only succeed for repositories you can push to. That's true for administrators too.
+
+An administrator can turn the check on or off for a role with the **SCM access check** box on the [**Permissions** page](#changing-a-roles-scopes).
