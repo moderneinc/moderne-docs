@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v14.72.0 (2026/12/14)
+
+- find a run's repositories by a file they changed
+
 ### UI v14.71.0 (2026/12/14)
 
 - merge dialog counts, readiness check and remembered strategy
