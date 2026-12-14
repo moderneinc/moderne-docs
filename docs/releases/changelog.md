@@ -1,4 +1,12 @@
 # Platform changelog
+### UI v14.70.0 (2026/12/14)
+
+- attach files to a message
+- add artifacts from a popover; address the grouped prototype's review
+- illustrated empty state for the Repositories table
+- illustrated empty states for the Changelog page
+- swap DevCenter and Global-organization illustrations
+
 ### UI v14.69.0 (2026/12/11)
 
 - filter contributors by several roles at once
