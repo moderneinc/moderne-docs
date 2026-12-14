@@ -8,7 +8,7 @@ description: Lists the scopes that users and administrators have in the Moderne 
 
 The Moderne Platform uses scopes to control what you can do. A scope is permission to do one kind of thing. For example, `recipe:run` lets you run recipes and `audit:read` lets you download the audit log.
 
-You get your scopes from your role. There are two roles: **everyone** and **administrator**.
+You get your scopes from your role. There are two roles: **everyone** and **administrator**. The Moderne UI calls them **Non-admin users** and **Admin users**.
 
 On this page, you will find the scopes each role has by default. If you're an administrator, you will also learn how to change them.
 
@@ -62,7 +62,6 @@ Only administrators can do these tasks. You can't give other users access to the
 * Change a role's scopes
 * Use profiling
 * Reindex Code Search or the changelog
-* Run a mass ingest
 * Refresh repository access
 
 ## Changing a role's scopes
