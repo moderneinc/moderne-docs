@@ -10,6 +10,84 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 14, 2026
+
+#### recipes-kotlin - 0.48.0
+
+* Build with Kotlin 2.5.0
+
+#### rewrite-bazel - 0.2.0
+
+* Resolve Bazel targets' dependencies, and upgrade and declare Maven artifacts in MODULE.bazel and WORKSPACE, pinning lockfiles as rules_jvm_external does
+
+#### rewrite-cryptography - 0.58.0
+
+* CBOM: libraries and platforms of .NET, npm, Python and Go projects
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-devcenter - 1.74.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-dropwizard - 0.49.0
+
+* Read current Maven resolution models during recipe runs
+* Keep the Maven version and publish the model when refreshing parent models
+
+#### rewrite-elastic - 0.50.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-jasperreports - 0.48.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-java-security - 3.85.0
+
+* Fix LDAP, XPath, path traversal, SSRF, shell, MyBatis and JSP injections with recipes
+* Follow the renamed security verdicts of rewrite-program-analysis
+* List fewer harmless JSP outputs and unprotected handlers, and let SSRF fallbacks reach their own address
+* Give the parent and aggregator poms in tests pom packaging
+* Find every kind of security vulnerability in one run, and make every recipe fix in one run
+* Declare pom packaging on parent and aggregator POMs in test fixtures
+* Read current Maven resolution models during recipe runs
+* Let the NuGet DependencyVulnerabilityCheck take custom vulnerability data
+
+#### rewrite-migrate-kotlin - 0.51.0
+
+* Add UpgradeToKotlin2_5 recipe (plugin bump + Kotlin/JS npm function renames)
+
+#### rewrite-migrate-python - 0.57.0
+
+* Mark runtime `pkg_resources` uses in `UpgradeToPython312`
+* Handle `async` and `await` used as names, which Python 3.7 cannot parse
+* Rename `assert_` and replace `unittest._TextTestResult` in `ReplaceUnittestDeprecatedAliases`
+* Rename `unittest` aliases on `self` in classes with an unresolved base
+* Fix setuptools license warnings and test `getchildren()` on a non-`Element` union
+
+#### rewrite-prethink - 0.59.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-primefaces - 0.31.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-program-analysis - 0.61.0
+
+* Find SSRF and unsafe deserialization, and report security findings coding agents can judge and fix
+* Name security questions for what they ask, keep every source of a finding, and take staleness from the runner
+* Say when each security verdict was given and which commit it was checked against
+
+#### rewrite-spring - 0.86.0
+
+* Keep ObjectMapper signatures that other files call or override when migrating converters to JsonMapper
+* Keep up with rewrite's Maven resolution on Maven's model builder
+* Declare pom packaging on the aggregator in AddJackson2ForJerseyJsonTest
+* Read current Maven resolution models during recipe runs
+* Upgrade Java to 17 again after Kotlin 2.2 in the Spring Boot 4 upgrade
+* Migrate to JUnit 6 when upgrading to Spring Boot 4 from below Java 17
+
 ## December 11, 2026
 
 #### recipes-csharp - 0.49.0
