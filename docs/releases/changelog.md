@@ -1,4 +1,10 @@
 # Platform changelog
+### UI v14.73.0 (2026/12/15)
+
+- phone layout for the org selector, org picker sheet and Export CSV
+- sign Claude in through the browser instead of a pasted token
+- illustrated empty state for the Activity table
+
 ### UI v14.72.0 (2026/12/14)
 
 - find a run's repositories by a file they changed
