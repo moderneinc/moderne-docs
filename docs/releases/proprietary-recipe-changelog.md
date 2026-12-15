@@ -10,6 +10,38 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 15, 2026
+
+#### recipes-javascript - 0.44.0
+
+* Upgrade Bootstrap 5.0 to 5.2 projects to 5.3
+
+#### recipes-mainframe - 0.42.0
+
+* Reduce the heap the mainframe Prethink context needs
+
+#### rewrite-bazel - 0.3.0
+
+* Resolve lockfile updates as rules_jvm_external does: BOMs, mirrors, resolvers
+
+#### rewrite-java-security - 3.86.0
+
+* Find and fix the vulnerable Maven dependencies of Bazel builds
+
+#### rewrite-migrate-python - 0.58.0
+
+* Replace `pkg_resources.get_distribution(name).version` with `importlib.metadata.version(name)`
+* Replace `pkg_resources.iter_entry_points()` with `importlib.metadata.entry_points()`
+* Add `ReplacePkgResourcesParseVersion` to move `parse_version` to `packaging`
+* Remove `namedtuple(verbose=)` and replace `TarFile.add(exclude=)` with `filter=`, removed in Python 3.7
+* Remove `os.stat_float_times()` calls and mark `splitunc()`, removed in Python 3.7
+
+#### rewrite-sql - 2.62.0
+
+* Finish sharing the keyword-case helper (D9)
+* Make the remaining span-based recipes Snowflake-path-safe (D4a)
+* Rename SUBSTR to SUBSTRING only for a positive start position
+
 ## December 14, 2026
 
 #### recipes-kotlin - 0.48.0
