@@ -7,11 +7,28 @@ description: The current version of the Moderne Connector and where to download 
 
 | Component | Current version |
 | --------- | --------------- |
-| Connector | 0.151.459 |
+| Connector | 0.151.556 |
 
-[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.459/connector-0.151.459.jar)
+[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.556/connector-0.151.556.jar)
 
 ## Changelog
+
+## December 2026
+
+### v0.151.556 – 2026-12-15
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.556/connector-0.151.556.jar)
+
+* Fix rule violations already on main: a record @ConfigurationProperties, expired suppressions, misplaced javadoc (#3458)
+* Move every service and the connector to Spring Boot 4.2 (#3460)
+* Let a CodeArtifact HTTP tool with a username and no password start, so the connector mints its token (#3469)
+* Build V3 LSTs in mass ingest for app and dev (#3433)
+* Navigate into a tenant's private NuGet packages from code search (#3428)
+* Replace customer identifiers in connector and changeset tests with synthetic values (#3366)
+* Keep google-auth-library off 1.59.0 until Maven Central has the api-common it needs (#3346)
+* Answer capabilities and MCP tools for the caller, and settle wave 2's follow-ups (#3240)
+* Send Maven Central through the gateway to CGP and block it in tenant networks (#3210)
+* Shorten Atlas tag values over 120 characters so measurements are not dropped (#3155)
 
 ## November 2026
 

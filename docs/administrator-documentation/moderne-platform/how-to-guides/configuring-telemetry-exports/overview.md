@@ -43,7 +43,7 @@ The CSV schema is hierarchical: each command embeds rows from prior stages of th
 * **Recipe workflow**: sync → *build (optional)* → run → apply → add → commit → push.
 * **Publish workflow**: sync → build → publish (the LST publication path used by [mass ingest](../mass-ingest.md)).
 
-Build is optional because `mod git sync` can download a prebuilt LST instead of source, in which case `mod run` follows sync directly without a local build. Expect this wherever a central team runs [mass ingest](../mass-ingest.md) and everyone else runs recipes against the published LSTs, as in [mass run](../../../moderne-dx/how-to-guides/mass-run-dx.md). You will still see local builds alongside it, since developers build branches the central team doesn't ingest.
+Build is optional because `mod git sync` can download a prebuilt LST instead of source, in which case `mod run` follows sync directly without a local build. Expect this wherever a central team runs [mass ingest](../mass-ingest.md) and everyone else runs recipes against the published LSTs. You will still see local builds alongside it, since developers build branches the central team doesn't ingest.
 
 The build columns are populated either way. Each LST carries a record of the build that produced it, so a downloaded LST contributes that original build's values to the trace. See [build columns and prebuilt LSTs](../../../../user-documentation/moderne-cli/references/trace-csv.md#build-columns-and-prebuilt-lsts).
 
