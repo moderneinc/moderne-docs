@@ -16,9 +16,27 @@ In this guide, we will walk you through everything you need to know to create an
 Before you can set up a worker, you will need:
 
 * The Moderne CLI installed on your machine. It should be [pointed at DX](./running-moderne-dx.md#pointing-the-cli-at-dx), and you should be [signed in as a DX administrator](../getting-started/installing-moderne-dx.md#the-first-user).
-* A machine for each worker. Each one will need Java 25 and the Moderne CLI (version 4.14.0 or later). You can [install the CLI from DX](./running-moderne-dx.md#installing-the-cli-from-dx).
+* A machine for each worker, [separate from your DX server](#sizing-a-workers-machine). Each one will need Java 25 and the Moderne CLI (version 4.14.0 or later). You can [install the CLI from DX](./running-moderne-dx.md#installing-the-cli-from-dx).
 * HTTPS access from each worker's machine to DX.
 * [`jq`](https://jqlang.org/) on the machine you run the commands in this guide from.
+
+## Sizing a worker's machine
+
+Each worker should have a machine to itself with at least these resources:
+
+| Resource | Minimum        | Recommended                                                     |
+|----------|----------------|-----------------------------------------------------------------|
+| CPU      | 4 cores        | 16 cores                                                        |
+| Memory   | 16 GB          | 32 GB                                                           |
+| Disk     | Local SSD disk | Local NVMe disk with room for the LSTs of all your repositories |
+
+The recommended size is what Moderne uses for its own workers (an AWS `c8gd.4xlarge` instance). Start there if you plan to run recipes across your entire organization.
+
+:::warning
+Don't run a worker on the same machine as your DX server. DX's own services can use more than 10 GB of memory. If the machine runs out, recipe runs will fail and DX itself may stop.
+:::
+
+A worker handles one recipe run at a time. Within that run, it works on several repositories at once. If you need to finish a large run on a smaller machine, you can [lower how much the worker does at once](#limiting-how-much-memory-a-worker-uses).
 
 ## Creating the worker's app
 
@@ -102,9 +120,45 @@ The worker will keep running until you stop it. It will keep its workspaces and 
 
 Once a worker is running, start a recipe run from the DX UI to check that the worker picks it up.
 
+### Limiting how much memory a worker uses
+
+Two options control how much memory recipe runs need. Add them to the command that starts the worker:
+
+| Option       | What it sets                                                 | Default                                                |
+|--------------|--------------------------------------------------------------|--------------------------------------------------------|
+| `--cli-heap` | The most heap memory the Moderne CLI can use, such as `12g`. | A quarter of the machine's memory                      |
+| `--parallel` | How many repositories the worker runs a recipe on at once.   | One fewer than the machine's CPU cores, and at least 2 |
+
+For example, on a machine with 16 cores and 32 GB of memory, you could start with:
+
+```bash
+java -jar moderne-dx.jar worker --url https://acme.moderne.direct --app dx-worker --key-file worker.pem --cli-heap 12g
+```
+
+On a machine with 16 GB of memory, start with a smaller heap and fewer repositories:
+
+```bash
+java -jar moderne-dx.jar worker --url https://acme.moderne.direct --app dx-worker --key-file worker.pem --cli-heap 6g --parallel 3
+```
+
+Don't give the heap all of the machine's memory. Leave room for these as well:
+
+* The worker itself needs about 1 GB.
+* The Moderne CLI needs up to 3 GB on top of its heap.
+* Each JavaScript, Python, C#, or Go repository that is running needs about 1 GB. A worker runs up to six of these at once.
+
+### Fixing runs that run out of memory
+
+The error on the run or repository in DX will tell you which kind of memory ran out:
+
+* If the worker's machine ran out of memory, the run stops. Lower `--parallel` or `--cli-heap`, or move the worker to a larger machine.
+* If the Moderne CLI ran out of heap, only the repository it was working on fails. Raise `--cli-heap` or lower `--parallel`.
+
+Restart the worker with the new values, then run the recipe again.
+
 ### Adding more workers
 
-To run more recipes at the same time, start more workers. They can all use the same app and key.
+To run more recipes at the same time, start more workers, each on its own machine. They can all use the same app and key.
 
 ### When a worker stops in the middle of a run
 
@@ -130,12 +184,14 @@ To do that, the worker's machine will need HTTPS access to Ubuntu's package serv
 
 The script reads its settings from a JSON file:
 
-| Setting    | What it is                                                             |
-|------------|------------------------------------------------------------------------|
-| `url`      | Your DX's URL, such as `https://acme.moderne.direct`.                  |
-| `app`      | The client ID of the worker's app.                                     |
-| `appKey`   | The app's private key. This is the contents of the `worker.pem` file.  |
-| `cgpToken` | Your Code Genome Project (CGP) token. The script downloads DX with it. |
+| Setting    | What it is                                                                                      |
+|------------|-------------------------------------------------------------------------------------------------|
+| `url`      | Your DX's URL, such as `https://acme.moderne.direct`.                                           |
+| `app`      | The client ID of the worker's app.                                                              |
+| `appKey`   | The app's private key. This is the contents of the `worker.pem` file.                           |
+| `cgpToken` | Your Code Genome Project (CGP) token. The script downloads DX with it.                          |
+| `cliHeap`  | Optional. The value for [`--cli-heap`](#limiting-how-much-memory-a-worker-uses), such as `12g`. |
+| `parallel` | Optional. The value for [`--parallel`](#limiting-how-much-memory-a-worker-uses), such as `4`.   |
 
 To create that file, run this command on your own machine, in the directory that holds your `worker.pem` file:
 
@@ -160,6 +216,13 @@ The script will save the private key to `/etc/moderne-dx/worker.pem`. After it f
 The worker will keep its workspaces and the LSTs it downloads in `/var/lib/moderne-dx-worker`.
 
 To see the worker's logs, run `sudo journalctl -u moderne-dx-worker`.
+
+To change `--cli-heap` or `--parallel` later, edit the `ExecStart` line in the `/etc/systemd/system/moderne-dx-worker.service` file. Then restart the worker:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart moderne-dx-worker
+```
 
 ## Next steps
 
