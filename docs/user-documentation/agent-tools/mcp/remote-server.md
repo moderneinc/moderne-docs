@@ -85,6 +85,16 @@ gemini mcp add --transport http -s user modernesaasv2 https://api.<tenant>.moder
 Verify the connection with `gemini mcp list`.
 
 </TabItem>
+<TabItem value="antigravity-cli" label="Antigravity CLI">
+
+```bash
+agy mcp add --type http -H "Authorization: Bearer <your-moderne-access-token>" \
+  modernesaasv2 https://api.<tenant>.moderne.io/mcp
+```
+
+To verify the connection, start `agy` and run `/mcp`. Don't rely on `agy mcp list` for this, because it only prints the configuration and will show the server as `enabled` even when it can't connect.
+
+</TabItem>
 <TabItem value="copilot-cli" label="GitHub Copilot CLI">
 
 ```bash
