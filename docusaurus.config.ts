@@ -132,6 +132,15 @@ const config: Config = {
 
   markdown: {
     mermaid: true,
+    // The CLI reference is generated in moderne-cli and already opens with its own table of contents.
+    // Its ~2,000-entry right-hand TOC added thousands of DOM nodes and slowed hydration.
+    parseFrontMatter: async (params) => {
+      const result = await params.defaultParseFrontMatter(params);
+      if (params.filePath.endsWith('docs/user-documentation/moderne-cli/cli-reference.md')) {
+        result.frontMatter.hide_table_of_contents = true;
+      }
+      return result;
+    },
     hooks: {
       onBrokenMarkdownLinks: process.env.CI_STRICT_LINKS ? 'throw' : 'warn',
       onBrokenMarkdownImages: process.env.CI_STRICT_LINKS ? 'throw' : 'warn',

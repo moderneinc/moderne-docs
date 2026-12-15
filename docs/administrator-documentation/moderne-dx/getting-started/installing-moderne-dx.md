@@ -51,7 +51,7 @@ moderne:
         code-genome-project:
           username: cgp
           token: ${CGP_TOKEN}
-        # maven:                  # or your own repository that proxies CGP
+        # maven:                  # or your own repository that proxies CGP and Maven Central
         #   - uri: https://artifactory.acme.com/artifactory/moderne-recipes
         #     username: moderne
         #     password: ${ARTIFACTORY_PASSWORD}
