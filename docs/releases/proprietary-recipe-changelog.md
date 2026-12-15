@@ -39,7 +39,7 @@ This changelog is automatically generated from GitHub releases and only contains
 #### rewrite-sql - 2.62.1
 
 * Keep the other statements of a script when a deparser-based recipe changes one
-* Parse statements with MyBatis #{x} and ${x} placeholders instead of skipping them
+* Parse statements with MyBatis `#{x}` and `${x}` placeholders instead of skipping them
 * Parse RAW(n) and NUMBER(*, s) columns instead of skipping the statement
 * Keep the layout of a statement a deparser-based recipe changes
 * Convert a data type written with extra spaces between its words
