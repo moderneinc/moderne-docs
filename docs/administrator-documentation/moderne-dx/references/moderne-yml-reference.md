@@ -95,6 +95,15 @@ Routes replaced a number of older settings under `moderne.dx`. If your `moderne.
 
 DX needs to know where to get recipes from. You can point it at the Code Genome Project, at your own repository that proxies it, or at both. If you configure both, DX will try your own repository first.
 
+Recipes depend on libraries from Maven Central, such as Jackson. The Code Genome Project's Maven repository only has the recipes. Where DX downloads those libraries from depends on what you configure.
+
+* If you configure `code-genome-project`, DX will download them from the Code Genome Project's copy of Maven Central with your token. It will try your own repositories first.
+* If you only configure your own Maven repository, DX will download them from that repository. It will need to serve Maven Central as well as the recipes. In Artifactory, you can do that with a virtual repository over two remote repositories. One remote proxies `https://artifacts.codegenomeproject.org/maven`. The other proxies Maven Central.
+
+:::warning
+If your own repository doesn't serve those libraries, recipe pages in the marketplace won't show their details and recipe runs will fail. When you only configure your own Maven repositories, `doctor` will check that they serve a recipe and one of these libraries.
+:::
+
 | Setting                                                                | Description                                                                                       |
 |------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `moderne.recipe.marketplace.repositories.code-genome-project.username` | Your Code Genome Project username.                                                                |
