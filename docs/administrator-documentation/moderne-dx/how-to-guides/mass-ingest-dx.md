@@ -5,7 +5,7 @@ description: Instructions for ingesting a large number of repositories with Mode
 
 # Mass ingest
 
-One of the first steps of integrating your code with Moderne is setting up a pipeline that builds and publishes [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) artifacts to an artifact repository that you control. Developers and [mass run](./mass-run-dx.md) download the LSTs from there instead of building them. This pipeline is called mass ingest, and it typically runs once per day.
+One of the first steps of integrating your code with Moderne is setting up a pipeline that builds and publishes [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) artifacts to an artifact repository that you control. Developers download the LSTs from there instead of building them. This pipeline is called mass ingest, and it typically runs once per day.
 
 Building LSTs on a schedule rather than in CI keeps every repository current. That includes the repositories that rarely build, and the ones whose code has not changed but whose dependencies have. To understand why we recommend this over building LSTs in CI, see [mass ingest vs CI-integrated LST builds](../../moderne-platform/references/mass-ingest-vs-ci.md).
 
@@ -165,5 +165,5 @@ To check that everything is set up correctly, run `java -jar moderne-dx.jar doct
 
 ## Next steps
 
-* [Set up mass run](./mass-run-dx.md) to run recipes across your repositories. It syncs the LSTs from the `repos-lock.csv` file that mass ingest writes.
+* [Set up self-hosted workers](./self-hosted-workers-dx.md) to run recipes across your repositories from the DX UI.
 * [Send mass ingest's telemetry to DX](./configure-telemetry-dx.md#including-telemetry-from-mass-ingest). Without this, it is lost when each container stops.

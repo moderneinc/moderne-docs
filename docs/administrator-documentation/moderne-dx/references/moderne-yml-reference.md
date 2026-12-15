@@ -95,6 +95,22 @@ Routes replaced a number of older settings under `moderne.dx`. If your `moderne.
 
 DX needs to know where to get recipes from. You can point it at the Code Genome Project, at your own repository that proxies it, or at both. If you configure both, DX will try your own repository first.
 
+To run a recipe, DX must also download the libraries that the recipe depends on, such as Jackson. Those libraries come from a different public registry for each type of repository:
+
+* `maven` libraries come from Maven Central.
+* `npm` libraries come from `registry.npmjs.org`.
+* `pypi` libraries come from `pypi.org/simple`.
+* `nuget` libraries come from `api.nuget.org`.
+* `go` libraries come from `proxy.golang.org`.
+
+If DX can't access these registries from your network, your recipe marketplace repositories will need to include a location that serves them, such as your Artifactory's proxy of each one.
+
+Maven Central works differently. Even with internet access, DX will need either `code-genome-project` or your own proxy of Maven Central. With `code-genome-project`, DX will download those libraries from the Code Genome Project with your token.
+
+:::warning
+If DX can't download these libraries, recipe pages in the marketplace won't show their details and recipe runs will fail.
+:::
+
 | Setting                                                                | Description                                                                                       |
 |------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `moderne.recipe.marketplace.repositories.code-genome-project.username` | Your Code Genome Project username.                                                                |
