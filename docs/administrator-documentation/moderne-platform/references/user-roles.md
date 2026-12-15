@@ -8,7 +8,7 @@ description: Lists the scopes that users and administrators have in the Moderne 
 
 The Moderne Platform uses scopes to control what you can do. A scope is permission to do one kind of thing. For example, `recipe:run` lets you run recipes and `audit:read` lets you download the audit log.
 
-You get your scopes from your role. There are two roles: **everyone** and **administrator**. The Moderne UI calls them **Non-admin users** and **Admin users**.
+You get your scopes from your role. There are two roles: **everyone** and **administrator**.
 
 On this page, you will find the scopes each role has by default. If you're an administrator, you will also learn how to change them.
 
@@ -53,6 +53,15 @@ By default, administrators can also view diffs and Code Search results for [repo
 |---------------|------------------------------------------------------------------------------------|
 | `lst:publish` | Publish LSTs to the LST store of a Moderne DX deployment, and read from that store |
 
+### Moderne Apps only
+
+A [Moderne App](../how-to-guides/moderne-apps.md) is an account that a CI pipeline or a coding agent can use instead of a person's account. An app can have most of the scopes above - but not `scm:commit` or `scm:pull-request`. Furthermore, apps can have two scopes that people can't:
+
+| Scope              | Allows the app to                                                                                                                                    |
+|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `token:long-lived` | Get tokens that last longer than one hour                                                                                                            |
+| `recipe:worker`    | Act as a [self-hosted worker](../../moderne-dx/how-to-guides/self-hosted-workers-dx.md). A worker picks up recipe runs and sends back their results. |
+
 ### Tasks without a scope
 
 Everyone can browse the recipe marketplace, build recipes, and create their own access tokens.
@@ -60,6 +69,7 @@ Everyone can browse the recipe marketplace, build recipes, and create their own 
 Only administrators can do these tasks. You can't give other users access to them:
 
 * Change a role's scopes
+* Create and manage Moderne Apps
 * Use profiling
 * Reindex Code Search or the changelog
 * Refresh repository access
@@ -68,16 +78,16 @@ Only administrators can do these tasks. You can't give other users access to the
 
 You can change a role's scopes on the **Permissions** page. To get there, click the gear icon in the top-right corner and select **Permissions**.
 
-You will see two roles on the left. **Non-admin users** is the everyone role. **Admin users** is the administrator role.
+You will see two roles on the left: **Everyone** and **Admin users**. Below them is the list of your [Moderne Apps](../how-to-guides/moderne-apps.md).
 
 <figure>
-  ![The Permissions page with Non-admin users selected, showing a checkbox for each scope and columns for the SCM access check and the org membership check](./assets/permissions-non-admin-users.png)
+  ![The Permissions page with Everyone selected, showing a checkbox for each scope and columns for the SCM access check and the org membership check](./assets/permissions-everyone.png)
   <figcaption>_The scopes everyone has_</figcaption>
 </figure>
 
 To change a role's scopes:
 
-1. In the left panel, select **Non-admin users** or **Admin users**.
+1. In the left panel, select **Everyone** or **Admin users**.
 2. Check the box next to each scope the role should have, and uncheck the rest.
 3. Some scopes have an **SCM access check** box or an **Org membership check** box. Uncheck one to turn off the [SCM access check](#scm-access) or the [organization access check](#organization-access) for that scope.
 4. Click **Save changes**.
@@ -90,9 +100,9 @@ If you would rather script these changes, you can call the `setScopes` mutation 
 
 Administrators always have every scope that everyone has. That leads to a few rules:
 
-* A scope you give to **Non-admin users** will be given to **Admin users** too. Under **Admin users**, that scope will be greyed out and you won't be able to uncheck it.
-* Removing a scope from **Non-admin users** won't remove it from **Admin users**. If administrators shouldn't have it either, you will need to uncheck it there as well.
-* If you turn off the **SCM access check** or the **Org membership check** for **Non-admin users**, it will be off for **Admin users** too. You won't be able to turn it back on for administrators only.
+* A scope you give to **Everyone** will be given to **Admin users** too. Under **Admin users**, that scope will be greyed out and you won't be able to uncheck it.
+* Removing a scope from **Everyone** won't remove it from **Admin users**. If administrators shouldn't have it either, you will need to uncheck it there as well.
+* If you turn off the **SCM access check** or the **Org membership check** for **Everyone**, it will be off for **Admin users** too. You won't be able to turn it back on for administrators only.
 
 <figure>
   ![The Permissions page with Admin users selected, where the scopes everyone has are greyed out and the SCM access check for data-table:read can't be changed](./assets/permissions-admin-users.png)
