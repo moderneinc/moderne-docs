@@ -30,7 +30,7 @@ The token carries the same permissions as your account, so an agent that uses it
 
 Your coding agent can't use Moderne's recipes or results until it knows the remote server exists. Connecting it registers the server's tools with the agent, so you can ask, in plain language, to find a recipe, run it across an organization, and explore the results - without leaving your editor or opening the platform. You only need to do this once per agent. Afterwards, the tools are available in every session.
 
-You will need to register the remote server as a streamable HTTP MCP server at `https://api.<tenant>.moderne.io/mcp`. Every agent except Claude Code and the Antigravity CLI also needs an `Authorization: Bearer <your-moderne-access-token>` header.
+You will need to register the remote server as a streamable HTTP MCP server at `https://api.<tenant>.moderne.io/mcp`. Most agents also need an `Authorization: Bearer <your-moderne-access-token>` header. Claude Code and the Antigravity CLI don't, because they sign you in through your browser.
 
 :::info
 Don't forget to replace `<tenant>` with your tenant's subdomain.
@@ -93,7 +93,9 @@ You will need to add the server first:
 agy mcp add --type http modernesaasv2 https://api.<tenant>.moderne.io/mcp
 ```
 
-Then start `agy`, run `/mcp`, select `modernesaasv2`, and choose **Authenticate**. Your browser will open the same sign-in page you use for the Moderne Platform. After you sign in, the page will show a code. You will need to paste that code into `agy`. Once you do, `/mcp` will show the server and its tools. Don't rely on `agy mcp list` to check the connection, because it only prints the configuration and will show the server as `enabled` even when it can't connect.
+Then start `agy`, run `/mcp`, select `modernesaasv2`, and choose **Authenticate**. Your browser will open the same sign-in page you use for the Moderne Platform. After you sign in, the page will show a code. You will need to paste that code into `agy`. Once you do, `/mcp` will show the server and its tools.
+
+Don't rely on `agy mcp list` to check the connection, because it only prints the configuration and will show the server as `enabled` even when it can't connect.
 
 You will need to sign in again after seven days, or sooner if you don't use the server for a day.
 
