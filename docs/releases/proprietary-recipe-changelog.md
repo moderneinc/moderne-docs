@@ -36,6 +36,21 @@ This changelog is automatically generated from GitHub releases and only contains
 * Remove `namedtuple(verbose=)` and replace `TarFile.add(exclude=)` with `filter=`, removed in Python 3.7
 * Remove `os.stat_float_times()` calls and mark `splitunc()`, removed in Python 3.7
 
+#### rewrite-sql - 2.62.1
+
+* Keep the other statements of a script when a deparser-based recipe changes one
+* Parse statements with MyBatis #{x} and ${x} placeholders instead of skipping them
+* Parse RAW(n) and NUMBER(*, s) columns instead of skipping the statement
+* Keep the layout of a statement a deparser-based recipe changes
+* Convert a data type written with extra spaces between its words
+* Convert REGEXP_LIKE to the ~, `~* and !~` operators
+* Add sql() test assertions for .sql sources
+* Convert Oracle identity and sequence options for PostgreSQL (D6)
+* Convert nested ROWNUM pagination to LIMIT/OFFSET
+* Add an Oracle to SQL Server migration
+* Add FindUnconvertedOracleSql to list the Oracle SQL the migration leaves
+* Add FindEmptyStringNullPredicates to flag predicates affected by Oracle's empty string as NULL
+
 #### rewrite-sql - 2.62.0
 
 * Finish sharing the keyword-case helper (D9)
