@@ -1,6 +1,6 @@
 ---
 sidebar_label: Moderne Apps
-description: Learn how to create Moderne Apps, the non-human accounts that let CI pipelines and agents use Moderne with only the scopes and organizations they need.
+description: Learn how to create, configure, and manage Moderne Apps for your CI pipelines and coding agents.
 ---
 
 # Moderne Apps
