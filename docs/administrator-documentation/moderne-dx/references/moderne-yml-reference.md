@@ -95,13 +95,20 @@ Routes replaced a number of older settings under `moderne.dx`. If your `moderne.
 
 DX needs to know where to get recipes from. You can point it at the Code Genome Project, at your own repository that proxies it, or at both. If you configure both, DX will try your own repository first.
 
-Recipes depend on libraries from Maven Central, such as Jackson. The Code Genome Project's Maven repository only has the recipes. Where DX downloads those libraries from depends on what you configure.
+To run a recipe, DX must also download the libraries that the recipe depends on, such as Jackson. Those libraries come from a different public registry for each type of repository:
 
-* If you configure `code-genome-project`, DX will download them from the Code Genome Project's copy of Maven Central with your token. It will try your own repositories first.
-* If you only configure your own Maven repository, DX will download them from that repository. It will need to serve Maven Central as well as the recipes. In Artifactory, you can do that with a virtual repository over two remote repositories. One remote proxies `https://artifacts.codegenomeproject.org/maven`. The other proxies Maven Central.
+* `maven` libraries come from Maven Central.
+* `npm` libraries come from `registry.npmjs.org`.
+* `pypi` libraries come from `pypi.org/simple`.
+* `nuget` libraries come from `api.nuget.org`.
+* `go` libraries come from `proxy.golang.org`.
+
+If DX can't access these registries from your network, your recipe marketplace repositories will need to include a location that serves them, such as your Artifactory's proxy of each one.
+
+Maven Central works differently. Even with internet access, DX will need either `code-genome-project` or your own proxy of Maven Central. With `code-genome-project`, DX will download those libraries from the Code Genome Project with your token.
 
 :::warning
-If your own repository doesn't serve those libraries, recipe pages in the marketplace won't show their details and recipe runs will fail. When you only configure your own Maven repositories, `doctor` will check that they serve a recipe and one of these libraries.
+If DX can't download these libraries, recipe pages in the marketplace won't show their details and recipe runs will fail.
 :::
 
 | Setting                                                                | Description                                                                                       |
