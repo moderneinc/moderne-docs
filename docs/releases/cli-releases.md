@@ -15,6 +15,54 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.15.0 (2026-12-16) {/* #v4.15.0 */}
+
+_Based on [OpenRewrite 8.135.0](https://github.com/openrewrite/rewrite/releases/tag/v8.135.0)_
+
+#### What's Changed
+* Indent progress messages in plain output like the lines around them
+* Key V2 JavaSourceSet gavToTypes by prebuild-resolved coordinates
+* Inline calls to deprecated OpenRewrite methods
+* sync the review workflow with moderne-ui
+* drop the apostrophe that broke the review schema
+* Accept rewrite 8.131.1's structured Scala type alias in the V3 tag registry
+* Release a finished run's results held by the Go RPC factory
+* Bundle an npm recipe project as the package npm pack makes
+* take the footer effort level from the session
+* Keep a worker's prebuilt type tables across requests, and drop only what it does not declare
+* Fix three V3 type and marker bugs that surface in recipe edits
+* Give coding agents a security guide, record their answers to recipe questions, and add --daybreak to mod codex chat
+* Start agents on security work with --security, and read their verdicts from git notes
+* Say the LST is what to rebuild, and tell agents what to do with a repository a changeset can't serve
+* Have a security session leave its verdicts, remediations and fixes in its changeset
+* Record the NuGet package a .NET project packs as its repository's artifact
+* Tell security sessions how to count findings, build after upgrades and answer new questions
+* Leave symlinked files out of the LST and fix.patch
+* Store POM XML in the SQLite POM cache and parse with the project's Maven version
+* Have security sessions find and fix every kind of weakness in one loop
+* Let pattern_replace use the Kotlin compiler's default language version
+* Accept the C# `DirectiveComment` in the V3 tag registry
+* Write each marker of a V3 edit page once
+* Keep a V3 edit page's types consistent with the chain it was written over
+* Write V3 edit pages in generations and carry prior edits forward unread
+* Fix the V3 classpath bug and write markers-only edits by reference
+* Write an invisible V3 result without printing it
+* Let a Bazel build cap its type-table workers on their own, and any worker cap by the CPUs Bazel detects
+* Wake a Claude Code session only from its newest waiter after a relaunch
+* Record why a sync failed in its trace
+* Preserve inherited type changes across V3 edit pages
+* Bundle the Python RPC for Python 3.12 through 3.14
+* Fix ColdFusion lost-tree regression test for OpenRewrite 8.134
+* Keep a developer's MOD_TENANT_AUTHORIZATION out of the CLI's tests
+* Bazel: Build each first-party sibling's type table once, at its own target
+* Remove the unused picocli-codegen annotation processor from mod
+* Give JDK type tables javac's method flags and retire stored ones
+* Record git history about 40% faster on a large repository
+* Keep CallerScopesTest from reading scopes another test cached for its port
+* Run MODERNE_BUILD_TOOL_CHECK in Go repositories
+* Store each source set's compiled class files in its type table, and stop building fact tables
+* Pick a JDK for a Gradle 9 build that compiles Java 6 source through a toolchain
+
 ### CLI v4.14.9 (2026-12-09) {/* #v4.14.9 */}
 
 _Based on [OpenRewrite 8.130.1](https://github.com/openrewrite/rewrite/releases/tag/v8.130.1)_
