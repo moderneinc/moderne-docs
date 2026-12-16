@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v14.73.1 (2026/12/16)
+
+- Bug fixes and other improvements.
+
 ### UI v14.73.0 (2026/12/15)
 
 - phone layout for the org selector, org picker sheet and Export CSV
