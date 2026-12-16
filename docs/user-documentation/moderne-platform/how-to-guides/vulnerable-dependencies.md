@@ -113,4 +113,6 @@ Some notable migration/refactoring recipes include:
 * [Migrating from Micronaut 3.x to 4.x](https://codegenomeproject.org/recipes/org.openrewrite.java.micronaut.Micronaut3to4Migration)
 * [Migrating from Quarkus 1 to 2](https://codegenomeproject.org/recipes/org.openrewrite.quarkus.quarkus2.Quarkus1to2Migration)
 
+If you can't upgrade a library yet, drop a Grype or Trivy report into the [Backpatch Alliance advisor](https://backpatch.moderne.io/advisor/) and [add the backpatches it suggests to your build](../../recipes/using-backpatches.md).
+
 If we don't offer a recipe that can fix your issue, you should consider [writing your own](./writing-and-installing-recipes.md) so that you can automate fixes across many repositories and potentially share the solution with others.
