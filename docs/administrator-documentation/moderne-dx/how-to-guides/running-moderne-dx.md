@@ -231,7 +231,7 @@ Keep your backup of the `moderne.env` file somewhere separate from your backup o
 
 ### What's in the permanent directory
 
-| Folder          | What it holds                                                                                                         |
+| Folder          | What's in it                                                                                                         |
 |-----------------|-----------------------------------------------------------------------------------------------------------------------|
 | `auth-n`        | Keycloak's users, roles, and identity provider settings. You won't have this folder if you keep them in PostgreSQL.   |
 | `authorization` | Access tokens and the SCM accounts your users have connected.                                                         |
