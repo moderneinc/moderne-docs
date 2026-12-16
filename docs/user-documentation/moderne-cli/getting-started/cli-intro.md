@@ -228,6 +228,10 @@ On its first run, the wrapper [downloads the CLI distribution for your platform 
 
 The script also sets up tab completion for bash, zsh, and PowerShell. This means that, if you open a new terminal, type `mod`, and then press Tab - you should see a list of available commands that you can auto-complete.
 
+:::note
+If your CLI already points to a different tenant, the script won't replace it. Instead, it will create a new [CLI profile](../how-to-guides/cli-profiles.md) for this tenant and make that profile active. The profile will be named after the tenant's host.
+:::
+
 You can also install the CLI with Homebrew or Chocolatey. You will need to configure a few things yourself if you do.
 
 <details>
