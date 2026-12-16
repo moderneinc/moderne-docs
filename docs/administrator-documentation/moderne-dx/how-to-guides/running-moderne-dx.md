@@ -243,6 +243,7 @@ Keep your backup of the `moderne.env` file somewhere separate from your backup o
 | `atlas`         | The metrics and logs shown on the status page.                                                                        |
 | `lsts-v3`       | V3 copies of any V2 LSTs. DX can make these again if they're lost.                                                    |
 | `telemetry`     | CLI telemetry, unless you store it in a bucket or container.                                                          |
+| `audit`         | The audit log, if you've turned on audit logging.                                                                      |
 | `dx`            | DX's own files. These include the secrets it generated, its log files, and its managed route's host name, certificate, and private key. |
 
 ## Troubleshooting

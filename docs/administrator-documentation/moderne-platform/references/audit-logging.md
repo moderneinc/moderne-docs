@@ -6,12 +6,12 @@ description: Describes how the Moderne Platform records and manages audit logs.
 
 # Audit logging
 
-The Moderne Platform records a structured audit log of every user-initiated and system-initiated action. All audit events are persisted to a dedicated PostgreSQL database with a retention period of one year. Events are categorized by a CRUD action type (Create, Read, Update, Delete), tagged with the acting user's identity (or identified as a system-initiated action when performed automatically by the platform), timestamped in UTC, and marked with an outcome of Success or Failed.
+The Moderne Platform records a structured audit log of every user-initiated and system-initiated action. Audit events are stored on your tenant's own persistent storage, in a separate file for each day, and kept for one year. Events are categorized by a CRUD action type (Create, Read, Update, Delete), tagged with the acting user's identity (or identified as a system-initiated action when performed automatically by the platform), timestamped in UTC, and marked with an outcome of Success or Failed.
 
 Tenant administrators (users in your organization that have been granted the `admin` role) can query audit logs through a paginated GraphQL API, or export them in CEF (Common Event Format) or CSV for ingestion into a SIEM or other log aggregation system. Access to the audit log is itself audited.
 
 :::note
-There is no audit log UI in the Moderne Platform. Audit logs are available through the [GraphQL API](../../../user-documentation/moderne-platform/references/graphql-api-reference.md) (`auditLogs`, `auditLogsDownloads`, and the `downloadAuditLogs` mutation) and as CEF or CSV downloads only.
+Admins can download audit logs as CEF or CSV from the [audit log page](../getting-started/admin-pages.md#audit-log-page). You can also get them through the [GraphQL API](../../../user-documentation/moderne-platform/references/graphql-api-reference.md) with `auditLogs`, `auditLogsDownloads`, and the `downloadAuditLogs` mutation.
 :::
 
 ## Centralized audit framework
@@ -79,3 +79,13 @@ The Moderne audit logging system does **not** include:
 * Cardholder data, PII (other than the user email that took the action), or other highly confidential data
 
 For more details, see the [sensitive data flow](./flow.md) reference documentation.
+
+## Audit logging in Moderne DX
+
+Moderne DX records the same audit events once you [turn on audit logging](../../moderne-dx/references/moderne-yml-reference.md#audit-logging). It's off by default.
+
+Since you host DX yourself, there are a few things you should consider when you maintain its audit log:
+
+* **Retention.** DX keeps audit events for one year by default. You can change this with `moderne.audit.retention.retention`.
+* **Backups.** Audit events live in DX's permanent directory. You'll need to [back it up](../../moderne-dx/how-to-guides/running-moderne-dx.md#backing-up) to keep them through a disk failure.
+* **Time synchronization.** Timestamps come from the machine's clock. You should keep it synchronized with an NTP server.
