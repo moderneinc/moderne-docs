@@ -12,6 +12,14 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## December 16, 2026
 
+#### rewrite-bazel - 0.4.1
+
+* Keep logback off the runtime classpath of consumers
+
+#### rewrite-java-security - 3.87.1
+
+* Stop OWASP scanners from reading every source file for build models
+
 #### rewrite-java-security - 3.87.0
 
 * GitHub advisories and endoflife.date data as of 2026-12-15T0926
