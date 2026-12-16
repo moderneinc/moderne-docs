@@ -3315,7 +3315,7 @@ mod config build bazel timeout show
 (INCUBATING) Configure Bazel persistent workers for LST mini-builds.
 
 
-When enabled, Bazel serves the per-target mini-builds that produce LSTs from long-lived worker JVMs instead of starting a JVM per target. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action. Disabled by default. The number of JVM workers and of Python workers of each kind Bazel runs at once can each be limited.
+When enabled, Bazel serves the per-target mini-builds that produce LSTs from long-lived worker JVMs instead of starting a JVM per target. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action. Disabled by default. The number of JVM workers and of Python workers of each kind Bazel runs at once can each be limited, and the type-table workers apart from the rest.
 
 ### Usage
 
@@ -3367,9 +3367,11 @@ mod config build bazel workers edit
 | Name | Description |
 | ---- | ----------- |
 | `--enabled` |  Whether to use persistent workers. |
-| `--jvm-max-instances` |  The most JVM workers Bazel runs at once, applied separately to source-set and type-table workers. Bazel's default applies when unset. |
+| `--jvm-max-instances` |  The most JVM workers Bazel runs at once, applied separately to source-set and type-table workers: a count, or HOST\_CPUS optionally followed by - or \* and a number, such as HOST\_CPUS\*.5, which Bazel resolves against the CPUs it detects. Bazel's default applies when unset. |
+| `--jvm-type-table-max-instances` |  The most JVM type-table workers Bazel runs at once, in place of --jvm-max-instances. Every header jar's table is built by one, first-party jars included, and source sets wait for their dependencies' tables, so a cap below --jvm-max-instances suits only a build with few jars, where a worker left idle holds its memory until the build ends. |
 | `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
-| `--python-max-instances` |  The most Python workers Bazel runs at once, applied separately to source-set and type-table workers. Bazel's default applies when unset. |
+| `--python-max-instances` |  The most Python workers Bazel runs at once, applied separately to source-set and type-table workers, as --jvm-max-instances takes it. Bazel's default applies when unset. |
+| `--python-type-table-max-instances` |  The most Python type-table workers Bazel runs at once, in place of --python-max-instances. |
 | `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
 
 
@@ -9959,7 +9961,7 @@ mod config recipes artifacts go show
 Pack the build of a recipe project into a zip that runs as it is wherever it is put.
 
 
-The zip holds the project's jars and everything they run with, the recipes they provide, and what built them. Put it in another working set's **.moderne/recipes/** to run its recipes there in place of any published under the same names, or push it to Moderne to run it once. A pip project's zip holds its sdist in place of jars, and the sdist is built wherever the zip is put. An npm project cannot be bundled.
+The zip holds the project's jars and everything they run with, the recipes they provide, and what built them. Put it in another working set's **.moderne/recipes/** to run its recipes there in place of any published under the same names, or push it to Moderne to run it once. A pip project's zip holds its sdist in place of jars, and an npm project's the package npm pack makes. Either is installed wherever the zip is put.
 
 ### Usage
 
@@ -9979,7 +9981,7 @@ mod config recipes bundle push .moderne/recipes/rewrite-spring
 
 | Name | Description |
 | ---- | ----------- |
-| `project` |  The directory of a Gradle, Maven or pip recipe project. It is built first when its source changed. |
+| `project` |  The directory of a Gradle, Maven, npm or pip recipe project. It is built first when its source changed. |
 
 ### Options
 
@@ -10015,7 +10017,7 @@ mod config recipes bundle push .moderne/recipes/rewrite-spring
 
 | Name | Description |
 | ---- | ----------- |
-| `project` |  The directory of a Gradle, Maven or pip recipe project. It is built first when its source changed. |
+| `project` |  The directory of a Gradle, Maven, npm or pip recipe project. It is built first when its source changed. |
 
 
 
@@ -14562,6 +14564,7 @@ mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14624,6 +14627,7 @@ mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--resume` |  Resume the newest Claude Code session in the directory, or the one named by id or name. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14686,6 +14690,7 @@ mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--resume` |  Resume the newest Codex session in the directory, or the one named by id or name. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14748,6 +14753,7 @@ mod copilot chat /path/to/working-set --resume
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--resume` |  Resume the newest Copilot session, or the one named by id, id prefix or name. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14805,6 +14811,7 @@ mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14863,6 +14870,7 @@ mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14921,6 +14929,7 @@ mod grok chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14980,6 +14989,7 @@ mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -15039,6 +15049,7 @@ mod opencode chat /path/to/working-set --detached
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -15096,6 +15107,7 @@ mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -15153,6 +15165,7 @@ mod vscode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
 
