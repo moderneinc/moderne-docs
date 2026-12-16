@@ -10,6 +10,42 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 16, 2026
+
+#### rewrite-java-security - 3.87.0
+
+* GitHub advisories and endoflife.date data as of 2026-12-15T0926
+* Match mustache.java's delimiter compile overload on DefaultMustacheFactory
+
+#### rewrite-nullability - 0.51.0
+
+* Match `List.add(int, E)` explicitly in `AddNullableToTypeArgument`
+
+#### rewrite-prethink - 0.61.0
+
+* Report Python test gaps
+* Harden JS/TS test gaps and test coverage over 24 repositories
+* Move JS/TS test gaps into FindNodeTestGaps and link generic and interface calls
+
+#### rewrite-program-analysis - 0.63.0
+
+* Show the real data flow analysis API in the README and CLAUDE.md, and drop the moderne-docs submodule
+* Give ReachingDefinitions the definitions reaching each statement, not only its block's start
+
+#### rewrite-spring - 0.88.0
+
+* Migrate `OAuth2AuthorizationServerConfiguration.applyDefaultSecurity(HttpSecurity)`
+* Declare `AntPathRequestMatcher` fields and variables as `RequestMatcher`
+* Migrate `SecurityJackson2Modules.getModules` to `SecurityJacksonModules` in `AdoptJackson3`
+
+#### rewrite-sql - 2.63.0
+
+* Fix unresolved getSql() Javadoc links in ConcatenatedSql
+
+#### rewrite-static-analysis - 0.45.0
+
+* Add `RemoveRepeatedUnaryOperators` for Sonar S2761
+
 ## December 15, 2026
 
 #### recipes-javascript - 0.44.0
