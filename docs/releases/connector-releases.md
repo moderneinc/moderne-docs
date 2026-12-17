@@ -19,6 +19,7 @@ description: The current version of the Moderne Connector and where to download 
 
 [Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.556/connector-0.151.556.jar)
 
+* Require Java 25 going forward
 * Fix rule violations already on main: a record @ConfigurationProperties, expired suppressions, misplaced javadoc (#3458)
 * Move every service and the connector to Spring Boot 4.2 (#3460)
 * Let a CodeArtifact HTTP tool with a username and no password start, so the connector mints its token (#3469)
