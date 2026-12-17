@@ -9,56 +9,64 @@ import TabItem from '@theme/TabItem';
 
 # Using backpatches in your builds
 
-A scanner can report a Common Vulnerabilities and Exposures (CVE) entry in a library version that no longer gets fixes. The upstream fix then only exists in a newer release, and moving to that release may mean a migration you can't do today.
+Imagine your scanner has flagged a CVE in a library you depend on. You spend some time looking for a fix - but, unfortunately, the only fix you find is for a newer version of the library. Getting to that version would mean doing a migration that you don't have time for right now. What do you do about the CVE until then?
 
-A **backpatch** closes that gap. It is the version you already use, with the upstream fix added. The upstream release it starts from is called the **baseline**. Moderne publishes backpatches through the Backpatch Alliance, and every Moderne customer can download them from the Code Genome Project.
+For situations like this, you can use a backpatch. A **backpatch** is a new release of an older library version. To make one, the [Moderne Backpatch Alliance](https://backpatch.moderne.io/) takes the fix from the newer version and applies it to the older one. You can then pick up the fix without doing the migration.
 
-In this guide, we will walk you through how to find a backpatch, add it to your build, check that your build uses it, and upgrade it later. The Code Genome Project serves backpatches for Maven and Gradle only for now.
+As a Moderne customer, you can download backpatches from the [Code Genome Project](./accessing-the-code-genome-project.md). In this guide, we will walk you through how to find a backpatch, add it to your build, check that your build uses it, and upgrade it later.
 
 ## Before you begin
 
 You will need:
 
-* The Code Genome Project credentials that Moderne issued to you. An account you created yourself can't download every backpatch.
-* A build that resolves from the Code Genome Project, either through your own artifact repository or directly.
+* The Code Genome Project credentials that Moderne gave you. You should use these even if you've created your own account, as your own account won't be able to download every backpatch.
+* A Maven or Gradle build that can download dependencies from the Code Genome Project. It can do this directly or through your own artifact repository.
 
 You can set up both by following [Accessing the Code Genome Project](./accessing-the-code-genome-project.md). You don't need another account or another repository for backpatches.
 
+For now, the Code Genome Project only has backpatches for Maven and Gradle builds.
+
 ## Finding a backpatch
 
-The Backpatch Alliance website lists every backpatch. You don't need to log in to use it.
+Before you change anything in your build, you'll need to find out whether there's a backpatch for your CVE. One may not exist for the library or the version you're on. You can check with the advisor (**recommended**), or you can manually search for one on the Backpatch Alliance website yourself.
 
-If you have a scan report, start with the [advisor](https://backpatch.moderne.io/advisor/):
+### Checking a scan report with the advisor
 
-1. Scan your application with Grype or Trivy, and save the report as JSON.
-2. Drop the report into the advisor. Your files are read in your browser and never leave your machine.
-3. Add your Software Bill of Materials (SBOM) if you have one. The advisor uses it to pick the Bill of Materials (BOM) that fits your application. A BOM sets the versions of a group of libraries.
+The easiest way to check is to run a Grype or Trivy scan report through the [Backpatch Alliance advisor](https://backpatch.moderne.io/advisor/):
 
-The advisor then shows the changes to make and the findings that are left. You can copy a summary for a ticket.
-
-Without an SBOM, the advisor may suggest a newer Spring Boot BOM. If your application doesn't use Spring Boot, choose the option next to `Not using Spring Boot?`.
-
-If you already know what you are looking for, you can look it up instead:
-
-* The [search](https://backpatch.moderne.io/search/) finds backpatches by library, version, or CVE.
-* The [list of fixes](https://backpatch.moderne.io/fixes/) has a page for each CVE, such as [CVE-2026-113602](https://backpatch.moderne.io/fixes/CVE-2026-113602/).
-* The [list of artifacts](https://backpatch.moderne.io/artifacts/) has a page for each group of libraries that is released together, such as [Spring Boot 2.7](https://backpatch.moderne.io/artifacts/spring-boot-2.7/).
-
-You can recognize a backpatch by its version. The backpatch of `2.6.0` is `2.6.0.1-backpatch-00001`. The number at the end goes up with each new backpatch of the same baseline.
+1. Open the advisor and pick your scanner.
+2. Run the commands the advisor gives you. When they finish, you will have a scan report saved as a JSON file.
+3. Upload that report by dragging it onto the page or by clicking **browse files**. If you have a Software Bill of Materials (SBOM), you should upload it along with the report. The advisor will use it to pick the right BOM for your application.
 
 :::info
-Take the version from these pages, but skip their repository setup. That setup is for accounts on the Backpatch Alliance's own repository. You should keep using the Code Genome Project and your Moderne credentials.
+The advisor reads these files in your browser. Your report and SBOM never leave your machine.
 :::
 
-### Reading the notes of a backpatch
+As soon as you add the report, the advisor will take you to a results page. There, you will see each change to make, the backpatch version to use, and a snippet you can copy into your Maven or Gradle build. The page will also tell you how many findings will be left once you've made those changes.
 
-A fix can change how a library behaves, just as the upstream fix does. If a change can break your application, the fix has a note that says who is affected and what to do. Read the notes before you add a backpatch:
+Without an SBOM, the advisor may assume your application uses Spring Boot and suggest upgrading the Spring Boot BOM. If that's not the case, you should click the **Not using Spring Boot?** link under that change.
 
-* The page of a fix shows its note above the snippet.
-* The page of a group of libraries, such as [Spring Boot 2.7](https://backpatch.moderne.io/artifacts/spring-boot-2.7/), lists the notes of all its fixes.
-* The advisor lists the notes for the libraries in your SBOM.
+### Searching the Backpatch Alliance website
 
-A fix without a note has no known change to look out for.
+If you only want to check one CVE or library (or you don't use Grype or Trivy), you can head over to the Backpatch Alliance website and [search for it](https://backpatch.moderne.io/search/) instead. You can search by CVE, library, or version.
+
+If a backpatch exists, the result will show a row of version buttons, such as `2.5.x` and `2.6.x`. The site labels this row **Your line**. Each button stands for one minor version of the library that has a backpatch. Click the one that matches the version you're on, and the page will show you the backpatch version to use along with a snippet for Maven or Gradle.
+
+If a backpatch doesn't exist, the result will say `No backpatch yet`.
+
+Make a note of the backpatch version, such as `2.5.2.1-backpatch-00001`. You'll need it when you add the backpatch to your build.
+
+### Reading a backpatch's notes
+
+Just like the original fix, a backpatch can change how a library behaves. When one of those changes could break your application, the fix will come with a note. A note starts with "Affects you if" and tells you who is affected and what to do about it. For example, the [fix for CVE-2024-12798](https://backpatch.moderne.io/fixes/CVE-2024-12798/) has a note for anyone whose Logback configuration uses a Java expression.
+
+Most fixes don't have a note. If you don't see one, there are no known behavior changes for you to watch out for.
+
+You should read any notes before you add a backpatch. You can find them in a few places:
+
+* In a search result or on a fix's page, the note will appear under a `Note` heading, just above the snippet.
+* On the page for a group of libraries, such as [Spring Boot 2.7](https://backpatch.moderne.io/artifacts/spring-boot-2.7/), you will need to click **Notes on … fixes** to open the list.
+* In the advisor, the results page will list the notes for the libraries in your SBOM.
 
 ## Applying a backpatch to one library
 
@@ -245,7 +253,7 @@ A platform leaves some libraries on their vulnerable version, such as Hibernate 
 
 Gradle can keep the vulnerable version of a library even after you add its backpatch. For example, it picks Hibernate `5.6.15.Final` over `5.6.15.Final-backpatch-00002`. The build passes and shows no error.
 
-This happens when the version of the baseline ends in a word or a date, such as `.Final`, `.RELEASE`, `-jre`, or `.v20250814`. Gradle treats the backpatch of such a version as older than the baseline. Maven builds are not affected, and neither are Gradle builds where the `io.spring.dependency-management` plugin sets the version to the backpatch.
+This happens when the original version ends in a word or a date, such as `.Final`, `.RELEASE`, `-jre`, or `.v20250814`. Gradle treats the backpatch of such a version as older than the original version. Maven builds are not affected, and neither are Gradle builds where the `io.spring.dependency-management` plugin sets the version to the backpatch.
 
 To fix it, add a constraint with a strict version. If your build uses the `io.spring.dependency-management` plugin without the backpatched BOM, [set the version in that plugin](#gradle-builds-with-the-spring-dependency-management-plugin) instead. If your build has a version catalog, set it there:
 
@@ -281,7 +289,7 @@ A constraint covers one library, so add one for each affected library in your bu
 
 A strict version can affect the rest of your build in two ways:
 
-* If your build declares the baseline itself, change that version too. Otherwise, Gradle fails because the two versions conflict.
+* If your build declares the original version itself, change that version too. Otherwise, Gradle fails because the two versions conflict.
 * A strict version also holds back a newer version that another library asks for. Remove the constraint when you upgrade.
 
 :::warning
@@ -315,7 +323,7 @@ To check a whole group, leave out the library name, as in `-Dincludes=org.eclips
 ./gradlew dependencyInsight --dependency json-smart --configuration runtimeClasspath
 ```
 
-The output should show that the baseline was replaced by the backpatch:
+The output should show that the original version was replaced by the backpatch:
 
 ```text
 net.minidev:json-smart:2.5.2 -> 2.5.2.1-backpatch-00001
@@ -328,7 +336,7 @@ If your build has more than one project, run the task for each one, as in `./gra
 </TabItem>
 </Tabs>
 
-If your build resolves to the baseline or another version, it can still be vulnerable. In Gradle, look at the version after the arrow. Check these causes:
+If your build resolves to the original version or another version, it can still be vulnerable. In Gradle, look at the version after the arrow. Check these causes:
 
 * Another place in your build sets the version, such as a version property, a second BOM, another module, or a library that asks for a newer version.
 * In Gradle, the version is one that [Gradle skips](#fixing-versions-that-gradle-skips).
@@ -344,7 +352,7 @@ Moderne's [Find and fix vulnerable dependencies](https://codegenomeproject.org/r
 
 A library can get more than one backpatch over time. To take a newer one:
 
-1. [Find the new version](#finding-a-backpatch) and [read its notes](#reading-the-notes-of-a-backpatch).
+1. [Find the new version](#finding-a-backpatch) and [read its notes](#reading-a-backpatchs-notes).
 2. Raise the version in your build, for example from `-backpatch-00001` to `-backpatch-00002`.
 3. Run your tests, and [check the result](#checking-the-result) again.
 
@@ -358,7 +366,7 @@ Gradle's `latest.release` and Maven's `RELEASE` and `LATEST` normally give you t
 
 There are two exceptions:
 
-* Gradle doesn't pick a backpatch from a range when the baseline [ends in a word or a date](#fixing-versions-that-gradle-skips).
+* Gradle doesn't pick a backpatch from a range when the original version [ends in a word or a date](#fixing-versions-that-gradle-skips).
 * Maven needs an exact version for an imported BOM. It doesn't read a range there.
 
 A range can also hide a failed download. Your build then passes with the vulnerable upstream version:
