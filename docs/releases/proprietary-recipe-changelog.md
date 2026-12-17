@@ -10,6 +10,64 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 17, 2026
+
+#### recipes-csharp - 0.53.0
+
+* Leave code inside expression trees alone in CodeQuality recipes
+* Add the using for types that recipe templates introduce
+* Take `UseLockObject`'s type name from a template
+
+#### recipes-mainframe - 0.44.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-bazel - 0.5.0
+
+* Share equal dependency nodes across Bazel targets, and find lockfiles without printing every JSON file
+
+#### rewrite-concourse - 3.56.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-dotnet - 0.62.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-java-security - 3.88.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+* Emit Artemis deserialization allow-lists as package names
+* Keep File constructor rewrites within supported operand types
+* Preserve String payloads in plaintext JWT parser migrations
+* Preserve literal backslash filenames while keeping ZipSlip guards
+* Preserve evaluation while securing computed HttpOnly flags
+* Preserve effectful Boolean qualifiers in hostname verification
+* Preserve command argument text around Unicode whitespace
+
+#### rewrite-prethink - 0.62.0
+
+* Link Java, Kotlin and C# test calls through generics and interfaces
+* Harden FindNodeTestGaps over 70 more JS/TS repositories
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-program-analysis - 0.64.0
+
+* Probe only build files for an escaping helper in FixXssVulnerabilityJava
+
+#### rewrite-spring - 0.89.0
+
+* Mark authorization servers built on Spring Security OAuth for manual migration
+* Replace `spring-security-oauth2-authorization-server` with its Spring Boot starter
+* Drop `throws Exception` from expected `write(Chunk)` in `UpgradeSetResourceParameterTypeTest`
+* Read and assign accumulator fields directly instead of through Lombok accessors
+* Keep the original lambda body in `ReplaceDeprecatedRequestMatcherProvider`
+* Correct the `JavaTemplate` placeholder rules in review-recipe-pr
+
+#### rewrite-struts - 0.74.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
 ## December 16, 2026
 
 #### rewrite-bazel - 0.4.1
@@ -9291,116 +9349,4 @@ First release.
 #### rewrite-terraform - 3.11.4
 
 * Updated repository to use OpenRewrite version v8.71.0
-
-## December 16, 2025
-
-#### rewrite-ai - v0.1.0
-
-* Initial commit of `FindLibrariesInUse` and `FindModelsInUse`
-* Added a recipe to find AI agents in use
-
-#### rewrite-android - 0.15.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-angular - 0.1.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-circleci - 3.9.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-compiled-analysis - 0.11.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-concourse - 3.9.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-cryptography - 0.11.4
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-devcenter - 1.13.1
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-dotnet - 0.14.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-elastic - 0.4.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-hibernate - 0.15.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-jasperreports - 0.2.1
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-java-security - 3.24.0
-
-* org.apache.tomcat.embed:tomcat-embed-core:9.0.113
-* Updates to address removed dependencyGraph column from `DependenciesInUse` data table
-* Update data table usage to align with new column definition
-* Added recipe for finding vulnerabilities without fixing them
-* Improved the DependencyVulnerabilityCheck recipe to better match vulnerabilities and resolve transitive vulnerable dependencies
-* Fixing one broken test - adding project name
-* Prevent bumping minor when max delta is patch
-* Reorder `maybeRemoveImport` before `maybeAddImport`
-
-#### rewrite-kafka - 0.4.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-kubernetes - 3.14.1
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-nodejs - 0.36.0
-
-* `ReplaceTlsInternalModules` recipe
-* ReplaceTlsServerSetOptions recipe
-* `ReplaceTimersEnroll` recipe
-* Add `DependencyVulnerabilityCheck` recipe for npm security scanning
-
-#### rewrite-program-analysis - 0.8.0
-
-* Do not detect dead stores in unqualified field assignments
-
-#### rewrite-react - 0.1.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-reactive-streams - 0.18.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-spring - 0.19.0
-
-* Modularize `org.springframework:spring`
-* Expand the recipe to move from Spring Framework to Spring Boot
-* Add AutoConfigureMockMvc annotation
-* Additional Spring Boot 4 coverage
-* Remove duplicate eager `RequestMatcherProvider` change type
-* Convert JAX-RS annotations to Spring Web annotations
-* Add package changes for modular starters
-* Fix incorrect package declarations
-
-#### rewrite-sql - 2.8.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-struts - 0.23.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-terraform - 3.11.3
-
-* Updated repository to use OpenRewrite version v8.69.0
 
