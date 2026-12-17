@@ -15,6 +15,21 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.15.1 (2026-12-17) {/* #v4.15.1 */}
+
+_Based on [OpenRewrite 8.136.1](https://github.com/openrewrite/rewrite/releases/tag/v8.136.1)_
+
+#### What's Changed
+* Sign commits with SSH keys when gpg.format is ssh
+* Support Kilo in `mod kilo chat`
+* Stream mod agent chat sessions to changeset conversations and support --model
+* Keep a run over many repositories under the memory mapping limit
+* Share one reader across identical type table copies and read small tables onto the heap
+* Suppress CVE-2026-109461 on msal4j, an MSAL Node.js advisory
+* Rename MODDY_MCP_URL to MODERNE_MCP_URL
+* Emit session_info_update from Claude Code transcript titles
+* Copilot: fix reading files the extension has just renamed on Windows
+
 ### CLI v4.15.0 (2026-12-16) {/* #v4.15.0 */}
 
 _Based on [OpenRewrite 8.135.0](https://github.com/openrewrite/rewrite/releases/tag/v8.135.0)_
