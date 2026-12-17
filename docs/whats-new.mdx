@@ -19,6 +19,36 @@ Monthly roundup of changes across Moderne, newest first. Version-level detail is
 
 <WhatsNewEntry
   product="platform"
+  kind="Preview"
+  title="Follow your code across repositories and into its dependencies"
+  links={[
+    { label: 'Code navigation guide', to: '/user-documentation/agent-tools/code-navigation' },
+    { label: 'Code navigation blog post', to: 'https://moderne.ai/blog/moderne-code-navigation' },
+  ]}
+>
+
+Code navigation is now part of Code Search, in preview. It uses the same LST-based index, so it knows the exact type and library version that every symbol refers to. You can follow a call out of your repository, through your internal libraries, and into the open source code for the version your app uses.
+
+In the platform, you can work with any class or method in a search result:
+
+* Click it to see where it comes from.
+* Cmd-click or Ctrl-click it to jump to its definition.
+* Right-click it to find every reference across your organization.
+
+Each jump opens in a new tab, so you keep your place.
+
+<WhatsNewFigure
+  src="/img/whats-new/code-navigation-references.png"
+  alt="Code Search in the Moderne Platform with a right-click menu on logger.debug offering Go to definition and Find references"
+  caption="Right-click a symbol in a search result to go to its definition or find its references."
+/>
+
+Agents you start with `mod <agent> chat` can navigate code too. They don't have to clone repositories or decompile bytecode to work out what a dependency does. In [one example, an agent traced a phone number field from a web form down to mainframe COBOL](https://moderne.ai/videos/cobol-impact-analysis-github-copilot-moderne-code-search). It followed the field through Java services and shared libraries into COBOL and database columns. Then it flagged every place that needed to change to support international phone numbers.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="platform"
   kind="Feature"
   title="Control who can do what with scopes and Moderne Apps"
   links={[
@@ -36,7 +66,60 @@ Scopes also apply to automation. Admins can create Moderne Apps, which are non-h
 * Admins can revoke its tokens or disable it altogether.
 * As of v4.14.0, the Moderne CLI can act as a Moderne App, so a `mod <agent> chat` session runs with only the app's scopes, not yours.
 
-Admins manage scopes and apps on the new **Permissions** page. They can also script changes with the Moderne API.
+Admins manage scopes and apps on the new **Permissions** tab, where role and app scopes are edited in one grouped list. They can also script changes with the Moderne API.
+
+<WhatsNewFigure
+  src="/img/whats-new/permissions-tab.png"
+  alt="The Permissions tab in Moderne administration, listing the scopes granted to the Everyone role, such as recipe:run, changeset:read, and code-search:query"
+  caption="The Permissions tab, with the scopes granted to the Everyone role."
+/>
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="cli"
+  kind="Notice"
+  title="Get ready for LST v3"
+  links={[{ label: 'CLI releases', to: '/releases/cli-releases' }]}
+>
+
+An upcoming release of the Moderne CLI will build LST v3 by default. LST v3 is what Code Search and code navigation are built on. There's nothing to opt into and no configuration to change.
+
+We recommend that you update your mass ingest to that release as soon as it's out. Let it run over the holiday break, so your LSTs move to v3 as they're rebuilt. Your Technical Account Manager (TAM) can tell you more.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="cli"
+  kind="Release"
+  title="Other recent improvements"
+  links={[{ label: 'CLI releases', to: '/releases/cli-releases' }]}
+>
+
+* **Pick up where you left off.** Add `--resume` to `mod claude chat`, `mod codex chat`, or `mod copilot chat` to continue your most recent session in that directory. You can also pass a session ID or name to pick a specific one.
+* **Switch between tenants or identities.** If you work across more than one tenant, or switch between your own login and a Moderne App, [CLI profiles](./user-documentation/moderne-cli/how-to-guides/cli-profiles.md) let one `moderne.yml` file hold a complete configuration for each.
+* **Find a recipe run by recipe ID.** Search recipe runs by recipe ID to find every run of a recipe.
+* **Revoke tokens from one place.** Admins can revoke a user's access tokens and SCM tokens from the **Users** page.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="moderne"
+  kind="Coming soon"
+  title="Formal program verification"
+>
+
+Formal program verification is coming for every layer of your code, from open source dependencies to your internal libraries and applications. First up is backpatches. When you install one, you'll get proof that it doesn't change your application's behavior, shown as a verified blue checkmark.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="moderne"
+  kind="Coming soon"
+  title="Moderne Briefings"
+>
+
+Moderne Briefings are decks and documents for business leaders and decision makers, built from the information in your own repositories. For example, a briefing can show what it will cost to stay on Java 8, or who needs to be involved in an upgrade.
 
 </WhatsNewEntry>
 
