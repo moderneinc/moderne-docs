@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 # Using backpatches in your builds
 
-Imagine your scanner has flagged a CVE in a library you depend on. You spend some time looking for a fix - but, unfortunately, the only fix you find is for a newer version of the library. Getting to that version would mean doing a migration that you don't have time for right now. What do you do about the CVE until then?
+Imagine your scanner has flagged a Common Vulnerabilities and Exposures (CVE) entry in a library you depend on. You spend some time looking for a fix - but, unfortunately, the only fix you find is for a newer version of the library. Getting to that version would mean doing a migration that you don't have time for right now. What do you do about the CVE until then?
 
 For situations like this, you can use a backpatch. A **backpatch** is a new release of an older library version. To make one, the [Moderne Backpatch Alliance](https://backpatch.moderne.io/) takes the fix from the newer version and applies it to the older one. You can then pick up the fix without doing the migration.
 
@@ -35,8 +35,8 @@ Before you change anything in your build, you'll need to find out whether there'
 The easiest way to check is to run a Grype or Trivy scan report through the [Backpatch Alliance advisor](https://backpatch.moderne.io/advisor/):
 
 1. Open the advisor and pick your scanner.
-2. Run the commands the advisor gives you. When they finish, you will have a scan report saved as a JSON file.
-3. Upload that report by dragging it onto the page or by clicking **browse files**. If you have a Software Bill of Materials (SBOM), you should upload it along with the report. The advisor will use it to pick the right BOM for your application.
+2. Run the commands the advisor gives you. When they finish, you will have two JSON files. One is a Software Bill of Materials (SBOM), which lists the libraries in your application. The other is the scan report.
+3. Upload both files by dragging them onto the page or by clicking **browse files**. The advisor only needs the report, but it uses the SBOM to pick the right Bill of Materials (BOM) for your application. A BOM sets the versions of a group of libraries.
 
 :::info
 The advisor reads these files in your browser. Your report and SBOM never leave your machine.
@@ -52,7 +52,9 @@ If you only want to check one CVE or library (or you don't use Grype or Trivy), 
 
 If a backpatch exists, the result will show a row of version buttons, such as `2.5.x` and `2.6.x`. The site labels this row **Your line**. Each button stands for one minor version of the library that has a backpatch. Click the one that matches the version you're on, and the page will show you the backpatch version to use along with a snippet for Maven or Gradle.
 
-If a backpatch doesn't exist, the result will say `No backpatch yet`.
+A CVE can affect more than one library. Before you copy the snippet, check that it names the library you use. If it doesn't, open **All releases** below the snippet to find yours.
+
+If a backpatch doesn't exist for a CVE, the result will say `No backpatch yet`. If you search for a library that has no backpatches, the result will say that nothing is published for it.
 
 Make a note of the backpatch version, such as `2.5.2.1-backpatch-00001`. You'll need it when you add the backpatch to your build.
 
