@@ -62,6 +62,11 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config agents grok launcher delete**](#mod-config-agents-grok-launcher-delete)
 * [**mod config agents grok launcher edit**](#mod-config-agents-grok-launcher-edit)
 * [**mod config agents grok launcher show**](#mod-config-agents-grok-launcher-show)
+* [**mod config agents kilo**](#mod-config-agents-kilo)
+* [**mod config agents kilo launcher**](#mod-config-agents-kilo-launcher)
+* [**mod config agents kilo launcher delete**](#mod-config-agents-kilo-launcher-delete)
+* [**mod config agents kilo launcher edit**](#mod-config-agents-kilo-launcher-edit)
+* [**mod config agents kilo launcher show**](#mod-config-agents-kilo-launcher-show)
 * [**mod config agents kiro**](#mod-config-agents-kiro)
 * [**mod config agents kiro launcher**](#mod-config-agents-kiro-launcher)
 * [**mod config agents kiro launcher delete**](#mod-config-agents-kiro-launcher-delete)
@@ -596,6 +601,8 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod devin chat**](#mod-devin-chat)
 * [**mod grok**](#mod-grok)
 * [**mod grok chat**](#mod-grok-chat)
+* [**mod kilo**](#mod-kilo)
+* [**mod kilo chat**](#mod-kilo-chat)
 * [**mod kiro**](#mod-kiro)
 * [**mod kiro chat**](#mod-kiro-chat)
 * [**mod opencode**](#mod-opencode)
@@ -671,6 +678,7 @@ mod [subcommands]
 * `cursor`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
 * `devin`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
 * `grok`: (INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+* `kilo`: (INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
 * `kiro`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
 * `opencode`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
 * `pi`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
@@ -693,7 +701,7 @@ mod agent [subcommands]
 ### Subcommands
 
 * `sessions`: Lists coding agent sessions on a changeset in Moderne, or on this machine.
-* `send`: Sends a message to a coding agent session.
+* `send`: Sends a message or model switch to a coding agent session.
 * `stop`: Stops a coding agent session.
 * `close`: Closes a coding agent session in Moderne whose process is gone.
 * `attach`: Opens a session on a changeset for a coding agent that mod did not start.
@@ -734,10 +742,10 @@ mod agent sessions --json
 
 ## mod agent send
 
-Sends a message to a coding agent session.
+Sends a message or model switch to a coding agent session.
 
 
-The agent reads it whatever it is doing. A message from an agent's session ends with the command that answers it.
+The agent reads it whatever it is doing. A message from an agent's session ends with the command that answers it. Use --model to switch the model of a running session.
 
 ### Usage
 
@@ -748,6 +756,10 @@ mod agent send [parameters]
 ### Examples
 
 ```
+mod agent send 20261027120000-AbCdE "Rebase on the changeset before you push again"
+
+mod agent send 20261027120000-AbCdE --model anthropic/claude-opus-5-5
+
 mod agent send 20261027120000-AbCdE/20261027121500-FgHiJ "Rebase on the changeset before you push again"
 ```
 
@@ -755,9 +767,14 @@ mod agent send 20261027120000-AbCdE/20261027121500-FgHiJ "Rebase on the changese
 
 | Name | Description |
 | ---- | ----------- |
-| `session` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
+| `changeset` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
 | `message` |  What the agent is told. |
 
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `-m`, `--model` |  Switch the running session to this model for subsequent turns. |
 
 
 ## mod agent stop
@@ -1209,6 +1226,7 @@ mod config agents [subcommands]
 * `cursor`: Configures how Cursor is started.
 * `devin`: Configures how the Devin CLI is started.
 * `grok`: Configures how Grok Build is started.
+* `kilo`: Configures how Kilo is started.
 * `kiro`: Configures how Kiro is started.
 * `opencode`: Configures how opencode is started.
 * `pi`: Configures how Pi is started.
@@ -1873,6 +1891,97 @@ Displays the launcher of the agent.
 
 ```
 mod config agents grok launcher show
+```
+
+
+
+## mod config agents kilo
+
+Configures how Kilo is started.
+
+
+### Usage
+
+```
+mod config agents kilo [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures a script that starts the agent in place of its executable.
+
+## mod config agents kilo launcher
+
+Configures a script that starts the agent in place of its executable.
+
+
+### Usage
+
+```
+mod config agents kilo launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures the script that starts the agent in place of its executable.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents kilo launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents kilo launcher delete
+```
+
+
+
+## mod config agents kilo launcher edit
+
+Configures the script that starts the agent in place of its executable.
+
+
+The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents kilo launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `launcher` |  The script that starts the agent. |
+
+
+
+## mod config agents kilo launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents kilo launcher show
 ```
 
 
@@ -12213,7 +12322,7 @@ mod git commit /path/to/project -m "commit message"
 | `-m`, `--message` |  The commit message to use. |
 | `--no-gpg-sign` |  Override **commit.gpgsign** configuration and create an unsigned commit. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
-| `-S`, `--gpg-sign` |  GPG sign the commit. Uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |
+| `-S`, `--gpg-sign` |  Sign the commit. For ssh, signs with the key named by **user.signingkey** or **gpg.ssh.defaultKeyCommand**. Otherwise uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
 | `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
@@ -12285,7 +12394,7 @@ mod git pull /path/to/project
 | `--gpg-private-key-path` |  Path to an armored PGP private key file for signing. Implies **--gpg-sign**. |  |
 | `--no-gpg-sign` |  Override **commit.gpgsign** configuration and create an unsigned commit. |  |
 | `--rebase` |  Pull with rebase or not. | `github.com` |
-| `-S`, `--gpg-sign` |  GPG sign the commit. Uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |  |
+| `-S`, `--gpg-sign` |  Sign the commit. For ssh, signs with the key named by **user.signingkey** or **gpg.ssh.defaultKeyCommand**. Otherwise uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |  |
 
 
 ## mod git push
@@ -14552,13 +14661,15 @@ mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
@@ -14612,13 +14723,15 @@ mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
 | `-m`, `--model` |  The model Claude Code runs with. |  |
@@ -14675,13 +14788,15 @@ mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
 | `-m`, `--model` |  The model Codex runs with. |  |
@@ -14738,13 +14853,15 @@ mod copilot chat /path/to/working-set --resume
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. Copilot Fusion sets its own. A session given an effort starts on Copilot's default model unless --model names another. |  |
 | `-m`, `--model` |  The model Copilot runs with. A new session starts on Copilot Fusion. |  |
@@ -14799,13 +14916,15 @@ mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
@@ -14857,13 +14976,15 @@ mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-m`, `--model` |  The model Devin runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
@@ -14916,15 +15037,79 @@ mod grok chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-m`, `--model` |  The model Grok runs with. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod kilo
+
+(INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod kilo [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
+
+## mod kilo chat
+
+(INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod kilo chat [parameters]
+```
+
+### Examples
+
+```
+mod kilo chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod kilo chat /path/to/working-set --detached
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
 | `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
@@ -14975,13 +15160,15 @@ mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `--effort` |  How hard the model reasons, such as medium, high or xhigh. |  |
 | `-m`, `--model` |  The model Kiro runs with. |  |
@@ -15037,13 +15224,15 @@ mod opencode chat /path/to/working-set --detached
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
@@ -15095,13 +15284,15 @@ mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
@@ -15153,13 +15344,15 @@ mod vscode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. Optional with --bridge. | `/path/to/working-set` |
 | `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
 
 ### Options
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
+| `--bridge` |  Bridge this coding agent to Moderne (such as Moddy in the Moderne UI) so remote clients can drive sessions on your machine. Optionally pass a conversation id to target a specific conversation. |  |
+| `--changeset` |  Attach this chat to an existing Moderne changeset conversation, backfilling history if needed. |  |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
