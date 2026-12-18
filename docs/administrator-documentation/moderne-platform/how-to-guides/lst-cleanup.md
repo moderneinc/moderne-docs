@@ -77,8 +77,6 @@ aws s3api put-bucket-lifecycle-configuration --bucket my-lst-bucket --lifecycle-
 This command replaces every lifecycle rule your bucket already has. Copy the rules you want to keep into the `s3.json` file before you run it.
 :::
 
-Soft delete applies to everything the script and these rules delete. If soft delete is turned on for your bucket, Cloud Storage keeps each deleted object for the bucket's soft delete period. That period is at least seven days. You are charged for that storage. To get the space back sooner, turn off soft delete for your LST bucket.
-
 </TabItem>
 <TabItem value="gcs" label="Google Cloud Storage">
 
@@ -89,6 +87,8 @@ Three kinds of leftover data can use storage in your LST bucket:
 3. **Failed uploads:** Failed uploads leave incomplete multiparts behind, these can be removed same day.
 
 The following rules address the leftovers in the same order. GCS automatically purges soft-deleted objects after the recovery window, so you don’t need another cleanup rule but should check the recovery window.
+
+If soft delete is turned on for your bucket, Cloud Storage keeps deleted objects for the bucket's soft delete period. That period is at least seven days. You are charged for that storage. To get the space back sooner, turn off soft delete for your LST bucket.
 
 ```json
 {
@@ -132,7 +132,7 @@ This command replaces every lifecycle rule your bucket already has. Copy the rul
 <TabItem value="azure" label="Azure Blob Store">
 Two kinds of leftover data can use storage in your LST container:
 
-* **Deleted LSTs.** With blob versioning turned on, Azure keeps a deleted LST as a previous version. The lifecycle policy deletes previous versions three days after they were first written. An LST that is already older than three days can be removed soon after the script deletes it.
+* **Deleted LSTs.** With blob versioning turned on, Azure keeps a deleted LST as a previous version. The lifecycle policy deletes previous versions three days after they were first written.
 * **Old copies of `repos.csv` and `repos-lock.csv`.** These two files are overwritten whenever they change. LSTs never are. With blob versioning turned on, each overwrite keeps the previous copy as a previous version. The same policy deletes it.
 
 The following rules address the leftovers in the same order. If Azure blob soft delete is enabled, deleted artifacts and CSV versions remain recoverable and billable for the storage account’s configured recovery period. Check the period in your account settings.
