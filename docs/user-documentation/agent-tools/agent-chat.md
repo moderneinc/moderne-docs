@@ -158,8 +158,12 @@ We'll use `mod claude chat` for the rest of this doc. Feel free to swap in anoth
 
 You will need:
 
-* The Moderne CLI 4.12.0 or later, logged in to a Moderne tenant.
+* The Moderne CLI 4.12.0 or later, logged in to a Moderne tenant or DX instance.
 * A supported agent installed on your `PATH`. For Claude Code, use 2.1.286 or later. Earlier releases do not read the `AGENTS.md` file the CLI writes, so the agent starts without knowing how to use `mod`.
+
+:::note
+Agent chat also [works with Moderne DX](../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
+:::
 
 :::warning
 Agent chat does not work together with the [Moderne skills](./skills.md) or [local MCP server](./mcp/overview.md). These tools are designed to steer the agent toward working on only one repository at a time instead.

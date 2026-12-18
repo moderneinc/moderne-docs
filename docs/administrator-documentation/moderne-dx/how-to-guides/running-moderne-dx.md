@@ -186,6 +186,20 @@ The sync will download each Lossless Semantic Tree (LST) through DX. Developers 
 
 Each push will add to the changeset. Everyone who uses DX will then be able to review it in the UI.
 
+### Using a coding agent with DX
+
+Developers can also point a coding agent at DX with [`mod <agent> chat`](../../../user-documentation/agent-tools/agent-chat.md). When they do, the agent's searches will run in DX rather than on the developer's machine. This lets it answer questions about every [repository you've ingested](./mass-ingest-dx.md) - including ones the developer has never cloned.
+
+```bash
+mod copilot chat ./work --organization "Platform team" --prompt "How do login request payloads land in the database?"
+```
+
+Once you've [set up workers](./self-hosted-workers-dx.md), the agent will be able to run recipes on them instead of on the developer's machine:
+
+```bash
+mod copilot chat ./work --organization "Platform team" --prompt "Patch all vulnerable dependencies across all repositories."
+```
+
 ### If you use repository access control
 
 If you've turned on [user-level repository access control](./repository-access-control.md), each developer will also need to connect their source control management (SCM) account. They can do that by signing in to DX and going to **Settings** > **SCM connections**. Until they do, code search won't show them any repositories from that SCM. `mod git sync moderne` won't download the LSTs for those repositories either.
