@@ -50,9 +50,9 @@ Without an SBOM, the advisor may assume that your application uses a framework, 
 
 If you only want to check one CVE or library (or you don't use Grype or Trivy), you can head over to the Backpatch Alliance website and [search for it](https://backpatch.moderne.io/search/) instead. You can search by CVE, library, or version.
 
-If a backpatch exists, the result will show a row of version buttons, such as `2.5.x` and `2.6.x`. The site labels this row **Your line**. Each button stands for one minor version of the library that has a backpatch. Click the one that matches the version you're on, and the page will show you the backpatch version to use along with a snippet for Maven or Gradle.
+If a backpatch exists, the result will list the versions that have one under **Supported versions**, such as `2.5.x` and `2.6.x`. Click the one that matches the version you're on. The page will then show you the backpatch version to use, along with a snippet for Maven or Gradle.
 
-A CVE can affect more than one library. Before you copy the snippet, check that it names the library you use. If it doesn't, open **All releases** below the snippet to find yours.
+A CVE can affect more than one library. When it does, the result also has a **Your library** choice. Pick the library you use before you pick its version.
 
 If a backpatch doesn't exist for a CVE, the result will say `No backpatch yet`. If you search for a library that has no backpatches, the result will say that nothing is published for it.
 
