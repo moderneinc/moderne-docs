@@ -300,7 +300,9 @@ Don't use `enforcedPlatform` to fix this. It also downgrades newer versions that
 
 ## Checking the result
 
-You should always check which version your build resolves. If the library belongs to a group, check every library in it.
+The easiest way to check that you fixed every finding is to scan again. Rebuild your application, run the advisor's commands again, and supply the new report. Findings that a backpatch fixes drop out of the report, because the commands use the Backpatch Alliance feed. The advisor then lists only what is left.
+
+To check one library, or to find out why a finding is still there, look at which version your build resolves. If the library belongs to a group, check every library in it.
 
 <Tabs groupId="projectType">
 <TabItem value="maven" label="Maven">
