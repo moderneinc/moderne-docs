@@ -1,5 +1,5 @@
 ---
-title: LST cleanup
+title: LST storage cleanup
 sidebar_label: Cleaning up LSTs
 description: How to clean up old or outdated LSTs.
 ---
@@ -7,28 +7,19 @@ description: How to clean up old or outdated LSTs.
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# LST cleanup
+# LST storage cleanup
 
-As your team develops new code, LSTs will be created and added to your LST store. Over time, however, many of these LSTs will no longer be useful and should be removed to save space.
+As your team updates the source code, LSTs are created and added to your LST storage, with fresh LSTs superseding existing artifacts. LSTs are also kept in storage for merged feature branches or repositories removed from ingestion. Over time, these LSTs pile up and consume unnecessary resources.
 
-LSTs become superseeded and candidates to removal due to different reasons:
+A new CLI version in your mass-ingestion process requires the recreation of every LST. As a consequence, your CLI update cycle forms a good upper boundary for LST age. If you update your mass-ingestion CLI version every 2 days, you can delete every:
 
-1. Ingested branches are merged or deleted. Recipe results are no longer applicable to the SCM and the LST is no longer needed.
-2. Whole projects get archived or deleted. LSTs represent a repository no longer of interest for your org, so the LST is also no longer of interest.
-3. Commits are merged into the ingested branch. The source code has changed and the LST represents an old state. Recipe results are no longer applicable as the heads diverged.
-4. A new CLI version requires a rebuild of the LST artifacts.
+1. LST artifact that is older than 3 days.
+2. Incomplete multipart upload older than 1 day.
+3. Noncurrent version of the `repos.csv` or `repos-lock.csv` files older than 1 day.
 
-While all of these scenarios are fundamentally different, the handling is similar.
+You should use the native lifecycle rules of your storage technology to implement automatic storage cleanup.
 
-## Cleaning up LSTs
-
-For scenario 1 and 2, ingested branches or whole repos are gone you have to remove the respective lines from the `repos.csv` first. With the next ingestion run the `repos-lock.csv` is updated. For scenario 3 and 4 the Moderne CLI takes care of decision and `repos-lock.csv` updates automatically.
-
- After the `repos-lock.csv` is updated old LSTs are no longer accessible by the Moderne CLI or Platform. The prior ingested LST artifacts still consume space. A lifecycle rule for your storage can vanish these artifacts safely.
-
-Because a new CLI version requires a rebuild of the LST artifacts Moderne recommends to align the maximum age with the planned CLI update cycle. If you update your CLI every day removing LSTs that are older than 24h is safe.
-
- ## Automating LST cleanup in your artifact repository
+## Automating LST cleanup in your artifact repository
 
 LST cleanup will look different depending on your artifact storage solution. Select the appropriate tab below for guidance based on your environment.
 
