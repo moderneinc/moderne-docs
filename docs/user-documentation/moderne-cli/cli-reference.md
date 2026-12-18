@@ -1272,11 +1272,11 @@ mod config agents amp [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents amp launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1289,7 +1289,7 @@ mod config agents amp launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents amp launcher delete
@@ -1307,10 +1307,12 @@ mod config agents amp launcher delete
 
 ## mod config agents amp launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1323,6 +1325,10 @@ mod config agents amp launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1332,7 +1338,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1363,11 +1369,11 @@ mod config agents claude [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents claude launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1380,7 +1386,7 @@ mod config agents claude launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents claude launcher delete
@@ -1398,10 +1404,12 @@ mod config agents claude launcher delete
 
 ## mod config agents claude launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1414,6 +1422,10 @@ mod config agents claude launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1423,7 +1435,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1454,11 +1466,11 @@ mod config agents codex [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents codex launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1471,7 +1483,7 @@ mod config agents codex launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents codex launcher delete
@@ -1489,10 +1501,12 @@ mod config agents codex launcher delete
 
 ## mod config agents codex launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1505,6 +1519,10 @@ mod config agents codex launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1514,7 +1532,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1545,11 +1563,11 @@ mod config agents copilot [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents copilot launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1562,7 +1580,7 @@ mod config agents copilot launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents copilot launcher delete
@@ -1580,10 +1598,12 @@ mod config agents copilot launcher delete
 
 ## mod config agents copilot launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1596,6 +1616,10 @@ mod config agents copilot launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1605,7 +1629,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1636,11 +1660,11 @@ mod config agents cursor [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents cursor launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1653,7 +1677,7 @@ mod config agents cursor launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents cursor launcher delete
@@ -1671,10 +1695,12 @@ mod config agents cursor launcher delete
 
 ## mod config agents cursor launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1687,6 +1713,10 @@ mod config agents cursor launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1696,7 +1726,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1727,11 +1757,11 @@ mod config agents devin [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents devin launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1744,7 +1774,7 @@ mod config agents devin launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents devin launcher delete
@@ -1762,10 +1792,12 @@ mod config agents devin launcher delete
 
 ## mod config agents devin launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1778,6 +1810,10 @@ mod config agents devin launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1787,7 +1823,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1818,11 +1854,11 @@ mod config agents grok [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents grok launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1835,7 +1871,7 @@ mod config agents grok launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents grok launcher delete
@@ -1853,10 +1889,12 @@ mod config agents grok launcher delete
 
 ## mod config agents grok launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1869,6 +1907,10 @@ mod config agents grok launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1878,7 +1920,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1909,11 +1951,11 @@ mod config agents kilo [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents kilo launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1926,7 +1968,7 @@ mod config agents kilo launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents kilo launcher delete
@@ -1944,10 +1986,12 @@ mod config agents kilo launcher delete
 
 ## mod config agents kilo launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1960,6 +2004,10 @@ mod config agents kilo launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1969,7 +2017,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -2000,11 +2048,11 @@ mod config agents kiro [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents kiro launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -2017,7 +2065,7 @@ mod config agents kiro launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents kiro launcher delete
@@ -2035,10 +2083,12 @@ mod config agents kiro launcher delete
 
 ## mod config agents kiro launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -2051,6 +2101,10 @@ mod config agents kiro launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -2060,7 +2114,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -2091,11 +2145,11 @@ mod config agents opencode [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents opencode launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -2108,7 +2162,7 @@ mod config agents opencode launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents opencode launcher delete
@@ -2126,10 +2180,12 @@ mod config agents opencode launcher delete
 
 ## mod config agents opencode launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -2142,6 +2198,10 @@ mod config agents opencode launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -2151,7 +2211,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -2182,11 +2242,11 @@ mod config agents pi [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents pi launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -2199,7 +2259,7 @@ mod config agents pi launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents pi launcher delete
@@ -2217,10 +2277,12 @@ mod config agents pi launcher delete
 
 ## mod config agents pi launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -2233,6 +2295,10 @@ mod config agents pi launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -2242,7 +2308,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -2273,11 +2339,11 @@ mod config agents vscode [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents vscode launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -2290,7 +2356,7 @@ mod config agents vscode launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents vscode launcher delete
@@ -2308,10 +2374,12 @@ mod config agents vscode launcher delete
 
 ## mod config agents vscode launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -2324,6 +2392,10 @@ mod config agents vscode launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -2333,7 +2405,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
