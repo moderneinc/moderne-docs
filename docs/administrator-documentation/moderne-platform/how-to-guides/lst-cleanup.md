@@ -137,6 +137,8 @@ Two kinds of leftover data can use storage in your LST container:
 
 The following rules address the leftovers in the same order. If Azure blob soft delete is enabled, deleted artifacts and CSV versions remain recoverable and billable for the storage account’s configured recovery period. Check the period in your account settings.
 
+Azure automatically removes uncommitted upload blocks after a week without a successful block operation on the blob.
+
 ```json
 {
   "rules": [
