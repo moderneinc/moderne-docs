@@ -200,4 +200,46 @@ A storage account has a single lifecycle policy. This command replaces it. Copy 
 :::
 
 </TabItem>
+<TabItem value="artifactory" label="Artifactory">
+
+For Artifactory, you can find old LSTs with an Artifactory Query Language (AQL) query. You can then delete them with the JFrog CLI.
+
+The following file spec selects every `.jar` file in the `moderne-ingest` repository that was created more than 3 days ago. Replace `moderne-ingest` with the name of your LST repository. The spec doesn't match `repos.csv` or `repos-lock.csv`.
+
+If the repository also holds `.jar` files that aren't LSTs, you will need to add a `path` filter to the spec. Otherwise, the cleanup deletes those files too.
+
+```json title="artifactory-cleanup.json"
+{
+  "files": [
+    {
+      "aql": {
+        "items.find": {
+          "repo": "moderne-ingest",
+          "name": { "$match": "*.jar" },
+          "created": { "$before": "3d" }
+        }
+      }
+    }
+  ]
+}
+```
+
+You should do a dry run first. It lists the files the spec matches without deleting them:
+
+```bash
+jf rt del --spec artifactory-cleanup.json --dry-run
+```
+
+When the list looks right, run the same command without `--dry-run`. To run the cleanup every day, add it to a cron job with the `--quiet` flag. That flag skips the confirmation prompt.
+
+```bash
+# Run daily at 2 AM, deleting LSTs older than 3 days
+0 2 * * * jf rt del --spec /path/to/artifactory-cleanup.json --quiet >> /var/log/lst-cleanup.log 2>&1
+```
+
+:::note
+If the Artifactory Trash Can is turned on, deleted LSTs move there first. They still use storage until the Trash Can's retention period ends.
+:::
+
+</TabItem>
 </Tabs>
