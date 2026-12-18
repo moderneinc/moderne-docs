@@ -36,7 +36,7 @@ The easiest way to check is to run a Grype or Trivy scan report through the [Bac
 
 1. Open the advisor and pick your scanner.
 2. Run the commands the advisor gives you. When they finish, you will have two JSON files. One is a Software Bill of Materials (SBOM), which lists the libraries in your application. The other is the scan report.
-3. Upload both files by dragging them onto the page or by clicking **browse files**. The advisor only needs the report, but it uses the SBOM to pick the right Bill of Materials (BOM) for your application. A BOM sets the versions of a group of libraries.
+3. Supply both files by dragging them onto the page or by clicking **browse files**. The advisor only needs the report, but it uses the SBOM to pick the right Bill of Materials (BOM) for your application. A BOM sets the versions of a group of libraries.
 
 :::info
 The advisor reads these files in your browser. Your report and SBOM never leave your machine.
