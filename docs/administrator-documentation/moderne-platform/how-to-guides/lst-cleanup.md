@@ -39,7 +39,7 @@ Four kinds of leftover data can use storage in your S3 LST bucket:
       "ID": "ExpirePublishedLSTs",
       "Status": "Enabled",
       "Filter": { "Prefix": "20" },
-      "Expiration": { "Days": 2 }
+      "Expiration": { "Days": 3 }
     },
     {
       "ID": "DeleteNoncurrentVersions",
@@ -63,7 +63,7 @@ Four kinds of leftover data can use storage in your S3 LST bucket:
 }
 ```
 
-`ExpirePublishedLSTs` rule used the `"Prefix": "20"` filter to make sure only LSTs in the `YYYY/MM/DD/HH/` directories are marked as noncurrent after 2 days, `DeleteNoncurrentVersions` rule deletes them permanently.
+`ExpirePublishedLSTs` rule used the `"Prefix": "20"` filter to make sure only LSTs in the `YYYY/MM/DD/HH/` directories are marked as noncurrent after 3 days, `DeleteNoncurrentVersions` rule deletes them permanently.
 `repos.csv` and `repos-lock.csv` are marked as noncurrent by updating only, `DeleteNoncurrentVersions` rule deletes them permanently.
 `RemoveExpiredDeleteMarkers` rule removes also the delete marker of deleted objects.
 
@@ -96,7 +96,7 @@ The following rules address the leftovers in the same order. GCS automatically p
     {
       "action": { "type": "Delete" },
       "condition": {
-        "age": 2,
+        "age": 3,
         "matchesSuffix": [".jar"]
       }
     },
@@ -151,13 +151,13 @@ The following rules address the leftovers in the same order. If Azure blob soft 
         },
         "actions": {
           "baseBlob": {
-            "delete": { "daysAfterCreationGreaterThan": 2 }
+            "delete": { "daysAfterCreationGreaterThan": 3 }
           },
           "version": {
-            "delete": { "daysAfterCreationGreaterThan": 2 }
+            "delete": { "daysAfterCreationGreaterThan": 3 }
           },
           "snapshot": {
-            "delete": { "daysAfterCreationGreaterThan": 2 }
+            "delete": { "daysAfterCreationGreaterThan": 3 }
           }
         }
       }
