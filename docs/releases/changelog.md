@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v14.74.1 (2026/12/18)
+
+- Bug fixes and other improvements.
+
 ### UI v14.74.0 (2026/12/18)
 
 - add a link to preview the new UId
