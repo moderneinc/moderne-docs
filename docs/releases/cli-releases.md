@@ -15,6 +15,26 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.15.2 (2026-12-18) {/* #v4.15.2 */}
+
+_Based on [OpenRewrite 8.137.0](https://github.com/openrewrite/rewrite/releases/tag/v8.137.0)_
+
+#### What's Changed
+* Hydrate shown briefings in changeset recap and label getBriefing calls
+* Close the C# gaps in the code navigation index and rules
+* Bump Jackson to 2.21.10 for four jackson-core and jackson-databind CVEs
+* `mod run`: report repositories stopped by a cancel or timeout as canceled, not failed
+* Give the XML of war and ear directories their module's JavaProject
+* Wire blind cold-reader briefing auto-review into changeset chat sessions
+* Emit compaction_update events from Claude, Codex, and Copilot chat tailers
+* mod run: fail every repository at once when a recipe's options don't fit
+* List weaknesses of logic in the security guide
+* List the second round of logic weaknesses in the security guide
+* List the access-control, trust and secrets weaknesses in the security guide
+* Stop wrappers starting together from installing the CLI at the same time
+* Avoid `There are $count more failures with identical causes` as the build failure
+* Gradle: read Kotlin source directories of Android modules on AGP older than 7
+
 ### CLI v4.15.1 (2026-12-17) {/* #v4.15.1 */}
 
 _Based on [OpenRewrite 8.136.1](https://github.com/openrewrite/rewrite/releases/tag/v8.136.1)_
