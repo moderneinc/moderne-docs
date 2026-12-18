@@ -161,6 +161,10 @@ You will need:
 * The Moderne CLI 4.12.0 or later, logged in to a Moderne tenant or DX instance.
 * A supported agent installed on your `PATH`. For Claude Code, use 2.1.286 or later. Earlier releases do not read the `AGENTS.md` file the CLI writes, so the agent starts without knowing how to use `mod`.
 
+:::note
+Agent chat also [works with Moderne DX](../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
+:::
+
 :::warning
 Agent chat does not work together with the [Moderne skills](./skills.md) or [local MCP server](./mcp/overview.md). These tools are designed to steer the agent toward working on only one repository at a time instead.
 
@@ -181,10 +185,6 @@ You can always reinstall them later with `mod config agent-tools install`. The s
 4. When it needs to build, test, or hand-edit, the agent syncs the changeset's repositories into the directory you specified in step 1. It only clones the repositories the recipe changed.
 5. The agent builds each repository with its own build command, fixes what the recipe left broken, and pushes its changes back to the changeset as soon as that repository builds.
 6. When you exit the agent, the CLI closes the session in Moderne and records a [telemetry row](../moderne-cli/how-to-guides/cli-telemetry.md#agent-session-telemetry). You review the changeset in the Platform's [activity view](../moderne-platform/getting-started/activity-view.md) and commit it or open pull requests from there.
-
-:::note
-Your agent can also work with a central Moderne DX instance. Learn how to [connect your agent to Moderne DX](../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#connecting-your-agent-to-moderne-dx).
-:::
 
 Nothing reaches your source control until you commit the changeset.
 
