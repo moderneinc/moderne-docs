@@ -169,6 +169,20 @@ When a developer signs in, the CLI will also download the recipes that are insta
 The CLI already trusts the certificate that comes with a `moderne.direct` host name. If you [serve DX under your own host name](./configuring-dns-for-dx.md#trusting-a-private-certificate-authority) with a certificate from a private certificate authority (CA), each developer will need to add that CA to the CLI with [`mod config http trust-store`](../../../user-documentation/moderne-cli/cli-reference.md#mod-config-http-trust-store).
 :::
 
+### Connecting your agent to Moderne DX
+
+With all of that in place, your agents can use Code Search and Code Navigation via [`mod <agent> chat`](../../../user-documentation/agent-tools/agent-chat.md). The remote searches allow broader analysis including [ingested repositories](./mass-ingest-dx.md) not available on your machine.
+
+```bash
+mod copilot chat ./ws --organization "Platform team" --prompt "How do login request payloads land in the database?"
+```
+
+Once you [connect self-hosted workers](./self-hosted-workers-dx.md), your agent can run recipes on those central workers instead of your machine:
+
+```bash
+mod copilot chat ./ws --organization "Platform team" --prompt "Patch all vulnerable dependencies across all repositories."
+```
+
 ### Running a recipe and sharing the changes
 
 With all of that in place, a developer can sync an organization from DX, run a recipe on it, and push the changes back to DX as a changeset:
