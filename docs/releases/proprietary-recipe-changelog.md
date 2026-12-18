@@ -10,6 +10,61 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 18, 2026
+
+#### recipes-csharp - 0.54.0
+
+* Bump OpenRewrite SDK to 8.136.1 and match generic types by arity
+
+#### recipes-javascript - 0.47.0
+
+* Update Prethink context
+
+#### rewrite-angular - 1.59.0
+
+* Close the Angular Material 17, 19 and 20 breaking-change gaps
+* Add Angular Material 21 and 22 code changes to UpgradeToAngular21 and UpgradeToAngular22
+* Update Prethink context
+* Material 17-20 recipe follow-ups
+
+#### rewrite-devcenter - 1.78.0
+
+* use a regex still rewritten by `RegularExpressionDenialOfService` in `ReportAsSecurityIssuesTest`
+
+#### rewrite-java-security - 3.89.0
+
+* Preserve Object conversion for command char arrays and null
+* Avoid self delegation in global hostname verifier lambdas
+* Preserve matching behavior in ReDoS rewrites
+* Find and fix weaknesses of logic: fail-open validation, lenient host checks, ThreadLocal leaks, CSV formula injection, unbounded numbers and colliding keys
+* Find and fix the shapes logic weaknesses take in real code: validator lifecycle, hand-built CSV, regex ranges, lenient dates, crashes on bad input, first-element batches, parallel races and TypeScript keys
+
+#### rewrite-nodejs - 0.97.0
+
+* Update Prethink context
+
+#### rewrite-prethink - 0.63.0
+
+* Add FindModuleImporters: which modules many files import in JS/TS
+* Share the import name and module loader readers
+* Read tsconfig paths and baseUrl for importer aliases
+* Add FindRawApiUses
+* Count describe-body setup and hooks toward the tests of that describe
+* FindModuleImporters: raise default rows to 300 and mark a cut
+
+#### rewrite-react - 0.53.0
+
+* Update Prethink context
+
+#### rewrite-spring - 0.90.0
+
+* Add `spring-boot-starter-security-test` for `MockMvc` and `WebTestClient` tests on Spring Security
+
+#### rewrite-static-analysis - 0.47.0
+
+* Remove @Override from methods that override nothing
+* RemoveInvalidOverrideAnnotation: keep @Override where the LST disagrees with the build
+
 ## December 17, 2026
 
 #### recipes-csharp - 0.53.0
