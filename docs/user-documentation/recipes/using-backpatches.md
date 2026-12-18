@@ -44,7 +44,7 @@ The advisor reads these files in your browser. Your report and SBOM never leave 
 
 Once you've added the files, click **Check scan**. The advisor will take you to a results page. There, you will see each change to make, the backpatch version to use, and a snippet you can copy into your Maven or Gradle build. The page will also tell you how many findings will be left once you've made those changes.
 
-Without an SBOM, the advisor may assume your application uses Spring Boot and suggest upgrading the Spring Boot BOM. If that's not the case, you should click the **Not using Spring Boot?** link under that change.
+Without an SBOM, the advisor may assume that your application uses a framework, such as Spring Boot, and suggest upgrading that framework's BOM. If your application doesn't use that framework, click the **Not using …?** link under that change.
 
 ### Searching the Backpatch Alliance website
 
