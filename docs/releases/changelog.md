@@ -1,4 +1,12 @@
 # Platform changelog
+### UI v14.74.0 (2026/12/18)
+
+- add a link to preview the new UId
+- let commit and retry dialogs sign commits with an SSH key
+- add a tenant architecture map
+- add an Antigravity tab that signs in through the browser
+- phone layout for the org selector, org picker sheet and Export CSV
+
 ### UI v14.73.1 (2026/12/16)
 
 - Bug fixes and other improvements.
