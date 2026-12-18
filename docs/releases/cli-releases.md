@@ -15,6 +15,14 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.15.3 (2026-12-18) {/* #v4.15.3 */}
+
+_Based on [OpenRewrite 8.137.1](https://github.com/openrewrite/rewrite/releases/tag/v8.137.1)_
+
+#### What's Changed
+* Fix stale text in agent instruction files
+* Open Claude, Codex and Copilot chats in their desktop apps
+
 ### CLI v4.15.2 (2026-12-18) {/* #v4.15.2 */}
 
 _Based on [OpenRewrite 8.137.0](https://github.com/openrewrite/rewrite/releases/tag/v8.137.0)_
