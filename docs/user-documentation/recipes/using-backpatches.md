@@ -42,7 +42,7 @@ The easiest way to check is to run a Grype or Trivy scan report through the [Bac
 The advisor reads these files in your browser. Your report and SBOM never leave your machine.
 :::
 
-As soon as you add the report, the advisor will take you to a results page. There, you will see each change to make, the backpatch version to use, and a snippet you can copy into your Maven or Gradle build. The page will also tell you how many findings will be left once you've made those changes.
+Once you've added the files, click **Check scan**. The advisor will take you to a results page. There, you will see each change to make, the backpatch version to use, and a snippet you can copy into your Maven or Gradle build. The page will also tell you how many findings will be left once you've made those changes.
 
 Without an SBOM, the advisor may assume your application uses Spring Boot and suggest upgrading the Spring Boot BOM. If that's not the case, you should click the **Not using Spring Boot?** link under that change.
 
