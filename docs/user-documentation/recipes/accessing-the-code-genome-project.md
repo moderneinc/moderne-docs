@@ -36,6 +36,7 @@ Access to each kind of content depends on your entitlement:
 * **OpenRewrite open-source recipes** ([Apache 2.0](https://docs.openrewrite.org/licensing/openrewrite-licensing)), the **Moderne CLI**, and the **Moderne Connector**: available to any authenticated user.
 * **[Moderne Source Available License (MSAL)](../../licensing/moderne-source-available-license.md) recipes**: available to customers only.
 * **[Moderne proprietary](../../licensing/overview.md) recipes**: available to customers only.
+* **Backpatches for Maven and Gradle builds**: available to customers only. A backpatch adds a security fix to a library version that you can't upgrade yet. You can [find and add them to your builds](./using-backpatches.md) with the same credentials.
 
 Your entitlement is checked on every request, so access that Moderne grants or revokes takes effect on your next download without needing a new credential.
 

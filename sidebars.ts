@@ -514,6 +514,7 @@ const recipes = {
   },
   items: [
     'user-documentation/recipes/accessing-the-code-genome-project',
+    'user-documentation/recipes/using-backpatches',
     {
       type: 'category' as const,
       label: 'Recipe guides',
