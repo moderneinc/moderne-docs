@@ -10,6 +10,165 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 19, 2026
+
+#### recipes-csharp - 0.55.0
+
+* Keep `#pragma` and other directives intact in CodeQuality and Migration recipes
+
+#### recipes-mainframe - 0.46.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-ai - 0.51.0
+
+* Regenerate recipes.csv
+
+#### rewrite-angular - 1.60.0
+
+* Material 21-22 recipe follow-ups
+
+#### rewrite-bazel - 0.7.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-circleci - 3.59.0
+
+* Regenerate recipes.csv
+
+#### rewrite-compiled-analysis - 0.62.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-concourse - 3.58.0
+
+* Regenerate recipes.csv
+
+#### rewrite-cryptography - 0.63.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-devcenter - 1.79.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-dotnet - 0.64.0
+
+* Regenerate recipes.csv
+
+#### rewrite-dropwizard - 0.54.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-hibernate - 0.76.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-java-application-server - 0.57.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-java-security - 3.90.0
+
+* Find the access-control, trust and secrets weaknesses agents find by reading, and fix those a recipe can
+* Fold five or more imports from one package into a wildcard import
+* Recognize a thread-suspension cap passed through another call
+* Ask whether a unit is likely a test only of Java units, which a TypeScript library's self-referring types overflowed
+* Leave log injection out of DetectSecurityVulnerabilities
+
+#### rewrite-kafka - 0.54.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-kubernetes - 3.66.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-mainframe - 3.49.0
+
+* Regenerate recipes.csv
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-migrate-kotlin - 0.56.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-migrate-python - 0.62.0
+
+* Fold five or more imports from one package into a wildcard import
+* Migrate argparse-prompt to click
+
+#### rewrite-nodejs - 0.98.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-nullability - 0.54.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-prethink - 0.64.0
+
+* Regenerate recipes.csv
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-primefaces - 0.36.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-program-analysis - 0.66.0
+
+* Fold five or more imports from one package into a wildcard import
+* Stop reporting SQL injection, SSRF and XSS that agents disprove by reading: bound values, allow lists, JSON responses, fixed hosts
+* Take Struts 2 request input from an action's setters, and stop a field a method replaces from keeping its taint
+* Find a flow through a field another file taints, whatever order the files are scanned in
+* Scan each file on what it holds alone, and report every flow the completion finds, so findings do not depend on the order files are scanned in
+* Read a Mustache template that writes a section's current item without escaping
+* Keep a MyBatis-Plus wrapper's bound values out of the statement text, in builder methods as in chains
+* Follow a value into another file's method only where the method returns it, and treat what a database returns as stored data
+* Count a log statement as injectable only where a remote caller's input reaches it and the project lets it write raw, and report each statement once
+
+#### rewrite-reactive-streams - 0.67.0
+
+* Regenerate recipes.csv
+
+#### rewrite-spring - 0.91.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+* Expect the emptied `livereload` key to be commented out in YAML
+
+#### rewrite-sql - 2.66.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-static-analysis - 0.48.0
+
+* Regenerate recipes.csv
+* Add `UseDedicatedAssertion` for Sonar S5785
+
+#### rewrite-struts - 0.76.0
+
+* Regenerate recipes.csv
+
+#### rewrite-tapestry - 0.53.0
+
+* Regenerate recipes.csv
+
+#### rewrite-terraform - 3.62.0
+
+* Regenerate recipes.csv
+
 ## December 18, 2026
 
 #### recipes-csharp - 0.54.0
