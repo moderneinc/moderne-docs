@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.4.0 (2026/12/20)
+
+- distinguish executive and information design briefing reviews
+
 ### UI v15.3.1 (2026/12/20)
 
 - Bug fixes and other improvements.
