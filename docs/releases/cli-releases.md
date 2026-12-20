@@ -15,6 +15,22 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.16.0 (2026-12-20) {/* #v4.16.0 */}
+
+_Based on [OpenRewrite 8.138.0](https://github.com/openrewrite/rewrite/releases/tag/v8.138.0)_
+
+#### What's Changed
+* Compose web-conversation AGENTS.md addendum and skills for --changeset chat sessions
+* Hold the wrapper's install lock by its pid file, not by mkdir
+* Chat: --remote flag, unified RemoteChat & BriefingReader abstractions, retire --bridge
+* support --remote, --resume, and --model on OpenCode
+* Bound the type table cache's path index
+* Read the XML, YAML and properties files a UsesType matches by reference
+* Keep incrementally rewritten files findable by symbol
+* Cache bundled type table materialization per target
+* Give the stall supervisor a progress signal under V3
+* Default builds to V3 LSTs, capture agent commits/PRs, and add Trigrep blame sweeps
+
 ### CLI v4.15.3 (2026-12-18) {/* #v4.15.3 */}
 
 _Based on [OpenRewrite 8.137.1](https://github.com/openrewrite/rewrite/releases/tag/v8.137.1)_
