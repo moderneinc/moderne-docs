@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.3.0 (2026/12/20)
+
+- add Campaigns home view, move DevCenter to More, and wire chat multi-voting
+
 ### UI v15.2.0 (2026/12/20)
 
 - support configurable reasoning effort levels
