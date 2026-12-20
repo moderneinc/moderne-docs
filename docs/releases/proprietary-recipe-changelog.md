@@ -141,6 +141,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 * Regenerate recipes.csv
 
+#### rewrite-spring - 0.91.1
+
+* Let `RestTemplate` migrate alongside recipes for undeclared types
+
 #### rewrite-spring - 0.91.0
 
 * Fold five or more imports from one package into a wildcard import
