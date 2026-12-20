@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.1.0 (2026/12/20)
+
+- refine workspace surfaces, overflow menus, detail slider, and sticky speaker grouping
+
 ### UI v15.0.0 (2026/12/19)
 
 - Bug fixes and other improvements.
