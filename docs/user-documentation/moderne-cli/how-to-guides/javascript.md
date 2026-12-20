@@ -211,7 +211,7 @@ Many recipes will also produce useful data tables that you can access via the `m
 ➜ mod study . --last-recipe-run --data-table MethodCalls
 # highlight-end
 
-Moderne CLI 4.15.3
+Moderne CLI 4.16.0
 
 ⏺ Reading organization
 
