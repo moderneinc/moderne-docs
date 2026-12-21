@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.6.0 (2026/12/21)
+
+- render pinned campaign micro-graphic and narrative on pinned cards
+
 ### UI v15.5.1 (2026/12/21)
 
 - Bug fixes and other improvements.
