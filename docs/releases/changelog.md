@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.8.0 (2026/12/21)
+
+- five-step orientation tour of the new shell
+
 ### UI v15.7.0 (2026/12/21)
 
 - Bug fixes and other improvements.
