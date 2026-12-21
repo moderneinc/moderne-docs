@@ -183,7 +183,7 @@ Base URL is hardcoded to `https://bitbucket.org` in both — not configurable.
 
 ## LLM → Moddy
 
-`provider` becomes the discriminator (consumed, not emitted). `OPEN_AI` → `openai`, `ANTHROPIC` → `anthropic`, `GEMINI` → `gemini`, `MISTRAL` → `mistral`. `admin-only` stays top-level. Everything else is provider-scoped, so multiple providers can be configured at once.
+`provider` becomes the discriminator (consumed, not emitted). `OPEN_AI` → `openai`, `ANTHROPIC` → `anthropic`, `GEMINI` → `gemini`, `MISTRAL` → `mistral`. `admin-only` is removed, because chat is no longer limited to administrators. Everything else is provider-scoped, so multiple providers can be configured at once.
 
 | Agent                                                | Connector                                               |
 |:-----------------------------------------------------|:--------------------------------------------------------|
@@ -195,7 +195,7 @@ Base URL is hardcoded to `https://bitbucket.org` in both — not configurable.
 | `moderne.agent.llm.proxy.port=...`                   | `moderne.moddy.openai.proxy.port=...`                   |
 | `moderne.agent.llm.skip-ssl=false`                   | `moderne.moddy.openai.skip-ssl=false`                   |
 | `moderne.agent.llm.skip-validate-connectivity=false` | `moderne.moddy.openai.skip-validate-connectivity=false` |
-| `moderne.agent.llm.admin-only=true`                  | `moderne.moddy.admin-only=true`                         |
+| `moderne.agent.llm.admin-only=true`                  | **Removed**                                             |
 
 ## Recipe marketplace — PyPI
 
