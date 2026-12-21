@@ -10,6 +10,69 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 21, 2026
+
+#### recipes-javascript - 0.49.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-bazel - 0.8.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-cryptography - 0.65.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-devcenter - 1.81.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-elastic - 0.56.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-jasperreports - 0.54.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-java-security - 3.92.0
+
+* Apply OpenRewrite recipe best practices
+* Pick the SecureRandom name and its import in one if statement
+
+#### rewrite-kubernetes - 3.67.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-mainframe - 3.50.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-migrate-kotlin - 0.57.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-migrate-python - 0.63.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-spring - 0.93.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-sql - 2.67.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-static-analysis - 0.50.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-terraform - 3.63.0
+
+* Apply OpenRewrite recipe best practices
+
 ## December 19, 2026
 
 #### recipes-csharp - 0.55.0
@@ -9506,12 +9569,6 @@ First release.
 #### rewrite-jasperreports - 0.3.0
 
 * OpenRewrite recipe best practices
-
-#### rewrite-java-security - 3.25.0
-
-* DependencyVulnerabilityCheck recipes offer uniform filtering options
-* Remove out-of-date OWASP suppressions
-* Upgrade direct dependency instead of adding a constraint for a transitive dependency
 
 #### rewrite-kafka - 0.4.4
 
