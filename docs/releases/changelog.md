@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.9.0 (2026/12/21)
+
+- swap the welcome screen's Java briefing for a dependency health campaign
+
 ### UI v15.8.0 (2026/12/21)
 
 - five-step orientation tour of the new shell
