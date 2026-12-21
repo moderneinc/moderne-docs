@@ -73,6 +73,7 @@ Populated after `mod git sync` (and by any command that syncs first).
 | Column               | Type     | Description                               | Example                       |
 |----------------------|----------|-------------------------------------------|-------------------------------|
 | `syncOutcome`        | string   | Clone/sync result                         | `Succeeded`                   |
+| `syncFailureReason`  | string   | Why a failed sync failed, in git's words  | `Authentication failed`       |
 | `syncCloneUri`       | string   | Clone URL                                 | `https://github.com/org/repo` |
 | `syncLstDownloadUri` | string   | LST download URL (empty if built locally) |                               |
 | `syncStartTime`      | ISO 8601 | Sync start timestamp                      | `2026-02-19T00:07:11.946Z`    |

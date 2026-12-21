@@ -179,6 +179,14 @@ mod grok chat legacy-java-apps --org "Legacy Java Apps" \
 ```
 
 </TabItem>
+<TabItem value="kilo" label="Kilo">
+
+```bash
+mod kilo chat legacy-java-apps --org "Legacy Java Apps" \
+  --prompt "Upgrade all of these repositories to Java 25. Compiling on Java 25 is the floor, not the goal. When you are done, a reviewer should see code written for Java 25 - not older code with a newer compiler flag. Every repository must still build."
+```
+
+</TabItem>
 <TabItem value="kiro" label="Kiro">
 
 ```bash
@@ -216,19 +224,6 @@ mod pi chat legacy-java-apps --org "Legacy Java Apps" \
 ```bash
 mod vscode chat legacy-java-apps --org "Legacy Java Apps" \
   --prompt "Upgrade all of these repositories to Java 25. Compiling on Java 25 is the floor, not the goal. When you are done, a reviewer should see code written for Java 25 - not older code with a newer compiler flag. Every repository must still build."
-```
-
-</TabItem>
-<TabItem value="windsurf" label="Windsurf">
-
-```bash
-mod windsurf chat legacy-java-apps --org "Legacy Java Apps"
-```
-
-Windsurf does not take `--prompt`. Once the IDE opens, paste this prompt into the chat panel:
-
-```text
-Upgrade all of these repositories to Java 25. Compiling on Java 25 is the floor, not the goal. When you are done, a reviewer should see code written for Java 25 - not older code with a newer compiler flag. Every repository must still build.
 ```
 
 </TabItem>

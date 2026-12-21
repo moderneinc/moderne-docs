@@ -1,6 +1,6 @@
 ---
 sidebar_label: Getting started
-description: Install the Moderne MCP server for Claude Code, Cursor, Windsurf, and other AI coding agents.
+description: Install the Moderne MCP server for Claude Code, Cursor, GitHub Copilot, and other AI coding agents.
 ---
 
 # Getting started with the Moderne MCP server
@@ -41,7 +41,7 @@ mod config agent-tools copilot install
 
 Each per-agent command installs both skills and the MCP server for that agent only. If the agent is not detected on your system, the command displays a message and exits without making changes.
 
-The available per-agent subcommands are: `claude`, `windsurf`, `cursor`, `copilot`, `amp`, `codex`, and `opencode`.
+The available per-agent subcommands are: `claude`, `cursor`, `copilot`, `amp`, `codex`, `opencode`, `kiro`, and `pi`.
 
 To install only skills (without the MCP server) for all detected agents:
 
@@ -54,12 +54,13 @@ mod config agent-tools skills install
 | Agent           | MCP support | Skills support | MCP configuration                                   |
 |-----------------|-------------|----------------|-----------------------------------------------------|
 | Claude Code     | Yes         | Yes            | Registered via `claude mcp add`                     |
-| Windsurf        | Yes         | Yes            | `~/.codeium/windsurf/mcp_config.json`               |
 | Cursor          | Yes         | Yes            | `~/.cursor/mcp.json`                                |
 | GitHub Copilot  | Yes         | Yes            | `.vscode/mcp.json` and `~/.copilot/mcp-config.json` |
 | Sourcegraph Amp | Yes         | Yes            | Registered via `amp mcp add`                        |
 | OpenAI Codex    | Yes         | Yes            | Registered via `codex mcp add`                      |
 | OpenCode        | Yes         | Yes            | `~/.config/opencode/opencode.json`                  |
+| Kiro            | Yes         | Yes            | `~/.kiro/settings/mcp.json`                         |
+| Pi              | No          | Yes            | None. Pi works through `mod` commands instead.      |
 
 ## Next steps
 

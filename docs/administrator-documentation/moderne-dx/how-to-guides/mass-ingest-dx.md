@@ -116,18 +116,17 @@ The setup described earlier in this doc needs containers and an artifact reposit
 If you run mass ingest on the DX machine, developers on other machines won't be able to sync the repositories it builds with their CLI. DX gives each LST's location as a path on its own machine. Other machines can't open that path.
 :::
 
-Before you start, you will need a [`repos.csv` file](#creating-the-reposcsv-file) that lists the repositories to build. You will also need Moderne CLI 4.12.6 or later.
+Before you start, you will need a [`repos.csv` file](#creating-the-reposcsv-file) that lists the repositories to build. You will also need Moderne CLI 4.16.0 or later, which builds V3 LSTs by default. Code search in DX needs that format.
 
 ### Setting up the LST directory
 
 The first thing you'll need to do is tell the CLI where to put the LSTs it builds. Normally, this would be an artifact repository. But, since we are configuring this locally, it will be a directory on the DX machine.
 
-While you're setting this up, you'll also need to tell the CLI to build V3 LSTs (since that's the format code search in DX expects). Once that's done, copy your `repos.csv` file into the same directory. That's where the CLI will look for the list of repositories to build.
+Once that's done, copy your `repos.csv` file into the same directory. That's where the CLI will look for the list of repositories to build.
 
-Here are the commands to do all of that:
+Here are the commands to do both:
 
 ```bash
-mod config features lst --version 3
 mod config lsts artifacts file edit ~/moderne/lsts
 cp repos.csv ~/moderne/lsts/
 ```

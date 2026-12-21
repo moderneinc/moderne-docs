@@ -29,7 +29,7 @@ Each module in this workshop is one part of that loop: plan here, build in Modul
 Coding models already know OpenRewrite reasonably well — the framework and its recipes are open source and well represented in training data — so you can work this loop with your agent and the `mod` CLI alone.
 
 :::note
-This workshop demos with **Claude Code**, but the same workflow applies to Windsurf, Sourcegraph Amp, Cursor, GitHub Copilot, OpenAI Codex, and OpenCode. Results may vary across agents, but the loop and the principles are the same.
+This workshop demos with **Claude Code**, but the same workflow applies to Sourcegraph Amp, Cursor, GitHub Copilot, OpenAI Codex, and OpenCode. Results may vary across agents, but the loop and the principles are the same.
 :::
 
 ### Steps
