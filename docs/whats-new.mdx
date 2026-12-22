@@ -21,6 +21,46 @@ Monthly roundup of changes across Moderne, newest first. Version-level detail is
 <WhatsNewEntry
   product="platform"
   kind="Preview"
+  title="Chat with Moderne about your code"
+  links={[
+    { label: 'Supported agents', to: '/user-documentation/agent-tools/agent-chat#supported-agents' },
+    { label: 'CLI v4.16.1 release notes', to: '/releases/cli-releases#v4.16.1' },
+  ]}
+>
+
+The Moderne Platform has a new interface, now in preview. You work in a conversation, whether you're searching your code, running a recipe, or opening pull requests.
+
+<WhatsNewFigure
+  src="/img/whats-new/chat-interface.png"
+  alt="The new Moderne chat interface with a conversation list on the left, suggested prompts in the center, and a box to type a question"
+  caption="Start a conversation with your own prompt or one of the suggestions."
+/>
+
+In a conversation, you can:
+
+* Ask about your code in plain language. Your agent searches every repository and follows calls to where they're declared, even inside your dependencies.
+* View recipe result diffs, pull requests, and data tables next to the conversation.
+* Zoom in to see every step your agent took, or zoom out to see only the highlights.
+* Ask for a Moderne Briefing, which is a deck or document about your code that you can share with your team or leadership.
+* Share the conversation so coworkers can follow along or join in.
+
+**Bring your own agent or model.** Run `mod <agent> chat` to connect Claude Code, GitHub Copilot, Codex, or any other agent the Moderne CLI supports. For longer jobs, admins can set up conversations that keep running after you log off. Moderne can host the agent using your own model, or you can run your approved agent on machines you manage. Reach out to your Technical Account Manager (TAM) for help setting this up.
+
+**Turn ongoing work into a campaign.** Some work is never really finished, like keeping your repositories on the latest Java version. Turn the conversation into a campaign, and your agent can restart the work daily, weekly, or monthly. With either of the setups above, it keeps running even after you shut down your computer.
+
+<WhatsNewFigure
+  src="/img/whats-new/campaigns.png"
+  alt="The Campaigns page in Moderne with a pinned Dependency health campaign and four more campaigns in sub-organizations"
+  caption="The Campaigns page, with a pinned campaign and campaigns from sub-organizations."
+/>
+
+To try the new interface, update to v4.16.1 or later of the Moderne CLI. Then open the account menu in the platform and choose **Preview the new experience**. You can still get to Code Search, Marketplace, DevCenter, Changelog, and Activity View from the menu. To switch back, select **Back to the classic experience**.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="platform"
+  kind="Preview"
   title="Follow your code across repositories and into its dependencies"
   links={[
     { label: 'Code navigation guide', to: '/user-documentation/agent-tools/code-navigation' },
@@ -111,16 +151,6 @@ We recommend that you update your mass ingest to v4.16.0 or later. Let it run ov
 >
 
 Formal program verification is coming for every layer of your code, from open source dependencies to your internal libraries and applications. First up is backpatches. When you install one, you'll get proof that it doesn't change your application's behavior, shown as a verified blue checkmark.
-
-</WhatsNewEntry>
-
-<WhatsNewEntry
-  product="moderne"
-  kind="Coming soon"
-  title="Moderne Briefings"
->
-
-Moderne Briefings are decks and documents for business leaders and decision makers, built from the information in your own repositories. For example, a briefing can show what it will cost to stay on Java 8, or who needs to be involved in an upgrade.
 
 </WhatsNewEntry>
 
