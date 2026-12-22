@@ -37,10 +37,11 @@ The CLI auto-detects installed coding agents and installs skills to each one:
 | Agent           | Detection                                        | Install location                                                 |
 |-----------------|--------------------------------------------------|------------------------------------------------------------------|
 | Claude Code     | `~/.claude/` (or `CLAUDE_CONFIG_DIR`)            | `~/.claude/marketplaces/moderne/moderne/skills/<skill>/SKILL.md` |
-| Windsurf        | `~/.codeium/`                                    | `~/.codeium/windsurf/skills/<skill>/SKILL.md`                    |
 | Sourcegraph Amp | `~/.config/agents/`                              | `~/.config/agents/skills/<skill>/SKILL.md`                       |
 | OpenAI Codex    | `~/.agents/`                                     | `~/.agents/skills/<skill>/SKILL.md`                              |
 | OpenCode        | `~/.config/opencode/`                            | `~/.config/opencode/skills/<skill>/SKILL.md`                     |
+| Kiro            | `~/.kiro/` (or `KIRO_HOME`)                      | `~/.kiro/skills/<skill>/SKILL.md`                                |
+| Pi              | `~/.pi/agent/` (or `PI_CODING_AGENT_DIR`)        | `~/.agents/skills/<skill>/SKILL.md`                              |
 | Cursor          | `~/.cursor/`                                     | `.cursor/rules/moderne-<skill>.mdc`                              |
 | GitHub Copilot  | `.github/` in current directory or `~/.copilot/` | `.github/instructions/moderne-<skill>.instructions.md`           |
 
@@ -48,7 +49,7 @@ The CLI auto-detects installed coding agents and installs skills to each one:
 Cursor and GitHub Copilot skills are installed per-project (into `.cursor/rules/` and `.github/instructions/` respectively). Unlike the other agents which install skills globally, these require running the install command from each project root where you want the skills available.
 :::
 
-In addition to installing skills, the command also registers a Moderne MCP server for each agent, providing tools for semantic code search, navigation, and refactoring.
+In addition to installing skills, the command also registers a Moderne MCP server for each agent except Pi, providing tools for semantic code search, navigation, and refactoring.
 
 ## Installation
 
@@ -86,7 +87,7 @@ To remove agent tools for a single coding agent, use `uninstall` in the same way
 mod config agent-tools claude uninstall
 ```
 
-The available per-agent subcommands are: `claude`, `windsurf`, `cursor`, `copilot`, `amp`, `codex`, `opencode`, and `kiro`.
+The available per-agent subcommands are: `claude`, `cursor`, `copilot`, `amp`, `codex`, `opencode`, `kiro`, and `pi`.
 
 ### Skills-only installation
 
