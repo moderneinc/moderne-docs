@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.14.0 (2026/12/22)
+
+- list all chats on a page of their own, opened from the sidebar
+
 ### UI v15.13.0 (2026/12/22)
 
 - show disabled read-only prompt box and clarify org-scoped sharing
