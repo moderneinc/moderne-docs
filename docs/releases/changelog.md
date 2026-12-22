@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.17.0 (2026/12/22)
+
+- show the shift+enter hint in the composer only while it helps
+
 ### UI v15.16.0 (2026/12/22)
 
 - filters
