@@ -1,3 +1,4 @@
+moderne-recipe-bom
 recipes-backpatch
 recipes-csharp
 recipes-go

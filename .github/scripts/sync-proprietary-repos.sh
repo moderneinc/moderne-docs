@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ORG="${GITHUB_ORG:-moderneinc}"
-PREFIXES="rewrite- recipes-"
+PREFIXES="rewrite- recipes- moderne-recipe-bom"
 DATA_FILE=".github/data/proprietary-repos.txt"
 
 # Repos to exclude (space-separated exact names)
