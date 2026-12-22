@@ -15,7 +15,7 @@ You pick an agent and an organization of repositories - then talk to it in plain
 
 The agent runs the recipes across every repository at once in the Moderne Platform and pulls down only the repositories the recipes changed. It checks the results with each repository's own build and edits by hand only what the recipes left behind.
 
-As it runs, the agent pushes its changes to a [changeset](../moderne-platform/references/changesets.md). You can then review the changeset and open up pull requests when you are happy with the changes.
+As it runs, the agent pushes its changes to a [changeset](../references/changesets.md). You can then review the changeset and open up pull requests when you are happy with the changes.
 
 Agent chat needs no setup beyond the two commands in the [quick start](#quick-start). The first installs the CLI and the second starts the agent on an organization. The rest of this page is reference for when you want to know more.
 
@@ -161,11 +161,11 @@ You will need:
 * A [supported agent](#supported-agents) installed on your `PATH`. Claude Code, Codex, and Copilot can use their [desktop apps](#using-a-desktop-app) instead. For Claude Code, use 2.1.286 or later. Earlier releases do not read the `AGENTS.md` file the CLI writes, so the agent starts without knowing how to use `mod`.
 
 :::note
-Agent chat also [works with Moderne DX](../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
+Agent chat also [works with Moderne DX](../../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
 :::
 
 :::warning
-Agent chat does not work together with the [Moderne skills](./skills.md) or [local MCP server](./mcp/overview.md). These tools are designed to steer the agent toward working on only one repository at a time instead.
+Agent chat does not work together with the [Moderne skills](../../agent-tools/skills.md) or [local MCP server](../../agent-tools/mcp/overview.md). These tools are designed to steer the agent toward working on only one repository at a time instead.
 
 If you have them installed, remove them before you use agent chat:
 
@@ -180,10 +180,10 @@ You can always reinstall them later with `mod config agent-tools install`. The s
 
 1. You run `mod <agent> chat` with a directory, an organization, and a prompt.
 2. The CLI checks that the session can work, puts an `AGENTS.md` guide in the directory, and opens the agent there with your prompt.
-3. Before it touches any files, the agent reads the organization's recent changesets, searches the organization, and runs recipes on it. All of that runs in the Moderne Platform against the LSTs it already holds. Each recipe run creates a [changeset](../moderne-platform/references/changesets.md).
+3. Before it touches any files, the agent reads the organization's recent changesets, searches the organization, and runs recipes on it. All of that runs in the Moderne Platform against the LSTs it already holds. Each recipe run creates a [changeset](../references/changesets.md).
 4. When it needs to build, test, or hand-edit, the agent syncs the changeset's repositories into the directory you specified in step 1. It only clones the repositories the recipe changed.
 5. The agent builds each repository with its own build command, fixes what the recipe left broken, and pushes its changes back to the changeset as soon as that repository builds.
-6. When you exit the agent, the CLI closes the session in Moderne and records a [telemetry row](../moderne-cli/how-to-guides/cli-telemetry.md#agent-session-telemetry). You review the changeset in the Platform's [activity view](../moderne-platform/getting-started/activity-view.md) and commit it or open pull requests from there.
+6. When you exit the agent, the CLI closes the session in Moderne and records a [telemetry row](../../moderne-cli/how-to-guides/cli-telemetry.md#agent-session-telemetry). You review the changeset in the Platform's [activity view](./activity-view.md) and commit it or open pull requests from there.
 
 Nothing reaches your source control until you commit the changeset.
 
@@ -195,7 +195,7 @@ The `AGENTS.md` guide ships with the CLI and improves as you upgrade. An existin
 
 Agent chat starts every terminal agent with its tool use approved up front. The agent builds, edits files, and pushes without stopping to ask. VS Code opens as an ordinary IDE session and keeps whatever permission settings you have given it.
 
-When the agent is working on a [changeset](../moderne-platform/references/changesets.md), it can only push to that changeset in Moderne. It can't push anything to your SCM directly.
+When the agent is working on a [changeset](../references/changesets.md), it can only push to that changeset in Moderne. It can't push anything to your SCM directly.
 
 ## Options
 
@@ -211,13 +211,13 @@ When the agent is working on a [changeset](../moderne-platform/references/change
 | `--remote <ID>`      | Attach the session to an existing chat in Moderne. Available for Claude Code, Codex, Copilot, and OpenCode.                                                    |
 | `--no-preflight`     | Skip the readiness check. The check only stops the launch for a refused token, an unreachable tenant, or a failing `codex doctor`. Anything else is a warning. |
 
-These are the most common options. Some of them need a recent version of the CLI. For the full list for each agent, see the [CLI reference](../moderne-cli/cli-reference.md).
+These are the most common options. Some of them need a recent version of the CLI. For the full list for each agent, see the [CLI reference](../../moderne-cli/cli-reference.md).
 
 Without `--org`, the agent works on whatever the directory already holds. That might be a changeset you synced earlier, or repositories you synced from a CSV as described below. If the directory is empty, the agent can still work on any organization in your tenant that you name in the prompt.
 
 ## Without a Moderne Platform organization
 
-If your repositories are not in an organization on the Moderne Platform, sync them from a [repos.csv](../moderne-cli/references/repos-csv.md) file first. Then build their LSTs and start the agent on the directory without `--org`:
+If your repositories are not in an organization on the Moderne Platform, sync them from a [repos.csv](../../moderne-cli/references/repos-csv.md) file first. Then build their LSTs and start the agent on the directory without `--org`:
 
 ```bash
 mod git sync csv ./work ./repos.csv --with-sources
@@ -225,9 +225,9 @@ mod build ./work
 mod claude chat ./work --prompt "Upgrade all of these repositories to Java 25."
 ```
 
-The agent runs recipes on the LSTs in the directory, applies the patches, and verifies each repository with its own build. The changes stay in each repository's working tree. You review and push them with the [CLI's `mod git` commands](../moderne-cli/getting-started/cli-intro.md#committing-changes-and-creating-prs).
+The agent runs recipes on the LSTs in the directory, applies the patches, and verifies each repository with its own build. The changes stay in each repository's working tree. You review and push them with the [CLI's `mod git` commands](../../moderne-cli/getting-started/cli-intro.md#committing-changes-and-creating-prs).
 
-If you already publish LSTs to an artifact repository, sync from a `repos-lock.csv` with a `publishUri` column instead and skip `mod build`. See [Creating and sharing a repos-lock.csv file](../moderne-cli/how-to-guides/repos-lock-csv.md).
+If you already publish LSTs to an artifact repository, sync from a `repos-lock.csv` with a `publishUri` column instead and skip `mod build`. See [Creating and sharing a repos-lock.csv file](../../moderne-cli/how-to-guides/repos-lock-csv.md).
 
 ## Supported agents
 
@@ -262,6 +262,6 @@ Use `terminal` instead of `desktop` to switch back. Some options, such as `--una
 
 ## Next steps
 
-* [Follow the quickstart](../moderne-cli/getting-started/cli-getting-started.md), a complete agent chat session that upgrades an organization to Java 25
-* [Learn how changesets work](../moderne-platform/references/changesets.md), including how to sync one and how revisions accumulate
-* [Learn how to sync organizations](../moderne-cli/getting-started/cli-intro.md#syncing-moderne-organizations) with the Moderne CLI
+* [Follow the quickstart](../../moderne-cli/getting-started/cli-getting-started.md), a complete agent chat session that upgrades an organization to Java 25
+* [Learn how changesets work](../references/changesets.md), including how to sync one and how revisions accumulate
+* [Learn how to sync organizations](../../moderne-cli/getting-started/cli-intro.md#syncing-moderne-organizations) with the Moderne CLI

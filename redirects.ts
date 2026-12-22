@@ -169,6 +169,7 @@ const redirects: RedirectRule[] = [
   { from: '/user-documentation/moderne-cli/getting-started/cli-dev-center', to: '/user-documentation/moderne-cli/how-to-guides/cli-dev-center' },
   { from: '/user-documentation/moderne-cli/faq', to: '/user-documentation/moderne-cli/references/faq' },
   { from: '/releases/cli-dx', to: '/releases/cli-releases' },
+  { from: '/user-documentation/agent-tools/agent-chat', to: '/user-documentation/moderne-platform/getting-started/agent-chat' },
   { from: '/user-documentation/agent-tools/trigrep', to: '/user-documentation/agent-tools/code-search' },
   { from: '/user-documentation/recipes/prethink', to: '/user-documentation/agent-tools/prethink' },
   { from: '/administrator-documentation/moderne-platform/how-to-guides/agent-configuration/agent-config', to: '/administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-configuration' },

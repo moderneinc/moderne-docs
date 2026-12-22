@@ -41,6 +41,19 @@ For example, consider the situation where you want to search for all methods tha
 
 ## Getting started
 
+### Searching with your agent
+
+Your agent can search once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](../moderne-platform/getting-started/agent-chat.md). Then ask your question in plain language. The agent will write the query.
+
+With the remote MCP server, your agent also has tools for common jobs:
+
+* [`findMethods`](./mcp/remote-server.md#findmethods) finds the callers of a method.
+* [`findImplementations`](./mcp/remote-server.md#findimplementations) finds the classes that implement an interface.
+* [`readFile`](./mcp/remote-server.md#readfile) shows more of a file around a match.
+* [`codeSearchSql`](./mcp/remote-server.md#codesearchsql) counts results or groups them by repository.
+
+A search only covers the organizations and repositories your account can read.
+
 ### Searching an organization in the Moderne Platform
 
 If your organization's LSTs are already in the Moderne Platform, you can search it from the CLI without syncing anything to your machine:
@@ -50,6 +63,8 @@ mod search "moderne://Spring" "KafkaTemplate"
 ```
 
 This runs the same search as the Platform's [Code search page](../moderne-platform/getting-started/code-search.md), against the same index.
+
+To share a search with other people, add the `--save` flag. The search will show up in the [activity view](../moderne-platform/getting-started/activity-view.md) as if you had saved it in the Platform. You can use `--name` to give it a name other than the query.
 
 ### Searching a working set
 
@@ -318,12 +333,7 @@ Agents can use summary mode to see how many matches a search has before they rea
 
 ### Match notes
 
-Some matches come with a note that explains why they matched. It appears below the match, or in a popover on the Code search page. For example, the note on a `dependency:` match gives the version the code compiled against, such as `com.fasterxml.jackson.core:jackson-databind:2.9.2`. That version can differ from the one in the build file.
-
-<figure>
-  ![Code search results for a dependency: query, with one match's note open in a popover that shows com.fasterxml.jackson.core:jackson-databind:2.9.2](../moderne-platform/getting-started/assets/code-search-match-note.png)
-  <figcaption></figcaption>
-</figure>
+Some matches come with a note that explains why they matched. It appears below the match. For example, the note on a `dependency:` match gives the version the code compiled against, such as `com.fasterxml.jackson.core:jackson-databind:2.9.2`. That version can differ from the one in the build file.
 
 ## SQL search
 
@@ -425,6 +435,11 @@ Several filters take the name of a type or symbol: `sym:`, `extends:`, `implemen
 | `implements:Serializable`         | a type named `Serializable` in any package              |
 | `extends:java.lang.*`             | any class in the `java.lang` package (`*` is one name)  |
 | `call:*..ImmutableList.of`        | `ImmutableList.of` in any package (`..` spans packages) |
+| `call:requests..get`              | the Python `get` function, however it's imported        |
+
+:::warning
+You can only use one `call:`, `ref:`, or `sym:` filter per query. To find files that match two of them, search for each with `select:file` and compare the results. You can also [join the two searches in SQL](#sql-search).
+:::
 
 ### `type:symbol` versus `sym:`
 
@@ -593,4 +608,4 @@ Since Code Search supports both Sourcegraph and Zoekt query syntax as well as Co
 
 * [Go to definitions and find references with code navigation](./code-navigation.md), across repositories and into dependency sources.
 * [Moderne CLI reference](../moderne-cli/cli-reference.md) for the full `mod search` command documentation.
-* [Getting started with Code Search](../moderne-platform/getting-started/code-search.md) to run the same searches from the Moderne Platform (no local sync required).
+* [Getting started with Code Search in the Moderne Platform](../moderne-platform/getting-started/code-search.md) to run the same searches from your browser.

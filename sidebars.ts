@@ -37,6 +37,7 @@ const platform = {
         },
         items: [
           'user-documentation/moderne-platform/getting-started/running-your-first-recipe',
+          'user-documentation/moderne-platform/getting-started/agent-chat',
           'user-documentation/moderne-platform/getting-started/proof-of-value-prerequisites',
           'user-documentation/moderne-platform/getting-started/proof-of-value',
           'user-documentation/moderne-platform/getting-started/proof-of-value-csharp',
@@ -48,6 +49,7 @@ const platform = {
           'user-documentation/moderne-platform/getting-started/prethink',
           'user-documentation/moderne-platform/getting-started/activity-view',
           'user-documentation/moderne-platform/getting-started/code-search',
+          'user-documentation/moderne-platform/getting-started/code-navigation',
         ],
       },
       {
@@ -437,10 +439,9 @@ const agentTools = {
     title: 'Agent tools',
     description: 'Tools and context that make AI coding agents faster, more accurate, and more effective across enterprise codebases.',
     slug: '/user-documentation/agent-tools',
-    keywords: ['agent', 'tools', 'ai', 'chat', 'prethink', 'trigrep', 'skills', 'mcp'],
+    keywords: ['agent', 'tools', 'ai', 'prethink', 'trigrep', 'skills', 'mcp'],
   },
   items: [
-    'user-documentation/agent-tools/agent-chat',
     'user-documentation/agent-tools/prethink',
     {
       type: 'category' as const,
@@ -482,16 +483,17 @@ const agentTools = {
     'user-documentation/agent-tools/skills',
     {
       type: 'category' as const,
-      label: 'Moderne MCP',
+      label: 'MCP servers',
       link: {
         type: 'generated-index' as const,
-        title: 'Moderne MCP',
-        description: 'Give AI coding agents Moderne\'s tools through the Model Context Protocol. The remote server, hosted on the Moderne Platform, runs recipes and searches code across an entire organization. An experimental local server runs through the CLI on repositories you have checked out.',
+        title: 'MCP servers',
+        description: 'Give AI coding agents Moderne\'s tools through the Model Context Protocol. The remote server, hosted on the Moderne Platform, runs recipes and searches code across an entire organization. The Code Genome Project server searches the source of open source packages. An experimental local server runs through the CLI on repositories you have checked out.',
         slug: '/user-documentation/agent-tools/mcp',
         keywords: ['mcp', 'model context protocol', 'security', 'architecture', 'remote', 'local'],
       },
       items: [
         'user-documentation/agent-tools/mcp/remote-server',
+        'user-documentation/agent-tools/mcp/code-genome-server',
         {
           type: 'category' as const,
           label: 'Local server (CLI) [Experimental]',

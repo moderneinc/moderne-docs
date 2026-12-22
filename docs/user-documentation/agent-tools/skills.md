@@ -16,7 +16,7 @@ The [tool-routing skills](./mcp/tool-routing-skills.md) and the [local MCP serve
 :::
 
 :::note
-Skills operate on one repository. To work across a whole organization, use [agent chat](./agent-chat.md) locally or the [remote MCP server](./mcp/remote-server.md) on the Moderne Platform.
+Skills operate on one repository. To work across a whole organization, use [agent chat](../moderne-platform/getting-started/agent-chat.md) locally or the [remote MCP server](./mcp/remote-server.md) on the Moderne Platform.
 :::
 
 ## Why use Moderne skills
@@ -126,7 +126,7 @@ Which methods in this repository are high-risk and untested?
 ## Available skills
 
 :::note
-The `create-recipe` skill was removed in Moderne CLI 4.13.0. On that version or later, the install command will also remove the copy an earlier version installed. To fix or write a recipe with an agent, use [agent chat](./agent-chat.md) instead.
+The `create-recipe` skill was removed in Moderne CLI 4.13.0. On that version or later, the install command will also remove the copy an earlier version installed. To fix or write a recipe with an agent, use [agent chat](../moderne-platform/getting-started/agent-chat.md) instead.
 :::
 
 ### prethink
@@ -147,5 +147,5 @@ This ensures the agent tools stay current as CLI capabilities evolve.
 
 ## Next steps
 
-* [Start an agent on a whole organization](./agent-chat.md) with `mod <agent> chat`
+* [Start an agent on a whole organization](../moderne-platform/getting-started/agent-chat.md) with `mod <agent> chat`
 * [Learn about Moderne Prethink](./prethink.md) for giving agents pre-resolved codebase context

@@ -267,7 +267,7 @@ Populated by Moderne MCP server tool calls. MCP rows are standalone: they have t
 
 ## Agent fields
 
-Populated by [`mod <agent> chat`](../../agent-tools/agent-chat.md), one row per agent session. Agent rows have `developer`, `cliVersion`, the agent columns, and an empty `tags` column, with no repository columns and no `organization`. The session columns (`agentSessionId` through `agentCostUnit`) come from the agent's own transcript and are empty for agents whose transcript the CLI does not read.
+Populated by [`mod <agent> chat`](../../moderne-platform/getting-started/agent-chat.md), one row per agent session. Agent rows have `developer`, `cliVersion`, the agent columns, and an empty `tags` column, with no repository columns and no `organization`. The session columns (`agentSessionId` through `agentCostUnit`) come from the agent's own transcript and are empty for agents whose transcript the CLI does not read.
 
 :::warning
 `agentPrompt` records the full text of the session's initial prompt. Don't put credentials or other sensitive values in a prompt.
