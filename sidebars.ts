@@ -437,41 +437,14 @@ const agentTools = {
     title: 'Agent tools',
     description: 'Tools and context that make AI coding agents faster, more accurate, and more effective across enterprise codebases.',
     slug: '/user-documentation/agent-tools',
-    keywords: ['agent', 'tools', 'ai', 'chat', 'prethink', 'trigrep', 'skills', 'mcp'],
+    keywords: ['agent', 'tools', 'ai', 'chat', 'prethink', 'trigrep', 'mcp'],
   },
   items: [
     'user-documentation/agent-tools/agent-chat',
     'user-documentation/agent-tools/prethink',
     'user-documentation/agent-tools/code-search',
     'user-documentation/agent-tools/code-navigation',
-    'user-documentation/agent-tools/skills',
-    {
-      type: 'category' as const,
-      label: 'Moderne MCP',
-      link: {
-        type: 'generated-index' as const,
-        title: 'Moderne MCP',
-        description: 'Give AI coding agents Moderne\'s tools through the Model Context Protocol. The remote server, hosted on the Moderne Platform, runs recipes and searches code across an entire organization. An experimental local server runs through the CLI on repositories you have checked out.',
-        slug: '/user-documentation/agent-tools/mcp',
-        keywords: ['mcp', 'model context protocol', 'security', 'architecture', 'remote', 'local'],
-      },
-      items: [
-        'user-documentation/agent-tools/mcp/remote-server',
-        {
-          type: 'category' as const,
-          label: 'Local server (CLI) [Experimental]',
-          link: {
-            type: 'doc' as const,
-            id: 'user-documentation/agent-tools/mcp/overview',
-          },
-          items: [
-            'user-documentation/agent-tools/mcp/getting-started',
-            'user-documentation/agent-tools/mcp/tool-routing-skills',
-            'user-documentation/agent-tools/mcp/security',
-          ],
-        },
-      ],
-    },
+    'user-documentation/agent-tools/mcp/remote-server',
   ],
 };
 
