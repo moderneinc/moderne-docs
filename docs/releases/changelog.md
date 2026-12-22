@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.11.0 (2026/12/22)
+
+- scope sub-org pins, stabilize campaign sort, render revision bursts, and polish chat UX
+
 ### UI v15.10.0 (2026/12/22)
 
 - start a chat for security research, with its own models
