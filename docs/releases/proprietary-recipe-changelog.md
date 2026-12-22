@@ -10,6 +10,49 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 22, 2026
+
+#### recipes-csharp - 0.57.0
+
+* Indent code that recipes move out of a block; recognise CRLF blank lines
+* Leave generated code alone by default
+* Place the brace by the file's style when AvoidNestingTernary expands an expression body
+* Test that UseFileScopedNamespace dedents lines after a directive in trivia
+* Limit UpgradeToDotNet* source edits to projects they retarget
+* Write the type of a `var` that AvoidNestingTernary splits
+* Only block Framework projects for assembly references their code uses
+* Expect the #if branch the build compiles to be the typed one in FrameworkReferenceUsageTest
+* Keep initializers, accessors and lambdas in AddNewLineAfterOpeningBrace
+* Keep comments and directives around fields UseAutoProperty removes
+
+#### recipes-javascript - 0.50.0
+
+* Migrate the unmaintained aws-lambda package to @types/aws-lambda
+
+#### rewrite-angular - 1.62.0
+
+* Migrate an Angular workspace from Karma to Vitest
+
+#### rewrite-dropwizard - 0.56.0
+
+* Constrain log4j-api in tests to 2.25.6 for CVE-2026-49844
+
+#### rewrite-java-security - 3.93.0
+
+* List dev and test dependencies in SBOMs, and cover Android, Kotlin Multiplatform and Poetry projects
+* Upgrade test dependencies with reported vulnerabilities
+* Keep Gradle platform BOMs in RemoveUnusedDependencies
+* Parse against type tables instead of old Spring jars on the test classpath
+* Parse more test libraries from type tables instead of the test classpath
+
+#### rewrite-migrate-python - 0.64.0
+
+* Upgrade certifi, urllib3, black and pydantic to fix reported vulnerabilities
+
+#### rewrite-spring - 0.94.0
+
+* Scope `ReplaceControllerWithRestController` annotation removal to converted classes
+
 ## December 21, 2026
 
 #### recipes-javascript - 0.49.0
@@ -9504,12 +9547,6 @@ First release.
 * Allow debug tracing to explain why custom `DependencyVulnerabilityCheck` selects a particular dependency version
 
 ## January 13, 2026
-
-#### rewrite-java-security - v3.25.1
-
-* Skip unnecessary maven resolution when `UpgradeDelta.none` is used
-* Fixes an issue where vulnerabilities from the built-in database could not always be overridden by supplemental vulnerabilties
-*  Fixed a long-standing issue where chains of version upgrades could not be accomplished in a single cycle
 
 #### rewrite-spring - v0.20.1
 
