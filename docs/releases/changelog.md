@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.10.0 (2026/12/22)
+
+- start a chat for security research, with its own models
+
 ### UI v15.9.0 (2026/12/21)
 
 - swap the welcome screen's Java briefing for a dependency health campaign
