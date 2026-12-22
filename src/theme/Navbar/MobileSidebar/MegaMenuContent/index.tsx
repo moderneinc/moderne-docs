@@ -10,7 +10,6 @@ import { useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
 import { ChevronRight, ExternalLink } from 'lucide-react';
 import {
   products,
-  trainingItems,
   releasesItems,
   whatsNewLink,
   footerLinks,
@@ -76,12 +75,6 @@ const MobileMegaMenuContent: FunctionComponent = () => {
     href: product.href,
   }));
 
-  // Add Training as a menu item (links to first training item)
-  const trainingMenuItem: MenuItem = {
-    name: 'Training',
-    href: trainingItems[0]?.href || '/hands-on-learning',
-  };
-
   // What's New is a single page, so it links straight there
   const whatsNewMenuItem: MenuItem = {
     name: whatsNewLink.name,
@@ -105,10 +98,6 @@ const MobileMegaMenuContent: FunctionComponent = () => {
             onClick={handleLinkClick}
           />
         ))}
-        <MenuItemRow
-          item={trainingMenuItem}
-          onClick={handleLinkClick}
-        />
         <MenuItemRow
           item={whatsNewMenuItem}
           onClick={handleLinkClick}

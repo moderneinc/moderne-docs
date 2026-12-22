@@ -189,7 +189,7 @@ type Product = {
   description: string;
 };
 
-/** Four columns; the first stacks a pair of products. */
+/** Four columns, one product each. */
 const productColumns: Product[][] = [
   [
     {
@@ -197,12 +197,6 @@ const productColumns: Product[][] = [
       product: 'Platform',
       description:
         'An enterprise-ready, private SaaS solution that enables anyone in your organization to run recipes, create pull requests, and generate detailed reports across all of your repositories without writing a line of code.',
-    },
-    {
-      name: 'Moddy',
-      product: 'Moddy',
-      description:
-        'A multi-repo AI agent that combines natural language with the accuracy and scalability of Moderne and OpenRewrite. Ask it something like “Help me upgrade to Spring Boot 3.5” and it finds and runs the right recipes for you.',
     },
   ],
   [
