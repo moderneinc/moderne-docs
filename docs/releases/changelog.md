@@ -1,4 +1,12 @@
 # Platform changelog
+### UI v15.15.0 (2026/12/22)
+
+- infer first name and add preferred display name in Profile
+- filters
+- offer the CLI install command when connecting a local agent
+- replace the disabled composer with a view-only access bar
+- add a 'No campaigns yet' hero above the starter campaigns
+
 ### UI v15.14.0 (2026/12/22)
 
 - list all chats on a page of their own, opened from the sidebar
