@@ -130,6 +130,8 @@ Agent Commands:
                  for deterministic multi-repository work.
   grok         (INCUBATING) Launches a Grok Build session configured to use
                  mod for deterministic multi-repository work.
+  kilo         (INCUBATING) Launches a Kilo session configured to use mod for
+                 deterministic multi-repository work.
   kiro         (INCUBATING) Launches a Kiro session configured to use mod for
                  deterministic multi-repository work.
   opencode     (INCUBATING) Launches an opencode session configured to use mod
@@ -138,8 +140,6 @@ Agent Commands:
                  deterministic multi-repository work.
   vscode       (INCUBATING) Launches a Visual Studio Code Chat session
                  configured to use mod for deterministic multi-repository work.
-  windsurf     (INCUBATING) Launches a Windsurf session configured to use mod
-                 for deterministic multi-repository work.
 ```
 
 </details>
