@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.16.0 (2026/12/22)
+
+- filters
+
 ### UI v15.15.0 (2026/12/22)
 
 - infer first name and add preferred display name in Profile
