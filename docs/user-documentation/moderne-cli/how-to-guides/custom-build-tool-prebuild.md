@@ -7,7 +7,7 @@ description: How to author a prebuild tree so the Moderne CLI can parse a reposi
 
 The Moderne CLI natively supports Maven, Gradle, Bazel, and sbt. That being said, many companies have repositories that are built by other tools - such as a homegrown system that wraps `javac` with its own dependency resolution, or an internal tool that nobody outside your company has ever run.
 
-The CLI can still parse these repositories with full type attribution. To do so, you'll need to create a *prebuild*: a set of descriptor files, placed under `.moderne/prebuild/`, that lay out your source sets and the dependencies they are compiled against. The CLI reads those files and parses your source into a [Lossless Semantic Tree (LST)](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md), the same way it would for a build tool it supports natively.
+The CLI can still parse these repositories with full type attribution. To do so, you'll need to create a *prebuild*: a set of descriptor files, placed under `.moderne/prebuild/`, that lay out your source sets and the dependencies they are compiled against. The CLI reads those files and parses your source into a [Lossless Semantic Tree (LST)](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees), the same way it would for a build tool it supports natively.
 
 In this guide, you will learn what a prebuild is, how to author the descriptor files, and what each field means once the CLI reads it.
 
@@ -25,7 +25,7 @@ That separation is what makes custom build tools possible. Once the tree exists,
 
 ## What a custom-tool prebuild gives you
 
-A hand-authored prebuild gets you correct Java (and optionally Kotlin) parsing, real type attribution from the classpath you supply, and the generic JVM [markers](../../recipes/authoring-recipes/concepts/markers.md) every source set carries: `JavaVersion`, `JavaProject`, and `BuildTool`.
+A hand-authored prebuild gets you correct Java (and optionally Kotlin) parsing, real type attribution from the classpath you supply, and the generic JVM [markers](https://docs.openrewrite.org/concepts-and-explanations/markers) every source set carries: `JavaVersion`, `JavaProject`, and `BuildTool`.
 
 What it doesn't get you are the tool-specific markers like `MavenResolutionResult` and `GradleProject`. Only the native tool steps emit those, because only they ran the tool. Recipes that read those markers won't fire on your repositories. Recipes that read a tool's configuration files directly still work, since those files are in the LST like any other source.
 

@@ -152,7 +152,7 @@ export const WhatIsModerneSection: FunctionComponent = () => {
               </Link>{' '}
               <Link
                 className={styles.proseLink}
-                href="/user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees"
+                href="https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees"
               >
                 Lossless Semantic Tree (LST)
               </Link>

@@ -32,7 +32,7 @@ You will need two separate environments provisioned and ready:
 
 ### Mass ingest
 
-The mass ingest environment builds all of your repositories and creates the [Lossless Semantic Tree (LST) artifacts](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md) that recipes run against. It runs as a container. You can host that container on a VM or in a Kubernetes cluster. When using a self-hosted SCM, it operates entirely within your network. When using a cloud SCM (github.com, gitlab.com, etc.), it requires outbound HTTPS to that service.
+The mass ingest environment builds all of your repositories and creates the [Lossless Semantic Tree (LST) artifacts](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) that recipes run against. It runs as a container. You can host that container on a VM or in a Kubernetes cluster. When using a self-hosted SCM, it operates entirely within your network. When using a cloud SCM (github.com, gitlab.com, etc.), it requires outbound HTTPS to that service.
 
 | Resource | Minimum    | Recommended                                                                   |
 |----------|------------|-------------------------------------------------------------------------------|

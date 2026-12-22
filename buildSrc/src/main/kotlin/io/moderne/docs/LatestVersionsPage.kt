@@ -46,7 +46,7 @@ internal val CLI_INSTALLATION = """
 
 Every download from the Code Genome Project requires authentication. Use the token as the
 password in your build, and the email or username you signed in with as the username. See
-[Accessing the Code Genome Project](../accessing-the-code-genome-project.md)
+[Accessing the Code Genome Project](../user-documentation/recipes/accessing-the-code-genome-project.md)
 for how to obtain credentials.
 
 If your organization mirrors the Code Genome Project in an internal artifact repository such as
@@ -163,7 +163,7 @@ internal val MODERNE_INSTALLATION = """
 
 ## Moderne installation
 
-Install the latest versions of all the OpenRewrite [recipe modules into Moderne](../../../administrator-documentation/moderne-platform/how-to-guides/importing-external-recipes.md#importing-recipes-via-a-graphql-api-call) using the GraphQL endpoint.
+Install the latest versions of all the OpenRewrite [recipe modules into Moderne](../administrator-documentation/moderne-platform/how-to-guides/importing-external-recipes.md#importing-recipes-via-a-graphql-api-call) using the GraphQL endpoint.
 
 The mutation below uses `installRecipesUniversal`, which installs into the universal marketplace (visible to everyone) and requires the `admin` role.
 
@@ -199,7 +199,7 @@ mod config recipes moderne sync
 
 ### Option 2: Import a self-hosted CSV
 
-If you cannot reach a Moderne tenant — for example in an air-gapped environment — you can supply your own CSV in the same [recipes-v5.csv format](../../moderne-cli/references/recipes-csv.md#csv-format) and import it directly:
+If you cannot reach a Moderne tenant — for example in an air-gapped environment — you can supply your own CSV in the same [recipes-v5.csv format](../user-documentation/moderne-cli/references/recipes-csv.md#csv-format) and import it directly:
 
 ```bash
 mod config recipes import csv path/to/recipes.csv

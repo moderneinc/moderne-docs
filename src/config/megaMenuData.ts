@@ -39,7 +39,6 @@ const secondaryNavOrder = [
   'Platform',
   'CLI',
   'Agent tools',
-  'Recipes',
   'DX',
 ];
 
@@ -50,7 +49,6 @@ const homepageCardOrder = [
   'Platform',
   'CLI',
   'Agent tools',
-  'Recipes',
   'DX',
 ];
 
@@ -187,6 +185,10 @@ export const releasesItems: NavLink[] = [
   {
     name: 'Proprietary recipe changelog',
     href: '/releases/proprietary-recipe-changelog',
+  },
+  {
+    name: 'Latest recipe module versions',
+    href: '/releases/latest-versions-of-every-openrewrite-module',
   },
   {
     name: 'SaaS v2 changes',

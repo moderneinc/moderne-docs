@@ -8,13 +8,13 @@ import TabItem from '@theme/TabItem';
 
 # Validating recipes at scale
 
-Validating a recipe at scale means running it across many real repositories at once, so you can see how it behaves on real-world code before you roll it out. With the Moderne CLI, you can build [LSTs](../concepts/lossless-semantic-trees.md) for dozens or hundreds of repositories - and then run your in-development recipe against all of them in a single command. From there, you can see the aggregated results: what it changed, what it left alone, and where it errored.
+Validating a recipe at scale means running it across many real repositories at once, so you can see how it behaves on real-world code before you roll it out. With the Moderne CLI, you can build [LSTs](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) for dozens or hundreds of repositories - and then run your in-development recipe against all of them in a single command. From there, you can see the aggregated results: what it changed, what it left alone, and where it errored.
 
 This guide will walk you through everything you need to know to get started with this validation.
 
 ## Why validate at scale
 
-[Unit testing recipes](./recipe-testing.md) proves that a recipe does the right thing on a small, curated scale. While these provide a considerable amount of benefit, real-world code is far messier than any snippet. A recipe that passes its test suite can still miss variations you didn't anticipate, change code you didn't mean to touch, or throw on an unfamiliar construct.
+[Unit testing recipes](https://docs.openrewrite.org/authoring-recipes/recipe-testing) proves that a recipe does the right thing on a small, curated scale. While these provide a considerable amount of benefit, real-world code is far messier than any snippet. A recipe that passes its test suite can still miss variations you didn't anticipate, change code you didn't mean to touch, or throw on an unfamiliar construct.
 
 Running a recipe against a large, representative body of actual repositories is how you surface those cases while you're still iterating on the recipe.
 
@@ -22,7 +22,7 @@ Running a recipe against a large, representative body of actual repositories is 
 
 This guide expects that you have:
 
-* Started developing a recipe. If you haven't written one yet, check out our guides on [how to write recipes](../writing-recipes/).
+* Started developing a recipe. If you haven't written one yet, check out our guide on [writing recipes with an agent](../../authoring-recipes.md).
 * The Moderne CLI installed and connected to Moderne. If you don't have that, check out the [installation and configuration steps](../../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) in the CLI documentation.
 * The CLI configured for the language you're developing in. See the setup guides for [Java](../../../moderne-cli/how-to-guides/java.md), [C#](../../../moderne-cli/how-to-guides/csharp.md), [Python](../../../moderne-cli/how-to-guides/python.md), [JavaScript](../../../moderne-cli/how-to-guides/javascript.md), and [Go](../../../moderne-cli/how-to-guides/go.md).
 
@@ -32,7 +32,7 @@ Haven't written your recipe yet? Moderne ships [skills for AI coding agents](../
 
 ## Step 1: Assemble your repositories and LSTs
 
-To validate at scale, the CLI needs a set of repositories with their [LSTs](../concepts/lossless-semantic-trees.md) available. You can either download them from Moderne or build LSTs for your projects locally. Follow the below instructions depending on which one you'd prefer.
+To validate at scale, the CLI needs a set of repositories with their [LSTs](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) available. You can either download them from Moderne or build LSTs for your projects locally. Follow the below instructions depending on which one you'd prefer.
 
 ### Option A: Download existing LSTs from Moderne
 
@@ -111,7 +111,7 @@ npm run build
 mod config recipes npm install /path/to/your-recipe-repo/dist
 ```
 
-The recipe is then available to run by its fully-qualified name. For more information, check out our guide on [testing JavaScript recipes locally](../set-up/javascript-recipe-development-environment.md#testing-recipes-locally).
+The recipe is then available to run by its fully-qualified name. For more information, check out our guide on [testing JavaScript recipes locally](https://docs.openrewrite.org/authoring-recipes/javascript-recipe-development-environment#testing-recipes-locally).
 
 </TabItem>
 </Tabs>
