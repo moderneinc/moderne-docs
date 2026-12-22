@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.13.0 (2026/12/22)
+
+- show disabled read-only prompt box and clarify org-scoped sharing
+
 ### UI v15.12.0 (2026/12/22)
 
 - show live starting progress for remote chat launchers
