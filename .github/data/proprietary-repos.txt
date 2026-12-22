@@ -1,6 +1,7 @@
 moderne-recipe-bom
 recipes-backpatch
 recipes-csharp
+recipes-csharp-security
 recipes-go
 recipes-go-security
 recipes-javascript
