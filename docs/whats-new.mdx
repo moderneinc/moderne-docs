@@ -1131,17 +1131,6 @@ We're looking for feedback on a new timeline view in DevCenter that shows how mo
 
 </WhatsNewEntry>
 
-<WhatsNewEntry
-  product="docs"
-  kind="Training"
-  title="Teaching AI to write better OpenRewrite recipes"
-  links={[{ label: 'OpenRewrite training hub', to: 'https://www.moderne.ai/moderne-openrewrite-training-hub' }]}
->
-
-While AI can generate recipe code, it doesn't inherently understand OpenRewrite best practices, recipe structure, or validation. Our training shows you how to guide your AI co-author to produce predictable, readable, and well-tested recipes.
-
-</WhatsNewEntry>
-
 </WhatsNewMonth>
 
 <WhatsNewMonth label="December 2025">
@@ -1150,13 +1139,10 @@ While AI can generate recipe code, it doesn't inherently understand OpenRewrite 
   product="openrewrite"
   kind="Recipe"
   title="Spring Boot 4.0 migration recipe is live"
-  links={[
-    { label: 'Spring Boot migration guide', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot' },
-    { label: 'Spring Boot migration workshop', to: '/hands-on-learning/spring-boot-migration/workshop-overview' },
-  ]}
+  links={[{ label: 'Spring Boot migration guide', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot' }]}
 >
 
-Spring Boot 4.0 represents a leaner, more powerful framework and a new baseline across the Spring ecosystem. The migration guide covers the value of Spring Boot 4, technology dependencies, and recipe coverage. The workshop covers how to reduce friction and shorten the upgrade timeline, no matter your starting version.
+Spring Boot 4.0 represents a leaner, more powerful framework and a new baseline across the Spring ecosystem. The migration guide covers the value of Spring Boot 4, technology dependencies, and recipe coverage.
 
 </WhatsNewEntry>
 
@@ -1488,7 +1474,6 @@ Each organization and sub-organization can define its own dashboard to reflect i
   product="agents"
   kind="Recipe corner"
   title="Can you use AI for recipe authorship?"
-  links={[{ label: 'AI recipe authoring workshop', to: '/hands-on-learning/ai-recipes/workshop-overview' }]}
 >
 
 Yes. With AI assistants like Claude Code, developers can generate a first draft quickly, then use OpenRewrite's deterministic execution to ensure the transformation results are safe, testable, and repeatable. Recipes are an ideal use case for AI.
@@ -1638,22 +1623,6 @@ We've added several hundred C# recipes based on existing Roslyn analyzers from S
 
 </WhatsNewEntry>
 
-<WhatsNewEntry
-  product="docs"
-  kind="Documentation highlight"
-  title="Advanced program analysis"
-  links={[
-    { label: 'Control flow', to: '/openrewrite-advanced-program-analysis/control-flow/introduction' },
-    { label: 'Data flow', to: '/openrewrite-advanced-program-analysis/data-flow/introduction' },
-    { label: 'Taint analysis', to: '/openrewrite-advanced-program-analysis/taint-analysis/introduction' },
-    { label: 'Security', to: '/openrewrite-advanced-program-analysis/security/overview' },
-  ]}
->
-
-OpenRewrite's deep type attribution is breaking down traditional assumptions about performance versus precision tradeoffs in program analysis. Moderne enables deterministic, scalable detection of data flow, control flow, taint propagation, and more, across massive codebases.
-
-</WhatsNewEntry>
-
 </WhatsNewMonth>
 
 <WhatsNewMonth label="July 2025">
@@ -1687,7 +1656,6 @@ Moderne now supports C# transformations by adapting .NET analyzer and code fix t
   product="openrewrite"
   kind="Recipes"
   title="Post-quantum cryptography recipes"
-  links={[{ label: 'Post-quantum cryptography guide', to: '/openrewrite-advanced-program-analysis/security/post-quantum-cryptography' }]}
 >
 
 The security risk of quantum computing is already here with the "harvest now, decrypt later" threat. Moderne can help you prepare by identifying over 10 cryptographic anti-patterns in your code to target for updating with post-quantum cryptography (PQC) equivalents.
@@ -1765,7 +1733,6 @@ You can upload repository changes from any source, including Jenkins pipelines, 
   product="moddy"
   kind="Beta"
   title="Moddy, Moderne's multi-repository AI agent"
-  links={[{ label: 'Moddy on the Moderne Platform', to: '/user-documentation/moddy/moddy-platform' }]}
 >
 
 Moddy is available as a beta for enterprise hybrid SaaS customers. Moddy is an optional AI add-on in the Moderne Platform and can only be turned on by providing a bring-your-own-model (BYOM) configuration in the agent.

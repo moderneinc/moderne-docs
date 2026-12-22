@@ -37,7 +37,7 @@ Only administrators have these scopes by default. An administrator can [grant th
 
 | Scope                          | Allows you to                                                                                                                                                                         |
 |--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `moddy:chat`                   | Chat with [Moddy](../../../user-documentation/moddy/moddy-platform.md)                                                                                                                |
+| `moddy:chat`                   | Chat with Moddy                                                                                                                                                                       |
 | `audit:read`                   | Download the [audit log](./audit-logging.md)                                                                                                                                          |
 | `user:read`                    | List users and see their SCM connections. Without it, other users' email addresses are partly hidden.                                                                                 |
 | `user:write`                   | Delete users, and revoke their access tokens and SCM tokens                                                                                                                           |

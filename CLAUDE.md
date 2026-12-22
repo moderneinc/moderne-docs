@@ -91,16 +91,13 @@ This is the primary documentation repository for Moderne (https://docs.moderne.i
 * **Moderne CLI**: Command-line interface for running recipes locally
 * **Moderne DX**: On-premise deployment solution
 * **Moderne IDE Integration**: IntelliJ IDEA plugin documentation
-* **Advanced Program Analysis**: In-depth guides on control flow, data flow, and taint analysis
 
 ### Repository Structure
 
 * `docs/`: Main Moderne documentation
   * `administrator-documentation/`: Platform setup, architecture, and configuration
   * `user-documentation/`: End-user guides for Platform, CLI, and IDE
-  * `openrewrite-advanced-program-analysis/`: Advanced analysis techniques
   * `releases/`: Changelogs and release notes
-  * `hands-on-learning/`: Workshops and tutorials
 * Built with Docusaurus, deployed automatically on merge
 
 ### Contextual Sidebar Navigation
@@ -111,7 +108,7 @@ The documentation uses dynamic sidebar filtering to provide focused navigation b
 
 * **Top-level pages** (/, /introduction): Display all documentation sections
 * **Within any major section**: Display only that section's content tree
-  * Example: When in "Hands-on Learning", only workshop content is shown
+  * Example: When in "Recipes", only recipe content is shown
   * Example: When in "User Documentation", only user-facing guides are shown
 
 **Implementation:**

@@ -165,5 +165,4 @@ On the Moderne Platform, search for the `Migrate to Spring Boot 3.5` recipe ([Mo
 
 ## Additional reading
 
-* [Spring Boot migration workshop](../../../hands-on-learning/spring-boot-migration/workshop-overview.md) – a hands-on guide to planning and executing a Spring Boot upgrade in waves, including assessment, smoke testing, and custom recipe authoring for organization-specific patterns.
 * [Tracking migrations](../../moderne-platform/how-to-guides/track-migrations.md) – use data tables and visualizations to track the rollout of a Spring Boot upgrade across many repositories.
