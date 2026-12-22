@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.12.0 (2026/12/22)
+
+- show live starting progress for remote chat launchers
+
 ### UI v15.11.0 (2026/12/22)
 
 - scope sub-org pins, stabilize campaign sort, render revision bursts, and polish chat UX
