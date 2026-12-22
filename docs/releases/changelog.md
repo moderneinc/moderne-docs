@@ -1,4 +1,28 @@
 # Platform changelog
+### UI v15.13.0 (2026/12/22)
+
+- show disabled read-only prompt box and clarify org-scoped sharing
+
+### UI v15.12.0 (2026/12/22)
+
+- show live starting progress for remote chat launchers
+
+### UI v15.11.0 (2026/12/22)
+
+- scope sub-org pins, stabilize campaign sort, render revision bursts, and polish chat UX
+
+### UI v15.10.0 (2026/12/22)
+
+- start a chat for security research, with its own models
+
+### UI v15.9.0 (2026/12/21)
+
+- swap the welcome screen's Java briefing for a dependency health campaign
+
+### UI v15.8.0 (2026/12/21)
+
+- five-step orientation tour of the new shell
+
 ### UI v15.7.0 (2026/12/21)
 
 - Bug fixes and other improvements.
