@@ -161,7 +161,7 @@ You will need:
 * A [supported agent](#supported-agents) installed on your `PATH`. Claude Code, Codex, and Copilot can use their [desktop apps](#using-a-desktop-app) instead. For Claude Code, use 2.1.286 or later. Earlier releases do not read the `AGENTS.md` file the CLI writes, so the agent starts without knowing how to use `mod`.
 
 :::note
-Agent chat also [works with Moderne DX](../../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
+Agent chat also [works with Moderne DX](../../../administrator-documentation/moderne-platform/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
 :::
 
 ## How a session works

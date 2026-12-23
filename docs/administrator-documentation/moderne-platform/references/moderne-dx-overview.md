@@ -1,5 +1,5 @@
 ---
-sidebar_label: Overview
+sidebar_label: Moderne DX overview
 description: What Moderne DX is, what it runs on your own machine, and how it works with mass ingest and the Moderne CLI.
 ---
 
@@ -15,7 +15,7 @@ Because of that, you can try DX out on your own machine first. Once you're happy
 
 DX doesn't build LSTs, and it doesn't run recipes on its own. Instead, it works alongside two things you already have:
 
-* **[Mass ingest](../how-to-guides/mass-ingest-dx.md)** builds an [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) for every repository in your [`repos.csv` file](../how-to-guides/mass-ingest-dx.md#creating-the-reposcsv-file) and publishes it to your artifact repository. It also publishes a `repos-lock.csv` file that lists where each LST is.
+* **[Mass ingest](../how-to-guides/mass-ingest.md)** builds an [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) for every repository in your [`repos.csv` file](../how-to-guides/mass-ingest.md#creating-the-reposcsv-file) and publishes it to your artifact repository. It also publishes a `repos-lock.csv` file that lists where each LST is.
 * **The [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-installation.md)** runs recipes on your developers' machines. It runs them against LSTs that it downloads from your artifact repository.
 
 DX, in turn, reads the `repos-lock.csv` file that mass ingest publishes. It uses that file to build your organizations, and it indexes each LST so that your developers can search across all of your code.
@@ -63,11 +63,11 @@ DX doesn't come with anything to run recipes on. If you'd like your developers t
 
 DX runs on Linux and on macOS with Apple silicon. It also needs Java 25.
 
-If you're just trying DX out, you can start it from a terminal on your own machine by following the [installation guide](./installing-moderne-dx.md). When you're ready to serve DX to your organization, you can [run it as a `systemd` service](../how-to-guides/running-moderne-dx.md#running-dx-as-a-service) on a Linux server.
+If you're just trying DX out, you can start it from a terminal on your own machine by following the [installation guide](../getting-started/installing-moderne-dx.md). When you're ready to serve DX to your organization, you can [run it as a `systemd` service](../how-to-guides/running-moderne-dx.md#running-dx-as-a-service) on a Linux server.
 
 ## Next steps
 
-* [Install and configure Moderne DX](./installing-moderne-dx.md).
-* [Set up mass ingest](../how-to-guides/mass-ingest-dx.md) to build the LSTs that DX reads.
+* [Install and configure Moderne DX](../getting-started/installing-moderne-dx.md).
+* [Set up mass ingest](../how-to-guides/mass-ingest.md) to build the LSTs that DX reads.
 * [Add self-hosted workers](../how-to-guides/self-hosted-workers-dx.md) to run recipes from the DX UI.
-* Look up a setting in the [`moderne.yml` reference](../references/moderne-yml-reference.md).
+* Look up a setting in the [`moderne.yml` reference](./moderne-yml-reference.md).

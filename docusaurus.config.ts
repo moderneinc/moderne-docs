@@ -192,7 +192,13 @@ const config: Config = {
           },
           {
             filename: 'llms-dx.txt',
-            includePatterns: ['**/moderne-dx/**/*'],
+            includePatterns: [
+              '**/*-dx.md',
+              '**/moderne-dx-overview.md',
+              '**/moderne-yml-reference.md',
+              '**/how-to-guides/mass-ingest.md',
+              '**/repository-access-control.md',
+            ],
             fullContent: false,
             title: 'Moderne DX Documentation',
             description: 'On-premise deployment solution',

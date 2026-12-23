@@ -7,7 +7,7 @@ description: Describes what a typical proof of value process looks like.
 # Proof of value (POV) process
 
 :::info
-Before starting the POV process, make sure your team has completed the [prerequisites checklist](../../../administrator-documentation/moderne-dx/getting-started/proof-of-value-prerequisites.md).
+If your POV includes Moderne DX, make sure your team has [everything you need to install it](../../../administrator-documentation/moderne-platform/getting-started/installing-moderne-dx.md#prerequisites) before you start.
 :::
 
 A POV is your chance to see what Moderne can do across all of your repositories. In this guide, we will start by getting you set up with Moderne's tools. We'll then give you a series of prompts that you can run with a coding agent to try Moderne out.
