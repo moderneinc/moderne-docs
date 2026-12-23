@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.20.0 (2026/12/23)
+
+- choose a briefing's edition from a page of their title slides
+
 ### UI v15.19.0 (2026/12/23)
 
 - restart a chat's agent from its menu
