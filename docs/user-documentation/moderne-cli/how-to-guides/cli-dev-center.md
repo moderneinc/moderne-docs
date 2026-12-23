@@ -11,7 +11,7 @@ In this guide, we'll walk you through how to do that.
 
 ## Prerequisites
 
-This guide assumes that you have already [installed and configured the CLI](../getting-started/cli-intro.md#installation-and-configuration).
+This guide assumes that you have already [installed and configured the CLI](../getting-started/cli-installation.md#installation-and-configuration).
 
 ## Step 1: Check out the repositories you want to build a DevCenter for
 

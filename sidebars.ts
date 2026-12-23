@@ -232,7 +232,6 @@ const platform = {
           'administrator-documentation/moderne-platform/references/code-genome-project-recipe-source',
           'administrator-documentation/moderne-platform/references/mass-ingest-vs-ci',
           'administrator-documentation/moderne-platform/references/supported-scms',
-          'administrator-documentation/moderne-platform/references/standard-vs-enterprise-edition',
           {
             type: 'link' as const,
             label: 'GraphQL API reference',
@@ -342,13 +341,12 @@ const cli = {
       },
       items: [
         'user-documentation/moderne-cli/getting-started/cli-getting-started',
-        'user-documentation/moderne-cli/getting-started/cli-intro',
+        'user-documentation/moderne-cli/getting-started/cli-installation',
         {
           type: 'link' as const,
           label: 'Proof of value process',
           href: '/user-documentation/moderne-platform/getting-started/proof-of-value',
         },
-        'user-documentation/moderne-cli/getting-started/moderne-cli-workshop',
         'user-documentation/moderne-cli/getting-started/moderne-cli-license',
         'user-documentation/moderne-cli/getting-started/cli-internal-mirror',
         'user-documentation/moderne-cli/getting-started/cli-internal-tools',
@@ -416,7 +414,6 @@ const cli = {
         'user-documentation/moderne-cli/references/cli-4-0-0-changes',
         'user-documentation/moderne-cli/references/faq',
         'user-documentation/moderne-cli/references/cli-3-45-0-changes',
-        'user-documentation/moderne-cli/references/cli-3-44-0-changes',
       ],
     },
     {

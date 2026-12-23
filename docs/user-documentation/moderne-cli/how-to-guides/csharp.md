@@ -20,8 +20,8 @@ C# support is evolving quickly. Keep your Moderne CLI updated to the latest vers
 
 This guide assumes that:
 
-* You have [installed and configured the Moderne CLI](../getting-started/cli-intro.md) (version `4.1.9` or higher)
-* You are familiar with running Moderne CLI commands (if not, work through our [CLI workshop](../getting-started/moderne-cli-workshop.md))
+* You have [installed and configured the Moderne CLI](../getting-started/cli-installation.md) (version `4.1.9` or higher)
+* You are familiar with running Moderne CLI commands
 * You have [.NET SDK](https://dotnet.microsoft.com/download) 10.0 or higher installed on your machine
 * You have the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools#nugetexe-cli) (`nuget.exe`) installed
 * (macOS and Linux only) You have [Mono](https://www.mono-project.com/download/stable/) installed

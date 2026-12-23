@@ -164,18 +164,6 @@ You will need:
 Agent chat also [works with Moderne DX](../../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
 :::
 
-:::warning
-Agent chat does not work together with the Moderne skills or local MCP server. These tools are designed to steer the agent toward working on only one repository at a time instead.
-
-If you have them installed, remove them before you use agent chat:
-
-```bash
-mod config agent-tools uninstall
-```
-
-You can always reinstall them later with `mod config agent-tools install`. The same applies to global instruction files, plugins, and other MCP servers the agent loads at startup.
-:::
-
 ## How a session works
 
 1. You run `mod <agent> chat` with a directory, an organization, and a prompt.
@@ -225,7 +213,7 @@ mod build ./work
 mod claude chat ./work --prompt "Upgrade all of these repositories to Java 25."
 ```
 
-The agent runs recipes on the LSTs in the directory, applies the patches, and verifies each repository with its own build. The changes stay in each repository's working tree. You review and push them with the [CLI's `mod git` commands](../../moderne-cli/getting-started/cli-intro.md#committing-changes-and-creating-prs).
+The agent runs recipes on the LSTs in the directory, applies the patches, and verifies each repository with its own build. The changes stay in each repository's working tree. You review and push them with the [CLI's `mod git` commands](../../moderne-cli/cli-reference.md#mod-git).
 
 If you already publish LSTs to an artifact repository, sync from a `repos-lock.csv` with a `publishUri` column instead and skip `mod build`. See [Creating and sharing a repos-lock.csv file](../../moderne-cli/how-to-guides/repos-lock-csv.md).
 
@@ -264,4 +252,3 @@ Use `terminal` instead of `desktop` to switch back. Some options, such as `--una
 
 * [Follow the quickstart](../../moderne-cli/getting-started/cli-getting-started.md), a complete agent chat session that upgrades an organization to Java 25
 * [Learn how changesets work](../references/changesets.md), including how to sync one and how revisions accumulate
-* [Learn how to sync organizations](../../moderne-cli/getting-started/cli-intro.md#syncing-moderne-organizations) with the Moderne CLI

@@ -16,7 +16,7 @@ Once you're ready to serve DX to your whole organization, check out our guide on
 Before you begin, you will need:
 
 * A machine running Linux or macOS on Apple silicon.
-* Java 25 and the [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-intro.md) installed on that machine.
+* Java 25 and the [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-installation.md) installed on that machine.
 * A license key and a [Code Genome Project](../../../user-documentation/recipes/accessing-the-code-genome-project.md) token from Moderne.
   * This needs to be the token Moderne gave you for DX. A token from a CGP account that you signed in to with GitHub or Google won't work.
 * HTTPS access from that machine to `artifacts.codegenomeproject.org` and `api.codegenomeproject.org`.

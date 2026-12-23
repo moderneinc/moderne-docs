@@ -124,4 +124,3 @@ You will need to have [specific permissions](../../../administrator-documentatio
 You now know how to run recipes and commit results 🎉.
 
 * Check out our [proof of value doc](./proof-of-value.md) for a list of popular recipes to run.
-* Work through our [Moderne CLI workshop](../../moderne-cli/getting-started/moderne-cli-workshop.md) to get a better understanding of how you can use the power of Moderne and OpenRewrite locally on your computer.

@@ -4,8 +4,6 @@ sidebar_label: Finding PII and secrets
 description: How to find personally identifiable information (PII) and secrets exposed by your APIs.
 ---
 
-import ReactPlayer from '@site/src/components/VideoPlayer';
-
 # How to find personally identifiable information (PII) and secrets exposed by your APIs
 
 As companies grow in size, more and more APIs tend to be added. As these APIs are added, it becomes exponentially more difficult to track how sensitive information flows throughout the code base. Despite best intentions, it can be quite easy for PII or secrets to be accidentally exposed by an API.
@@ -15,8 +13,6 @@ Doing a text-based search for sensitive field names such as `ssn` or `dateOfBirt
 Fortunately, Moderne offers a [recipe](https://app.moderne.io/recipes/org.openrewrite.java.security.search.FindSensitiveApiEndpoints) that uses rich type information to detect how sensitive data flows throughout your code base. This recipe can detect all sorts of things that a text-based search would fail at. For instance, it can detect if an API returns a class that extends another class that has a method that returns sensitive data – or it can detect when an API returns a class that has a method that returns a different class that has a method that returns sensitive data. It can even recursively step through classes to find sensitive data flow through multiple levels of dependencies.
 
 Let's walk through how to find and use this recipe so you can be more confident that your APIs are not unintentionally exposing sensitive data.
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=z-bl4RTDH94' controls="true" />
 
 ## Using the find sensitive API endpoints recipe
 

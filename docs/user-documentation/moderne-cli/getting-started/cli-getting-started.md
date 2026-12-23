@@ -26,7 +26,6 @@ While this quickstart guide uses Claude Code, you are free to use [any of our su
 You will need to:
 
 * Have the ability to access [app.moderne.io](https://app.moderne.io), so your agent can work on the sample organization.
-* [Disable Moderne skills or the local Moderne MCP server](../../moderne-platform/getting-started/agent-chat.md#requirements) if you've enabled those in the past.
 * Ensure a supported coding agent is installed on your `PATH` (we'll use [Claude Code](https://code.claude.com/docs/en/overview) in our examples below).
   * Please make sure you have a current version of whatever agent you pick as the agent needs the ability to read an `AGENTS.md` file the CLI writes (for Claude Code, you'll need version `2.1.286` or later).
 * Have JDKs 8, 11, 17, and 25 installed, so the agent can test and verify the sample repositories we'll use.
@@ -64,7 +63,7 @@ Once you've confirmed, the CLI stores the token on your machine, where it stays 
 <details>
 <summary>If the browser didn't open</summary>
 
-This may happen if you installed the CLI with Homebrew or Chocolatey instead of via the install script. To configure the CLI and log in manually, run these two steps yourself:
+To configure the CLI and log in manually, run these two steps yourself:
 
 ```bash
 mod config moderne edit https://app.moderne.io
@@ -401,4 +400,3 @@ When you close the agent session, the CLI closes the session in Moderne and reco
 * Try another prompt on the same changeset. The agent remembers nothing between sessions, but the synced repositories and LSTs stay on disk - so `mod claude chat legacy-java-apps --prompt "..."` with no `--org` starts a new session on the same changeset in seconds.
 * Point the agent at a different language. `JavaScript Estate` and `Python Estate` work the same way with prompts suited to them. The full `Sample Estate` lets you watch the agent work out which repositories a request applies to.
 * Run it on your own code. [Agent chat](../../moderne-platform/getting-started/agent-chat.md) covers using an organization from your company's Moderne tenant, or a `repos.csv` when your repositories are not in Moderne at all.
-* Learn what the agent was doing. "[Using the Moderne CLI](./cli-intro.md)" walks through every command the agent used, from syncing an organization to opening pull requests with `mod git`.
