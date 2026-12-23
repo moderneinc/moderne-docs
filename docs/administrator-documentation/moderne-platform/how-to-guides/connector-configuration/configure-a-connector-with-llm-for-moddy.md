@@ -56,7 +56,6 @@ Google Vertex AI has no API key. For `VERTEX`, `URI` is required, and you can se
 | `MODERNE_MODDY_{PROVIDER}_CONNECTTIMEOUT` | `false`  | `30s`   | How long the Connector will wait to open a connection to the LLM API. You can write the value as `30s` or `PT30S`.                                                                                                                                           |
 | `MODERNE_MODDY_{PROVIDER}_READTIMEOUT`    | `false`  | `5m`    | How long the Connector will wait for the LLM API to send more data before the request fails. You can write the value as `5m` or `PT5M`. Moddy ends any single LLM call after 5 minutes, so a value above `5m` has no effect.                                 |
 | `MODERNE_MODDY_VERTEX_CREDENTIALSJSON`    | `false`  |         | The contents of a Google Cloud service account key file. Used only for `VERTEX`. If you leave it out, the Connector uses Application Default Credentials.                                                                                                    |
-| `MODERNE_MODDY_ADMINONLY`                 | `false`  | `false` | If `true`, only admins will see Moddy in the UI and be able to chat with Moddy.                                                                                                                                                                              |
 
 **Example:**
 
@@ -86,7 +85,6 @@ moderne-connector:latest
 | `--moderne.moddy.{provider}.connect-timeout` | `false`  | `30s`   | How long the Connector will wait to open a connection to the LLM API. You can write the value as `30s` or `PT30S`.                                                                                                                                           |
 | `--moderne.moddy.{provider}.read-timeout`    | `false`  | `5m`    | How long the Connector will wait for the LLM API to send more data before the request fails. You can write the value as `5m` or `PT5M`. Moddy ends any single LLM call after 5 minutes, so a value above `5m` has no effect.                                 |
 | `--moderne.moddy.vertex.credentials-json`    | `false`  |         | The contents of a Google Cloud service account key file. Used only for `vertex`. If you leave it out, the Connector uses Application Default Credentials.                                                                                                    |
-| `--moderne.moddy.admin-only`                 | `false`  | `false` | If `true`, only admins will see Moddy in the UI and be able to chat with Moddy.                                                                                                                                                                              |
 
 **Example:**
 

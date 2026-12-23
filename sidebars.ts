@@ -291,7 +291,6 @@ const cli = {
         'user-documentation/moderne-cli/getting-started/cli-installation',
         'user-documentation/moderne-cli/getting-started/proof-of-value',
         'user-documentation/moderne-cli/getting-started/moderne-cli-license',
-        'user-documentation/moderne-cli/getting-started/cli-internal-mirror',
         'user-documentation/moderne-cli/getting-started/cli-internal-tools',
       ],
     },

@@ -91,11 +91,16 @@ const redirects: RedirectRule[] = [
     to: '/licensing/overview',
   },
   {
+    from: '/user-documentation/moderne-cli/how-to-guides/air-gapped-cli-install',
+    to: '/user-documentation/moderne-cli/how-to-guides/cli-wrapper',
+  },
+  {
     from: [
-      '/user-documentation/moderne-cli/how-to-guides/air-gapped-cli-install',
       '/user-documentation/moderne-cli/getting-started/dx-cli-install',
+      '/user-documentation/moderne-cli/getting-started/cli-internal-mirror',
+      '/user-documentation/moderne-cli/getting-started/cli-intro',
     ],
-    to: '/user-documentation/moderne-cli/getting-started/cli-internal-mirror',
+    to: '/user-documentation/moderne-cli/getting-started/cli-installation',
   },
   {
     from: [
@@ -198,7 +203,6 @@ const redirects: RedirectRule[] = [
   },
   { from: '/administrator-documentation/moderne-platform/references/standard-vs-enterprise-edition', to: '/administrator-documentation/moderne-platform/references/architecture' },
   { from: '/administrator-documentation/references/repos-csv', to: '/user-documentation/moderne-cli/references/repos-csv' },
-  { from: '/user-documentation/moderne-cli/getting-started/cli-intro', to: '/user-documentation/moderne-cli/getting-started/cli-installation' },
   {
     from: ['/hands-on-learning/moderne-cli-workshop', '/user-documentation/moderne-cli/getting-started/moderne-cli-workshop'],
     to: '/user-documentation/moderne-cli/getting-started/cli-getting-started',

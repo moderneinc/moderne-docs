@@ -20,7 +20,7 @@ DX doesn't build LSTs, and it doesn't run recipes on its own. Instead, it works 
 
 DX, in turn, reads the `repos-lock.csv` file that mass ingest publishes. It uses that file to build your organizations, and it indexes each LST so that your developers can search across all of your code.
 
-Your developers will then [point their CLI at DX](../how-to-guides/running-moderne-dx.md#pointing-the-cli-at-dx). From there, they can find recipes in the marketplace and sync repositories to their machine. When a recipe makes changes, they can push those changes to DX as a changeset for others to review in the UI.
+Your developers will then [point their CLI at DX](../how-to-guides/running-moderne-dx.md#installing-the-cli-from-dx). From there, they can find recipes in the marketplace and sync repositories to their machine. When a recipe makes changes, they can push those changes to DX as a changeset for others to review in the UI.
 
 ```mermaid
 flowchart TB

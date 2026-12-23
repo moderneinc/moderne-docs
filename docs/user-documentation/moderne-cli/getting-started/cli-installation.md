@@ -153,26 +153,26 @@ Occasionally, a few of the recipes may fail to sync properly and return the mess
 :::
 
 </TabItem>
-<TabItem value="enterprise" label="Enterprise Edition">
+<TabItem value="platform" label="Platform">
 
-> If your organization is paying for the Enterprise Edition of Moderne and you have a private Moderne instance (e.g., `https://yourcompany.moderne.io`), please follow these instructions.
+> These instructions apply if your organization has its own Moderne tenant, whether Moderne hosts it (e.g., `https://yourcompany.moderne.io`) or your organization runs it with Moderne DX (e.g., `https://yourcompany.moderne.direct`).
 
 #### Install the CLI and log in
 
-Run the install script for your operating system. Replace `<TENANT>` with your actual tenant name (e.g., `yourcompany`):
+Run the install script for your operating system. Replace `<TENANT_HOST>` with the host you use to open Moderne in your browser (e.g., `yourcompany.moderne.io`). If that address includes a port, include it too:
 
 <Tabs groupId="cli-install-os" queryString="os">
 <TabItem value="linux-macos" label="Linux / macOS" default>
 
 ```bash
-curl https://<TENANT>.moderne.io/cli | bash
+curl https://<TENANT_HOST>/cli | bash
 ```
 
 </TabItem>
 <TabItem value="windows" label="Windows">
 
 ```powershell
-irm https://<TENANT>.moderne.io/cli/windows | iex
+irm https://<TENANT_HOST>/cli/windows | iex
 ```
 
 :::warning
@@ -198,18 +198,22 @@ The script also sets up tab completion for bash, zsh, and PowerShell. This means
 If your CLI already points to a different tenant, the script won't replace it. Instead, it will create a new [CLI profile](../how-to-guides/cli-profiles.md) for this tenant and make that profile active. The profile will be named after the tenant's host.
 :::
 
+:::note
+If your organization serves Moderne DX with a certificate from a private certificate authority (CA), the script may not be able to log you in. You will need to [add that CA to the CLI](../../../administrator-documentation/moderne-platform/how-to-guides/running-moderne-dx.md#connecting-your-developers) and then log in again.
+:::
+
 In a CI job or a container, there is no browser for the script to open. You can install and authorize the CLI unattended instead.
 
 <details>
 <summary>Unattended installation instructions</summary>
 
-1. Navigate to `https://<TENANT>.moderne.io/settings/access-token` (replace `<TENANT>` with your tenant name)
+1. Navigate to `https://<TENANT_HOST>/settings/access-token` (replace `<TENANT_HOST>` with your tenant's host)
 2. Enter a human-readable name for the token (e.g., cli-token)
 3. Press **Generate**
 4. Copy the generated token and set it as the `MOD_TENANT_AUTHORIZATION` environment variable when you run the install script:
 
 ```bash
-curl https://<TENANT>.moderne.io/cli | MOD_TENANT_AUTHORIZATION=mat-YOUR_TOKEN_HERE bash
+curl https://<TENANT_HOST>/cli | MOD_TENANT_AUTHORIZATION=mat-YOUR_TOKEN_HERE bash
 ```
 
 If the CLI is already installed, you can log in with the token directly. The command reads the token from standard input:
@@ -234,16 +238,48 @@ Occasionally, a few of the recipes may fail to sync properly and return the mess
 :::
 
 </TabItem>
-<TabItem value="dx" label="Moderne DX">
+<TabItem value="cgp" label="Code Genome Project (CGP)">
 
-With Moderne DX, you [install the CLI from DX itself and point it at DX's URL](../../../administrator-documentation/moderne-platform/how-to-guides/running-moderne-dx.md#connecting-your-developers) instead of at a tenant.
+> These instructions apply if you don't have access to app.moderne.io or a Moderne tenant. You'll download the CLI directly from the [Code Genome Project](https://codegenomeproject.org).
+
+#### Download and install the CLI
+
+1. Go to the [Code Genome Project's CLI page](https://codegenomeproject.org/cli#direct-downloads) and download the latest version for your platform. You don't need to sign in to download it.
+2. From the folder you downloaded it to, [run the installer](https://codegenomeproject.org/cli#install):
+
+<Tabs groupId="cli-install-os" queryString="os">
+<TabItem value="linux-macos" label="Linux / macOS" default>
+
+```bash
+bash moderne-cli-*.sh
+```
+
+</TabItem>
+<TabItem value="windows" label="Windows">
+
+```powershell
+Expand-Archive moderne-cli-windows-*.zip -DestinationPath moderne-cli
+.\moderne-cli\install.cmd
+```
+
+</TabItem>
+</Tabs>
+
+3. Open a new terminal and verify the installation by running `mod --version`.
+
+#### Set up recipes
+
+A CLI you download directly isn't connected to any recipes. To run them, you'll need to point the CLI at the Code Genome Project with a repository token. The CLI page's [recipe setup section](https://codegenomeproject.org/cli#set-up-recipes) links to where you can generate one and has the commands to run.
+
+:::note
+You'll also need a [Moderne CLI license](./moderne-cli-license.md) to run recipes against private repositories.
+:::
+
 </TabItem>
 </Tabs>
 
 ## Connecting to internal tools
 
-If your organization installs the CLI from an internal artifact repository (common for Enterprise and DX deployments), follow our [guide to deploying the CLI from an internal artifact repository](./cli-internal-mirror.md).
+If you need to point the CLI at internal tooling (a non-default Maven settings file, an internal Artifactory for recipes, etc.), see our [guide to configuring the CLI to work with internal tools](./cli-internal-tools.md).
 
-If you also need to point the CLI at other internal tooling (a non-default Maven settings file, an internal Artifactory for recipes, etc.), see our [guide to configuring the CLI to work with internal tools](./cli-internal-tools.md).
-
-New recipe releases are published to the Code Genome Project rather than Maven Central. If you don't resolve recipes through an internal mirror, [point the CLI at the Code Genome Project](./cli-internal-tools.md#pointing-the-cli-at-the-code-genome-project-for-recipes) so you don't install stale releases.
+Once you log in, the CLI gets recipes through app.moderne.io or your tenant. If you don't use either, [point the CLI at the Code Genome Project](./cli-internal-tools.md#pointing-the-cli-at-the-code-genome-project-for-recipes) so you don't install stale releases.
