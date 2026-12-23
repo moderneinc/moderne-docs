@@ -123,4 +123,4 @@ You will need to have [specific permissions](../../../administrator-documentatio
 
 You now know how to run recipes and commit results 🎉.
 
-* Check out our [proof of value doc](./proof-of-value.md) for a list of popular recipes to run.
+* Check out our [proof of value doc](../../moderne-cli/getting-started/proof-of-value.md) for a list of popular recipes to run.

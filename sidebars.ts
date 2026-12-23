@@ -37,9 +37,6 @@ const platform = {
         },
         items: [
           'user-documentation/moderne-platform/getting-started/running-your-first-recipe',
-          'user-documentation/moderne-platform/getting-started/proof-of-value-prerequisites',
-          'user-documentation/moderne-platform/getting-started/proof-of-value',
-          'user-documentation/moderne-platform/getting-started/proof-of-value-csharp',
           'user-documentation/moderne-platform/getting-started/code-quality',
           'user-documentation/moderne-platform/getting-started/data-tables',
           'user-documentation/moderne-platform/getting-started/visualizations',
@@ -342,11 +339,7 @@ const cli = {
         'user-documentation/moderne-cli/getting-started/cli-getting-started',
         'user-documentation/moderne-cli/getting-started/agent-chat',
         'user-documentation/moderne-cli/getting-started/cli-installation',
-        {
-          type: 'link' as const,
-          label: 'Proof of value process',
-          href: '/user-documentation/moderne-platform/getting-started/proof-of-value',
-        },
+        'user-documentation/moderne-cli/getting-started/proof-of-value',
         'user-documentation/moderne-cli/getting-started/moderne-cli-license',
         'user-documentation/moderne-cli/getting-started/cli-internal-mirror',
         'user-documentation/moderne-cli/getting-started/cli-internal-tools',
