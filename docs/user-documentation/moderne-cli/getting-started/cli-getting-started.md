@@ -16,7 +16,7 @@ This is where Moderne comes into play. AI agents equipped with the Moderne CLI c
 In this guide, we will walk you through this process. We'll start by installing the CLI and connecting it to Moderne before moving on to asking a coding agent to upgrade five sample open source repositories to Java 25. Along the way, you'll see what the agent does with the CLI and what types of results you get back at the end.
 
 :::info
-While this quickstart guide uses Claude Code, you are free to use [any of our supported agents](../../agent-tools/agent-chat.md#quick-start). The steps are the same regardless of which agent you pick.
+While this quickstart guide uses Claude Code, you are free to use [any of our supported agents](./agent-chat.md#quick-start). The steps are the same regardless of which agent you pick.
 :::
 
 <ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=maZDbrvc3u0' controls="true" />
@@ -262,7 +262,7 @@ The agent starts with your prompt already submitted. Agent chat approves all of 
 
 Some agents may add additional checks of their own on top of that. Claude Code, for instance, will ask whether you trust the folder and whether you accept bypassing permissions.
 
-If you would rather not be at the terminal at all, add the `--unattended` flag to the command above (see [agent chat options](../../agent-tools/agent-chat.md#options)).
+If you would rather not be at the terminal at all, add the `--unattended` flag to the command above (see [agent chat options](./agent-chat.md#options)).
 
 ## Step 4: Watch the agent work
 
@@ -399,4 +399,4 @@ When you close the agent session, the CLI closes the session in Moderne and reco
 
 * Try another prompt on the same changeset. The agent remembers nothing between sessions, but the synced repositories and LSTs stay on disk - so `mod claude chat legacy-java-apps --prompt "..."` with no `--org` starts a new session on the same changeset in seconds.
 * Point the agent at a different language. `JavaScript Estate` and `Python Estate` work the same way with prompts suited to them. The full `Sample Estate` lets you watch the agent work out which repositories a request applies to.
-* Run it on your own code. [Agent chat](../../agent-tools/agent-chat.md) covers using an organization from your company's Moderne tenant, or a `repos.csv` when your repositories are not in Moderne at all.
+* Run it on your own code. [Agent chat](./agent-chat.md) covers using an organization from your company's Moderne tenant, or a `repos.csv` when your repositories are not in Moderne at all.

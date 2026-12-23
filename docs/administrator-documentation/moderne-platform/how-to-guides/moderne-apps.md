@@ -40,7 +40,7 @@ Unlike other agents, Claude Code does not need this scope, since it gets a fresh
 
 ### Scopes for agent chats
 
-To run [`mod <agent> chat`](../../../user-documentation/agent-tools/agent-chat.md), an app will need these scopes:
+To run [`mod <agent> chat`](../../../user-documentation/moderne-cli/getting-started/agent-chat.md), an app will need these scopes:
 
 * `recipe:run`
 * `recipe:upload`

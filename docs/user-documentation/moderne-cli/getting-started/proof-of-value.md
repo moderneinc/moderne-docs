@@ -28,7 +28,7 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 1. **Install the Moderne CLI** – Follow the [installation steps in the CLI documentation](./cli-installation.md#installation-and-configuration) to install the CLI for your platform.
     * **Note:** You may experience a few speed bumps related to your internal nexus/scanners that block recipe JARs. For example, the Spring migrations recipes have migrations going back a few major versions. Those versions call out now vulnerable dependencies – but those calls may get blocked by your firewall as it doesn't recognize what the purpose of the recipe is. Ideally this is not an issue, but if it is, please let us know, and we'll work together with you to address it.
 
-2. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
+2. **Set up your coding agent** – Install one of the [agents that agent chat supports](./agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](./agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
 3. **Clone your repositories and build their LSTs** – Before you can run recipes, you will need to clone your repositories to your machine and build their [Lossless Semantic Trees (LSTs)](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md). Your agent can do both for you. All you need to tell it is where your repositories live.
     * Create a directory somewhere on your machine and run the following command from it. Before you run it, replace `<where your repositories live>` with the place your team keeps its code, such as `the acme organization on github.com`.
@@ -61,7 +61,7 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 
     * **Note**: This updates your local marketplace with all available recipes. It does not download the recipe modules yet. The CLI installs each module the first time you run one of its recipes.
 
-6. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. The agent will [work on the LSTs it built in step 3](../../agent-tools/agent-chat.md#without-a-moderne-platform-organization).
+6. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](./agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. The agent will [work on the LSTs it built in step 3](./agent-chat.md#without-a-moderne-platform-organization).
 
 ## Choosing which prompts to run
 
@@ -71,7 +71,7 @@ Some prompts will finish in a few minutes. Others will take hours, because the a
 
 If you're working through the POV with teammates, it's a good idea for each of you to pick different prompts. That way, you'll see more of what Moderne can do, and you can compare what each of you found.
 
-Each recipe below links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can read what it does. The commands use Claude Code. If you use a [different agent](../../agent-tools/agent-chat.md#supported-agents), replace `claude` with its name. For example, `mod copilot chat` will start GitHub Copilot, and `mod codex chat` will start OpenAI Codex.
+Each recipe below links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can read what it does. The commands use Claude Code. If you use a [different agent](./agent-chat.md#supported-agents), replace `claude` with its name. For example, `mod copilot chat` will start GitHub Copilot, and `mod codex chat` will start OpenAI Codex.
 
 :::warning
 Agent chat lets the agent work without asking for your approval first. It will run commands and edit files on its own.

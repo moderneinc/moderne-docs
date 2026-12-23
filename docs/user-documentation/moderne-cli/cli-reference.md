@@ -11,6 +11,7 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod agent**](#mod-agent)
 * [**mod agent sessions**](#mod-agent-sessions)
 * [**mod agent send**](#mod-agent-send)
+* [**mod agent show**](#mod-agent-show)
 * [**mod agent stop**](#mod-agent-stop)
 * [**mod agent close**](#mod-agent-close)
 * [**mod agent attach**](#mod-agent-attach)
@@ -707,8 +708,9 @@ mod agent [subcommands]
 
 ### Subcommands
 
-* `sessions`: Lists coding agent sessions on a changeset in Moderne, or on this machine.
+* `sessions`: Lists coding agent sessions in a chat in Moderne, or on this machine.
 * `send`: Sends a message, model switch, or effort switch to a coding agent session.
+* `show`: Shows a chart or a briefing in the chat an agent works in.
 * `stop`: Stops a coding agent session.
 * `close`: Closes a coding agent session in Moderne whose process is gone.
 * `attach`: Opens a session on a changeset for a coding agent that mod did not start.
@@ -716,7 +718,7 @@ mod agent [subcommands]
 
 ## mod agent sessions
 
-Lists coding agent sessions on a changeset in Moderne, or on this machine.
+Lists coding agent sessions in a chat in Moderne, or on this machine.
 
 
 
@@ -739,7 +741,7 @@ mod agent sessions --json
 
 | Name | Description |
 | ---- | ----------- |
-| `changeset` |  The changeset whose sessions are listed. Without one, this machine's sessions are listed. |
+| `chat` |  The chat whose sessions are listed. Without one, this machine's sessions are listed. |
 
 ### Options
 
@@ -777,7 +779,7 @@ mod agent send 20261027120000-AbCdE/20261027121500-FgHiJ "Rebase on the changese
 
 | Name | Description |
 | ---- | ----------- |
-| `changeset` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
+| `chat` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
 | `message` |  What the agent is told. |
 
 ### Options
@@ -786,6 +788,36 @@ mod agent send 20261027120000-AbCdE/20261027121500-FgHiJ "Rebase on the changese
 | ---- | ----------- |
 | `--effort` |  Switch the running session's reasoning effort for subsequent turns. |
 | `-m`, `--model` |  Switch the running session to this model for subsequent turns. |
+
+
+## mod agent show
+
+Shows a chart or a briefing in the chat an agent works in.
+
+
+An agent runs this command. It takes the arguments of Moderne's showChart or showBriefing tool as a JSON file, and sends the CSV files they name along.
+
+### Usage
+
+```
+mod agent show [parameters]
+```
+
+### Examples
+
+```
+mod agent show chart chart.json
+
+mod agent show briefing briefing.json
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `kind` |  What to show: chart, briefing. |
+| `arguments` |  A JSON file of the tool's arguments. It names CSV files by their path in the current directory. |
+
 
 
 ## mod agent stop
@@ -12344,6 +12376,8 @@ mod git checkout [parameters]
 mod git checkout /path/to/project
 
 mod git checkout /path/to/project --changeset --name "Java 25"
+
+mod git checkout /path/to/clones --changeset --name "Java 25"
 ```
 
 ### Parameters
@@ -12769,7 +12803,7 @@ Synchronizes an organization or a changeset from Moderne.
 
 A directory is created for every repository. The LST is downloaded too. Many code transformations and analyses can be done with just the LST since it is a superset of the text of the repository.
 
-**--organization** limits the sync to one organization. **--changeset** limits it to the repositories with results in a changeset. With sources they are checked out to the changeset's branch. Pushes then go to the changeset. Beside **--changeset**, **--repository** can also name a repository without results. A push from that repository adds it to the changeset. With LSTs only the changes go to **.moderne/run** for **mod git apply**.
+**--organization** limits the sync to one organization. **--repository** limits it to the repositories it names. **--changeset** limits it to the repositories with results in a changeset. With sources they are checked out to the changeset's branch. Pushes then go to the changeset. Beside **--changeset**, **--repository** can also name a repository without results. A push from that repository adds it to the changeset. With LSTs only the changes go to **.moderne/run** for **mod git apply**.
 
 ### Usage
 
@@ -12781,6 +12815,8 @@ mod git sync moderne [parameters]
 
 ```
 mod git sync moderne /path/to/organization --organization <ORG_NAME>
+
+mod git sync moderne /path/to/working-set --organization ALL/Payments --repository acme/billing --with-sources
 
 mod git sync moderne /path/to/working-set --changeset 20260924153000-Ab1cD --with-sources
 
@@ -14589,7 +14625,7 @@ mod study moderne://changeset/<CHANGESET_ID> --data-table SourcesFileResults --s
 | `--gzip` |  Gzip-compress the CSV output (.csv.gz). |
 | `--json` |  Output the data table in JSON format with the specified fields. If no value is provided, all columns from the data table will be kept. |
 | `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
-| `-m`, `--max` |  The most rows to print. Up to 10,000. For changesets in Moderne. |
+| `-m`, `--max` |  The most rows to print, as CSV. For a changeset in Moderne, up to 10,000. |
 | `-o`, `--output-file` |  Where to write the data table. The extension picks the format. For example **.xlsx** for Excel. |
 | `--patches` |  Write each repository's whole patch under **.moderne/run/\<changesetId>**, and list those it could not write in its skipped.csv. For changesets in Moderne. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
@@ -14982,7 +15018,7 @@ mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
@@ -15045,7 +15081,7 @@ mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Claude Code runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--resume` |  Resume the newest Claude Code session in the directory, or the one named by id or name. |  |
@@ -15109,7 +15145,7 @@ mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
 | `-m`, `--model` |  The model Codex runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--resume` |  Resume the newest Codex session in the directory, or the one named by id or name. |  |
@@ -15173,7 +15209,7 @@ mod copilot chat /path/to/working-set --resume
 | `-m`, `--model` |  The model Copilot runs with. A new session starts on Copilot Fusion. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--resume` |  Resume the newest Copilot session, or the one named by id, id prefix or name. |  |
@@ -15233,7 +15269,7 @@ mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
@@ -15293,7 +15329,7 @@ mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Devin runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
@@ -15353,7 +15389,7 @@ mod grok chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Grok runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
@@ -15414,7 +15450,7 @@ mod kilo chat /path/to/working-set --detached
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
@@ -15475,7 +15511,7 @@ mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Kiro runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
@@ -15540,7 +15576,7 @@ mod opencode chat /path/to/working-set --detached
 | `-m`, `--model` |  The model OpenCode runs with, in provider/model or provider/model#variant form. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--resume` |  Resume the newest OpenCode session in this directory, or the session named by id. |  |
@@ -15600,7 +15636,7 @@ mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
@@ -15659,7 +15695,7 @@ mod vscode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
 | `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
