@@ -5,7 +5,7 @@ description: How to show each user only the repositories they can read in your S
 
 # User-level repository access control
 
-With user-level access control, Moderne only shows each user the repositories they can already read in your source control management (SCM) system. You won't need to maintain a separate list of who can see what.
+You may have repositories that not everyone who signs in to Moderne should be able to read. With user-level access control, Moderne will only show each user the repositories they can already read in your source control management (SCM) system.
 
 To make this work, you'll need to configure an OAuth app for your SCM. Each user will then connect their SCM account in Moderne once. Moderne will use that connection to check what they can read.
 
