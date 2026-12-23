@@ -20,7 +20,7 @@ This guide assumes that:
 
 * You have the [.NET SDK](https://dotnet.microsoft.com/download) 10.0 or higher installed
 * You are comfortable writing and running C# unit tests (this guide uses [xUnit](https://xunit.net/))
-* You have [installed and configured the Moderne CLI](../../../moderne-cli/getting-started/cli-intro.md) so you can test your recipe against real repositories
+* You have [installed and configured the Moderne CLI](../../../moderne-cli/getting-started/cli-installation.md) so you can test your recipe against real repositories
 * You have [configured the Moderne CLI to work for C# projects](../../../moderne-cli/how-to-guides/csharp.md)
 
 ## How C# recipes work
@@ -375,7 +375,7 @@ mod run /path/to/your/repo --recipe=MyOrg.Recipes.UseStringContains
 
 If your recipe declares options, pass each one as a `-P` flag using the option property name, for example `-PMyOption=value`.
 
-To review and apply the results, use [`mod git apply`](../../../moderne-cli/getting-started/cli-intro.md):
+To review and apply the results, use [`mod git apply`](../../../moderne-cli/cli-reference.md#mod-git-apply):
 
 ```bash
 mod git apply /path/to/your/repo --last-recipe-run

@@ -23,7 +23,7 @@ Running a recipe against a large, representative body of actual repositories is 
 This guide expects that you have:
 
 * Started developing a recipe. If you haven't written one yet, check out our guide on [writing recipes with an agent](../../authoring-recipes.md).
-* The Moderne CLI installed and connected to Moderne. If you don't have that, check out the [installation and configuration steps](../../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) in the CLI documentation.
+* The Moderne CLI installed and connected to Moderne. If you don't have that, check out the [installation and configuration steps](../../../moderne-cli/getting-started/cli-installation.md#installation-and-configuration) in the CLI documentation.
 * The CLI configured for the language you're developing in. See the setup guides for [Java](../../../moderne-cli/how-to-guides/java.md), [C#](../../../moderne-cli/how-to-guides/csharp.md), [Python](../../../moderne-cli/how-to-guides/python.md), [JavaScript](../../../moderne-cli/how-to-guides/javascript.md), and [Go](../../../moderne-cli/how-to-guides/go.md).
 
 ## Step 1: Assemble your repositories and LSTs
@@ -38,7 +38,7 @@ The easiest option is to pull down a Moderne organization, which downloads the r
 mod git sync moderne /path/to/your/workspace --organization "<organization-name>" --with-sources
 ```
 
-See [Syncing Moderne organizations](../../../moderne-cli/getting-started/cli-intro.md#syncing-moderne-organizations) for how to discover the organizations available to you.
+You can list the organizations available to you with the [`mod config moderne organizations show`](../../../moderne-cli/cli-reference.md#mod-config-moderne-organizations-show) command.
 
 ### Option B: Build LSTs locally
 

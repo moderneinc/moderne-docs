@@ -59,12 +59,11 @@ There are several installation paths, each with different tradeoffs. The right c
 | Path                  | How it works                                                                                            | Assumes                                        | Best for                                    |
 |-----------------------|---------------------------------------------------------------------------------------------------------|------------------------------------------------|---------------------------------------------|
 | Quick install         | `curl -fsSL https://app.moderne.io/cli \| bash`                                                         | Internet at install time                       | Getting started quickly                     |
-| Package manager       | `brew install moderneinc/moderne/mod` / `choco install mod --prerelease`                                | Internet at install time                       | Individual workstations                     |
 | Platform distribution | Download `.sh` or `.zip`, run it                                                                        | Internet at download time                      | Teams without Java, controlled environments |
 | Standalone wrapper    | Check `modw` + properties file into your repo                                                           | Internet on first run (downloads distribution) | CI pipelines, per-project version pinning   |
 | Standalone JAR        | Download the standalone `moderne-cli.jar`                                                               | Java 25+ already installed                     | Custom environments, advanced users         |
 
-The first four paths all provide a bundled JRE — no separate Java installation is required. The standalone JAR is platform-neutral and requires you to supply your own Java 25+ installation (any distribution except GraalVM — see [AOT cache](#startup-performance-and-the-aot-cache)).
+The first three paths all provide a bundled JRE — no separate Java installation is required. The standalone JAR is platform-neutral and requires you to supply your own Java 25+ installation (any distribution except GraalVM — see [AOT cache](#startup-performance-and-the-aot-cache)).
 
 ### Quick install (recommended)
 
@@ -100,14 +99,6 @@ Expand-Archive moderne-cli-windows-4.16.1.zip -DestinationPath . ; .\install.cmd
 After installation, the CLI binary lives in `~/.moderne/cli/bin/` (on your `PATH`), and everything the CLI needs to run (JAR, JRE, startup cache) lives in `~/.moderne/cli/dist/`.
 
 Your configuration (recipes, metrics, traces) lives directly under `~/.moderne/cli/`, separate from the runtime files. This means upgrades can replace `dist/` without touching your configuration.
-
-### Package managers
-
-**Homebrew (macOS):** The Homebrew formula installs the full platform distribution including the bundled JRE. You can run `mod` as before, and the formula handles updates via `brew upgrade`.
-
-**Chocolatey (Windows):** The Chocolatey package downloads the Windows platform distribution and installs it under the Chocolatey tools directory. A `mod.cmd` wrapper delegates to `modw.cmd`.
-
-Both package managers include the bundled JRE. No separate Java installation is required.
 
 ## The `modw` wrapper
 

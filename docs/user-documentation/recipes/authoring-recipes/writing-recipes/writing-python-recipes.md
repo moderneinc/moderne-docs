@@ -24,7 +24,7 @@ This guide assumes that:
 
 * You have Python 3.12 or higher installed
 * You are comfortable writing and running Python tests
-* You have [installed and configured the Moderne CLI](../../../moderne-cli/getting-started/cli-intro.md) so you can test your recipe against real repositories
+* You have [installed and configured the Moderne CLI](../../../moderne-cli/getting-started/cli-installation.md) so you can test your recipe against real repositories
 * You have [configured the Moderne CLI to work for Python projects](../../../moderne-cli/how-to-guides/python.md)
 
 ## How Python recipes work
