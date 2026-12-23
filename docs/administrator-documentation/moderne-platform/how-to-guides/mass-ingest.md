@@ -10,7 +10,7 @@ One of the first steps of integrating your code with Moderne is setting up a pip
 
 Building LSTs on a schedule rather than in CI keeps every repository current. That includes the repositories that rarely build, and the ones whose code has not changed but whose dependencies have. To understand why we recommend this over building LSTs in CI, see [mass ingest vs CI-integrated LST builds](../references/mass-ingest-vs-ci.md).
 
-In this guide, we will walk you through how mass ingest works, what you will need to arrange before you start, how to set it up from the Moderne mass ingest example repository, and how to size and scale it. If you use Moderne DX, we will also cover running it on the same machine as DX, without containers or an artifact repository.
+In this guide, we will walk you through everything you need to know about mass ingest.
 
 ## How mass ingest works
 
@@ -28,7 +28,7 @@ On later runs, the CLI skips any repository whose `repos-lock.csv` row shows tha
 
 * The row records the commit at the repository's current remote HEAD.
 * The row was written by the same CLI version that is running now.
-* The last build was reproducible. It resolved no dynamic dependency versions. If the build tool supports lock files, it used one.
+* The last build was reproducible. This means it resolved no dynamic dependency versions and, if the ecosystem has lock files, it used one.
 
 If any of these are false, the CLI rebuilds the repository. Additionally, there are two kinds of repositories that are rebuilt on every run:
 
@@ -72,7 +72,7 @@ You will need to do three things to configure the container (via environment var
 * **Give it credentials for private repositories.** The CLI clones with Git, which reads credentials from a `.git-credentials` file in the home directory of the container's user. You will need to mount yours at `/home/moderne/.git-credentials`. The example's Kubernetes Job mounts it from a secret, and its single-machine script mounts it from your home directory. If every repository is public, an empty file is enough.
 
 :::warning
-An LST contains the full source code of its repository. Anyone who can read the artifact repository can download it.
+Limit who can read your artifact repository. Each LST contains the full source code of its repository, so anyone who can download an LST can read that code.
 :::
 
 Each container downloads the CLI from Moderne when it starts. If your network blocks that, see [air-gapped installations](https://github.com/moderneinc/mass-ingest-example/blob/main/docs/image.md#air-gapped-installations).
@@ -121,11 +121,11 @@ This section only applies if you run Moderne DX. The setup described earlier in 
 If you run mass ingest on the DX machine, developers on other machines won't be able to sync the repositories it builds with their CLI. DX gives each LST's location as a path on its own machine. Other machines can't open that path.
 :::
 
-Before you start, you will need a [`repos.csv` file](#creating-the-reposcsv-file) that lists the repositories to build. You will also need Moderne CLI 4.16.0 or later, which builds V3 LSTs by default. Code search in DX needs that format.
+Before you start, you will need a [`repos.csv` file](#creating-the-reposcsv-file) that lists the repositories to build. You will also need Moderne CLI 4.16.0 or later, which builds V3 LSTs by default (code search in DX needs that format).
 
 ### Setting up the LST directory
 
-The first thing you'll need to do is tell the CLI where to put the LSTs it builds. Normally, this would be an artifact repository. But, since we are configuring this locally, it will be a directory on the DX machine.
+The first thing you'll need to do is tell the CLI which directory on the DX machine to put the LSTs in.
 
 Once that's done, copy your `repos.csv` file into the same directory. That's where the CLI will look for the list of repositories to build.
 
