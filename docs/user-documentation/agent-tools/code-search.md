@@ -43,7 +43,7 @@ For example, consider the situation where you want to search for all methods tha
 
 ### Searching with your agent
 
-Your agent can search once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](../moderne-platform/getting-started/agent-chat.md). Then ask your question in plain language. The agent will write the query.
+Your agent can search once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](../moderne-cli/getting-started/agent-chat.md). Then ask your question in plain language. The agent will write the query.
 
 With the remote MCP server, your agent also has tools for common jobs:
 

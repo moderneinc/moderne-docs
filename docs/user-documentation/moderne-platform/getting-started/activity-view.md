@@ -54,7 +54,7 @@ If you click on the changeset button, the changesets will expand or collapse. If
   <figcaption></figcaption>
 </figure>
 
-When you start an [agent chat](./agent-chat.md), the agent may run recipes, save searches, and produce data tables across several organizations. Each of those gets its own activity row tied back to the project row.
+When you start an [agent chat](../../moderne-cli/getting-started/agent-chat.md), the agent may run recipes, save searches, and produce data tables across several organizations. Each of those gets its own activity row tied back to the project row.
 
 ### Changeset
 

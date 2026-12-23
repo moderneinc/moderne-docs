@@ -13,7 +13,7 @@ In this guide, we will walk you through how your agents navigate code and how yo
 
 ## Connecting your agent
 
-Your agent will be able to navigate code once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](../moderne-platform/getting-started/agent-chat.md).
+Your agent will be able to navigate code once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](../moderne-cli/getting-started/agent-chat.md).
 
 ## Interacting with your agent
 

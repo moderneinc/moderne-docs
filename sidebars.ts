@@ -37,7 +37,6 @@ const platform = {
         },
         items: [
           'user-documentation/moderne-platform/getting-started/running-your-first-recipe',
-          'user-documentation/moderne-platform/getting-started/agent-chat',
           'user-documentation/moderne-platform/getting-started/proof-of-value-prerequisites',
           'user-documentation/moderne-platform/getting-started/proof-of-value',
           'user-documentation/moderne-platform/getting-started/proof-of-value-csharp',
@@ -341,6 +340,7 @@ const cli = {
       },
       items: [
         'user-documentation/moderne-cli/getting-started/cli-getting-started',
+        'user-documentation/moderne-cli/getting-started/agent-chat',
         'user-documentation/moderne-cli/getting-started/cli-installation',
         {
           type: 'link' as const,

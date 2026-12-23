@@ -276,7 +276,7 @@ MCP telemetry is always-on and CSV-only: each tool call is appended straight to 
 
 ### Agent session telemetry
 
-[`mod <agent> chat`](../../moderne-platform/getting-started/agent-chat.md) records one row per agent session. Like MCP telemetry, it has no `trace.json`. The row is written to `.moderne/agent/<id>/trace.csv` in the organization directory. A copy goes to the telemetry queue at `~/.moderne/cli/trace/agent/` and uploads like any other command's telemetry. Each row carries an `agent` block with these fields:
+[`mod <agent> chat`](../getting-started/agent-chat.md) records one row per agent session. Like MCP telemetry, it has no `trace.json`. The row is written to `.moderne/agent/<id>/trace.csv` in the organization directory. A copy goes to the telemetry queue at `~/.moderne/cli/trace/agent/` and uploads like any other command's telemetry. Each row carries an `agent` block with these fields:
 
 | Field               | Type   | Description                                                                                                                                                                                                        |
 |---------------------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
