@@ -11,7 +11,7 @@ For more background on what Moderne Prethink is and the available recipes, pleas
 
 ## Prerequisites
 
-This guide assumes that you have already [installed and configured the CLI](../getting-started/cli-intro.md#installation-and-configuration) and you are aware of [what Moderne Prethink is](../../agent-tools/prethink.md).
+This guide assumes that you have already [installed and configured the CLI](../getting-started/cli-installation.md#installation-and-configuration) and you are aware of [what Moderne Prethink is](../../agent-tools/prethink.md).
 
 ## Step 1: Clone the repositories
 

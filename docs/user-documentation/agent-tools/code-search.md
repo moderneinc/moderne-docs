@@ -13,7 +13,7 @@ Code Search supports [Sourcegraph query syntax](https://sourcegraph.com/docs/cod
 
 You can also [save a search and run a recipe on just the repositories it matched](#using-search-as-a-prefilter-for-recipes), instead of every repository in the organization.
 
-You can use Code Search from the [Code search page](../moderne-platform/getting-started/code-search.md) in the Moderne Platform, the CLI's `mod search` command, or the search tools on the [remote](./mcp/remote-server.md) and [local](./mcp/overview.md) MCP servers. Agents can use it to find every call to a method or use of a library across an organization in a single search, instead of grepping and reading files one at a time.
+You can use Code Search from the [Code search page](../moderne-platform/getting-started/code-search.md) in the Moderne Platform, the CLI's `mod search` command, or the search tools on the [remote MCP server](./mcp/remote-server.md). Agents can use it to find every call to a method or use of a library across an organization in a single search, instead of grepping and reading files one at a time.
 
 <ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=jAJRUJHLtoo' controls="true" />
 
@@ -41,6 +41,19 @@ For example, consider the situation where you want to search for all methods tha
 
 ## Getting started
 
+### Searching with your agent
+
+Your agent can search once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](../moderne-cli/getting-started/agent-chat.md). Then ask your question in plain language. The agent will write the query.
+
+With the remote MCP server, your agent also has tools for common jobs:
+
+* [`findMethods`](./mcp/remote-server.md#findmethods) finds the callers of a method.
+* [`findImplementations`](./mcp/remote-server.md#findimplementations) finds the classes that implement an interface.
+* [`readFile`](./mcp/remote-server.md#readfile) shows more of a file around a match.
+* [`codeSearchSql`](./mcp/remote-server.md#codesearchsql) counts results or groups them by repository.
+
+A search only covers the organizations and repositories your account can read.
+
 ### Searching an organization in the Moderne Platform
 
 If your organization's LSTs are already in the Moderne Platform, you can search it from the CLI without syncing anything to your machine:
@@ -50,6 +63,8 @@ mod search "moderne://Spring" "KafkaTemplate"
 ```
 
 This runs the same search as the Platform's [Code search page](../moderne-platform/getting-started/code-search.md), against the same index.
+
+To share a search with other people, add the `--save` flag. The search will show up in the [activity view](../moderne-platform/getting-started/activity-view.md) as if you had saved it in the Platform. You can use `--name` to give it a name other than the query.
 
 ### Searching a working set
 
@@ -288,7 +303,7 @@ Rich mode gives you colorized output with the file path, line number, and a code
 mod search working-set "@Deprecated"
 ```
 
-By default, output stops after 100 matching files. If you need more results, use the `--max` flag or a `count:` filter in the query.
+By default, output stops after 100 matching files. If you need more results, use the `--max` flag.
 
 ### Plain mode
 
@@ -318,12 +333,7 @@ Agents can use summary mode to see how many matches a search has before they rea
 
 ### Match notes
 
-Some matches come with a note that explains why they matched. It appears below the match, or in a popover on the Code search page. For example, the note on a `dependency:` match gives the version the code compiled against, such as `org.springframework:spring-web:5.1.8.RELEASE`. That version can differ from the one in the build file.
-
-<figure>
-  ![A Code search match with its note open in a popover, showing the dependency org.springframework:spring-web:5.1.8.RELEASE](../moderne-platform/getting-started/assets/code-search-match-note.png)
-  <figcaption></figcaption>
-</figure>
+Some matches come with a note that explains why they matched. It appears below the match. For example, the note on a `dependency:` match gives the version the code compiled against, such as `com.fasterxml.jackson.core:jackson-databind:2.9.2`. That version can differ from the one in the build file.
 
 ## SQL search
 
@@ -370,12 +380,12 @@ Terms separated by space are implicitly ANDed. The `or` keyword creates disjunct
 | `file:`        | Match file paths. You can write the path as a glob (`file:*.java`, `file:src/**/*.java`) or as a regular expression (`file:\.kt$`, `file:^src/(main\|test)/`). Aliases: `f:`, `path:` (Sourcegraph).                                                                                                                                                                                                                                                                                | `file:src/**/*.java`          |
 | `lang:`        | Filter by language. Aliases: `language:`, `l:` (Sourcegraph).                                                                                                                                                                                                                                                                                                                                                                                                                       | `lang:java`                   |
 | `repo:`        | Match part of a repository's origin and path, to narrow a search to some of the repositories it covers.                                                                                                                                                                                                                                                                                                                                                                             | `repo:payments`               |
-| `case:`        | Control case sensitivity (`yes`/`no`). Searches are case-sensitive by default, which is the opposite of Sourcegraph's default.                                                                                                                                                                                                                                                                                                                                                      | `case:yes findById`           |
+| `case:`        | Control case sensitivity (`yes`/`no`). Searches ignore case by default. Add `case:yes` to match case exactly.                                                                                                                                                                                                                                                                                                                                                                       | `case:yes findById`           |
 | `type:`        | Choose what a term matches against: file content (`file`, the default), file paths only (`path`), or symbol declarations only (`symbol`).<br/><br/>`type:symbol` is easy to confuse with `sym:`, which [matches declarations by name rather than by text](#typesymbol-versus-sym).                                                                                                                                                                                                  | `type:symbol Person`          |
 | `sym:`         | Match symbol declarations by name. A bare name (`sym:add`) matches every symbol whose own name is exactly `add`, in any class. A fully qualified name (`sym:java.util.List.add`) matches that one symbol. A partly qualified name needs `..` for the packages it leaves out (`sym:..List.add`), and `/regex/` matches against the simple name, or against the whole FQN when the pattern contains a dot. Declarations only: use `call:` or `ref:` to find usages. Alias: `symbol:`. | `sym:UserRepository`          |
 | `select:`      | Return matching files without their lines (`select:file`), or filter symbol matches by kind: `symbol.class`, `symbol.interface`, `symbol.enum`, `symbol.method`, `symbol.constructor`, `symbol.field`, `symbol.record`, `symbol.javadoc-ref`, `symbol.comment`, `symbol.string-literal`, plus mainframe kinds under `symbol.mainframe`, such as `symbol.mainframe.program` or `symbol.mainframe.jcl.job`.                                                                                                                            | `select:symbol.method`        |
 | `scope:`       | Search only comments (`comments`), only string literals (`strings`), or everything except comments (`code`). Today only COBOL records where its comments and strings are. In other languages, `scope:comments` finds nothing and `scope:code` finds everything.                                                                                                                                                                                                                     | `scope:comments TODO`         |
-| `count:`       | Cap the total results returned by the query, or `count:all` to return every match.                                                                                                                                                                                                                                                                                                                                                                                                  | `count:500`                   |
+| `count:`       | Cap the results of a search in a local working set, or use `count:all` to return every match. Searches that run in Moderne ignore `count:`, because their results are paged.                                                                                                                                                                                                                                                                                                        | `count:500`                   |
 | `content:`     | Match the given text in file content (Sourcegraph). Use it when a search term would otherwise be read as a filter name, such as `content:"type:"`.                                                                                                                                                                                                                                                                                                                                  | `content:"text"`              |
 | `patternType:` | Sourcegraph-only. Switch how unquoted terms are read: `keyword` (default), `literal`, `regexp`, or `structural`.                                                                                                                                                                                                                                                                                                                                                                    | `patternType:regexp foo.bar`  |
 | `extends:`     | Match classes that extend the given class, directly or through any intermediate superclass.                                                                                                                                                                                                                                                                                                                                                                                         | `extends:BaseService`         |
@@ -425,6 +435,11 @@ Several filters take the name of a type or symbol: `sym:`, `extends:`, `implemen
 | `implements:Serializable`         | a type named `Serializable` in any package              |
 | `extends:java.lang.*`             | any class in the `java.lang` package (`*` is one name)  |
 | `call:*..ImmutableList.of`        | `ImmutableList.of` in any package (`..` spans packages) |
+| `call:requests..get`              | the Python `get` function, however it's imported        |
+
+:::warning
+You can only use one `call:`, `ref:`, or `sym:` filter per query. To find files that match two of them, search for each with `select:file` and compare the results. You can also [join the two searches in SQL](#sql-search).
+:::
 
 ### `type:symbol` versus `sym:`
 
@@ -591,5 +606,6 @@ Since Code Search supports both Sourcegraph and Zoekt query syntax as well as Co
 
 ## Next steps
 
+* [Go to definitions and find references with code navigation](./code-navigation.md), across repositories and into dependency sources.
 * [Moderne CLI reference](../moderne-cli/cli-reference.md) for the full `mod search` command documentation.
-* [Getting started with Code Search](../moderne-platform/getting-started/code-search.md) to run the same searches from the Moderne Platform (no local sync required).
+* [Getting started with Code Search in the Moderne Platform](../moderne-platform/getting-started/code-search.md) to run the same searches from your browser.

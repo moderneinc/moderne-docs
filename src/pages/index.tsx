@@ -184,12 +184,19 @@ export const WhatIsModerneSection: FunctionComponent = () => {
 type Product = {
   /** Display name on this page */
   name: string;
-  /** Sidebar category label, used to resolve the link */
-  product: string;
   description: string;
-};
+} & (
+  | {
+      /** Sidebar category label, used to resolve the link */
+      product: string;
+    }
+  | {
+      /** Direct link, for a product without a sidebar section of its own */
+      href: string;
+    }
+);
 
-/** Four columns; the first stacks a pair of products. */
+/** Four columns, one product each. */
 const productColumns: Product[][] = [
   [
     {
@@ -197,12 +204,6 @@ const productColumns: Product[][] = [
       product: 'Platform',
       description:
         'An enterprise-ready, private SaaS solution that enables anyone in your organization to run recipes, create pull requests, and generate detailed reports across all of your repositories without writing a line of code.',
-    },
-    {
-      name: 'Moddy',
-      product: 'Moddy',
-      description:
-        'A multi-repo AI agent that combines natural language with the accuracy and scalability of Moderne and OpenRewrite. Ask it something like “Help me upgrade to Spring Boot 3.5” and it finds and runs the right recipes for you.',
     },
   ],
   [
@@ -216,7 +217,7 @@ const productColumns: Product[][] = [
   [
     {
       name: 'Moderne DX',
-      product: 'DX',
+      href: '/administrator-documentation/moderne-platform/references/moderne-dx-overview',
       description:
         'Runs the Platform’s recipe marketplace, code search, and changesets on a machine you control. Your source code, your LSTs, and everything your developers do with them stays inside your network.',
     },
@@ -253,7 +254,11 @@ export const AboutModerneSection: FunctionComponent = () => {
         {productColumns.map((column) => (
           <div key={column[0].name} className={styles.productColumn}>
             {column.map((product) => (
-              <Link key={product.name} href={hrefFor(product.product)} className={styles.product}>
+              <Link
+                key={product.name}
+                href={'href' in product ? product.href : hrefFor(product.product)}
+                className={styles.product}
+              >
                 <span className={styles.productHead}>
                   <span className={styles.productName}>{product.name}</span>
                   <span className={styles.productArrow} aria-hidden="true">

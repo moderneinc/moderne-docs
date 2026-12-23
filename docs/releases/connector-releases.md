@@ -7,11 +7,53 @@ description: The current version of the Moderne Connector and where to download 
 
 | Component | Current version |
 | --------- | --------------- |
-| Connector | 0.151.459 |
+| Connector | 0.151.633 |
 
-[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.459/connector-0.151.459.jar)
+[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.633/connector-0.151.633.jar)
 
 ## Changelog
+
+## December 2026
+
+### v0.151.633 – 2026-12-22
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.633/connector-0.151.633.jar)
+
+* Let a chat's agent be restarted from Moderne (#3661)
+* Shorten oversized Javadocs (#3662)
+* Let a Moderne App commit and open pull requests as a named SCM app (#3659)
+* Follow redirects when the connector downloads LSTs listed in a repos-lock.csv (#3655)
+* Say why a self-hosted chat agent did not start (#3632)
+* Make self-hosted chat launches async with heartbeat streaming (#3631)
+* Drop stale reject of google-auth-library-oauth2-http 1.59.0 (#3627)
+* Constrain Guava to its latest release across the build for CVE-2026-102554 (#3628)
+* Let a DevPod chat's model be chosen, and start one for security research (#3618)
+* Chore(chat): name the Copilot local agent GitHub Copilot (#3612)
+* Use the devpod CLI that restarts pooled chats which lost their conversation on dev's connector (#3610)
+* Fix DevPod and local chat sessions, and rename Moddy to Moderne (#3591)
+* Remove User=1001 from host devpod-pool-warm systemd unit (#3588)
+* Make DevPod (Codex) default launcher on dev with pooled bin-packing and chat:worker scope (#3587)
+* Serve pre-first-turn chat context and MCP discovery for standalone local chats (#3586)
+* Skip converting native V3 encrypted LSTs and read them directly from tenant storage (#3585)
+* Chat: clean up GraphQL schema, disentangle ChangesetMetadata, rename :moddy to :chat:broker (#3576)
+* Enable DevPod self-hosted chat launchers on dev connector (#3510)
+* Add unified changeset conversations, chat launchers, and :chat:worker (#3497)
+
+### v0.151.556 – 2026-12-15
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.556/connector-0.151.556.jar)
+
+* Require Java 25 going forward
+* Fix rule violations already on main: a record @ConfigurationProperties, expired suppressions, misplaced javadoc (#3458)
+* Move every service and the connector to Spring Boot 4.2 (#3460)
+* Let a CodeArtifact HTTP tool with a username and no password start, so the connector mints its token (#3469)
+* Build V3 LSTs in mass ingest for app and dev (#3433)
+* Navigate into a tenant's private NuGet packages from code search (#3428)
+* Replace customer identifiers in connector and changeset tests with synthetic values (#3366)
+* Keep google-auth-library off 1.59.0 until Maven Central has the api-common it needs (#3346)
+* Answer capabilities and MCP tools for the caller, and settle wave 2's follow-ups (#3240)
+* Send Maven Central through the gateway to CGP and block it in tenant networks (#3210)
+* Shorten Atlas tag values over 120 characters so measurements are not dropped (#3155)
 
 ## November 2026
 

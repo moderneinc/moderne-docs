@@ -11,6 +11,10 @@ Moderne emits structured usage telemetry for every recipe run, build, and commit
 2. How to receive a continuous copy of *your tenant's* telemetry in a bucket or storage account you own, with separate setup paths for [AWS](./aws-replication.md) and [Azure](./azure-replication.md).
 3. How to [query that data and build reports](./querying-and-bi.md).
 
+:::info
+If you run Moderne DX, your telemetry goes to DX instead of to Moderne. To choose where DX stores it, follow our guide on [configuring telemetry for Moderne DX](./configure-telemetry-dx.md).
+:::
+
 ## What gets collected
 
 Moderne produces a single, uniform trace schema regardless of where the command ran. Each completed command writes one row to a `trace.csv`. Rows include only command metadata: repository identifiers, timings, tool versions, outcomes, and the user's git email. No source code, no recipe output, and no LST contents are emitted.
@@ -43,7 +47,7 @@ The CSV schema is hierarchical: each command embeds rows from prior stages of th
 * **Recipe workflow**: sync → *build (optional)* → run → apply → add → commit → push.
 * **Publish workflow**: sync → build → publish (the LST publication path used by [mass ingest](../mass-ingest.md)).
 
-Build is optional because `mod git sync` can download a prebuilt LST instead of source, in which case `mod run` follows sync directly without a local build. Expect this wherever a central team runs [mass ingest](../mass-ingest.md) and everyone else runs recipes against the published LSTs, as in [mass run](../../../moderne-dx/how-to-guides/mass-run-dx.md). You will still see local builds alongside it, since developers build branches the central team doesn't ingest.
+Build is optional because `mod git sync` can download a prebuilt LST instead of source, in which case `mod run` follows sync directly without a local build. Expect this wherever a central team runs [mass ingest](../mass-ingest.md) and everyone else runs recipes against the published LSTs. You will still see local builds alongside it, since developers build branches the central team doesn't ingest.
 
 The build columns are populated either way. Each LST carries a record of the build that produced it, so a downloaded LST contributes that original build's values to the trace. See [build columns and prebuilt LSTs](../../../../user-documentation/moderne-cli/references/trace-csv.md#build-columns-and-prebuilt-lsts).
 
@@ -121,6 +125,7 @@ Pick the next page based on your environment:
 
 * **AWS tenant or destination** → [AWS replication setup](./aws-replication.md)
 * **Azure tenant or destination** → [Azure replication setup](./azure-replication.md)
+* **Moderne DX** → [Configuring telemetry for Moderne DX](./configure-telemetry-dx.md)
 * **Already replicating** → [Querying and BI](./querying-and-bi.md)
 
 For questions or to kick off replication setup, contact your CSM or [support@moderne.io](mailto:support@moderne.io).

@@ -1,4 +1,3 @@
-import { Octokit } from '@octokit/rest';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -18,17 +17,23 @@ function getRecipeRepos() {
 
 const RECIPE_REPOS = getRecipeRepos();
 
-const octokit = new Octokit({
-  auth: GITHUB_TOKEN,
-});
+async function listReleases(repo) {
+  const response = await fetch(`https://api.github.com/repos/${GITHUB_ORG}/${repo}/releases?per_page=100`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+  return response.json();
+}
 
 async function fetchReleases(repo) {
   try {
-    const { data: releases } = await octokit.repos.listReleases({
-      owner: GITHUB_ORG,
-      repo: repo,
-      per_page: 100, // Get all releases
-    });
+    const releases = await listReleases(repo);
 
     return {
       repo,

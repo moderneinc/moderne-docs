@@ -70,8 +70,8 @@ If you set up a [Mass Ingest](../mass-ingest.md) pipeline, the `mod publish` ste
 
 | Variable Name                                           | Required | Default | Description                                                                                                                                                                                                                                                                           |
 |---------------------------------------------------------|----------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `MODERNE_ORGANIZATION_SOURCES_FILE_{index}_PATH`        | `false`  |         | The path to a local `repos.csv` file, relative to the Connector's permanent directory (`moderne.storage.permanent-dir`).                                                                                                                                                              |
-| `MODERNE_ORGANIZATION_SOURCES_HTTP_{index}_URI`         | `false`  |         | The URL of an HTTP(S) endpoint serving your `repos.csv` file (e.g., `https://<internal-endpoint>/repos.csv`).                                                                                                                                                                         |
+| `MODERNE_ORGANIZATION_SOURCES_FILE_{index}_PATH`        | `false`  |         | The path to a local `repos-lock.csv` file, relative to the Connector's permanent directory (`moderne.storage.permanent-dir`).                                                                                                                                                         |
+| `MODERNE_ORGANIZATION_SOURCES_HTTP_{index}_URI`         | `false`  |         | The URL of an HTTP(S) endpoint serving your `repos-lock.csv` file (e.g., `https://<internal-endpoint>/repos-lock.csv`).                                                                                                                                                               |
 | `MODERNE_ORGANIZATION_SOURCES_HTTP_{index}_USERNAME`    | `false`  |         | Username for basic auth against the HTTP endpoint. Mutually exclusive with `bearer-token`.                                                                                                                                                                                            |
 | `MODERNE_ORGANIZATION_SOURCES_HTTP_{index}_PASSWORD`    | `false`  |         | Password for basic auth against the HTTP endpoint. Mutually exclusive with `bearer-token`.                                                                                                                                                                                            |
 | `MODERNE_ORGANIZATION_SOURCES_HTTP_{index}_BEARERTOKEN` | `false`  |         | Bearer token for the HTTP endpoint. Mutually exclusive with `username`/`password`.                                                                                                                                                                                                    |
@@ -86,7 +86,7 @@ If you set up a [Mass Ingest](../mass-ingest.md) pipeline, the `mod publish` ste
 ```bash
 docker run \
 # ... Existing variables
--e MODERNE_ORGANIZATION_SOURCES_FILE_0_PATH=repos.csv \
+-e MODERNE_ORGANIZATION_SOURCES_FILE_0_PATH=repos-lock.csv \
 # ... Additional variables
 ```
 
@@ -95,7 +95,7 @@ docker run \
 ```bash
 docker run \
 # ... Existing variables
--e MODERNE_ORGANIZATION_SOURCES_HTTP_0_URI=https://internal.example.com/repos.csv \
+-e MODERNE_ORGANIZATION_SOURCES_HTTP_0_URI=https://internal.example.com/repos-lock.csv \
 # ... Additional variables
 ```
 
@@ -133,8 +133,8 @@ docker run \
 
 | Argument Name                                               | Required | Default | Description                                                                                                                                                                                                                                                                           |
 |-------------------------------------------------------------|----------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--moderne.organization.sources.file[{index}].path`         | `false`  |         | The path to a local `repos.csv` file, relative to the Connector's permanent directory (`moderne.storage.permanent-dir`).                                                                                                                                                              |
-| `--moderne.organization.sources.http[{index}].uri`          | `false`  |         | The URL of an HTTP(S) endpoint serving your `repos.csv` file (e.g., `https://<internal-endpoint>/repos.csv`).                                                                                                                                                                         |
+| `--moderne.organization.sources.file[{index}].path`         | `false`  |         | The path to a local `repos-lock.csv` file, relative to the Connector's permanent directory (`moderne.storage.permanent-dir`).                                                                                                                                                         |
+| `--moderne.organization.sources.http[{index}].uri`          | `false`  |         | The URL of an HTTP(S) endpoint serving your `repos-lock.csv` file (e.g., `https://<internal-endpoint>/repos-lock.csv`).                                                                                                                                                               |
 | `--moderne.organization.sources.http[{index}].username`     | `false`  |         | Username for basic auth against the HTTP endpoint. Mutually exclusive with `bearer-token`.                                                                                                                                                                                            |
 | `--moderne.organization.sources.http[{index}].password`     | `false`  |         | Password for basic auth against the HTTP endpoint. Mutually exclusive with `bearer-token`.                                                                                                                                                                                            |
 | `--moderne.organization.sources.http[{index}].bearer-token` | `false`  |         | Bearer token for the HTTP endpoint. Mutually exclusive with `username`/`password`.                                                                                                                                                                                                    |
@@ -149,7 +149,7 @@ docker run \
 ```bash
 java -jar connector-{version}.jar \
 # ... Existing arguments
---moderne.organization.sources.file[0].path=repos.csv \
+--moderne.organization.sources.file[0].path=repos-lock.csv \
 # ... Additional arguments
 ```
 
@@ -158,7 +158,7 @@ java -jar connector-{version}.jar \
 ```bash
 java -jar connector-{version}.jar \
 # ... Existing arguments
---moderne.organization.sources.http[0].uri=https://internal.example.com/repos.csv \
+--moderne.organization.sources.http[0].uri=https://internal.example.com/repos-lock.csv \
 # ... Additional arguments
 ```
 

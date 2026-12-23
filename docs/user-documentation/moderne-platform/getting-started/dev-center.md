@@ -4,15 +4,11 @@ sidebar_label: Understanding the Moderne DevCenter
 description: Explains where to find a DevCenter and what all of the components of it are.
 ---
 
-import ReactPlayer from '@site/src/components/VideoPlayer';
-
 # Getting started with the Moderne DevCenter
 
 The Moderne DevCenter is the mission-control dashboard of the Moderne Platform. It provides you with high-level details about the state of all of your repositories. Using it, you can track the progress of upgrades, migrations, and security vulnerabilities.
 
 In this getting started guide, we will walk you through each component of the Moderne DevCenter and explain how you might use that knowledge.
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=FQs048JKXVw' controls="true" />
 
 ## Navigating to the DevCenter
 

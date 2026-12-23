@@ -32,9 +32,6 @@ jobs:
           private-key: ${{ secrets.PROPRIETARY_RELEASE_NOTES_PRIVATE_KEY }}
           owner: moderneinc
 
-      - name: Install dependencies
-        run: yarn add @octokit/rest --ignore-workspace-root-check
-
       - name: Fetch release notes
         id: fetch
         env:

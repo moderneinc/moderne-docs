@@ -50,9 +50,7 @@ DOCUSAURUS_IGNORE_SSG_WARNINGS=true yarn build
 * `docs/` - Root documentation directory
   * `administrator-documentation/` - Platform setup and configuration guides
   * `user-documentation/` - End-user guides for Platform, CLI, and IDE
-  * `openrewrite-advanced-program-analysis/` - Advanced analysis techniques
   * `releases/` - Changelogs and release notes
-  * `hands-on-learning/` - Workshops and tutorials
 * `static/` - Static assets like images and files
 * `src/` - Custom React components and pages
 * `docusaurus.config.ts` - Docusaurus configuration file

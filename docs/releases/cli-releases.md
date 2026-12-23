@@ -15,6 +15,186 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.16.3 (2026-12-23) {/* #v4.16.3 */}
+
+_Based on [OpenRewrite 8.141.1](https://github.com/openrewrite/rewrite/releases/tag/v8.141.1)_
+
+#### What's Changed
+* Build the JCL expander from a LibraryMapping in the search indexing test
+* Resolve Backpatch Alliance releases from Code Genome
+* Check only the modules that can see what an edit changed
+
+### CLI v4.16.2 (2026-12-23) {/* #v4.16.2 */}
+
+_Based on [OpenRewrite 8.141.0](https://github.com/openrewrite/rewrite/releases/tag/v8.141.0)_
+
+#### What's Changed
+* Take the company's organization over a user organization of the same name
+* Start a changeset from an agent's own clones, and sync named repositories of an organization
+* Start remote chats without a terminal, and without a local MCP server
+* Receive a push to a changeset without an LST of its base commit
+* Renew the token of a running Copilot chat instead of ending it
+* Keep a CLI version for as long as a CLI runs from it
+* Work on a remote chat's own organization when --org is not given
+* Retry reading a remote chat, and say so when it cannot be read
+* Add repository conventions to CLAUDE.md
+* Fix `mod review` failing on every command after `start`
+* Cap the build JDK at what the repository's Scala version can compile on
+* CLI CVE gate
+* Show the titles Claude Code and Copilot give chats in Moderne
+* Keep a push from overwriting another instance's change, and make a changeset's first push faster
+* Search files as someone has edited them, in front of the index
+* Tell an unattended agent that no message brings its session back
+* Locate runes in assembled trigrep shards without walking from the file start
+* Unpack a zstd-compressed trigram index from LST jars
+* Python: pass a wheel's dependency roots to the engine as `searchPaths` in Bazel builds
+* Speed up walks and syncs of large organizations
+* Keep the right clones when a repository's branches change between syncs
+* Verify trigrep literal candidates in the mapped shard, deciding ASCII by counts
+* Relay Copilot's questions to the Moderne chat
+* Say so when Moderne refuses to let a session join a remote chat
+* Deliver a message to a resumed Codex that has taken no turn yet
+* Remove unused Gradle symlink helper
+* Preserve Maven compiler JDK requirements when configuration mapping fails
+* Detect Java requirements in Maven compiler executions
+* Retry Maven with a compatible JDK for unsupported compiler releases
+* Find the compile errors an edit introduces, from the LST alone
+* Fix the `mod` command failures agents hit in chats
+
+### CLI v4.16.1 (2026-12-22) {/* #v4.16.1 */}
+
+_Based on [OpenRewrite 8.140.0](https://github.com/openrewrite/rewrite/releases/tag/v8.140.0)_
+
+#### What's Changed
+* Support effort selection and mid-session SET_EFFORT instructions in chat agents
+* Default git sync to blobless depth-1000 clones and index per-file commit history
+* Require path on remote chat and wire standalone chats to tenant context and MCP
+* Handle chat session handoff, MCP session fencing, and handoff recaps
+* Queue messages to Codex past cmux's codex wrapper
+* Isolate CLI briefing reader sessions across concurrent review threads
+* Hand Codex a message cmd would alter as the file it is written to
+* Attach workspace CSV files for table and dots briefing figures in ChatMcpProxy
+* Point a session at what was said in the chat, and relay only what the person wrote
+* Stream local chat turn interruptions to Moderne and expand ~ for desktop redirects
+* Keep the trace row of a repository the stall supervisor gives up on
+* Preserve declaration annotations in V3 dependency type tables
+* devcenter-workbench: move to Vite 8 and patched Vitest/Terser
+* Upgrade commons-codec to 1.23.0
+* Keep chats apart from changesets, and add mod review
+* Prompt from Moderne SaaS not pulling into Claude or Codex
+* Show a Codex chat's title and the calls its scripts make in Moderne
+* Turn Daybreak on for every Codex session started with --security
+* Bazel: bump requests to 2.33.0 in the bazel-python-project test fixture
+* modtraceanalysis: override nodemon's vulnerable minimatch with patched 11.x
+* Read V3 LSTs in BuildIntegTest type-coverage assertions
+
+### CLI v4.16.0 (2026-12-20) {/* #v4.16.0 */}
+
+_Based on [OpenRewrite 8.138.0](https://github.com/openrewrite/rewrite/releases/tag/v8.138.0)_
+
+#### What's Changed
+* Compose web-conversation AGENTS.md addendum and skills for --changeset chat sessions
+* Hold the wrapper's install lock by its pid file, not by mkdir
+* Chat: --remote flag, unified RemoteChat & BriefingReader abstractions, retire --bridge
+* support --remote, --resume, and --model on OpenCode
+* Bound the type table cache's path index
+* Read the XML, YAML and properties files a UsesType matches by reference
+* Keep incrementally rewritten files findable by symbol
+* Cache bundled type table materialization per target
+* Give the stall supervisor a progress signal under V3
+* Default builds to V3 LSTs, capture agent commits/PRs, and add Trigrep blame sweeps
+
+### CLI v4.15.3 (2026-12-18) {/* #v4.15.3 */}
+
+_Based on [OpenRewrite 8.137.1](https://github.com/openrewrite/rewrite/releases/tag/v8.137.1)_
+
+#### What's Changed
+* Fix stale text in agent instruction files
+* Open Claude, Codex and Copilot chats in their desktop apps
+
+### CLI v4.15.2 (2026-12-18) {/* #v4.15.2 */}
+
+_Based on [OpenRewrite 8.137.0](https://github.com/openrewrite/rewrite/releases/tag/v8.137.0)_
+
+#### What's Changed
+* Hydrate shown briefings in changeset recap and label getBriefing calls
+* Close the C# gaps in the code navigation index and rules
+* Bump Jackson to 2.21.10 for four jackson-core and jackson-databind CVEs
+* `mod run`: report repositories stopped by a cancel or timeout as canceled, not failed
+* Give the XML of war and ear directories their module's JavaProject
+* Wire blind cold-reader briefing auto-review into changeset chat sessions
+* Emit compaction_update events from Claude, Codex, and Copilot chat tailers
+* mod run: fail every repository at once when a recipe's options don't fit
+* List weaknesses of logic in the security guide
+* List the second round of logic weaknesses in the security guide
+* List the access-control, trust and secrets weaknesses in the security guide
+* Stop wrappers starting together from installing the CLI at the same time
+* Avoid `There are $count more failures with identical causes` as the build failure
+* Gradle: read Kotlin source directories of Android modules on AGP older than 7
+
+### CLI v4.15.1 (2026-12-17) {/* #v4.15.1 */}
+
+_Based on [OpenRewrite 8.136.1](https://github.com/openrewrite/rewrite/releases/tag/v8.136.1)_
+
+#### What's Changed
+* Sign commits with SSH keys when gpg.format is ssh
+* Support Kilo in `mod kilo chat`
+* Stream mod agent chat sessions to changeset conversations and support --model
+* Keep a run over many repositories under the memory mapping limit
+* Share one reader across identical type table copies and read small tables onto the heap
+* Suppress CVE-2026-109461 on msal4j, an MSAL Node.js advisory
+* Rename MODDY_MCP_URL to MODERNE_MCP_URL
+* Emit session_info_update from Claude Code transcript titles
+* Copilot: fix reading files the extension has just renamed on Windows
+
+### CLI v4.15.0 (2026-12-16) {/* #v4.15.0 */}
+
+_Based on [OpenRewrite 8.135.0](https://github.com/openrewrite/rewrite/releases/tag/v8.135.0)_
+
+#### What's Changed
+* Indent progress messages in plain output like the lines around them
+* Key V2 JavaSourceSet gavToTypes by prebuild-resolved coordinates
+* Inline calls to deprecated OpenRewrite methods
+* sync the review workflow with moderne-ui
+* drop the apostrophe that broke the review schema
+* Accept rewrite 8.131.1's structured Scala type alias in the V3 tag registry
+* Release a finished run's results held by the Go RPC factory
+* Bundle an npm recipe project as the package npm pack makes
+* take the footer effort level from the session
+* Keep a worker's prebuilt type tables across requests, and drop only what it does not declare
+* Fix three V3 type and marker bugs that surface in recipe edits
+* Give coding agents a security guide, record their answers to recipe questions, and add --daybreak to mod codex chat
+* Start agents on security work with --security, and read their verdicts from git notes
+* Say the LST is what to rebuild, and tell agents what to do with a repository a changeset can't serve
+* Have a security session leave its verdicts, remediations and fixes in its changeset
+* Record the NuGet package a .NET project packs as its repository's artifact
+* Tell security sessions how to count findings, build after upgrades and answer new questions
+* Leave symlinked files out of the LST and fix.patch
+* Store POM XML in the SQLite POM cache and parse with the project's Maven version
+* Have security sessions find and fix every kind of weakness in one loop
+* Let pattern_replace use the Kotlin compiler's default language version
+* Accept the C# `DirectiveComment` in the V3 tag registry
+* Write each marker of a V3 edit page once
+* Keep a V3 edit page's types consistent with the chain it was written over
+* Write V3 edit pages in generations and carry prior edits forward unread
+* Fix the V3 classpath bug and write markers-only edits by reference
+* Write an invisible V3 result without printing it
+* Let a Bazel build cap its type-table workers on their own, and any worker cap by the CPUs Bazel detects
+* Wake a Claude Code session only from its newest waiter after a relaunch
+* Record why a sync failed in its trace
+* Preserve inherited type changes across V3 edit pages
+* Bundle the Python RPC for Python 3.12 through 3.14
+* Fix ColdFusion lost-tree regression test for OpenRewrite 8.134
+* Keep a developer's MOD_TENANT_AUTHORIZATION out of the CLI's tests
+* Bazel: Build each first-party sibling's type table once, at its own target
+* Remove the unused picocli-codegen annotation processor from mod
+* Give JDK type tables javac's method flags and retire stored ones
+* Record git history about 40% faster on a large repository
+* Keep CallerScopesTest from reading scopes another test cached for its port
+* Run MODERNE_BUILD_TOOL_CHECK in Go repositories
+* Store each source set's compiled class files in its type table, and stop building fact tables
+* Pick a JDK for a Gradle 9 build that compiles Java 6 source through a toolchain
+
 ### CLI v4.14.9 (2026-12-09) {/* #v4.14.9 */}
 
 _Based on [OpenRewrite 8.130.1](https://github.com/openrewrite/rewrite/releases/tag/v8.130.1)_
@@ -2932,7 +3112,7 @@ This release is not available due to publishing issues please use v3.45.1 instea
 #### What's Changed CLI
 
 * Updated where the CLI is published. We are no longer publishing to Azure due to size limitations of what could be uploaded. 
-    * If you were downloading the CLI via an Azure URL, you will need to [download it from the new URL](../user-documentation/moderne-cli/getting-started/cli-intro.md#install-the-cli-and-log-in).
+    * If you were downloading the CLI via an Azure URL, you will need to [download it from the new URL](../user-documentation/moderne-cli/getting-started/cli-installation.md#install-the-cli-and-log-in).
 
 ### CLI / DX v3.43.0 (2025-07-09) {/* #v3.43.0 */}
 

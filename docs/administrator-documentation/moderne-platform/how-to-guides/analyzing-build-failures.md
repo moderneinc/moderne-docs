@@ -18,7 +18,7 @@ In this guide, we will walk you through how to launch the analyzer, how to inter
 
 This guide assumes that you have:
 
-* [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-intro.md) version 3.45.0 or later
+* [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-installation.md) version 3.45.0 or later
 * [Node.js](https://nodejs.org/) installed (required to run the dashboard)
 
 ## Launching the build trace analyzer

@@ -1,5 +1,5 @@
 ---
-sidebar_label: Remote server (Platform)
+sidebar_label: Remote MCP server
 description: Connect AI coding agents to the hosted Moderne MCP server on the Moderne Platform.
 ---
 
@@ -20,7 +20,7 @@ This page covers how to connect your coding agents to the remote server, how to 
 
 ## Before you begin
 
-If you use Claude Code, you don't need a token. It will sign you in through your browser instead. No other agent supports browser sign-in yet.
+If you use Claude Code or the Antigravity CLI, you don't need a token. Both will sign you in through your browser instead. No other agent supports browser sign-in yet.
 
 For any other agent, you will need to use a Moderne personal access token. The remote MCP server authenticates with the same token you would use for the [Moderne API](../../moderne-platform/how-to-guides/accessing-the-moderne-api.md), so if you already have one, you can reuse it. Otherwise, you can [create a new access token](../../moderne-platform/how-to-guides/create-api-access-tokens.md).
 
@@ -30,7 +30,7 @@ The token carries the same permissions as your account, so an agent that uses it
 
 Your coding agent can't use Moderne's recipes or results until it knows the remote server exists. Connecting it registers the server's tools with the agent, so you can ask, in plain language, to find a recipe, run it across an organization, and explore the results - without leaving your editor or opening the platform. You only need to do this once per agent. Afterwards, the tools are available in every session.
 
-You will need to register the remote server as a streamable HTTP MCP server at `https://api.<tenant>.moderne.io/mcp`. Every agent except Claude Code also needs an `Authorization: Bearer <your-moderne-access-token>` header.
+You will need to register the remote server as a streamable HTTP MCP server at `https://api.<tenant>.moderne.io/mcp`. Most agents also need an `Authorization: Bearer <your-moderne-access-token>` header. Claude Code and the Antigravity CLI don't, because they sign you in through your browser.
 
 :::info
 Don't forget to replace `<tenant>` with your tenant's subdomain.
@@ -83,6 +83,31 @@ gemini mcp add --transport http -s user modernesaasv2 https://api.<tenant>.moder
 ```
 
 Verify the connection with `gemini mcp list`.
+
+</TabItem>
+<TabItem value="antigravity-cli" label="Antigravity CLI">
+
+You will need to add the server first:
+
+```bash
+agy mcp add --type http modernesaasv2 https://api.<tenant>.moderne.io/mcp
+```
+
+Then start `agy`, run `/mcp`, select `modernesaasv2`, and choose **Authenticate**. Your browser will open the same sign-in page you use for the Moderne Platform. After you sign in, the page will show a code. You will need to paste that code into `agy`. Once you do, `/mcp` will show the server and its tools.
+
+Don't rely on `agy mcp list` to check the connection, because it only prints the configuration and will show the server as `enabled` even when it can't connect.
+
+You will need to sign in again after seven days, or sooner if you don't use the server for a day.
+
+:::tip
+If you can't sign in through a browser, such as in a CI pipeline, you can add the server with a personal access token instead:
+
+```bash
+agy mcp add --type http -H "Authorization: Bearer <your-moderne-access-token>" \
+  modernesaasv2 https://api.<tenant>.moderne.io/mcp
+```
+
+:::
 
 </TabItem>
 <TabItem value="copilot-cli" label="GitHub Copilot CLI">
@@ -189,6 +214,7 @@ Recipe runs are not allowed against the root organization (`ALL`). Pass a specif
 | `findImplementations`      | Finds the classes that extend or implement a type.                                                                                                            |
 | `usageExamples`            | Shows how a method, constructor, or program is usually called.                                                                                                |
 | `readFile`                 | Reads a file from a search result at the commit the search read.                                                                                              |
+| `codeNavigate`             | Finds where a symbol is defined, even when that's in another repository or a library. It can also list everything a file declares.                            |
 | `listOrganizations`        | Lists the organizations you can see, to find the `organizationId` the other tools take.                                                                       |
 | `createUserOrganization`   | Creates a private organization from a list of repositories, so a recipe can run against just those.                                                           |
 | `updateUserOrganization`   | Renames one of your user organizations or replaces its repository list.                                                                                       |
@@ -196,7 +222,7 @@ Recipe runs are not allowed against the root organization (`ALL`). Pass a specif
 
 A typical recipe flow is to find a recipe with `searchForRecipe`, inspect it with `describeRecipeOptions` and `describeRecipeDataTables`, run it with `runRecipe`, and then query the results with `processDataTableSql`. A recipe run can take a little time, so your agent waits for it to finish before returning the results.
 
-A typical code search flow starts with `codeSearch` (which takes the same queries as the [Platform's Code search page](../../moderne-platform/getting-started/code-search.md)) or with one of the `find` tools for a common lookup. If a match looks interesting, `readFile` pulls up more of that file. If what the agent really wants is a number or a breakdown rather than a list of matches, the `codeSearchSql` tool is used. A `codeSearch` or `codeSearchSql` search can be saved as a [changeset](../../moderne-platform/references/changesets.md).
+A typical code search flow starts with `codeSearch` (which takes the same queries as the [Platform's Code search page](../../moderne-platform/getting-started/code-search.md)) or with one of the `find` tools for a common lookup. If a match looks interesting, `readFile` pulls up more of that file, and `codeNavigate` [follows a symbol to its definition](../code-navigation.md). If what the agent really wants is a number or a breakdown rather than a list of matches, the `codeSearchSql` tool is used. A `codeSearch` or `codeSearchSql` search can be saved as a [changeset](../../moderne-platform/references/changesets.md).
 
 The organization tools fit into either flow. An agent that hasn't been told which organization to use can find one with `listOrganizations`. Once a search or recipe has turned up a set of repositories, `createUserOrganization` groups them into an organization that `runRecipe` can target.
 
@@ -644,5 +670,4 @@ Since none of its tools commits code or opens pull requests, the server never ne
 
 ## Next steps
 
-* [Try the experimental local MCP server](./overview.md), which runs through the CLI on repositories you have checked out.
 * [Get started with code search](../../moderne-platform/getting-started/code-search.md) to learn the query syntax the search tools take.

@@ -16,7 +16,7 @@ This is where Moderne comes into play. AI agents equipped with the Moderne CLI c
 In this guide, we will walk you through this process. We'll start by installing the CLI and connecting it to Moderne before moving on to asking a coding agent to upgrade five sample open source repositories to Java 25. Along the way, you'll see what the agent does with the CLI and what types of results you get back at the end.
 
 :::info
-While this quickstart guide uses Claude Code, you are free to use [any of our supported agents](../../agent-tools/agent-chat.md#quick-start). The steps are the same regardless of which agent you pick.
+While this quickstart guide uses Claude Code, you are free to use [any of our supported agents](./agent-chat.md#quick-start). The steps are the same regardless of which agent you pick.
 :::
 
 <ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=maZDbrvc3u0' controls="true" />
@@ -26,7 +26,6 @@ While this quickstart guide uses Claude Code, you are free to use [any of our su
 You will need to:
 
 * Have the ability to access [app.moderne.io](https://app.moderne.io), so your agent can work on the sample organization.
-* [Disable Moderne skills or the local Moderne MCP server](../../agent-tools/agent-chat.md#requirements) if you've enabled those in the past.
 * Ensure a supported coding agent is installed on your `PATH` (we'll use [Claude Code](https://code.claude.com/docs/en/overview) in our examples below).
   * Please make sure you have a current version of whatever agent you pick as the agent needs the ability to read an `AGENTS.md` file the CLI writes (for Claude Code, you'll need version `2.1.286` or later).
 * Have JDKs 8, 11, 17, and 25 installed, so the agent can test and verify the sample repositories we'll use.
@@ -64,7 +63,7 @@ Once you've confirmed, the CLI stores the token on your machine, where it stays 
 <details>
 <summary>If the browser didn't open</summary>
 
-This may happen if you installed the CLI with Homebrew or Chocolatey instead of via the install script. To configure the CLI and log in manually, run these two steps yourself:
+To configure the CLI and log in manually, run these two steps yourself:
 
 ```bash
 mod config moderne edit https://app.moderne.io
@@ -179,6 +178,14 @@ mod grok chat legacy-java-apps --org "Legacy Java Apps" \
 ```
 
 </TabItem>
+<TabItem value="kilo" label="Kilo">
+
+```bash
+mod kilo chat legacy-java-apps --org "Legacy Java Apps" \
+  --prompt "Upgrade all of these repositories to Java 25. Compiling on Java 25 is the floor, not the goal. When you are done, a reviewer should see code written for Java 25 - not older code with a newer compiler flag. Every repository must still build."
+```
+
+</TabItem>
 <TabItem value="kiro" label="Kiro">
 
 ```bash
@@ -219,19 +226,6 @@ mod vscode chat legacy-java-apps --org "Legacy Java Apps" \
 ```
 
 </TabItem>
-<TabItem value="windsurf" label="Windsurf">
-
-```bash
-mod windsurf chat legacy-java-apps --org "Legacy Java Apps"
-```
-
-Windsurf does not take `--prompt`. Once the IDE opens, paste this prompt into the chat panel:
-
-```text
-Upgrade all of these repositories to Java 25. Compiling on Java 25 is the floor, not the goal. When you are done, a reviewer should see code written for Java 25 - not older code with a newer compiler flag. Every repository must still build.
-```
-
-</TabItem>
 </Tabs>
 
 Let's break the command down:
@@ -268,7 +262,7 @@ The agent starts with your prompt already submitted. Agent chat approves all of 
 
 Some agents may add additional checks of their own on top of that. Claude Code, for instance, will ask whether you trust the folder and whether you accept bypassing permissions.
 
-If you would rather not be at the terminal at all, add the `--unattended` flag to the command above (see [agent chat options](../../agent-tools/agent-chat.md#options)).
+If you would rather not be at the terminal at all, add the `--unattended` flag to the command above (see [agent chat options](./agent-chat.md#options)).
 
 ## Step 4: Watch the agent work
 
@@ -405,5 +399,4 @@ When you close the agent session, the CLI closes the session in Moderne and reco
 
 * Try another prompt on the same changeset. The agent remembers nothing between sessions, but the synced repositories and LSTs stay on disk - so `mod claude chat legacy-java-apps --prompt "..."` with no `--org` starts a new session on the same changeset in seconds.
 * Point the agent at a different language. `JavaScript Estate` and `Python Estate` work the same way with prompts suited to them. The full `Sample Estate` lets you watch the agent work out which repositories a request applies to.
-* Run it on your own code. [Agent chat](../../agent-tools/agent-chat.md) covers using an organization from your company's Moderne tenant, or a `repos.csv` when your repositories are not in Moderne at all.
-* Learn what the agent was doing. "[Using the Moderne CLI](./cli-intro.md)" walks through every command the agent used, from syncing an organization to opening pull requests with `mod git`.
+* Run it on your own code. [Agent chat](./agent-chat.md) covers using an organization from your company's Moderne tenant, or a `repos.csv` when your repositories are not in Moderne at all.

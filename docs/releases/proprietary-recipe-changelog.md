@@ -10,7 +10,1173 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 23, 2026
+
+#### moderne-recipe-bom - 0.96.0
+
+* Leave npm packages without a release out of the npm BOM
+
+#### recipes-csharp - 0.58.0
+
+* Add xUnit, NUnit, MSTest and FluentAssertions best-practice recipes
+* Bump OpenRewrite SDK to 8.140.1
+* Update Prethink context
+
+#### recipes-csharp-security - 0.28.0
+
+* Update Prethink context
+
+#### recipes-go - 0.61.0
+
+* Update Prethink context
+
+#### recipes-go-security - 0.30.0
+
+* Update Prethink context
+
+#### recipes-javascript - 0.51.0
+
+* Migrate npm-force-resolutions to npm overrides or Yarn resolutions
+* Register search and configurable recipes, unregister Solid 2-only steps and jQuery wrappers
+* align dependency versions across packages and fail the build when they drift
+* Read the root of an XML document from either Document shape
+
+#### recipes-javascript-security - 0.28.0
+
+* Update Prethink context
+
+#### recipes-kotlin - 0.57.0
+
+* Update Prethink context
+
+#### recipes-mainframe - 0.49.0
+
+* Suppress CVE-2026-137940 in Pillow until 13.1.0 is due
+* Update Prethink context
+
+#### recipes-python-security - 0.28.0
+
+* Update Prethink context
+
+#### rewrite-android - 0.69.0
+
+* Update Prethink context
+
+#### rewrite-angular - 1.63.0
+
+* Update Prethink context
+
+#### rewrite-camunda - 0.18.0
+
+* Remove unused dependencies
+
+#### rewrite-cassandra - 0.17.0
+
+* Shorten oversized Javadocs
+
+#### rewrite-circleci - 3.62.0
+
+* Update Prethink context
+
+#### rewrite-compiled-analysis - 0.65.0
+
+* Update Prethink context
+
+#### rewrite-concourse - 3.61.0
+
+* Update Prethink context
+
+#### rewrite-cryptography - 0.67.0
+
+* Update Prethink context
+
+#### rewrite-devcenter - 1.83.0
+
+* Remove unused dependencies
+* Count the lines of everything at the top level of an HTML or JSP page
+
+#### rewrite-dotnet - 0.67.0
+
+* Update Prethink context
+
+#### rewrite-dropwizard - 0.57.0
+
+* Update Prethink context
+
+#### rewrite-elastic - 0.58.0
+
+* Update Prethink context
+
+#### rewrite-hibernate - 0.79.0
+
+* Remove `@Id` generators redeclared from a `@MappedSuperclass` for Hibernate 7
+* Update Prethink context
+
+#### rewrite-java-application-server - 0.61.0
+
+* Update Prethink context
+
+#### rewrite-java-build-tool - 0.5.0
+
+* Fix migration crashes on Kotlin keyword task names and empty XML files
+* Run mica-auto and old Lombok as Gradle annotation processors
+* Keep Maven repositories in the project directory
+* Leave a TODO for resource plugins and compilers the migration leaves out
+* Version the JUnit launcher before JUnit 5.6
+
+#### rewrite-java-security - 3.94.0
+
+* GitHub advisories and endoflife.date data as of 2026-12-22T0925
+* Check declared pins in the Python vulnerability check when nothing is resolved, and report coverage per manifest
+* Keep runtime-only and classified dependencies in `RemoveUnusedDependencies`
+
+#### rewrite-kafka - 0.57.0
+
+* Update Prethink context
+
+#### rewrite-kubernetes - 3.69.0
+
+* Shorten oversized Javadocs
+* Update Prethink context
+
+#### rewrite-mainframe - 3.52.0
+
+* Update Prethink context
+
+#### rewrite-migrate-kotlin - 0.59.0
+
+* Update Prethink context
+
+#### rewrite-nextjs - 0.10.0
+
+* Remove unused dependencies
+
+#### rewrite-prethink - 0.68.0
+
+* Remove unneeded `TypeValidation.none()` from tests
+* Add WaveMaker applications, pages and variables to the Prethink context
+* Add imported API endpoints and procedure parameter direction to the WaveMaker context
+* Shorten oversized Javadocs
+* Check the path before reading file contents in WaveMaker recipes
+* Update Prethink context
+
+#### rewrite-program-analysis - 0.70.0
+
+* Apply OpenRewrite recipe best practices
+* Update Prethink context
+
+#### rewrite-reactive-streams - 0.70.0
+
+* Update Prethink context
+
+#### rewrite-spring - 0.95.0
+
+* Read `spring-websocket` from the test type table
+
+#### rewrite-sql - 2.69.0
+
+* Stop `--` comments from hiding the rest of a query reported on one line
+
+#### rewrite-static-analysis - 0.52.0
+
+* Remove unused dependencies
+
+#### rewrite-struts - 0.79.0
+
+* Support XmlParser's HTML and JSP trees in the Struts JSP recipes
+* Update Prethink context
+
+#### rewrite-tapestry - 0.56.0
+
+* Update Prethink context
+
+#### rewrite-terraform - 3.65.0
+
+* Update Prethink context
+
+#### rewrite-vertx - 0.18.0
+
+* Remove unused dependencies
+
+## December 22, 2026
+
+#### recipes-csharp - 0.57.0
+
+* Indent code that recipes move out of a block; recognise CRLF blank lines
+* Leave generated code alone by default
+* Place the brace by the file's style when AvoidNestingTernary expands an expression body
+* Test that UseFileScopedNamespace dedents lines after a directive in trivia
+* Limit UpgradeToDotNet* source edits to projects they retarget
+* Write the type of a `var` that AvoidNestingTernary splits
+* Only block Framework projects for assembly references their code uses
+* Expect the #if branch the build compiles to be the typed one in FrameworkReferenceUsageTest
+* Keep initializers, accessors and lambdas in AddNewLineAfterOpeningBrace
+* Keep comments and directives around fields UseAutoProperty removes
+
+#### recipes-javascript - 0.50.0
+
+* Migrate the unmaintained aws-lambda package to @types/aws-lambda
+
+#### rewrite-angular - 1.62.0
+
+* Migrate an Angular workspace from Karma to Vitest
+
+#### rewrite-dropwizard - 0.56.0
+
+* Constrain log4j-api in tests to 2.25.6 for CVE-2026-49844
+
+#### rewrite-java-build-tool - 0.4.0
+
+* Migrate preview, toolchain and more compiler plugin settings to Gradle
+* Migrate repositories of active Maven settings profiles to Gradle
+* Translate Maven version keywords and ranges to Gradle notation
+* Migrate jacoco-maven-plugin to the Gradle JaCoCo plugins
+
+#### rewrite-java-security - 3.93.0
+
+* List dev and test dependencies in SBOMs, and cover Android, Kotlin Multiplatform and Poetry projects
+* Upgrade test dependencies with reported vulnerabilities
+* Keep Gradle platform BOMs in RemoveUnusedDependencies
+* Parse against type tables instead of old Spring jars on the test classpath
+* Parse more test libraries from type tables instead of the test classpath
+
+#### rewrite-migrate-python - 0.64.0
+
+* Upgrade certifi, urllib3, black and pydantic to fix reported vulnerabilities
+
+#### rewrite-spring - 0.94.0
+
+* Scope `ReplaceControllerWithRestController` annotation removal to converted classes
+
+## December 21, 2026
+
+#### recipes-javascript - 0.49.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-axon - 0.15.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-bazel - 0.8.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-camunda - 0.16.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-cassandra - 0.15.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-cryptography - 0.65.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-devcenter - 1.81.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-ehcache - 0.15.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-elastic - 0.56.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-jasperreports - 0.54.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-java-security - 3.92.0
+
+* Apply OpenRewrite recipe best practices
+* Pick the SecureRandom name and its import in one if statement
+
+#### rewrite-kubernetes - 3.67.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-mainframe - 3.50.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-migrate-kotlin - 0.57.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-migrate-python - 0.63.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-spring - 0.93.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-sql - 2.67.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-static-analysis - 0.50.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-terraform - 3.63.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-vertx - 0.16.0
+
+* Apply OpenRewrite recipe best practices
+
+## December 19, 2026
+
+#### recipes-csharp - 0.55.0
+
+* Keep `#pragma` and other directives intact in CodeQuality and Migration recipes
+
+#### recipes-mainframe - 0.46.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-ai - 0.51.0
+
+* Regenerate recipes.csv
+
+#### rewrite-angular - 1.60.0
+
+* Material 21-22 recipe follow-ups
+
+#### rewrite-axon - 0.14.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-bazel - 0.7.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-camunda - 0.14.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-cassandra - 0.14.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-circleci - 3.59.0
+
+* Regenerate recipes.csv
+
+#### rewrite-compiled-analysis - 0.62.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-concourse - 3.58.0
+
+* Regenerate recipes.csv
+
+#### rewrite-cryptography - 0.63.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-devcenter - 1.79.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-dotnet - 0.64.0
+
+* Regenerate recipes.csv
+
+#### rewrite-dropwizard - 0.54.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-hibernate - 0.76.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-java-application-server - 0.57.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-java-security - 3.90.0
+
+* Find the access-control, trust and secrets weaknesses agents find by reading, and fix those a recipe can
+* Fold five or more imports from one package into a wildcard import
+* Recognize a thread-suspension cap passed through another call
+* Ask whether a unit is likely a test only of Java units, which a TypeScript library's self-referring types overflowed
+* Leave log injection out of DetectSecurityVulnerabilities
+
+#### rewrite-kafka - 0.54.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-kubernetes - 3.66.0
+
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-mainframe - 3.49.0
+
+* Regenerate recipes.csv
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-migrate-kotlin - 0.56.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-migrate-python - 0.62.0
+
+* Fold five or more imports from one package into a wildcard import
+* Migrate argparse-prompt to click
+
+#### rewrite-mybatis - 0.14.0
+
+* Regenerate recipes.csv
+
+#### rewrite-nodejs - 0.98.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-nullability - 0.54.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-prethink - 0.64.0
+
+* Regenerate recipes.csv
+* Fold five or more imports from one package into a wildcard import
+
+#### rewrite-primefaces - 0.36.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-program-analysis - 0.66.0
+
+* Fold five or more imports from one package into a wildcard import
+* Stop reporting SQL injection, SSRF and XSS that agents disprove by reading: bound values, allow lists, JSON responses, fixed hosts
+* Take Struts 2 request input from an action's setters, and stop a field a method replaces from keeping its taint
+* Find a flow through a field another file taints, whatever order the files are scanned in
+* Scan each file on what it holds alone, and report every flow the completion finds, so findings do not depend on the order files are scanned in
+* Read a Mustache template that writes a section's current item without escaping
+* Keep a MyBatis-Plus wrapper's bound values out of the statement text, in builder methods as in chains
+* Follow a value into another file's method only where the method returns it, and treat what a database returns as stored data
+* Count a log statement as injectable only where a remote caller's input reaches it and the project lets it write raw, and report each statement once
+
+#### rewrite-reactive-streams - 0.67.0
+
+* Regenerate recipes.csv
+
+#### rewrite-spring - 0.91.1
+
+* Let `RestTemplate` migrate alongside recipes for undeclared types
+
+#### rewrite-spring - 0.91.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+* Expect the emptied `livereload` key to be commented out in YAML
+
+#### rewrite-sql - 2.66.0
+
+* Fold five or more imports from one package into a wildcard import
+* Regenerate recipes.csv
+
+#### rewrite-static-analysis - 0.48.0
+
+* Regenerate recipes.csv
+* Add `UseDedicatedAssertion` for Sonar S5785
+
+#### rewrite-struts - 0.76.0
+
+* Regenerate recipes.csv
+
+#### rewrite-tapestry - 0.53.0
+
+* Regenerate recipes.csv
+
+#### rewrite-terraform - 3.62.0
+
+* Regenerate recipes.csv
+
+#### rewrite-vertx - 0.15.0
+
+* Fold five or more imports from one package into a wildcard import
+
+## December 18, 2026
+
+#### moderne-recipe-bom - 0.91.0
+
+* Manage rewrite-java-build-tool
+
+#### recipes-csharp - 0.54.0
+
+* Bump OpenRewrite SDK to 8.136.1 and match generic types by arity
+
+#### recipes-javascript - 0.47.0
+
+* Update Prethink context
+
+#### recipes-javascript-security - 0.24.0
+
+* Update Prethink context
+
+#### rewrite-angular - 1.59.0
+
+* Close the Angular Material 17, 19 and 20 breaking-change gaps
+* Add Angular Material 21 and 22 code changes to UpgradeToAngular21 and UpgradeToAngular22
+* Update Prethink context
+* Material 17-20 recipe follow-ups
+
+#### rewrite-devcenter - 1.78.0
+
+* use a regex still rewritten by `RegularExpressionDenialOfService` in `ReportAsSecurityIssuesTest`
+
+#### rewrite-feature-flags - 0.2.0
+
+* Add recipe to find unused Togglz features
+
+#### rewrite-java-build-tool - 0.1.0
+
+* Add recipe migrating Maven builds to Gradle
+* Use rewrite-maven model types in `MavenModule`
+* Migrate Maven deployment to Gradle publishing
+* Compile tests against Gradle's default test classpath
+* Fix argLine, compiler JVM, javadoc and JUnit engine migration gaps
+* Migrate Java module setup of Maven builds to Gradle
+* Add recipe migrating Maven builds to Gradle with best practices
+* Keep compilerArgument as one javac argument and honor testCompilerArgument
+* Migrate custom Maven source and test source directories to Gradle
+* Resolve source directory properties in resource directories
+* Convert Surefire class name patterns to Gradle test filter paths
+
+#### rewrite-java-security - 3.89.0
+
+* Preserve Object conversion for command char arrays and null
+* Avoid self delegation in global hostname verifier lambdas
+* Preserve matching behavior in ReDoS rewrites
+* Find and fix weaknesses of logic: fail-open validation, lenient host checks, ThreadLocal leaks, CSV formula injection, unbounded numbers and colliding keys
+* Find and fix the shapes logic weaknesses take in real code: validator lifecycle, hand-built CSV, regex ranges, lenient dates, crashes on bad input, first-element batches, parallel races and TypeScript keys
+
+#### rewrite-nextjs - 0.6.0
+
+* Update Prethink context
+
+#### rewrite-nodejs - 0.97.0
+
+* Update Prethink context
+
+#### rewrite-prethink - 0.63.0
+
+* Add FindModuleImporters: which modules many files import in JS/TS
+* Share the import name and module loader readers
+* Read tsconfig paths and baseUrl for importer aliases
+* Add FindRawApiUses
+* Count describe-body setup and hooks toward the tests of that describe
+* FindModuleImporters: raise default rows to 300 and mark a cut
+
+#### rewrite-react - 0.53.0
+
+* Update Prethink context
+
+#### rewrite-spring - 0.90.0
+
+* Add `spring-boot-starter-security-test` for `MockMvc` and `WebTestClient` tests on Spring Security
+
+#### rewrite-static-analysis - 0.47.0
+
+* Remove @Override from methods that override nothing
+* RemoveInvalidOverrideAnnotation: keep @Override where the LST disagrees with the build
+
+## December 17, 2026
+
+#### moderne-recipe-bom - 0.90.0
+
+* Manage rewrite-feature-flags
+
+#### recipes-csharp - 0.53.0
+
+* Leave code inside expression trees alone in CodeQuality recipes
+* Add the using for types that recipe templates introduce
+* Take `UseLockObject`'s type name from a template
+
+#### recipes-mainframe - 0.44.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-bazel - 0.5.0
+
+* Share equal dependency nodes across Bazel targets, and find lockfiles without printing every JSON file
+
+#### rewrite-concourse - 3.56.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-dotnet - 0.62.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-feature-flags - 0.1.0
+
+* Port feature flag recipes from openrewrite/rewrite-feature-flags
+* Add Togglz recipes to remove and find feature checks
+* Fix reassigned flag variables and unescaped string flag values
+* Remove the module template's to-do list from the README
+
+#### rewrite-java-security - 3.88.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+* Emit Artemis deserialization allow-lists as package names
+* Keep File constructor rewrites within supported operand types
+* Preserve String payloads in plaintext JWT parser migrations
+* Preserve literal backslash filenames while keeping ZipSlip guards
+* Preserve evaluation while securing computed HttpOnly flags
+* Preserve effectful Boolean qualifiers in hostname verification
+* Preserve command argument text around Unicode whitespace
+
+#### rewrite-prethink - 0.62.0
+
+* Link Java, Kotlin and C# test calls through generics and interfaces
+* Harden FindNodeTestGaps over 70 more JS/TS repositories
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+#### rewrite-program-analysis - 0.64.0
+
+* Probe only build files for an escaping helper in FixXssVulnerabilityJava
+
+#### rewrite-spring - 0.89.0
+
+* Mark authorization servers built on Spring Security OAuth for manual migration
+* Replace `spring-security-oauth2-authorization-server` with its Spring Boot starter
+* Drop `throws Exception` from expected `write(Chunk)` in `UpgradeSetResourceParameterTypeTest`
+* Read and assign accumulator fields directly instead of through Lombok accessors
+* Keep the original lambda body in `ReplaceDeprecatedRequestMatcherProvider`
+* Correct the `JavaTemplate` placeholder rules in review-recipe-pr
+
+#### rewrite-struts - 0.74.0
+
+* Read and assign accumulator fields directly instead of through Lombok accessors
+
+## December 16, 2026
+
+#### rewrite-bazel - 0.4.1
+
+* Keep logback off the runtime classpath of consumers
+
+#### rewrite-java-security - 3.87.1
+
+* Stop OWASP scanners from reading every source file for build models
+
+#### rewrite-java-security - 3.87.0
+
+* GitHub advisories and endoflife.date data as of 2026-12-15T0926
+* Match mustache.java's delimiter compile overload on DefaultMustacheFactory
+
+#### rewrite-nullability - 0.51.0
+
+* Match `List.add(int, E)` explicitly in `AddNullableToTypeArgument`
+
+#### rewrite-prethink - 0.61.0
+
+* Report Python test gaps
+* Harden JS/TS test gaps and test coverage over 24 repositories
+* Move JS/TS test gaps into FindNodeTestGaps and link generic and interface calls
+
+#### rewrite-program-analysis - 0.63.0
+
+* Show the real data flow analysis API in the README and CLAUDE.md, and drop the moderne-docs submodule
+* Give ReachingDefinitions the definitions reaching each statement, not only its block's start
+
+#### rewrite-spring - 0.88.0
+
+* Migrate `OAuth2AuthorizationServerConfiguration.applyDefaultSecurity(HttpSecurity)`
+* Declare `AntPathRequestMatcher` fields and variables as `RequestMatcher`
+* Migrate `SecurityJackson2Modules.getModules` to `SecurityJacksonModules` in `AdoptJackson3`
+
+#### rewrite-sql - 2.63.0
+
+* Fix unresolved getSql() Javadoc links in ConcatenatedSql
+
+#### rewrite-static-analysis - 0.45.0
+
+* Add `RemoveRepeatedUnaryOperators` for Sonar S2761
+
+## December 15, 2026
+
+#### recipes-javascript - 0.44.0
+
+* Upgrade Bootstrap 5.0 to 5.2 projects to 5.3
+
+#### recipes-mainframe - 0.42.0
+
+* Reduce the heap the mainframe Prethink context needs
+
+#### rewrite-bazel - 0.3.0
+
+* Resolve lockfile updates as rules_jvm_external does: BOMs, mirrors, resolvers
+
+#### rewrite-java-security - 3.86.0
+
+* Find and fix the vulnerable Maven dependencies of Bazel builds
+
+#### rewrite-migrate-python - 0.58.0
+
+* Replace `pkg_resources.get_distribution(name).version` with `importlib.metadata.version(name)`
+* Replace `pkg_resources.iter_entry_points()` with `importlib.metadata.entry_points()`
+* Add `ReplacePkgResourcesParseVersion` to move `parse_version` to `packaging`
+* Remove `namedtuple(verbose=)` and replace `TarFile.add(exclude=)` with `filter=`, removed in Python 3.7
+* Remove `os.stat_float_times()` calls and mark `splitunc()`, removed in Python 3.7
+
+#### rewrite-sql - 2.62.1
+
+* Keep the other statements of a script when a deparser-based recipe changes one
+* Parse statements with MyBatis `#{x}` and `${x}` placeholders instead of skipping them
+* Parse `RAW(n)` and `NUMBER(*, s)` columns instead of skipping the statement
+* Keep the layout of a statement a deparser-based recipe changes
+* Convert a data type written with extra spaces between its words
+* Convert `REGEXP_LIKE` to the `~`, `~*` and `!~` operators
+* Add `sql()` test assertions for `.sql` sources
+* Convert Oracle identity and sequence options for PostgreSQL (D6)
+* Convert nested `ROWNUM` pagination to `LIMIT`/`OFFSET`
+* Add an Oracle to SQL Server migration
+* Add `FindUnconvertedOracleSql` to list the Oracle SQL the migration leaves
+* Add `FindEmptyStringNullPredicates` to flag predicates affected by Oracle's empty string as `NULL`
+
+#### rewrite-sql - 2.62.0
+
+* Finish sharing the keyword-case helper (D9)
+* Make the remaining span-based recipes Snowflake-path-safe (D4a)
+* Rename SUBSTR to SUBSTRING only for a positive start position
+
+## December 14, 2026
+
+#### moderne-recipe-bom - 0.87.0
+
+* Replace analyzer properties removed in dependency-check-gradle 13.1.0
+
+#### recipes-kotlin - 0.48.0
+
+* Build with Kotlin 2.5.0
+
+#### rewrite-bazel - 0.2.0
+
+* Resolve Bazel targets' dependencies, and upgrade and declare Maven artifacts in MODULE.bazel and WORKSPACE, pinning lockfiles as rules_jvm_external does
+
+#### rewrite-camunda - 0.9.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-cassandra - 0.9.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-cryptography - 0.58.0
+
+* CBOM: libraries and platforms of .NET, npm, Python and Go projects
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-devcenter - 1.74.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-dropwizard - 0.49.0
+
+* Read current Maven resolution models during recipe runs
+* Keep the Maven version and publish the model when refreshing parent models
+
+#### rewrite-ehcache - 0.9.0
+
+* Dry-run dependency changes in a copy of the execution context
+
+#### rewrite-elastic - 0.50.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-jasperreports - 0.48.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-java-security - 3.85.0
+
+* Fix LDAP, XPath, path traversal, SSRF, shell, MyBatis and JSP injections with recipes
+* Follow the renamed security verdicts of rewrite-program-analysis
+* List fewer harmless JSP outputs and unprotected handlers, and let SSRF fallbacks reach their own address
+* Give the parent and aggregator poms in tests pom packaging
+* Find every kind of security vulnerability in one run, and make every recipe fix in one run
+* Declare pom packaging on parent and aggregator POMs in test fixtures
+* Read current Maven resolution models during recipe runs
+* Let the NuGet DependencyVulnerabilityCheck take custom vulnerability data
+
+#### rewrite-migrate-kotlin - 0.51.0
+
+* Add UpgradeToKotlin2_5 recipe (plugin bump + Kotlin/JS npm function renames)
+
+#### rewrite-migrate-python - 0.57.0
+
+* Mark runtime `pkg_resources` uses in `UpgradeToPython312`
+* Handle `async` and `await` used as names, which Python 3.7 cannot parse
+* Rename `assert_` and replace `unittest._TextTestResult` in `ReplaceUnittestDeprecatedAliases`
+* Rename `unittest` aliases on `self` in classes with an unresolved base
+* Fix setuptools license warnings and test `getchildren()` on a non-`Element` union
+
+#### rewrite-prethink - 0.59.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-primefaces - 0.31.0
+
+* Read current Maven resolution models during recipe runs
+
+#### rewrite-program-analysis - 0.61.0
+
+* Find SSRF and unsafe deserialization, and report security findings coding agents can judge and fix
+* Name security questions for what they ask, keep every source of a finding, and take staleness from the runner
+* Say when each security verdict was given and which commit it was checked against
+
+#### rewrite-spring - 0.86.0
+
+* Keep ObjectMapper signatures that other files call or override when migrating converters to JsonMapper
+* Keep up with rewrite's Maven resolution on Maven's model builder
+* Declare pom packaging on the aggregator in AddJackson2ForJerseyJsonTest
+* Read current Maven resolution models during recipe runs
+* Upgrade Java to 17 again after Kotlin 2.2 in the Spring Boot 4 upgrade
+* Migrate to JUnit 6 when upgrading to Spring Boot 4 from below Java 17
+
+#### rewrite-vertx - 0.10.0
+
+* Read current Maven resolution models during recipe runs
+
+## December 11, 2026
+
+#### moderne-recipe-bom - 0.86.0
+
+* Upgrade Gradle wrapper to 9.9.4
+* Add rewrite-nextjs
+
+#### recipes-csharp - 0.49.0
+
+* Gate Migration.Dotnet API adoptions on every retained target framework
+* Restrict Where/ElementAt simplification and style recipes to LINQ calls
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Keep accessor modifiers and attributes in UseAutoProperty
+
+#### recipes-csharp-security - 0.19.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### recipes-go - 0.52.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-go-security - 0.20.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### recipes-javascript - 0.42.0
+
+* Match Buffer constructor calls attributed to the class's &lt;constructor&gt;
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-javascript-security - 0.19.0
+
+* Match HTTPS Agent constructors attributed to the class's &lt;constructor&gt;
+* Upgrade Gradle wrapper to 9.9.4
+
+#### recipes-kotlin - 0.47.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-mainframe - 0.40.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### recipes-python-security - 0.19.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### recipes-scala - 0.46.0
+
+* Mark whole catch and constructor parameter declarations, and share the ScalaTemplate misprint guard
+* Adapt to new wildcard parsing, rewrite `_` type wildcards to `?` in `UseQuestionMarkWildcard`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-ai - 0.45.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-android - 0.60.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-angular - 1.54.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Add a recipe to move off the deprecated `@angular/animations`
+
+#### rewrite-axon - 0.8.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-bazel - 0.1.0
+
+* Update SDKMan Java version
+* Slack notifications on failures
+* Remove the verify step
+* Add an initial selection of recipes
+* OpenRewrite recipe best practices
+* chore(ci): bump slackapi/slack-github-action from 2 to 3
+* chore(ci): bump gradle/actions from 5 to 6
+* OpenRewrite recipe best practices
+* Adopt shared recipe-module CI and publish to the Code Genome Project
+* Pass the renamed CODEGENOME_USERNAME/TOKEN secrets to gh-automation
+* Resolve org.openrewrite build plugins from the Code Genome Project
+* Expand README with parser, recipe, build, and testing details
+* Derive BazelModule from MODULE.bazel instead of keeping it as a marker
+* Upgrade to Gradle 9.8.2
+* Replace deprecated Kotlin DSL container delegates
+* Remove test Java parsers the build plugin provides
+* Upgrade Gradle wrapper to 9.9.0
+* Upgrade Gradle wrapper to 9.9.1
+* Refactor RewriteTest to use defaults method
+* Shorten fully qualified Java type references
+* Group no-change tests in a `@Nested class NoChange`
+* Remove GitHub Actions CI, now that CGP builds this repository
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-camunda - 0.8.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-cassandra - 0.8.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-circleci - 3.53.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-compiled-analysis - 0.56.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-concourse - 3.52.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-cryptography - 0.57.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### rewrite-devcenter - 1.73.0
+
+* Count Scala type aliases through their structured LST
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-dotnet - 0.58.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-dropwizard - 0.48.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-ehcache - 0.8.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-elastic - 0.49.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-hibernate - 0.70.0
+
+* Migrate the real `Configurable.configure` signature to `GeneratorCreationContext`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-jasperreports - 0.47.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-java-application-server - 0.51.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### rewrite-java-security - 3.84.0
+
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-kafka - 0.48.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-kubernetes - 3.60.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-mainframe - 3.43.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-migrate-kotlin - 0.50.0
+
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-migrate-python - 0.56.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-mybatis - 0.8.0
+
+* Upgrade Gradle wrapper to 9.9.4
+
+#### rewrite-nextjs - 0.1.0
+
+* Scaffold build and add UpgradeToNextJs13
+* Next.js 14: UpgradeToNextJs14, ReplaceNextExport, MigrateNextHeadToMetadata, FindPagesRouterApis
+* Next.js 15: async request APIs and caching defaults (#11-#14)
+* Next.js 15: config renames, geo/ip, unstable APIs, UpgradeToNextJs15
+* Next.js 16 recipes and UpgradeToNextJs16
+* Upgrade Gradle wrapper to 9.9.0
+* Disable javadoc, which fails with no public classes to document
+* Port next-og-import, metadata-to-viewport-export and next-dynamic-access-named-export
+* OpenRewrite recipe best practices
+* Upgrade mutative to 2.0.2
+* Name recipes-javascript's `IncreaseNodeEngineVersion` in `FindToolchainBaseline`'s doc
+* Upgrade Gradle wrapper to 9.9.4
+* Name the repository and correct the homepage in `package.json`
+
+#### rewrite-nodejs - 0.92.0
+
+* Match constructor calls attributed to the class's &lt;constructor&gt;
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-nullability - 0.48.0
+
+* Use `J.Case.getCaseLabels()` instead of the deprecated `getExpressions()`
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-prethink - 0.58.0
+
+* Scan JS/TS tests in FindTestGaps regardless of scan order
+* Recognize Spock specifications and meta-annotated tests in FindTestGaps
+* Count exported JS/TS functions and default-public members as test gap candidates
+* Read test annotations written after modifiers in TestDetection
+* Test the archetype template pom skip against the ParseError XmlParser now returns
+* Count exported JS/TS arrow functions as test gap candidates
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Add RSPEC-S2925 tag to FindFlakyTestPatterns
+
+#### rewrite-primefaces - 0.30.0
+
+* Upgrade Gradle wrapper to 9.9.4
+* Keep the root-less page test parseable after XmlParser rejects text outside the root
+
+#### rewrite-program-analysis - 0.60.0
+
+* Use `J.Case.getCaseLabels()` instead of the deprecated `getExpressions()`
+* Fix switch statement edges: default and pattern labels, arrow-case bodies
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-react - 0.48.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-reactive-streams - 0.61.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-spring - 0.85.0
+
+* Match `Configurations.of`, `setFilter` and `sendAndReceive` on their declaring types
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+* Construct the generated SQS listener converter with the context's JsonMapper on Spring Cloud AWS 4
+* Keep an application's ObjectMapper bean in use on Spring Boot 4
+* Keep recipe scanning memory proportional to what the recipes use
+
+#### rewrite-sql - 2.60.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-static-analysis - 0.42.0
+
+* Use `AnnotationService` instead of the deprecated `getAllAnnotations()`
+* Don't rely on MethodMatcher over-matching subtypes in ReplacePlatformThreadWithVirtualThread
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-struts - 0.70.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-tapestry - 0.47.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-terraform - 3.56.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+#### rewrite-vertx - 0.9.0
+
+* Regenerate Gradle wrapper scripts with Gradle 9.9.4
+
+## December 10, 2026
+
+#### moderne-recipe-bom - 0.85.0
+
+* Add new recipes-javascript packages to the npm BOM
+
+#### recipes-csharp - 0.48.0
+
+* Keep preprocessor directives in ConvertCommentToDocComment
+
+#### recipes-javascript - 0.41.0
+
+* Migrate resize-observer-polyfill to native ResizeObserver
+* Add recipes that migrate Bootstrap 4 sites to Bootstrap 5
+* Migrate Bootstrap 4 scripts to Bootstrap 5
+
+#### rewrite-devcenter - 1.72.0
+
+* Inline calls to deprecated OpenRewrite methods
+* Count lines of JSON Lines documents parsed as `Json.Lines`
+
+#### rewrite-java-security - 3.83.0
+
+* Regenerate locks as the ported npm release in npm lock tests
+
+#### rewrite-prethink - 0.57.0
+
+* Use `J.Case.getCaseLabels()` instead of the deprecated `getExpressions()`
+* Use `DataTableStore.getRows(Class, String)` instead of the deprecated `getRows(String, String)`
+
+#### rewrite-spring - 0.84.0
+
+* Give Kotlin AWS migration test a Java parser
+
+#### rewrite-sql - 2.59.0
+
+* Add RSPEC-S6905 tag to FindSelectStar
+
 ## December 9, 2026
+
+#### moderne-recipe-bom - 0.84.0
+
+* Add daily workflow syncing recipes-javascript packages into the npm BOM
+* Add new recipes-javascript packages to the npm BOM
 
 #### recipes-csharp - 0.47.0
 
@@ -73,6 +1239,10 @@ This changelog is automatically generated from GitHub releases and only contains
 * Add UpgradeAwsProviderTo6, with To5 and To4 below it
 
 ## December 8, 2026
+
+#### moderne-recipe-bom - 0.83.0
+
+* Add recipes-jquery, recipes-solid to NPM BOM
 
 #### recipes-javascript - 0.39.0
 
@@ -191,6 +1361,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## December 4, 2026
 
+#### moderne-recipe-bom - 0.79.0
+
+* Manage rewrite-axon, rewrite-camunda, rewrite-cassandra, rewrite-ehcache and rewrite-mybatis
+
 #### recipes-javascript - 0.35.0
 
 * Migrate scoped Joi packages to Joi 17
@@ -198,6 +1372,19 @@ This changelog is automatically generated from GitHub releases and only contains
 * `MigrateErrorStackParser` recipe to move from`error-stack-parser` to `error-stack-parser-es`
 * Replace private parenthesis unwrapping helpers with `Expression.unwrap`
 * Add ProtractorToPlaywright: migrate Protractor E2E specs to Playwright alongside Protractor
+
+#### rewrite-axon - 0.1.0
+
+* Migrate Axon Framework 4 applications to Axon Framework 5
+
+#### rewrite-camunda - 0.1.0
+
+* Migrate Camunda 7 to Camunda 8
+* Compile for Java 17, which rewrite-spring's dependencies need at runtime
+
+#### rewrite-cassandra - 0.1.0
+
+* Migrate from Cassandra Java driver 3 to driver 4
 
 #### rewrite-devcenter - 1.66.0
 
@@ -209,6 +1396,10 @@ This changelog is automatically generated from GitHub releases and only contains
 #### rewrite-dropwizard - 0.41.0
 
 * Use non-deprecated `GradleDependencyConfiguration` and `MethodMatcher` API
+
+#### rewrite-ehcache - 0.1.0
+
+* Migrate Ehcache 2 to Ehcache 3 through JCache
 
 #### rewrite-elastic - 0.42.0
 
@@ -228,6 +1419,13 @@ This changelog is automatically generated from GitHub releases and only contains
 
 * Use `AnnotationService` to get all annotations
 * Use `recipeQualityValidation` instead of the deprecated `afterTypeValidationOptions`
+
+#### rewrite-mybatis - 0.1.0
+
+* Migrate iBatis 2 to MyBatis 3
+* Apply the open review comments from the iBatis to MyBatis migration
+* OpenRewrite recipe best practices
+* Group no-change tests in a `@Nested class NoChange`
 
 #### rewrite-nodejs - 0.85.0
 
@@ -268,6 +1466,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## December 3, 2026
 
+#### moderne-recipe-bom - 0.78.0
+
+* Manage rewrite-vertx
+
 #### recipes-javascript - 0.34.0
 
 * Add syslog-client to syslog-pro migration recipe
@@ -303,6 +1505,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 * Add the `review-recipe-pr` skill
 * Distinct instance names for ConvertDataType, ChangeFunctionName and ReplaceFunctionCall
+
+#### rewrite-vertx - 0.1.0
+
+* Recipes to migrate Vert.x 3 and 4 applications to Vert.x 5
 
 ## December 2, 2026
 
@@ -408,6 +1614,10 @@ This changelog is automatically generated from GitHub releases and only contains
 * Add `MigrateResilience4jToSpringBoot4` to the Spring Boot 4.0 migration
 
 ## November 27, 2026
+
+#### recipes-go-security - 0.6.0
+
+* Group no-change tests in a `@Nested class NoChange`
 
 #### recipes-javascript - 0.29.0
 
@@ -564,6 +1774,10 @@ This changelog is automatically generated from GitHub releases and only contains
 * Restrict `UseDefaultLiteral` to targets of exactly type `T`
 * Unify `ConditionalAccess.IsConditional` so boolean recipes see through parens and `!`
 
+#### recipes-go-security - 0.4.0
+
+* Use latest.integration for rewrite-go and program-analysis
+
 #### recipes-javascript - 0.27.0
 
 * Raise the Node.js engine Express 5 and Fastify need, using `recipes-nodejs`
@@ -590,6 +1804,11 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 24, 2026
 
+#### moderne-recipe-bom - 0.69.0
+
+* Pin recipes-javascript's packages under `@moderneinc`
+* Add `@moderneinc/recipes-fastify` to the BOM
+
 #### recipes-javascript - 0.26.0
 
 * Close the remaining Express 5 gaps in recipes-express
@@ -614,6 +1833,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 23, 2026
 
+#### moderne-recipe-bom - 0.68.0
+
+* Manage the C#, Go, JavaScript and Python security recipes
+
 #### recipes-csharp - 0.32.0
 
 * Run `ConverterAttestationTest` plan check through `RewriteRun`
@@ -624,9 +1847,23 @@ This changelog is automatically generated from GitHub releases and only contains
 * `UseShortCircuitOperator` - preserve observable evaluation when converting `&`/`|` to short-circuit operators
 * Run `SerialPortPackagePolicyTest` through `RewriteRun`
 
+#### recipes-csharp-security - 0.1.0
+
+* Audit disabled JWT signature and expiration validation
+
 #### recipes-go - 0.34.0
 
 * Preserve evaluation, labels and shadowed constants in Go remediations
+
+#### recipes-go-security - 0.2.0
+
+* OpenRewrite recipe best practices
+
+#### recipes-go-security - 0.1.0
+
+* Audit potentially weak literal RSA key sizes
+* Add qualified Go HTTP-to-SQL flow search through shared analysis
+* Depend on released rewrite-program-analysis 0.28.0
 
 #### recipes-javascript - 0.25.0
 
@@ -639,6 +1876,11 @@ This changelog is automatically generated from GitHub releases and only contains
 * Rename the packages to `@moderneinc` and the recipe ids to `io.moderne`
 * Break inserted lines as the file does in `PreserveQueryParser` and `RethrowListenErrors`
 
+#### recipes-javascript-security - 0.1.0
+
+* Add typed audit of disabled HTTPS Agent certificate validation
+* Declare npmVersion's output as the manifest directory
+
 #### recipes-kotlin - 0.28.0
 
 * Apply the Kotlin1To2 type validation opt-out to the output only
@@ -646,6 +1888,11 @@ This changelog is automatically generated from GitHub releases and only contains
 #### recipes-mainframe - 0.22.0
 
 * Shorten fully qualified Java references
+
+#### recipes-python-security - 0.1.0
+
+* Audit Requests calls with certificate verification disabled
+* Publish to CGP's PyPI under the username cgp
 
 #### recipes-scala - 0.29.0
 
@@ -873,6 +2120,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 20, 2026
 
+#### moderne-recipe-bom - 0.67.0
+
+* Add ESM and Playwright npm recipes to the BOM
+
 #### recipes-csharp - 0.30.0
 
 * Adapt to new upstream test harness features
@@ -1004,6 +2255,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 19, 2026
 
+#### moderne-recipe-bom - 0.66.0
+
+* Add Node and PrimeNG npm recipes to the BOM
+
 #### recipes-javascript - 0.22.0
 
 * Add recipes-node with the UpgradeToNode8 to UpgradeToNode16 rungs
@@ -1069,6 +2324,12 @@ This changelog is automatically generated from GitHub releases and only contains
 * Add ReplacePlatformThreadWithVirtualThread recipe (RSPEC-S6881)
 
 ## November 18, 2026
+
+#### moderne-recipe-bom - 0.65.0
+
+* Publish `@openrewrite/moderne-recipe-bom`
+* Add missing Express, Lodash, and TypeScript npm recipes to the BOM
+* Limit npm BOM version validation to pinned members
 
 #### recipes-csharp - 0.28.0
 
@@ -1202,6 +2463,16 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 17, 2026
 
+#### moderne-recipe-bom - 0.64.1
+
+* Publish `@openrewrite/moderne-recipe-bom`
+* Add missing Express, Lodash, and TypeScript npm recipes to the BOM
+* Limit npm BOM version validation to pinned members
+
+#### moderne-recipe-bom - 0.64.0
+
+* Upgrade Gradle wrapper to 9.9.1
+
 #### recipes-csharp - 0.27.0
 
 * Implement code-quality recipes and exclude unsupported placeholders
@@ -1277,6 +2548,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 16, 2026
 
+#### moderne-recipe-bom - 0.63.0
+
+* Upgrade Gradle wrapper to 9.9.1
+
 #### rewrite-nullability - 0.24.0
 
 * OpenRewrite recipe best practices
@@ -1286,6 +2561,10 @@ This changelog is automatically generated from GitHub releases and only contains
 * Get data table rows by class instead of by name
 
 ## November 15, 2026
+
+#### moderne-recipe-bom - 0.62.0
+
+* Upgrade Gradle wrapper to 9.9.1
 
 #### rewrite-migrate-python - 0.32.0
 
@@ -1297,6 +2576,10 @@ This changelog is automatically generated from GitHub releases and only contains
 * Expect PEP 440 requires-python for Poetry projects
 
 ## November 14, 2026
+
+#### moderne-recipe-bom - 0.61.0
+
+* Upgrade Gradle wrapper to 9.9.1
 
 #### recipes-csharp - 0.24.0
 
@@ -1435,6 +2718,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 13, 2026
 
+#### moderne-recipe-bom - 0.60.0
+
+* Upgrade Gradle wrapper to 9.9.1
+
 #### recipes-csharp - 0.23.0
 
 * Add comment-preservation coverage to `RemoveExplicitClassFromRecordTest`
@@ -1520,6 +2807,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## November 12, 2026
 
+#### moderne-recipe-bom - 0.59.0
+
+* Upgrade Gradle wrapper to 9.9.1
+
 #### recipes-csharp - 0.22.0
 
 * Add C# security recipes: secure random, security best practices, OWASP Top Ten
@@ -1591,6 +2882,10 @@ This changelog is automatically generated from GitHub releases and only contains
 * Add FindIgnoredRecordSerializationMember recipe (RSPEC-S6209)
 
 ## November 11, 2026
+
+#### moderne-recipe-bom - 0.58.0
+
+* Upgrade Gradle wrapper to 9.9.1
 
 #### recipes-csharp - 0.21.0
 
@@ -1745,6 +3040,20 @@ This changelog is automatically generated from GitHub releases and only contains
 * Upgrade Gradle wrapper to 9.9.1
 
 ## November 10, 2026
+
+#### moderne-recipe-bom - 0.57.0
+
+* Manage rewrite-primefaces
+
+#### moderne-recipe-bom - 0.56.0
+
+* Upgrade to Gradle 9.9.0
+* Ask the Code Genome Project before Maven Central for the build's plugins
+
+#### moderne-recipe-bom - 0.55.0
+
+* Upgrade to Gradle 9.9.0
+* Ask the Code Genome Project before Maven Central for the build's plugins
 
 #### recipes-csharp - 0.20.0
 
@@ -3611,6 +4920,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## October 28, 2026
 
+#### moderne-recipe-bom - 0.49.0
+
+* Manage io.moderne.recipe:rewrite-static-analysis, where the recipes that replace legacy synchronized types now live
+
 #### recipes-go - 0.15.0
 
 * Bump rewrite-go to v0.0.40
@@ -3665,6 +4978,24 @@ This changelog is automatically generated from GitHub releases and only contains
 * Remove the Python recipes, which moved to rewrite-migrate-python, with the build and publishing of their package, openrewrite-static-analysis
 
 ## October 27, 2026
+
+#### moderne-recipe-bom - 0.48.0
+
+* Manage recipes-mainframe from its snapshot
+* Add the suppressions.xml the dependency-check configuration points at
+* Upgrade to Gradle 9.8.2
+* Drop the BOM alignment check
+* Stop managing the three recipe modules whose repositories are archived
+* Manage the Moderne Connector at its newest release, which CGP holds with no snapshots
+
+#### moderne-recipe-bom - 0.47.0
+
+* Manage recipes-mainframe from its snapshot
+* Add the suppressions.xml the dependency-check configuration points at
+* Upgrade to Gradle 9.8.2
+* Drop the BOM alignment check
+* Stop managing the three recipe modules whose repositories are archived
+* Manage the Moderne Connector at its newest release, which CGP holds with no snapshots
 
 #### recipes-csharp - 0.10.0
 
@@ -4205,6 +5536,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## October 10, 2026
 
+#### moderne-recipe-bom - 0.46.0
+
+* Incorporates the latest versions of OpenRewrite (v8.93.0), the rewrite-gradle-plugin (v7.44.0), and the rewrite-maven-plugin (v6.50.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### rewrite-cryptography - 0.17.0
 
 * Remove Sonatype snapshots repository
@@ -4552,6 +5887,12 @@ This changelog is automatically generated from GitHub releases and only contains
 * Scope go.mod indirect-marker import scan per module
 * AddMissingGoModRequires to maintain a separate indirect block of requ…
 
+## September 24, 2026
+
+#### moderne-recipe-bom - 0.45.0
+
+* Incorporates the latest versions of OpenRewrite (v8.92.8), the rewrite-gradle-plugin (v7.43.0), and the rewrite-maven-plugin (v6.49.0) to improve code parsing accuracy and recipe execution reliability.
+
 ## September 23, 2026
 
 #### recipes-csharp - 0.8.0
@@ -4752,6 +6093,10 @@ This changelog is automatically generated from GitHub releases and only contains
 * rewrite-go/v0.0.35
 
 ## September 9, 2026
+
+#### moderne-recipe-bom - 0.44.0
+
+* Incorporates the latest versions of OpenRewrite (v8.92.1), the rewrite-gradle-plugin (v7.42.0), and the rewrite-maven-plugin (v6.48.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### recipes-csharp - 0.7.0
 
@@ -5020,6 +6365,10 @@ OpenRewrite 8.92.1
 Renamed to `rewrite-mainframe` to reflect the expanding language support beyond COBOL.
 
 ## August 26, 2026
+
+#### moderne-recipe-bom - 0.43.0
+
+* Incorporates the latest versions of OpenRewrite (v8.91.0), the rewrite-gradle-plugin (v7.41.0), and the rewrite-maven-plugin (v6.47.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### recipes-csharp - 0.6.0
 
@@ -5315,6 +6664,14 @@ Pick up latest rewrite-java-security.
 
 ## August 12, 2026
 
+#### moderne-recipe-bom - 0.42.1
+
+* Incorporates the latest versions of OpenRewrite (v8.89.0), the rewrite-gradle-plugin (v7.39.0), and the rewrite-maven-plugin (v6.46.1) to improve code parsing accuracy and recipe execution reliability.
+
+#### moderne-recipe-bom - 0.42.0
+
+* Incorporates the latest versions of OpenRewrite (v8.89.0), the rewrite-gradle-plugin (v7.39.0), and the rewrite-maven-plugin (v6.46.1) to improve code parsing accuracy and recipe execution reliability.
+
 #### recipes-csharp - v0.5.0
 
 * WPF code quality: port all 82 WpfAnalyzers diagnostics as OpenRewrite C# recipes
@@ -5566,6 +6923,10 @@ Pick up latest rewrite-java-security.
 
 ## July 29, 2026
 
+#### moderne-recipe-bom - 0.41.0
+
+* Incorporates the latest versions of OpenRewrite (v8.88.0), the rewrite-gradle-plugin (v7.38.0), and the rewrite-maven-plugin (v6.45.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### recipes-csharp - 0.4.0
 
 * Use structured CsDocComment LST for doc-comment code-quality recipes
@@ -5793,6 +7154,10 @@ Pick up latest rewrite-java-security.
 
 ## July 14, 2026
 
+#### moderne-recipe-bom - 0.40.0
+
+* Incorporates the latest versions of OpenRewrite (v8.87.0), the rewrite-gradle-plugin (v7.37.0), and the rewrite-maven-plugin (v6.44.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### recipes-csharp - 0.3.0
 
 * Add README modeled on sibling moderneinc recipes repos
@@ -6019,6 +7384,10 @@ Pick up latest rewrite-java-security.
 
 ## July 1, 2026
 
+#### moderne-recipe-bom - 0.39.0
+
+* Incorporates the latest versions of OpenRewrite (v8.86.0), the rewrite-gradle-plugin (v7.36.0), and the rewrite-maven-plugin (v6.43.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### recipes-kotlin - 0.1.3
 
 * Updated repository to use OpenRewrite version v8.86.0
@@ -6243,6 +7612,10 @@ Pick up latest rewrite-java-security.
 
 ## June 17, 2026
 
+#### moderne-recipe-bom - 0.38.0
+
+* Incorporates the latest versions of OpenRewrite (v8.85.0), the rewrite-gradle-plugin (v7.35.0), and the rewrite-maven-plugin (v6.42.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### recipes-kotlin - 0.1.2
 
 * Updated repository to use OpenRewrite version v8.85.0
@@ -6452,6 +7825,10 @@ Pick up latest rewrite-java-security.
 
 ## June 3, 2026
 
+#### moderne-recipe-bom - 0.37.0
+
+* Incorporates the latest versions of OpenRewrite (v8.84.0), the rewrite-gradle-plugin (v7.34.0), and the rewrite-maven-plugin (v6.41.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### recipes-kotlin - 0.1.1
 
 * Updated repository to use OpenRewrite version v8.84.0
@@ -6654,6 +8031,10 @@ Pick up latest rewrite-java-security.
 * Avoid duplicate UpgradesAndMigrations rows per repo and card
 
 ## May 21, 2026
+
+#### moderne-recipe-bom - 0.36.0
+
+* Incorporates the latest versions of OpenRewrite (v8.83.0), the rewrite-gradle-plugin (v7.33.0), and the rewrite-maven-plugin (v6.40.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### recipes-csharp - 0.2.0
 
@@ -6907,6 +8288,10 @@ First release.
 
 ## May 7, 2026
 
+#### moderne-recipe-bom - v0.35.1
+
+* Do not fail the check when cvss &gt; 9 in vulnerabilities scan project.
+
 #### rewrite-ai - v0.3.3
 
 * OpenRewrite v8.81.6
@@ -7069,6 +8454,10 @@ First release.
 
 ## April 27, 2026
 
+#### moderne-recipe-bom - 0.35.0
+
+* Incorporates the latest versions of OpenRewrite (v8.81.0), the rewrite-gradle-plugin (v7.32.0), and the rewrite-maven-plugin (v6.38.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### rewrite-ai - 0.3.2
 
 * Updated repository to use OpenRewrite version v8.81.0
@@ -7201,6 +8590,11 @@ First release.
 
 ## April 23, 2026
 
+#### moderne-recipe-bom - 0.34.1
+
+* Incorporates the latest versions of OpenRewrite 8.80.1
+* Fix the reference to the `rewrite-release-metromap` artifact
+
 #### rewrite-java-security - 3.29.2
 
 * Add OWASP A07:2025 Identification and Authentication Failures aggregator
@@ -7211,6 +8605,10 @@ First release.
 * Replace `@MockitoBean` with `@Bean` methods in `@Configuration` classes
 
 ## April 21, 2026
+
+#### moderne-recipe-bom - 0.34.0
+
+* Incorporates the latest versions of OpenRewrite (v8.80.0), the rewrite-gradle-plugin (v7.31.0), and the rewrite-maven-plugin (v6.37.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### rewrite-ai - 0.3.1
 
@@ -7365,6 +8763,10 @@ First release.
 * Expose UpgradesAndMigrations.GROUP as a public constant
 
 ## April 9, 2026
+
+#### moderne-recipe-bom - 0.33.0
+
+* Incorporates the latest versions of OpenRewrite (v8.79.1), the rewrite-gradle-plugin (v7.30.0), and the rewrite-maven-plugin (v6.36.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### rewrite-java-security - 3.28.1
 
@@ -7629,6 +9031,10 @@ First release.
 
 ## March 25, 2026
 
+#### moderne-recipe-bom - 0.32.0
+
+* Incorporates the latest versions of OpenRewrite (v8.77.0), the rewrite-gradle-plugin (v7.29.0), and the rewrite-maven-plugin (v6.35.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### recipes-csharp - 0.1.0
 
 * Add C# migration recipes: Find*, modernization, and ThrowIf* guard clauses
@@ -7890,6 +9296,10 @@ First release.
 
 ## March 12, 2026
 
+#### moderne-recipe-bom - 0.31.1
+
+* Incorporates the latest versions of OpenRewrite (v8.75.5), the rewrite-gradle-plugin (v7.28.1), and the rewrite-maven-plugin (v6.33.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### rewrite-ai - 0.2.5
 
 * Updated repository to use OpenRewrite version v8.75.5
@@ -8031,6 +9441,10 @@ First release.
 * Only add trailing slash routes when explicitly enabled
 
 ## March 4, 2026
+
+#### moderne-recipe-bom - 0.31.0
+
+* Incorporates the latest versions of OpenRewrite (v8.75.0), the rewrite-gradle-plugin (v7.28.0), and the rewrite-maven-plugin (v6.32.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### rewrite-ai - 0.2.4
 
@@ -8179,6 +9593,10 @@ First release.
 * Change group to io.moderne.recipe
 
 ## February 25, 2026
+
+#### moderne-recipe-bom - 0.30.0
+
+* Incorporates the latest versions of OpenRewrite (v8.74.1), the rewrite-gradle-plugin (v7.27.0), and the rewrite-maven-plugin (v6.30.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### rewrite-ai - 0.2.3
 
@@ -8413,6 +9831,10 @@ First release.
 
 ## February 11, 2026
 
+#### moderne-recipe-bom - 0.29.0
+
+Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-plugin (v7.26.0), and the rewrite-maven-plugin (v6.29.0) to improve code parsing accuracy and recipe execution reliability.
+
 #### rewrite-ai - 0.2.2
 
 * Updated repository to use OpenRewrite version v8.73.0
@@ -8556,6 +9978,12 @@ First release.
 * Convert RestTemplate arguments to RestClient in OAuth2 migration
 * Also removing `spring-boot-autoconfigure` after we've introduced the modular starters
 
+## February 2, 2026
+
+#### moderne-recipe-bom - 0.28.0
+
+* Incorporates rewrite-prethink in moderne-recipe-bom
+
 ## January 28, 2026
 
 #### rewrite-spring - v0.23.0
@@ -8615,6 +10043,10 @@ First release.
 * Add Spring Kafka search recipes
 
 ## January 20, 2026
+
+#### moderne-recipe-bom - 0.27.0
+
+* Incorporates the latest versions of OpenRewrite (v8.72.0), the rewrite-gradle-plugin (v7.25.0), and the rewrite-maven-plugin (v6.28.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### rewrite-ai - 0.2.1
 
@@ -8741,19 +10173,7 @@ First release.
 * Add ignoredDependencies option to RemoveUnusedDependencies
 * Remove debug tracing from DependencyVulnerabilityCheckBase
 
-## January 14, 2026
-
-#### rewrite-java-security - v3.25.2
-
-* Allow debug tracing to explain why custom `DependencyVulnerabilityCheck` selects a particular dependency version
-
 ## January 13, 2026
-
-#### rewrite-java-security - v3.25.1
-
-* Skip unnecessary maven resolution when `UpgradeDelta.none` is used
-* Fixes an issue where vulnerabilities from the built-in database could not always be overridden by supplemental vulnerabilties
-*  Fixed a long-standing issue where chains of version upgrades could not be accomplished in a single cycle
 
 #### rewrite-spring - v0.20.1
 
@@ -8763,6 +10183,10 @@ First release.
 * Downstream fixes in `org.openrewrite:rewrite-spring`
 
 ## January 7, 2026
+
+#### moderne-recipe-bom - 0.26.0
+
+* Incorporates the latest versions of OpenRewrite (v8.71.0), the rewrite-gradle-plugin (v7.24.0), and the rewrite-maven-plugin (v6.27.0) to improve code parsing accuracy and recipe execution reliability.
 
 #### rewrite-ai - 0.2.0
 
@@ -8813,12 +10237,6 @@ First release.
 #### rewrite-jasperreports - 0.3.0
 
 * OpenRewrite recipe best practices
-
-#### rewrite-java-security - 3.25.0
-
-* DependencyVulnerabilityCheck recipes offer uniform filtering options
-* Remove out-of-date OWASP suppressions
-* Upgrade direct dependency instead of adding a constraint for a transitive dependency
 
 #### rewrite-kafka - 0.4.4
 
@@ -8874,116 +10292,4 @@ First release.
 #### rewrite-terraform - 3.11.4
 
 * Updated repository to use OpenRewrite version v8.71.0
-
-## December 16, 2025
-
-#### rewrite-ai - v0.1.0
-
-* Initial commit of `FindLibrariesInUse` and `FindModelsInUse`
-* Added a recipe to find AI agents in use
-
-#### rewrite-android - 0.15.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-angular - 0.1.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-circleci - 3.9.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-compiled-analysis - 0.11.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-concourse - 3.9.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-cryptography - 0.11.4
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-devcenter - 1.13.1
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-dotnet - 0.14.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-elastic - 0.4.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-hibernate - 0.15.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-jasperreports - 0.2.1
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-java-security - 3.24.0
-
-* org.apache.tomcat.embed:tomcat-embed-core:9.0.113
-* Updates to address removed dependencyGraph column from `DependenciesInUse` data table
-* Update data table usage to align with new column definition
-* Added recipe for finding vulnerabilities without fixing them
-* Improved the DependencyVulnerabilityCheck recipe to better match vulnerabilities and resolve transitive vulnerable dependencies
-* Fixing one broken test - adding project name
-* Prevent bumping minor when max delta is patch
-* Reorder `maybeRemoveImport` before `maybeAddImport`
-
-#### rewrite-kafka - 0.4.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-kubernetes - 3.14.1
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-nodejs - 0.36.0
-
-* `ReplaceTlsInternalModules` recipe
-* ReplaceTlsServerSetOptions recipe
-* `ReplaceTimersEnroll` recipe
-* Add `DependencyVulnerabilityCheck` recipe for npm security scanning
-
-#### rewrite-program-analysis - 0.8.0
-
-* Do not detect dead stores in unqualified field assignments
-
-#### rewrite-react - 0.1.2
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-reactive-streams - 0.18.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-spring - 0.19.0
-
-* Modularize `org.springframework:spring`
-* Expand the recipe to move from Spring Framework to Spring Boot
-* Add AutoConfigureMockMvc annotation
-* Additional Spring Boot 4 coverage
-* Remove duplicate eager `RequestMatcherProvider` change type
-* Convert JAX-RS annotations to Spring Web annotations
-* Add package changes for modular starters
-* Fix incorrect package declarations
-
-#### rewrite-sql - 2.8.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-struts - 0.23.3
-
-* Updated repository to use OpenRewrite version v8.69.0
-
-#### rewrite-terraform - 3.11.3
-
-* Updated repository to use OpenRewrite version v8.69.0
 
