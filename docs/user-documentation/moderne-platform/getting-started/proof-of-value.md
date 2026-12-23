@@ -4,7 +4,6 @@ sidebar_label: Proof of value process
 description: Describes what a typical proof of value process looks like.
 ---
 
-import ReactPlayer from '@site/src/components/VideoPlayer';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -140,10 +139,6 @@ Many developers use Moderne every day for code search. Need to plan a refactor? 
 This is possible because Moderne treats your code like a data warehouse. Our type-aware search capabilities go far beyond simple text searches. They understand your code's structure, inheritance hierarchies, and semantic relationships. It's effectively like running a database query across your entire codebase.
 
 One of the most powerful applications of search is **impact analysis** – understanding what will be affected before you make changes. Checking the scope of a potential transformation ahead of time gives you confidence before running large-scale refactors or migrations.
-
-To learn more about impact analysis and how to automate it, check out this video:
-
-<ReactPlayer className="reactPlayer" url='https://youtu.be/jMxSWB5jJ5M?t=306' controls="true" />
 
 ### Code Search
 

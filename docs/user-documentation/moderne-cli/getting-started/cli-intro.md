@@ -3,7 +3,6 @@ sidebar_label: Using the Moderne CLI
 description: How to install and configure the Moderne CLI, then sync organizations, build LSTs, run recipes, and commit the results yourself.
 ---
 
-import ReactPlayer from '@site/src/components/VideoPlayer';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -16,8 +15,6 @@ The quickest way to see the CLI in action is the [quickstart](./cli-getting-star
 :::note
 The examples in this guide use the latest version of the Moderne CLI.
 :::
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=fdPX9e2vsFw' controls={true} />
 
 ## Installation and configuration
 
@@ -763,14 +760,6 @@ If you want to learn more about the Moderne CLI, we'd encourage you to check out
 
 * [Layered configuration in the CLI](../how-to-guides/layer-config-cli.md)
 * [Java configuration](../how-to-guides/java.md)
-
-Or watch the following videos:
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=ZHXqYhaB71k' controls="true" />
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=zHlVg9H_JRo' controls="true" />
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=cs-6FJ_mtro' controls="true" />
 
 ## Differences between the Moderne CLI and the OpenRewrite build plugins
 

@@ -4,8 +4,6 @@ description: How to set up and use JavaScript LSTs with the Moderne CLI.
 keywords: [javascript, js, typescript, ts, javascript lsts, javascript refactoring, javascript recipes]
 ---
 
-import ReactPlayer from '@site/src/components/VideoPlayer';
-
 # How to set up and use JavaScript LSTs with the Moderne CLI
 
 Moderne recently announced support for JavaScript and TypeScript LSTs. With this, JavaScript refactoring changes from being _syntax-bound_ to _semantically-aware_ – where recipes can distinguish between lookalike methods, resolve types, and understand dependency graphs.
@@ -13,8 +11,6 @@ Moderne recently announced support for JavaScript and TypeScript LSTs. With this
 In this guide, we'll walk you through how to configure the Moderne CLI to take advantage of this new JavaScript functionality.
 
 As of CLI v4.3.0, the CLI parses JavaScript and TypeScript out of the box, so most users don't need any `moderne.yml` changes to get started. If you're on an older CLI version or you use an explicit `build.steps` configuration, you'll need to [add the JavaScript build step manually](#adding-the-javascript-build-step-manually).
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=b-IJNsozsnA' controls={true} />
 
 ## Prerequisites
 
