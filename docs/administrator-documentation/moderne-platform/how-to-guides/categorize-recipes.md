@@ -109,7 +109,7 @@ There is no `category.yml` file to write and no `recipes.csv` file to generate a
 
 In every language the path runs from shallowest to deepest, and levels that do not exist yet are created on install.
 
-For the full authoring workflow in each language, check out the guides for [writing Python recipes](../../../user-documentation/recipes/authoring-recipes/writing-recipes/writing-python-recipes.md), [writing a JavaScript refactoring recipe](../../../user-documentation/recipes/authoring-recipes/writing-recipes/writing-a-javascript-refactoring-recipe.md), and [writing a C# refactoring recipe](../../../user-documentation/recipes/authoring-recipes/writing-recipes/writing-a-csharp-refactoring-recipe.md).
+For the full authoring workflow in each language, check out the guides for [writing Python recipes](../../../user-documentation/recipes/authoring-recipes/writing-recipes/writing-python-recipes.md), [writing a JavaScript refactoring recipe](https://docs.openrewrite.org/authoring-recipes/writing-a-javascript-refactoring-recipe), and [writing a C# refactoring recipe](../../../user-documentation/recipes/authoring-recipes/writing-recipes/writing-a-csharp-refactoring-recipe.md).
 
 ### Python
 

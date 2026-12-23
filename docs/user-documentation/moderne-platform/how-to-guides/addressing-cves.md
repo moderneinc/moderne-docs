@@ -36,7 +36,7 @@ Now that we have an idea of what we need to do, let's get started!
 
 Before we can fix anything, we need to understand the scope of the problem. How many of our repositories use Jackson? What versions do they use? Are we already using safe versions?
 
-Normally you'd want to spend some time looking for what recipes exist - perhaps by asking [Moddy](../../moddy/moddy-platform.md) or via the [Moderne Platform search](./moderne-platform-search.md).
+Normally you'd want to spend some time looking for what recipes exist - perhaps by asking Moddy or via the [Moderne Platform search](./moderne-platform-search.md).
 
 For the purposes of this guide, however, let's use the [Dependency insight for Gradle and Maven recipe](https://app.moderne.io/recipes/org.openrewrite.java.dependencies.DependencyInsight) as it answers all of the above questions.
 

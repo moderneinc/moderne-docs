@@ -71,16 +71,16 @@ dependencies {
 </TabItem>
 </Tabs>
 
-Check the [latest versions of every OpenRewrite module](../../lists/latest-versions-of-every-openrewrite-module.md) for the current `moderne-recipe-bom` version.
+Check the [latest versions of every OpenRewrite module](../../../../releases/latest-versions-of-every-openrewrite-module.md) for the current `moderne-recipe-bom` version.
 
 ### Why the BOM versions matter
 
 The versions the BOM manages are the versions Moderne tests together. They are also the versions that are loaded together when your recipe is deployed to the marketplace, and when your recipes are run directly. Building against the same set means what you tested locally is what runs at scale.
 
-If your recipe library only depends on open source OpenRewrite modules, import `rewrite-recipe-bom` instead. See [setting up your recipe development environment](./recipe-development-environment.md) for a fuller starter build configuration.
+If your recipe library only depends on open source OpenRewrite modules, import `rewrite-recipe-bom` instead. See [setting up your recipe development environment](https://docs.openrewrite.org/authoring-recipes/recipe-development-environment) for a fuller starter build configuration.
 
 :::info
-`moderne-recipe-bom` and the Moderne recipe modules it manages are distributed through the Code Genome Project, which requires authentication. See [configuring the Code Genome Project repository](../../lists/latest-versions-of-every-openrewrite-module.md#configure-the-code-genome-project-repository) for the repository and credential setup.
+`moderne-recipe-bom` and the Moderne recipe modules it manages are distributed through the Code Genome Project, which requires authentication. See [configuring the Code Genome Project repository](../../../../releases/latest-versions-of-every-openrewrite-module.md#configure-the-code-genome-project-repository) for the repository and credential setup.
 :::
 
 ### Matching versions across language ecosystems
@@ -89,7 +89,7 @@ Some recipe modules have a counterpart published to another package ecosystem. R
 
 The BOM manages only the Maven side, so install the counterpart at the version the BOM resolved for its matching module. For example, `io.moderne.recipe:rewrite-angular` pairs with the npm package `@openrewrite/recipes-angular`, and `org.openrewrite:rewrite-python` pairs with the PyPI package `openrewrite`.
 
-The [latest versions of every OpenRewrite module](../../lists/latest-versions-of-every-openrewrite-module.md#cli-installation) page publishes ready-made `mod config recipes npm install`, `pip install`, and `nuget install` commands, with each counterpart already pinned to the version of its matching Maven module.
+The [latest versions of every OpenRewrite module](../../../../releases/latest-versions-of-every-openrewrite-module.md#cli-installation) page publishes ready-made `mod config recipes npm install`, `pip install`, and `nuget install` commands, with each counterpart already pinned to the version of its matching Maven module.
 
 ## How recipe modules are isolated in the marketplace
 
@@ -135,6 +135,6 @@ Only artifacts requested at a dynamic version – `LATEST` or `RELEASE` – are 
 
 ## Next steps
 
-* [Setting up your recipe development environment](./recipe-development-environment.md): the full build configuration for a new recipe library.
+* [Setting up your recipe development environment](https://docs.openrewrite.org/authoring-recipes/recipe-development-environment): the full build configuration for a new recipe library.
 * [Writing and installing recipes](../../../moderne-platform/how-to-guides/writing-and-installing-recipes.md): publishing your recipe library and deploying it to the Moderne Platform.
-* [Using multiple versions of a library in a project](../advanced-authoring/multiple-versions.md): depending on several versions of the same library within one recipe library.
+* [Using multiple versions of a library in a project](https://docs.openrewrite.org/authoring-recipes/multiple-versions): depending on several versions of the same library within one recipe library.

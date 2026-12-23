@@ -13,7 +13,7 @@ As an administrator (admin) in the Moderne Platform, you have access to a variet
 All of the admin pages can be found by clicking on the gear icon in the top-right corner of the navbar. Clicking on that icon will open up a modal that contains all of the admin pages:
 
 <figure>
-  ![Gear icon dropdown showing admin pages: Connectors, Audit logs, Quarantine, Reports, Access tokens, and Users](./assets/admin-page-modal.png)
+  ![Gear icon dropdown showing admin pages: Connectors, Organization sources, Audit logs, Users, Permissions, Profiling, and Settings](./assets/admin-page-modal.png)
   <figcaption>_Admin link modal_</figcaption>
 </figure>
 
@@ -70,4 +70,13 @@ The users page lets you see who has access to your tenant along with their usern
 <figure>
   ![Users page](./assets/users-page.png)
   <figcaption>_Users page_</figcaption>
+</figure>
+
+## Permissions page
+
+The permissions page lets you choose what people and automations can do in Moderne. You can [change the scopes each role has](../references/user-roles.md#changing-a-roles-scopes), and you can [create and manage Moderne Apps](../how-to-guides/moderne-apps.md).
+
+<figure>
+  ![The Permissions page with Everyone selected, showing a checkbox for each scope](../references/assets/permissions-everyone.png)
+  <figcaption>_Permissions page_</figcaption>
 </figure>

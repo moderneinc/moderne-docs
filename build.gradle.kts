@@ -32,7 +32,7 @@ tasks.register<UpdateLatestVersions>("updateLatestVersions") {
     rewriteTemplatingPom.from(latestPom("org.openrewrite:rewrite-templating"))
     codegenomeUsername = providers.gradleProperty("codegenomeUsername")
     codegenomePassword = providers.gradleProperty("codegenomePassword")
-    markdownFile = layout.projectDirectory.file("docs/user-documentation/recipes/lists/latest-versions-of-every-openrewrite-module.md")
+    markdownFile = layout.projectDirectory.file("docs/releases/latest-versions-of-every-openrewrite-module.md")
     javascriptFile = layout.projectDirectory.file("src/plugins/latest-versions.js")
 }
 

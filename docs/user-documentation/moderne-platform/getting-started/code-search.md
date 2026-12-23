@@ -1,7 +1,7 @@
 ---
 title: Getting started with Code Search
 sidebar_label: Code Search
-description: Learn how to find code by what it calls, uses, and depends on across all of your repositories, save what you find, and let your agents run the same searches.
+description: Learn how to find code by what it calls, uses, and depends on across all of your repositories, and save what you find.
 ---
 
 # Getting started with Code Search
@@ -10,14 +10,14 @@ Imagine you want to find every place your company calls `StringUtils.isEmpty`. I
 
 This is where Moderne Code Search comes into play. Since it's powered by [Trigrep](../../agent-tools/code-search.md#how-code-search-works) and the index it searches is built from your LSTs rather than raw text, it lets you perform **type-aware** searches. That means it can tell whether `isEmpty` is coming from Spring or some other library you don't care about.
 
-This doc will walk you through everything you need to know to get started with Code Search, whether you search from the Moderne Platform, the CLI, or your agent.
+This doc will walk you through everything you need to know to get started with Code Search in the Moderne Platform. If you want your agent to search for you, or you prefer the terminal, check out [Code Search for agents and the CLI](../../agent-tools/code-search.md).
 
 ## Before you begin
 
 * If the left nav bar does not have a **Code search** icon, ask your Moderne admin to enable it.
 * You will need to select an organization to run Code Search against - the Global org will not work.
 * Code Search can only search across repositories whose LST includes a search index.
-  * `mod build` only writes that index when it builds version 3 LSTs, so run `mod config features lst --version 3` first. If the search page reports that some repositories were skipped, rebuild their LSTs that way and republish them.
+  * `mod build` only writes that index when it builds version 3 LSTs. Moderne CLI 4.16.0 and later build them by default. On an earlier version, run `mod config features lst --version 3` first. If the search page reports that some repositories were skipped, rebuild their LSTs as version 3 and republish them.
 
 ## Running a search
 
@@ -81,7 +81,7 @@ Some matches come with a note that explains why they matched. To read it, click 
 
 ### Going to definitions and finding references
 
-In the results or in an open file, you can [go to a symbol's definition or find its references](../../agent-tools/code-navigation.md#code-navigation-in-the-moderne-platform), even when they're in another repository or in a dependency.
+In the results or in an open file, you can [go to a symbol's definition or find its references](./code-navigation.md), even when they're in another repository or in a dependency.
 
 ### Working with tabs
 
@@ -95,30 +95,15 @@ Tabs work like preview tabs in VS Code:
 
 ## Writing queries
 
-The example queries on the search page are the best place to learn the syntax. We'd recommend clicking on one and tweaking it rather than starting from scratch.
+The example queries on the search page are the best place to learn the syntax. We'd recommend clicking on one and tweaking it rather than starting from scratch. Here are a few to get you going:
 
-Some tips to keep in mind when writing or modifying search queries:
+| Query                              | What it finds                                                     |
+|------------------------------------|-------------------------------------------------------------------|
+| `call:*..List.add`                 | Every call to `List.add`, even if you don't know the package      |
+| `dependency:junit:junit:4.x`       | Every use of any JUnit 4 release                                  |
+| `repo:payments ref:java.util.Date` | Every use of `Date` in repositories with `payments` in their name |
 
-* **You don't have to spell out the full package name.** If you only know the class, that's fine:
-  * `call:List.add` finds `List.add` in any package.
-  * `call:requests..get` finds the Python `get` function however it's imported.
-* **Searches follow the type hierarchy.** `call:java.util.Collection.add` also finds `add` called on a `List`, a `Set`, or any other class that implements `Collection`.
-* **You can pick out one overload.** Add an argument list, with `*` for any one argument and `..` for any number. For example, `call:java.util.List.remove(int)` finds removals by index but not by element.
-* **Versions don't have to be exact.**
-  * `dependency:junit:junit:4.x` matches any 4.x release.
-  * `dependency:jackson-databind:^2.15` and `~2.15.1` style ranges work as well.
-  * Maven ranges need quotes: `dependency:"log4j-core:[2.0,2.17.1)"`.
-  * npm packages use an `@` instead: `dependency:lodash@4.x`.
-* **You can mix `dependency:` with the other filters.**
-  * For example, `dependency:guava:29.x call:*..ImmutableList.of` finds every call to `ImmutableList.of` - but only where it came from Guava 29.
-* **Add `repo:` to narrow the search to some repositories.** It matches any part of a repository's origin and path. For example, `repo:payments` limits the search to repositories with `payments` in their name.
-* **Add `select:file` when you only care about which files matched.** It leaves the individual lines out of the results, which keeps things manageable when a query matches thousands of them.
-* **Mainframe code has filters of its own.** For example, `ref.copy:CLMREC` finds every `COPY` of a copybook, `ref.pgm:IDCAMS` finds the JCL steps that run a program, and `call:CLMU010` finds the COBOL statements that call one.
-* **The [Code Search query reference](../../agent-tools/code-search.md#query-reference) has documentation for additional filters.**
-
-:::warning
-You can only use one `call:`, `ref:`, or `sym:` filter per query. If you want to find files that match two of them, search for each with `select:file` and compare the results - or [join the two searches in SQL](../../agent-tools/mcp/remote-server.md#codesearchsql).
-:::
+The [Code Search query reference](../../agent-tools/code-search.md#query-reference) covers every filter and how to combine them.
 
 ## Saving and exporting a search
 
@@ -137,18 +122,7 @@ If you click on it, you'll be taken to a results page where you can see which re
 
 Behind the scenes, a saved search is a [changeset](../references/changesets.md), the same kind of thing a recipe run produces. That means an agent, or anyone using the CLI, can [pull down exactly the repositories that matched](../../moderne-cli/cli-reference.md#mod-git-sync-moderne) and get to work on them.
 
-## Searching from the CLI
+## Next steps
 
-If you have the Moderne CLI set up and connected to the Moderne Platform, you can search an organization from your terminal. The search runs against the Platform's index, so nothing gets synced to your machine:
-
-```bash
-mod search "moderne://Sample Estate" "dependency:junit:junit:4.x"
-```
-
-If you want to save the search so that other people can see it, add the `--save` flag to the end of the command. It'll show up in the activity view just like a search saved from the UI. To give it a name other than the query, add `--name`. Check out the [CLI reference](../../moderne-cli/cli-reference.md#mod-search) for the full set of options for this command.
-
-## Code Search for agents
-
-Agents can also take advantage of Code Search via our [remote MCP server](../../agent-tools/mcp/remote-server.md). The MCP server has access to the LST search index, scoped to whatever organizations and repositories your token can read. Along with `codeSearch`, it has tools for common lookups, like the callers of a method or the classes that implement an interface. Once a search turns something up, the agent can use the [`readFile` tool](../../agent-tools/mcp/remote-server.md#readfile) to pull up more of that file around the match. If it needs to count search results or get a breakdown by repository rather than a list of matches, it can use our [SQL tool](../../agent-tools/mcp/remote-server.md#codesearchsql). An agent can save a search too, which creates the same changeset as **Save and export**.
-
-If your agent can't reach the remote MCP server, it can still run the same searches [through the CLI](#searching-from-the-cli), as long as the CLI is installed and logged in to the Platform.
+* [Go to definitions and find references](./code-navigation.md) from your search results.
+* [Search with your agent or the CLI](../../agent-tools/code-search.md) using the same queries.

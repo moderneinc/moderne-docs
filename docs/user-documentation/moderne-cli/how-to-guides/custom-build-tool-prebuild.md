@@ -25,7 +25,7 @@ That separation is what makes custom build tools possible. Once the tree exists,
 
 ## What a custom-tool prebuild gives you
 
-A hand-authored prebuild gets you correct Java (and optionally Kotlin) parsing, real type attribution from the classpath you supply, and the generic JVM [markers](../../recipes/authoring-recipes/concepts/markers.md) every source set carries: `JavaVersion`, `JavaProject`, and `BuildTool`.
+A hand-authored prebuild gets you correct Java (and optionally Kotlin) parsing, real type attribution from the classpath you supply, and the generic JVM [markers](https://docs.openrewrite.org/concepts-and-explanations/markers) every source set carries: `JavaVersion`, `JavaProject`, and `BuildTool`.
 
 What it doesn't get you are the tool-specific markers like `MavenResolutionResult` and `GradleProject`. Only the native tool steps emit those, because only they ran the tool. Recipes that read those markers won't fire on your repositories. Recipes that read a tool's configuration files directly still work, since those files are in the LST like any other source.
 

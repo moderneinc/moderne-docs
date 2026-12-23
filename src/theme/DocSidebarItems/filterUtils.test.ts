@@ -85,8 +85,8 @@ const mockSidebarItems: PropSidebarItem[] = [
         items: [
           {
             type: 'link',
-            label: 'CLI intro',
-            href: '/user-documentation/moderne-cli/getting-started/cli-intro',
+            label: 'Installing the Moderne CLI',
+            href: '/user-documentation/moderne-cli/getting-started/cli-installation',
           },
         ],
       },

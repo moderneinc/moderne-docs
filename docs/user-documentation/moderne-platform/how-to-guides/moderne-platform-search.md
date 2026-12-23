@@ -47,4 +47,4 @@ Find recipes with specific tags:
 
 ## Natural language search
 
-While the search bar _can_ interpret natural language queries, it isn't optimized for them - so the results are often hit or miss. When you want to search for recipes via more natural language, you should use [Moddy](../../moddy/moddy-platform.md) instead. With Moddy, you can ask questions like, "How can I make my code more secure?" or "Help me upgrade to Spring Boot 4" and it will find and execute the relevant recipes for you.
+While the search bar _can_ interpret natural language queries, it isn't optimized for them - so the results are often hit or miss. When you want to search for recipes via more natural language, you should use Moddy instead. With Moddy, you can ask questions like, "How can I make my code more secure?" or "Help me upgrade to Spring Boot 4" and it will find and execute the relevant recipes for you.

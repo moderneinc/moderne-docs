@@ -11,9 +11,11 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod agent**](#mod-agent)
 * [**mod agent sessions**](#mod-agent-sessions)
 * [**mod agent send**](#mod-agent-send)
+* [**mod agent show**](#mod-agent-show)
 * [**mod agent stop**](#mod-agent-stop)
 * [**mod agent close**](#mod-agent-close)
 * [**mod agent attach**](#mod-agent-attach)
+* [**mod agent record**](#mod-agent-record)
 * [**mod audit**](#mod-audit)
 * [**mod audit builds**](#mod-audit-builds)
 * [**mod audit builds list**](#mod-audit-builds-list)
@@ -62,6 +64,11 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config agents grok launcher delete**](#mod-config-agents-grok-launcher-delete)
 * [**mod config agents grok launcher edit**](#mod-config-agents-grok-launcher-edit)
 * [**mod config agents grok launcher show**](#mod-config-agents-grok-launcher-show)
+* [**mod config agents kilo**](#mod-config-agents-kilo)
+* [**mod config agents kilo launcher**](#mod-config-agents-kilo-launcher)
+* [**mod config agents kilo launcher delete**](#mod-config-agents-kilo-launcher-delete)
+* [**mod config agents kilo launcher edit**](#mod-config-agents-kilo-launcher-edit)
+* [**mod config agents kilo launcher show**](#mod-config-agents-kilo-launcher-show)
 * [**mod config agents kiro**](#mod-config-agents-kiro)
 * [**mod config agents kiro launcher**](#mod-config-agents-kiro-launcher)
 * [**mod config agents kiro launcher delete**](#mod-config-agents-kiro-launcher-delete)
@@ -273,8 +280,6 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod config exec timeout edit**](#mod-config-exec-timeout-edit)
 * [**mod config exec timeout show**](#mod-config-exec-timeout-show)
 * [**mod config features**](#mod-config-features)
-* [**mod config features agent-chat**](#mod-config-features-agent-chat)
-* [**mod config features agent-chat advertise**](#mod-config-features-agent-chat-advertise)
 * [**mod config features build**](#mod-config-features-build)
 * [**mod config features build git-blame**](#mod-config-features-build-git-blame)
 * [**mod config features index-recipes**](#mod-config-features-index-recipes)
@@ -564,6 +569,13 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod navigate symbols**](#mod-navigate-symbols)
 * [**mod prebuild**](#mod-prebuild)
 * [**mod publish**](#mod-publish)
+* [**mod review**](#mod-review)
+* [**mod review start**](#mod-review-start)
+* [**mod review pass**](#mod-review-pass)
+* [**mod review fail**](#mod-review-fail)
+* [**mod review skip**](#mod-review-skip)
+* [**mod review status**](#mod-review-status)
+* [**mod review stop**](#mod-review-stop)
 * [**mod run**](#mod-run)
 * [**mod run-history**](#mod-run-history)
 * [**mod search**](#mod-search)
@@ -596,6 +608,8 @@ description: Auto-generated documentation for all Moderne CLI commands.
 * [**mod devin chat**](#mod-devin-chat)
 * [**mod grok**](#mod-grok)
 * [**mod grok chat**](#mod-grok-chat)
+* [**mod kilo**](#mod-kilo)
+* [**mod kilo chat**](#mod-kilo-chat)
 * [**mod kiro**](#mod-kiro)
 * [**mod kiro chat**](#mod-kiro-chat)
 * [**mod opencode**](#mod-opencode)
@@ -652,6 +666,7 @@ mod [subcommands]
 * `navigate`: Move through code by its symbols, in a working set or an organization in Moderne.
 * `prebuild`: Extracts build metadata without parsing source files.
 * `publish`: Publishes the LST artifacts for one or more projects.
+* `review`: (INCUBATING) Compiles and tests repositories one at a time.
 * `run`: Runs an OpenRewrite recipe on a working set or an organization in Moderne.
 * `run-history`: Get information about the most recent recipe runs. This will be transitioning to **mod audit runs list** eventually. A deprecation notice will be added here when we suggest adopting the alternative.
 * `search`: Do a fast, sophisticated code search across a working set.
@@ -671,6 +686,7 @@ mod [subcommands]
 * `cursor`: (INCUBATING) Launches a Cursor session configured to use **mod** for deterministic multi-repository work.
 * `devin`: (INCUBATING) Launches a Devin CLI session configured to use **mod** for deterministic multi-repository work.
 * `grok`: (INCUBATING) Launches a Grok Build session configured to use **mod** for deterministic multi-repository work.
+* `kilo`: (INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
 * `kiro`: (INCUBATING) Launches a Kiro session configured to use **mod** for deterministic multi-repository work.
 * `opencode`: (INCUBATING) Launches an opencode session configured to use **mod** for deterministic multi-repository work.
 * `pi`: (INCUBATING) Launches a Pi session configured to use **mod** for deterministic multi-repository work.
@@ -692,15 +708,17 @@ mod agent [subcommands]
 
 ### Subcommands
 
-* `sessions`: Lists coding agent sessions on a changeset in Moderne, or on this machine.
-* `send`: Sends a message to a coding agent session.
+* `sessions`: Lists coding agent sessions in a chat in Moderne, or on this machine.
+* `send`: Sends a message, model switch, or effort switch to a coding agent session.
+* `show`: Shows a chart or a briefing in the chat an agent works in.
 * `stop`: Stops a coding agent session.
 * `close`: Closes a coding agent session in Moderne whose process is gone.
 * `attach`: Opens a session on a changeset for a coding agent that mod did not start.
+* `record`: Records an external commit, pull request, or linked issue on the active Moderne chat.
 
 ## mod agent sessions
 
-Lists coding agent sessions on a changeset in Moderne, or on this machine.
+Lists coding agent sessions in a chat in Moderne, or on this machine.
 
 
 
@@ -723,7 +741,7 @@ mod agent sessions --json
 
 | Name | Description |
 | ---- | ----------- |
-| `changeset` |  The changeset whose sessions are listed. Without one, this machine's sessions are listed. |
+| `chat` |  The chat whose sessions are listed. Without one, this machine's sessions are listed. |
 
 ### Options
 
@@ -734,10 +752,10 @@ mod agent sessions --json
 
 ## mod agent send
 
-Sends a message to a coding agent session.
+Sends a message, model switch, or effort switch to a coding agent session.
 
 
-The agent reads it whatever it is doing. A message from an agent's session ends with the command that answers it.
+The agent reads it whatever it is doing. A message from an agent's session ends with the command that answers it. Use --model or --effort to change the model or reasoning effort of a running session.
 
 ### Usage
 
@@ -748,6 +766,12 @@ mod agent send [parameters]
 ### Examples
 
 ```
+mod agent send 20261027120000-AbCdE "Rebase on the changeset before you push again"
+
+mod agent send 20261027120000-AbCdE --model anthropic/claude-opus-5-5
+
+mod agent send 20261027120000-AbCdE --effort high
+
 mod agent send 20261027120000-AbCdE/20261027121500-FgHiJ "Rebase on the changeset before you push again"
 ```
 
@@ -755,8 +779,44 @@ mod agent send 20261027120000-AbCdE/20261027121500-FgHiJ "Rebase on the changese
 
 | Name | Description |
 | ---- | ----------- |
-| `session` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
+| `chat` |  The session as **mod agent sessions** lists it. A session on this machine also goes by its own id. |
 | `message` |  What the agent is told. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--effort` |  Switch the running session's reasoning effort for subsequent turns. |
+| `-m`, `--model` |  Switch the running session to this model for subsequent turns. |
+
+
+## mod agent show
+
+Shows a chart or a briefing in the chat an agent works in.
+
+
+An agent runs this command. It takes the arguments of Moderne's showChart or showBriefing tool as a JSON file, and sends the CSV files they name along.
+
+### Usage
+
+```
+mod agent show [parameters]
+```
+
+### Examples
+
+```
+mod agent show chart chart.json
+
+mod agent show briefing briefing.json
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `kind` |  What to show: chart, briefing. |
+| `arguments` |  A JSON file of the tool's arguments. It names CSV files by their path in the current directory. |
 
 
 
@@ -855,6 +915,44 @@ mod agent attach 20261027120000-AbCdE --session 20261027121500-FgHiJ --inbox /pa
 | `--inbox` |  The directory the session's messages are written to. |
 | `--json` |  Print the session as JSON. |
 | `--session` |  Picks up this session again, keeping its address. Messages sent while it was away arrive. |
+
+
+## mod agent record
+
+Records an external commit, pull request, or linked issue on the active Moderne chat.
+
+
+Associates commits, pull requests, or issue tickets (such as Jira) created by external scripts or customer skills with the orchestrating Moderne chat. Reads MOD\_PARENT\_CHANGESET from the environment when --chat is omitted.
+
+### Usage
+
+```
+mod agent record
+```
+
+### Examples
+
+```
+mod agent record --pr https://github.com/acme/payments/pull/412 --issue https://jira.acme.com/browse/PAY-421
+
+mod agent record --commit abc1234 --branch main --title "Upgrade Gradle 9"
+```
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--branch` |  Head/source branch name. |
+| `--chat`, `--remote`, `--changeset` |  The Moderne chat/changeset id. Defaults to MOD\_PARENT\_CHANGESET or .moderne/repos-lock.csv. |
+| `--commit` |  Direct commit SHA (or URL) to record for --repo (or current directory). |
+| `--draft` |  Mark recorded pull request(s) as draft. |
+| `--file` |  Repository-relative path of a file modified by this delivery (capped at 50). Repeatable. |
+| `--issue` |  Linked issue/ticket key or URL (e.g. PAY-421 or https://jira.example.com/browse/PAY-421). Repeatable. |
+| `--json` |  Print the recorded payload as JSON. |
+| `--pr` |  Pull request URL to record. Repeatable. |
+| `--repo` |  Local git repository directory used to infer origin, path, and branch when --commit is given. |
+| `--title` |  Pull request title or commit subject. |
+| `--wave` |  Optional wave grouping key so items across separate calls stay in one delivery card. |
 
 
 ## mod audit
@@ -1209,6 +1307,7 @@ mod config agents [subcommands]
 * `cursor`: Configures how Cursor is started.
 * `devin`: Configures how the Devin CLI is started.
 * `grok`: Configures how Grok Build is started.
+* `kilo`: Configures how Kilo is started.
 * `kiro`: Configures how Kiro is started.
 * `opencode`: Configures how opencode is started.
 * `pi`: Configures how Pi is started.
@@ -1254,11 +1353,11 @@ mod config agents amp [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents amp launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1271,7 +1370,7 @@ mod config agents amp launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents amp launcher delete
@@ -1289,10 +1388,12 @@ mod config agents amp launcher delete
 
 ## mod config agents amp launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1305,6 +1406,10 @@ mod config agents amp launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1314,7 +1419,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1345,11 +1450,11 @@ mod config agents claude [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents claude launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1362,7 +1467,7 @@ mod config agents claude launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents claude launcher delete
@@ -1380,10 +1485,12 @@ mod config agents claude launcher delete
 
 ## mod config agents claude launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1396,6 +1503,10 @@ mod config agents claude launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1405,7 +1516,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1436,11 +1547,11 @@ mod config agents codex [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents codex launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1453,7 +1564,7 @@ mod config agents codex launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents codex launcher delete
@@ -1471,10 +1582,12 @@ mod config agents codex launcher delete
 
 ## mod config agents codex launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1487,6 +1600,10 @@ mod config agents codex launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1496,7 +1613,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1527,11 +1644,11 @@ mod config agents copilot [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents copilot launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1544,7 +1661,7 @@ mod config agents copilot launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents copilot launcher delete
@@ -1562,10 +1679,12 @@ mod config agents copilot launcher delete
 
 ## mod config agents copilot launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1578,6 +1697,10 @@ mod config agents copilot launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1587,7 +1710,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1618,11 +1741,11 @@ mod config agents cursor [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents cursor launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1635,7 +1758,7 @@ mod config agents cursor launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents cursor launcher delete
@@ -1653,10 +1776,12 @@ mod config agents cursor launcher delete
 
 ## mod config agents cursor launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1669,6 +1794,10 @@ mod config agents cursor launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1678,7 +1807,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1709,11 +1838,11 @@ mod config agents devin [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents devin launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1726,7 +1855,7 @@ mod config agents devin launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents devin launcher delete
@@ -1744,10 +1873,12 @@ mod config agents devin launcher delete
 
 ## mod config agents devin launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1760,6 +1891,10 @@ mod config agents devin launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1769,7 +1904,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1800,11 +1935,11 @@ mod config agents grok [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents grok launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1817,7 +1952,7 @@ mod config agents grok launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents grok launcher delete
@@ -1835,10 +1970,12 @@ mod config agents grok launcher delete
 
 ## mod config agents grok launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1851,6 +1988,10 @@ mod config agents grok launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1860,7 +2001,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1873,6 +2014,103 @@ Displays the launcher of the agent.
 
 ```
 mod config agents grok launcher show
+```
+
+
+
+## mod config agents kilo
+
+Configures how Kilo is started.
+
+
+### Usage
+
+```
+mod config agents kilo [subcommands]
+```
+
+
+### Subcommands
+
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
+
+## mod config agents kilo launcher
+
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
+
+
+### Usage
+
+```
+mod config agents kilo launcher [subcommands]
+```
+
+
+### Subcommands
+
+* `delete`: Removes the launcher of the agent.
+* `edit`: Configures how the agent is started.
+* `show`: Displays the launcher of the agent.
+
+## mod config agents kilo launcher delete
+
+Removes the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents kilo launcher delete
+```
+
+
+
+## mod config agents kilo launcher edit
+
+Configures how the agent is started.
+
+
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+
+On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
+
+### Usage
+
+```
+mod config agents kilo launcher edit [parameters]
+```
+
+### Examples
+
+```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
+mod config agents claude launcher edit ~/bin/claude-launcher.sh
+
+mod config agents claude launcher edit C:\tools\claude-launcher.cmd
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
+
+
+
+## mod config agents kilo launcher show
+
+Displays the launcher of the agent.
+
+
+### Usage
+
+```
+mod config agents kilo launcher show
 ```
 
 
@@ -1891,11 +2129,11 @@ mod config agents kiro [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents kiro launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1908,7 +2146,7 @@ mod config agents kiro launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents kiro launcher delete
@@ -1926,10 +2164,12 @@ mod config agents kiro launcher delete
 
 ## mod config agents kiro launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -1942,6 +2182,10 @@ mod config agents kiro launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -1951,7 +2195,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -1982,11 +2226,11 @@ mod config agents opencode [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents opencode launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -1999,7 +2243,7 @@ mod config agents opencode launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents opencode launcher delete
@@ -2017,10 +2261,12 @@ mod config agents opencode launcher delete
 
 ## mod config agents opencode launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -2033,6 +2279,10 @@ mod config agents opencode launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -2042,7 +2292,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -2073,11 +2323,11 @@ mod config agents pi [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents pi launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -2090,7 +2340,7 @@ mod config agents pi launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents pi launcher delete
@@ -2108,10 +2358,12 @@ mod config agents pi launcher delete
 
 ## mod config agents pi launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -2124,6 +2376,10 @@ mod config agents pi launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -2133,7 +2389,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -2164,11 +2420,11 @@ mod config agents vscode [subcommands]
 
 ### Subcommands
 
-* `launcher`: Configures a script that starts the agent in place of its executable.
+* `launcher`: Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 ## mod config agents vscode launcher
 
-Configures a script that starts the agent in place of its executable.
+Configures how the agent is started: by a script, in its desktop app, or in the terminal.
 
 
 ### Usage
@@ -2181,7 +2437,7 @@ mod config agents vscode launcher [subcommands]
 ### Subcommands
 
 * `delete`: Removes the launcher of the agent.
-* `edit`: Configures the script that starts the agent in place of its executable.
+* `edit`: Configures how the agent is started.
 * `show`: Displays the launcher of the agent.
 
 ## mod config agents vscode launcher delete
@@ -2199,10 +2455,12 @@ mod config agents vscode launcher delete
 
 ## mod config agents vscode launcher edit
 
-Configures the script that starts the agent in place of its executable.
+Configures how the agent is started.
 
 
-The script is started with the agent's arguments, including **--version**, and must pass them on to the agent.
+**desktop** opens the agent's desktop app, for Claude Code, Codex and GitHub Copilot, and **terminal** starts the agent's own executable. Without either, a chat asks which to use the first time it finds both. To use a script named desktop or terminal, write it as **./desktop**.
+
+A script stands in for the agent's executable. It is started with the agent's arguments, including **--version**, and must pass them on to the agent.
 
 On Linux and macOS, end it with **exec \<agent> "$@"**. On Windows, end a batch file with **\<agent> %%\*** or a PowerShell script with **& \<agent> @args; exit $LASTEXITCODE**, or use a program.
 
@@ -2215,6 +2473,10 @@ mod config agents vscode launcher edit [parameters]
 ### Examples
 
 ```
+mod config agents claude launcher edit desktop
+
+mod config agents claude launcher edit terminal
+
 mod config agents claude launcher edit ~/bin/claude-launcher.sh
 
 mod config agents claude launcher edit C:\tools\claude-launcher.cmd
@@ -2224,7 +2486,7 @@ mod config agents claude launcher edit C:\tools\claude-launcher.cmd
 
 | Name | Description |
 | ---- | ----------- |
-| `launcher` |  The script that starts the agent. |
+| `desktop\|terminal\|script` |  How to start the agent: desktop, terminal, or the script that starts it. |
 
 
 
@@ -3315,7 +3577,7 @@ mod config build bazel timeout show
 (INCUBATING) Configure Bazel persistent workers for LST mini-builds.
 
 
-When enabled, Bazel serves the per-target mini-builds that produce LSTs from long-lived worker JVMs instead of starting a JVM per target. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action. Disabled by default. The number of JVM workers and of Python workers of each kind Bazel runs at once can each be limited.
+When enabled, Bazel serves the per-target mini-builds that produce LSTs from long-lived worker JVMs instead of starting a JVM per target. Enabling workers re-parses every target once, because it changes the cache key of every mini-build action. Disabled by default. The number of JVM workers and of Python workers of each kind Bazel runs at once can each be limited, and the type-table workers apart from the rest.
 
 ### Usage
 
@@ -3367,9 +3629,11 @@ mod config build bazel workers edit
 | Name | Description |
 | ---- | ----------- |
 | `--enabled` |  Whether to use persistent workers. |
-| `--jvm-max-instances` |  The most JVM workers Bazel runs at once, applied separately to source-set and type-table workers. Bazel's default applies when unset. |
+| `--jvm-max-instances` |  The most JVM workers Bazel runs at once, applied separately to source-set and type-table workers: a count, or HOST\_CPUS optionally followed by - or \* and a number, such as HOST\_CPUS\*.5, which Bazel resolves against the CPUs it detects. Bazel's default applies when unset. |
+| `--jvm-type-table-max-instances` |  The most JVM type-table workers Bazel runs at once, in place of --jvm-max-instances. Every header jar's table is built by one, first-party jars included, and source sets wait for their dependencies' tables, so a cap below --jvm-max-instances suits only a build with few jars, where a worker left idle holds its memory until the build ends. |
 | `--local` |  Apply this command recursively to all repositories found within the specified directory path, modifying each repository's git-ignored file **.moderne/moderne-uncommitted.yml**<br/>Has no impact on the global configuration. |
-| `--python-max-instances` |  The most Python workers Bazel runs at once, applied separately to source-set and type-table workers. Bazel's default applies when unset. |
+| `--python-max-instances` |  The most Python workers Bazel runs at once, applied separately to source-set and type-table workers, as --jvm-max-instances takes it. Bazel's default applies when unset. |
+| `--python-type-table-max-instances` |  The most Python type-table workers Bazel runs at once, in place of --python-max-instances. |
 | `--save` |  Apply the operation to the file **.moderne/moderne.yml** which can be committed to source control as opposed to the git-ignored variant.<br/>Can only be used with `--local`.<br/>Has no effect on the global configuration. |
 
 
@@ -6329,49 +6593,12 @@ mod config features [subcommands]
 
 ### Subcommands
 
-* `agent-chat`: Configure agent chat features.
 * `build`: Configure what LST builds record.
 * `index-recipes`
 * `inline-diff`: Configure inline diff rendering in the terminal.
 * `lst`: Configure the LST serialization format version.
 * `no-maven-central`: (DEPRECATED) Use mod config build maven settings edit instead.
 * `pre-study`: Configure data table aggregation during recipe runs.
-
-## mod config features agent-chat
-
-Configure agent chat features.
-
-
-### Usage
-
-```
-mod config features agent-chat [subcommands]
-```
-
-
-### Subcommands
-
-* `advertise`: Configure whether a chat announces itself in Moderne when it starts.
-
-## mod config features agent-chat advertise
-
-Configure whether a chat announces itself in Moderne when it starts.
-
-
-When enabled, a chat on its own revision opens its session in Moderne as it starts. People and agents can then find the chat, message it and attach to it before it changes anything. The revision is in the organization named with **--org**, or else in the Global Organization.
-
-### Usage
-
-```
-mod config features agent-chat advertise
-```
-
-### Options
-
-| Name | Description |
-| ---- | ----------- |
-| `--enabled` |  |
-
 
 ## mod config features build
 
@@ -6387,14 +6614,14 @@ mod config features build [subcommands]
 
 ### Subcommands
 
-* `git-blame`: Configure cloning repositories with the history line blame needs.
+* `git-blame`: (DEPRECATED) Git history is now collected by default via blobless clones.
 
 ## mod config features build git-blame
 
-Configure cloning repositories with the history line blame needs.
+(DEPRECATED) Git history is now collected by default via blobless clones.
 
 
-When enabled, **mod git sync** makes full clones instead of treeless ones, so that **mod build** records for every line of a source file the commit that last changed it, as **git blame** would. A build records what the clone on disk has the history for: every line's commit in a full clone, each file's commits in a clone with its trees, and otherwise the commits alone. Repositories already cloned keep the clone they have. Disabled by default.
+(DEPRECATED) **mod git sync** now defaults to **--filter=blob:none --depth=1000**, recording per-file commit history automatically. Pass **--filter=none** to **git sync** when line-level blame is needed. This feature flag is deprecated and has no effect.
 
 ### Usage
 
@@ -6452,7 +6679,7 @@ mod config features inline-diff
 Configure the LST serialization format version.
 
 
-Controls the on-disk LST format. Version 3 is a partition-backed binary format with lazy deserialization and Zstd compression: JDK and library types are pre-built into partitions and shared across parsers and template engines, reducing parse time and serialization size. When set to 3, v2 LSTs downloaded by mod git sync are automatically converted before recipe runs, and mod build produces LSTs in the configured format.
+Controls the on-disk LST format (defaults to version 3). Version 3 is a partition-backed binary format with lazy deserialization and Zstd compression: JDK and library types are pre-built into partitions and shared across parsers and template engines, reducing parse time and serialization size. When set to 3 (the default), mod build produces V3 LSTs while existing V2 LSTs continue to be read directly without automatic conversion. Pass **--version=2** to produce legacy V2 LSTs instead.
 
 ### Usage
 
@@ -9959,7 +10186,7 @@ mod config recipes artifacts go show
 Pack the build of a recipe project into a zip that runs as it is wherever it is put.
 
 
-The zip holds the project's jars and everything they run with, the recipes they provide, and what built them. Put it in another working set's **.moderne/recipes/** to run its recipes there in place of any published under the same names, or push it to Moderne to run it once. A pip project's zip holds its sdist in place of jars, and the sdist is built wherever the zip is put. An npm project cannot be bundled.
+The zip holds the project's jars and everything they run with, the recipes they provide, and what built them. Put it in another working set's **.moderne/recipes/** to run its recipes there in place of any published under the same names, or push it to Moderne to run it once. A pip project's zip holds its sdist in place of jars, and an npm project's the package npm pack makes. Either is installed wherever the zip is put.
 
 ### Usage
 
@@ -9979,7 +10206,7 @@ mod config recipes bundle push .moderne/recipes/rewrite-spring
 
 | Name | Description |
 | ---- | ----------- |
-| `project` |  The directory of a Gradle, Maven or pip recipe project. It is built first when its source changed. |
+| `project` |  The directory of a Gradle, Maven, npm or pip recipe project. It is built first when its source changed. |
 
 ### Options
 
@@ -10015,7 +10242,7 @@ mod config recipes bundle push .moderne/recipes/rewrite-spring
 
 | Name | Description |
 | ---- | ----------- |
-| `project` |  The directory of a Gradle, Maven or pip recipe project. It is built first when its source changed. |
+| `project` |  The directory of a Gradle, Maven, npm or pip recipe project. It is built first when its source changed. |
 
 
 
@@ -12149,6 +12376,8 @@ mod git checkout [parameters]
 mod git checkout /path/to/project
 
 mod git checkout /path/to/project --changeset --name "Java 25"
+
+mod git checkout /path/to/clones --changeset --name "Java 25"
 ```
 
 ### Parameters
@@ -12211,7 +12440,7 @@ mod git commit /path/to/project -m "commit message"
 | `-m`, `--message` |  The commit message to use. |
 | `--no-gpg-sign` |  Override **commit.gpgsign** configuration and create an unsigned commit. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
-| `-S`, `--gpg-sign` |  GPG sign the commit. Uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |
+| `-S`, `--gpg-sign` |  Sign the commit. For ssh, signs with the key named by **user.signingkey** or **gpg.ssh.defaultKeyCommand**. Otherwise uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |
 | `--search` |  A search run ID to filter repositories to only those with matches. |
 | `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
 
@@ -12283,7 +12512,7 @@ mod git pull /path/to/project
 | `--gpg-private-key-path` |  Path to an armored PGP private key file for signing. Implies **--gpg-sign**. |  |
 | `--no-gpg-sign` |  Override **commit.gpgsign** configuration and create an unsigned commit. |  |
 | `--rebase` |  Pull with rebase or not. | `github.com` |
-| `-S`, `--gpg-sign` |  GPG sign the commit. Uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |  |
+| `-S`, `--gpg-sign` |  Sign the commit. For ssh, signs with the key named by **user.signingkey** or **gpg.ssh.defaultKeyCommand**. Otherwise uses the local GPG keyring, or a key file if **--gpg-private-key-path** is provided. |  |
 
 
 ## mod git push
@@ -12552,8 +12781,8 @@ mod git sync csv /path/to/working-set github://github.com/openrewrite
 
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
-| `--depth` |  Equivalent to the **git clone --depth** option. |  |
-| `--filter` |  Equivalent to the **git clone --filter** option. Defaults to **tree:0**, or to a full clone while **mod config features build git-blame** is enabled. |  |
+| `--depth` |  Equivalent to the **git clone --depth** option. Defaults to **1000** to bound history on large monorepos while keeping full history on smaller repositories; pass **--depth=0** for unbounded history. |  |
+| `--filter` |  Equivalent to the **git clone --filter** option. Defaults to **blob:none** so builds record per-file commit history without downloading historical blobs; pass **--filter=none** for a full-blob clone (enabling line-level blame). |  |
 | `--limit` |  (DEPRECATED) Has no effect. |  |
 | `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |  |
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |  |
@@ -12574,7 +12803,7 @@ Synchronizes an organization or a changeset from Moderne.
 
 A directory is created for every repository. The LST is downloaded too. Many code transformations and analyses can be done with just the LST since it is a superset of the text of the repository.
 
-**--organization** limits the sync to one organization. **--changeset** limits it to the repositories with results in a changeset. With sources they are checked out to the changeset's branch. Pushes then go to the changeset. Beside **--changeset**, **--repository** can also name a repository without results. A push from that repository adds it to the changeset. With LSTs only the changes go to **.moderne/run** for **mod git apply**.
+**--organization** limits the sync to one organization. **--repository** limits it to the repositories it names. **--changeset** limits it to the repositories with results in a changeset. With sources they are checked out to the changeset's branch. Pushes then go to the changeset. Beside **--changeset**, **--repository** can also name a repository without results. A push from that repository adds it to the changeset. With LSTs only the changes go to **.moderne/run** for **mod git apply**.
 
 ### Usage
 
@@ -12586,6 +12815,8 @@ mod git sync moderne [parameters]
 
 ```
 mod git sync moderne /path/to/organization --organization <ORG_NAME>
+
+mod git sync moderne /path/to/working-set --organization ALL/Payments --repository acme/billing --with-sources
 
 mod git sync moderne /path/to/working-set --changeset 20260924153000-Ab1cD --with-sources
 
@@ -12604,8 +12835,8 @@ mod git sync moderne /path/to/working-set --changeset 20260924153000-Ab1cD --org
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
 | `--changeset` |  Sync only the repositories with results in this changeset. The id is the changeset's id in Moderne. | `20260924153000-Ab1cD` |
-| `--depth` |  Equivalent to the **git clone --depth** option. |  |
-| `--filter` |  Equivalent to the **git clone --filter** option. Defaults to **tree:0**, or to a full clone while **mod config features build git-blame** is enabled. |  |
+| `--depth` |  Equivalent to the **git clone --depth** option. Defaults to **1000** to bound history on large monorepos while keeping full history on smaller repositories; pass **--depth=0** for unbounded history. |  |
+| `--filter` |  Equivalent to the **git clone --filter** option. Defaults to **blob:none** so builds record per-file commit history without downloading historical blobs; pass **--filter=none** for a full-blob clone (enabling line-level blame). |  |
 | `--limit` |  (DEPRECATED) Has no effect. |  |
 | `--organization`, `--org` |  Only the repositories of this organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. **mod config moderne organizations show** lists them. |  |
 | `--parallel` |  (INCUBATING) Run the command in parallel. Setting this option to 2 or more causes the command to run with a fixed-size thread pool with that many threads. Setting this to 1 causes the command to run sequentially. Setting this to 0 runs the command with a thread pool sized to the number of CPU cores on your machine. Setting this to a negative number runs the command with a fixed-size thread pool equal to the number of CPU cores minus the absolute value of that number. For example, `-1` runs the command with (cores-1) threads. |  |
@@ -13216,6 +13447,233 @@ mod publish /path/to/ws --sync-csv=github://github.com/openrewrite
 | `--shard` |  Work through only shard i of M of the repository list, for example 3/8 (i counts from 1, and 0 is read as M, so a job index that counts from 0 still covers the list), so M tasks split one repos.csv without coordinating. A repository's shard is the SHA-256 of `origin\|path\|branch` (origin and path lowercased, any partition removed, the branch blank when the row has none), leading 8 bytes as an unsigned number, modulo M, plus 1. It depends on that row alone and is the same on every machine. Applied after --organization. |
 | `--sync-csv` |  Work through a repos.csv one repository at a time: clone, build, publish, record the result in the artifact store's repos-lock.csv, and delete the repository directory before moving to the next, so the workspace never holds more than the repository in flight. A repository is skipped when its repos-lock.csv row already records the remote HEAD, was built by this CLI version, and was a reproducible build, unless --full. A repository listed under several organizations is built once, and every one of its rows records that publish. Without a value, the csv is the repos.csv in the configured artifact store, which must exist either way. A **github://\<host>/\<org>** value writes a GitHub organization's repositories to that repos.csv first. Put the working-set path before this option. |
 | `--trace-tag` |  Tags to add to the trace.csv emitted by this command. Each tag becomes a key in the JSON object of the tags column. Repeat the option to add multiple tags. |
+
+
+## mod review
+
+(INCUBATING) Compiles and tests repositories one at a time.
+
+
+Each repository comes with one command that compiles it and one that runs its tests. You run them, fix what fails and say how it went, and the next one comes. A review of a changeset keeps one repository on disk at a time, and every verdict goes to the changeset in Moderne as a row of the data table io.moderne.RepositoryReviews.
+
+### Usage
+
+```
+mod review [subcommands]
+```
+
+
+### Subcommands
+
+* `start`: (INCUBATING) Starts a review and brings its first repository.
+* `pass`: (INCUBATING) Records that the repository is as it should be, and brings the next.
+* `fail`: (INCUBATING) Records what is wrong with the repository, and brings the next.
+* `skip`: (INCUBATING) Records that the repository cannot be judged here, and brings the next.
+* `status`: (INCUBATING) Shows the repository under review again, and how far the review is.
+* `stop`: (INCUBATING) Ends the review and leaves the repository where it is.
+
+## mod review start
+
+(INCUBATING) Starts a review and brings its first repository.
+
+
+Without **--changeset** or a recipe run, it reviews every repository in the directory.
+
+### Usage
+
+```
+mod review start [parameters]
+```
+
+### Examples
+
+```
+mod review start /path/to/project
+
+mod review start ./java-25 --changeset 20260924153000-Ab1cD
+
+mod review start ./java-25 --changeset 20260924153000-Ab1cD --shard 1/4
+
+mod review start /path/to/working-set --last-recipe-run
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  A git repository or a working set directory of git repositories. | `/path/to/project` |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--changeset` |  Review the repositories this changeset holds a change for. The directory must be new or empty. It becomes the repository under review, and each verdict replaces what it holds with the next. |
+| `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
+| `--recipe-run` |  A recipe run ID listed by **mod run-history** |
+| `--shard` |  Review only shard i of M. For example 3/8. This splits the repositories across M reviews that can go on at once. Each shard of a changeset needs a directory of its own. i counts from 1. |
+
+
+## mod review pass
+
+(INCUBATING) Records that the repository is as it should be, and brings the next.
+
+
+What was not pushed from a changeset's repository is discarded.
+
+### Usage
+
+```
+mod review pass [parameters]
+```
+
+### Examples
+
+```
+mod review pass ./java-25
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `path` |  The directory the review was started in. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--reason` |  Anything worth knowing about how it passed. |
+| `--shard` |  The shard the review was started with, for a directory that has several. |
+
+
+## mod review fail
+
+(INCUBATING) Records what is wrong with the repository, and brings the next.
+
+
+What was not pushed from a changeset's repository is discarded.
+
+### Usage
+
+```
+mod review fail [parameters]
+```
+
+### Examples
+
+```
+mod review fail ./java-25 --reason "OrderServiceTest fails on a null currency"
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `path` |  The directory the review was started in. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--reason` |  What is wrong, in a sentence someone else can act on. |
+| `--shard` |  The shard the review was started with, for a directory that has several. |
+
+
+## mod review skip
+
+(INCUBATING) Records that the repository cannot be judged here, and brings the next.
+
+
+This is for what this machine lacks, not for a repository that fails.
+
+### Usage
+
+```
+mod review skip [parameters]
+```
+
+### Examples
+
+```
+mod review skip ./java-25 --reason "its tests need Docker"
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `path` |  The directory the review was started in. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--reason` |  What kept it from being judged. |
+| `--shard` |  The shard the review was started with, for a directory that has several. |
+
+
+## mod review status
+
+(INCUBATING) Shows the repository under review again, and how far the review is.
+
+
+It brings the repository back when it is not there, as after a sync that failed.
+
+### Usage
+
+```
+mod review status [parameters]
+```
+
+### Examples
+
+```
+mod review status ./java-25
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `path` |  The directory the review was started in. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--shard` |  The shard the review was started with, for a directory that has several. |
+
+
+## mod review stop
+
+(INCUBATING) Ends the review and leaves the repository where it is.
+
+
+The verdicts already on a changeset stay there.
+
+### Usage
+
+```
+mod review stop [parameters]
+```
+
+### Examples
+
+```
+mod review stop ./java-25
+```
+
+### Parameters
+
+| Name | Description |
+| ---- | ----------- |
+| `path` |  The directory the review was started in. |
+
+### Options
+
+| Name | Description |
+| ---- | ----------- |
+| `--shard` |  The shard the review was started with, for a directory that has several. |
 
 
 ## mod run
@@ -14167,7 +14625,7 @@ mod study moderne://changeset/<CHANGESET_ID> --data-table SourcesFileResults --s
 | `--gzip` |  Gzip-compress the CSV output (.csv.gz). |
 | `--json` |  Output the data table in JSON format with the specified fields. If no value is provided, all columns from the data table will be kept. |
 | `--last-recipe-run` |  Select the ID of the last recipe run. The last recipe run is determined from the whole repository group, not on an individual repository basis. |
-| `-m`, `--max` |  The most rows to print. Up to 10,000. For changesets in Moderne. |
+| `-m`, `--max` |  The most rows to print, as CSV. For a changeset in Moderne, up to 10,000. |
 | `-o`, `--output-file` |  Where to write the data table. The extension picks the format. For example **.xlsx** for Excel. |
 | `--patches` |  Write each repository's whole patch under **.moderne/run/\<changesetId>**, and list those it could not write in its skipped.csv. For changesets in Moderne. |
 | `--recipe-run` |  A recipe run ID listed by **mod run-history** |
@@ -14560,8 +15018,10 @@ mod amp chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14621,9 +15081,11 @@ mod claude chat /path/to/working-set --resume --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Claude Code runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--resume` |  Resume the newest Claude Code session in the directory, or the one named by id or name. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14683,9 +15145,11 @@ mod codex chat /path/to/working-set --model gpt-5.5-codex --effort high --resume
 | `-m`, `--model` |  The model Codex runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--resume` |  Resume the newest Codex session in the directory, or the one named by id or name. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14745,9 +15209,11 @@ mod copilot chat /path/to/working-set --resume
 | `-m`, `--model` |  The model Copilot runs with. A new session starts on Copilot Fusion. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
 | `--resume` |  Resume the newest Copilot session, or the one named by id, id prefix or name. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14803,8 +15269,10 @@ mod cursor chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14861,8 +15329,10 @@ mod devin chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Devin runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14919,8 +15389,71 @@ mod grok chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Grok runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
+| `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
+| `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
+
+
+## mod kilo
+
+(INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
+
+
+
+
+### Usage
+
+```
+mod kilo [subcommands]
+```
+
+
+### Subcommands
+
+* `chat`: (INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
+
+## mod kilo chat
+
+(INCUBATING) Launches a Kilo session configured to use **mod** for deterministic multi-repository work.
+
+
+The agent works on what the directory holds. All its tool use is approved up front. With a Moderne login it can also search and run recipes in Moderne. It syncs a changeset when it needs to build or test. Moderne lists the agent on any changeset it checks out.
+
+### Usage
+
+```
+mod kilo chat [parameters]
+```
+
+### Examples
+
+```
+mod kilo chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
+
+mod kilo chat /path/to/working-set --detached
+```
+
+### Parameters
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `path` |  The working set or git repository the agent works in. The directory is created if missing. | `/path/to/working-set` |
+| `-- agent-option` |  Options after **--** go to the agent's own command line as they are, after the ones mod gives it. |  |
+
+### Options
+
+| Name | Description | Example |
+| ---- | ----------- | ---------- |
+| `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
+| `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
+| `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -14978,8 +15511,10 @@ mod kiro chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `-m`, `--model` |  The model Kiro runs with. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -15020,6 +15555,8 @@ mod opencode chat [parameters]
 ```
 mod opencode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 
+mod opencode chat /path/to/working-set --resume
+
 mod opencode chat /path/to/working-set --detached
 ```
 
@@ -15035,10 +15572,15 @@ mod opencode chat /path/to/working-set --detached
 | Name | Description | Example |
 | ---- | ----------- | ---------- |
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
+| `--effort` |  How hard the model reasons, such as low, medium, high or max. |  |
+| `-m`, `--model` |  The model OpenCode runs with, in provider/model or provider/model#variant form. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--resume` |  Resume the newest OpenCode session in this directory, or the session named by id. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -15094,8 +15636,10 @@ mod pi chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--unattended` |  Run the prompt to completion and exit. Requires **--prompt**. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
@@ -15151,8 +15695,10 @@ mod vscode chat /path/to/working-set --org <ORG_NAME> --prompt "<PROMPT>"
 | `--detached` |  Start the agent with no terminal, for a program that drives it over the Agent Client Protocol (ACP): this command relays ACP between its standard input and output and the agent's ACP server, adds Moderne's MCP server to each session when a tenant is configured, and writes everything else to standard error. The program starts, loads and prompts the sessions, so a detached chat takes no prompt, resumes nothing and opens no window. It ends the agent when its standard input closes, and exits with the agent's exit code. |  |
 | `-n`, `--name` |  What this chat reads as in Moderne's activity. Defaults to the first line of the prompt. | `Upgrade to Java 25` |
 | `--no-preflight` |  Skip the readiness checks that run before the agent starts. |  |
-| `--organization`, `--org` |  The organization in Moderne the agent works on. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
+| `--organization`, `--org` |  The organization in Moderne the agent works on. With **--remote**, the default is that chat's organization. An organization is named by its id or its name. For example **ALL/Financial Services** or **Financial Services**. | `ALL/Financial Services` |
 | `--prompt` |  The prompt the session starts with. Say what the work is and when it is done. **@\<file>** reads it from a file. |  |
+| `--remote` |  Attach this chat to a remote Moderne conversation, backfilling history if needed. |  |
+| `--security` |  Work on security: find vulnerabilities, judge whether each can be exploited, fix them and prove the fixes. The agent also reads the security guide, which mod writes to .moderne/SECURITY.md, and an agent that has a model for security work, such as Codex's Daybreak, runs with it. |  |
 | `--window` |  Show what the agent reads, searches and looks up in a small window that floats over your other windows. macOS only. |  |
 
 

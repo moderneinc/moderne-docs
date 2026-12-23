@@ -386,23 +386,6 @@ figure figcaption {
   letter-spacing: -0.01em;
 }
 
-/* The breadcrumb trail is hidden on this page, and its row collapses to no
-   height so the Copy page button it shares the row with lands on the title
-   line, right-aligned. */
-[class*="docMainContainer"]:has(.whats-new-page) nav[aria-label="Breadcrumbs"] {
-  display: none;
-}
-
-[class*="docMainContainer"]:has(.whats-new-page) [class*="breadcrumbsRow"] {
-  position: relative;
-  /* Lines the 36px button up with the title's 36px line, which starts below
-     the content's top padding */
-  top: var(--mod-spacing_2);
-  z-index: 2;
-  height: 0;
-  justify-content: flex-end;
-}
-
 [class*="docMainContainer"]:has(.whats-new-page) .markdown > p {
   font-size: 15px;
   line-height: 24px;
