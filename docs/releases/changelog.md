@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.18.1 (2026/12/23)
+
+- Bug fixes and other improvements.
+
 ### UI v15.18.0 (2026/12/23)
 
 - let an app commit and open pull requests as an SCM app
