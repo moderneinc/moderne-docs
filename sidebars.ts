@@ -340,13 +340,12 @@ const cli = {
       },
       items: [
         'user-documentation/moderne-cli/getting-started/cli-getting-started',
-        'user-documentation/moderne-cli/getting-started/cli-intro',
+        'user-documentation/moderne-cli/getting-started/cli-installation',
         {
           type: 'link' as const,
           label: 'Proof of value process',
           href: '/user-documentation/moderne-platform/getting-started/proof-of-value',
         },
-        'user-documentation/moderne-cli/getting-started/moderne-cli-workshop',
         'user-documentation/moderne-cli/getting-started/moderne-cli-license',
         'user-documentation/moderne-cli/getting-started/cli-internal-mirror',
         'user-documentation/moderne-cli/getting-started/cli-internal-tools',

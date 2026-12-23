@@ -5,7 +5,7 @@ description: How the Moderne CLI wrapper works, how to control auto-updates, and
 
 # CLI wrapper and version management
 
-When you install the Moderne CLI (via the curl/PowerShell installer, Homebrew, or Chocolatey) — what actually gets installed is a lightweight wrapper script called `modw`. The `mod` command you use is a symlink to this wrapper. Each time you run a `mod` command, the wrapper handles downloading the correct CLI distribution for your platform, locating a compatible Java runtime, applying JVM startup arguments, and optimizing startup performance before launching the CLI itself.
+When you install the Moderne CLI, what actually gets installed is a lightweight wrapper script called `modw`. The `mod` command you use is a symlink to this wrapper. Each time you run a `mod` command, the wrapper handles downloading the correct CLI distribution for your platform, locating a compatible Java runtime, applying JVM startup arguments, and optimizing startup performance before launching the CLI itself.
 
 Most users never need to think about this. But if you need to control which CLI version your team uses, pin a version for CI reproducibility, understand what network calls the CLI makes, or troubleshoot startup issues, this guide will explain how the wrapper works and how to configure it.
 
@@ -15,7 +15,7 @@ The wrapper is part of the CLI, not an optional convenience. The supported way t
 
 ## What is `modw`?
 
-The install script places `modw` in `~/.moderne/cli/bin/` and makes `mod` available on your `PATH`. Homebrew and Chocolatey place it in their own bin directories. When you run any `mod` command, the wrapper handles five things before launching the CLI:
+The install script places `modw` in `~/.moderne/cli/bin/` and makes `mod` available on your `PATH`. When you run any `mod` command, the wrapper handles five things before launching the CLI:
 
 1. **Ensures the CLI is installed** — downloads and extracts the platform-specific CLI installer (JAR + bundled JRE) if needed
 2. **Finds a JDK** — locates a compatible Java runtime

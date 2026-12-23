@@ -163,7 +163,11 @@ const redirects: RedirectRule[] = [
     to: '/administrator-documentation/moderne-dx/how-to-guides/configuring-dns-for-dx',
   },
   { from: '/administrator-documentation/references/repos-csv', to: '/user-documentation/moderne-cli/references/repos-csv' },
-  { from: '/hands-on-learning/moderne-cli-workshop', to: '/user-documentation/moderne-cli/getting-started/moderne-cli-workshop' },
+  { from: '/user-documentation/moderne-cli/getting-started/cli-intro', to: '/user-documentation/moderne-cli/getting-started/cli-installation' },
+  {
+    from: ['/hands-on-learning/moderne-cli-workshop', '/user-documentation/moderne-cli/getting-started/moderne-cli-workshop'],
+    to: '/user-documentation/moderne-cli/getting-started/cli-getting-started',
+  },
   { from: '/user-documentation/moderne-cli/getting-started/cli-dev-center', to: '/user-documentation/moderne-cli/how-to-guides/cli-dev-center' },
   { from: '/user-documentation/moderne-cli/faq', to: '/user-documentation/moderne-cli/references/faq' },
   { from: '/releases/cli-dx', to: '/releases/cli-releases' },

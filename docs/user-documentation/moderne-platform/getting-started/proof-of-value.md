@@ -37,7 +37,7 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 
 3. **Connector setup** - Your team sets up the Moderne Connector following our [Connector configuration doc](../../../administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-config.md). The Connector runs as a Docker image or JAR and connects to your source code manager (SCM) and artifact repository using read-only service accounts (takes less than 1 hour with accounts ready).
 
-4. **Install the Moderne CLI** - Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) to install the CLI and log in to your tenant. You'll need the CLI to start the agent chats in the rest of this guide.
+4. **Install the Moderne CLI** - Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-installation.md#installation-and-configuration) to install the CLI and log in to your tenant. You'll need the CLI to start the agent chats in the rest of this guide.
 
 5. **Set up your coding agent** - Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
@@ -46,7 +46,7 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 </TabItem>
 <TabItem value="cli" label="Moderne CLI">
 
-1. **Install the Moderne CLI** – Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) to install the CLI for your platform.
+1. **Install the Moderne CLI** – Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-installation.md#installation-and-configuration) to install the CLI for your platform.
     * **Note:** You may experience a few speed bumps related to your internal nexus/scanners that block recipe JARs. For example, the Spring migrations recipes have migrations going back a few major versions. Those versions call out now vulnerable dependencies – but those calls may get blocked by your firewall as it doesn't recognize what the purpose of the recipe is. Ideally this is not an issue, but if it is, please let us know, and we'll work together with you to address it.
 
 2. **Clone repos to your local machine** – In order for the CLI to run recipes against your code, you will need to provide it with [a repos.csv file](../../moderne-cli/references/repos-csv.md).

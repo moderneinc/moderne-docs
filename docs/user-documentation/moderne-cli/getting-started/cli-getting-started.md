@@ -64,7 +64,7 @@ Once you've confirmed, the CLI stores the token on your machine, where it stays 
 <details>
 <summary>If the browser didn't open</summary>
 
-This may happen if you installed the CLI with Homebrew or Chocolatey instead of via the install script. To configure the CLI and log in manually, run these two steps yourself:
+To configure the CLI and log in manually, run these two steps yourself:
 
 ```bash
 mod config moderne edit https://app.moderne.io
@@ -401,4 +401,3 @@ When you close the agent session, the CLI closes the session in Moderne and reco
 * Try another prompt on the same changeset. The agent remembers nothing between sessions, but the synced repositories and LSTs stay on disk - so `mod claude chat legacy-java-apps --prompt "..."` with no `--org` starts a new session on the same changeset in seconds.
 * Point the agent at a different language. `JavaScript Estate` and `Python Estate` work the same way with prompts suited to them. The full `Sample Estate` lets you watch the agent work out which repositories a request applies to.
 * Run it on your own code. [Agent chat](../../agent-tools/agent-chat.md) covers using an organization from your company's Moderne tenant, or a `repos.csv` when your repositories are not in Moderne at all.
-* Learn what the agent was doing. "[Using the Moderne CLI](./cli-intro.md)" walks through every command the agent used, from syncing an organization to opening pull requests with `mod git`.

@@ -201,7 +201,7 @@ export default function RunRecipe({
       <>
         <p>
           In order to run JavaScript recipes, you will need to use the{' '}
-          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro">Moderne CLI</a>.
+          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation">Moderne CLI</a>.
           For JavaScript specific configuration instructions, please see our{' '}
           <a href="https://docs.moderne.io/user-documentation/moderne-cli/how-to-guides/javascript">configuring JavaScript guide</a>.
         </p>
@@ -250,7 +250,7 @@ export default function RunRecipe({
       <>
         <p>
           In order to run Python recipes, you will need to use the{' '}
-          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro">Moderne CLI</a>.
+          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation">Moderne CLI</a>.
         </p>
         <p>
           {multiplePackages
@@ -291,7 +291,7 @@ export default function RunRecipe({
       <>
         <p>
           In order to run C# recipes, you will need to use the{' '}
-          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro">Moderne CLI</a>.
+          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation">Moderne CLI</a>.
         </p>
         <p>
           {multiplePackages
@@ -323,7 +323,7 @@ export default function RunRecipe({
       <>
         <p>
           In order to run Go recipes, you will need to use the{' '}
-          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro">Moderne CLI</a>.
+          <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation">Moderne CLI</a>.
           For Go specific configuration instructions, please see our{' '}
           <a href="https://docs.moderne.io/user-documentation/moderne-cli/how-to-guides/go">configuring Go guide</a>.
         </p>
@@ -353,7 +353,7 @@ export default function RunRecipe({
       {introText && <p>{introText}</p>}
       <p>
         You will need to have configured the{' '}
-        <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro">Moderne CLI</a>{' '}
+        <a href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation">Moderne CLI</a>{' '}
         on your machine before you can run the following command.
       </p>
       <RunCommands

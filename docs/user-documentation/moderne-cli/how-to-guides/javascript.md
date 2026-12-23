@@ -16,8 +16,8 @@ As of CLI v4.3.0, the CLI parses JavaScript and TypeScript out of the box, so mo
 
 This guide assumes that:
 
-* You have [installed and configured the Moderne CLI](../getting-started/cli-intro.md) (version `3.49.0` or higher)
-* You are familiar with running Moderne CLI commands (if not, work through our [CLI workshop](../getting-started/moderne-cli-workshop.md))
+* You have [installed and configured the Moderne CLI](../getting-started/cli-installation.md) (version `3.49.0` or higher)
+* You are familiar with running Moderne CLI commands
 
 ## Step 1: (Optionally) Configure your Node.js installation
 
