@@ -240,8 +240,8 @@ Occasionally, a few of the recipes may fail to sync properly and return the mess
 
 #### Download and install the CLI
 
-1. Go to the [Code Genome Project's CLI page](https://codegenomeproject.org/cli) and download the latest version for your platform. You don't need to sign in to download it.
-2. From the folder you downloaded it to, run the installer:
+1. Go to the [Code Genome Project's CLI page](https://codegenomeproject.org/cli#direct-downloads) and download the latest version for your platform. You don't need to sign in to download it.
+2. From the folder you downloaded it to, [run the installer](https://codegenomeproject.org/cli#install):
 
 <Tabs groupId="cli-install-os" queryString="os">
 <TabItem value="linux-macos" label="Linux / macOS" default>
@@ -265,7 +265,7 @@ Expand-Archive moderne-cli-windows-*.zip -DestinationPath moderne-cli
 
 #### Set up recipes
 
-A CLI you download directly isn't connected to any recipes. To run them, you'll need to point the CLI at the Code Genome Project with a repository token. The [CLI page](https://codegenomeproject.org/cli) links to where you can generate one and has the commands to run.
+A CLI you download directly isn't connected to any recipes. To run them, you'll need to point the CLI at the Code Genome Project with a repository token. The CLI page's [recipe setup section](https://codegenomeproject.org/cli#set-up-recipes) links to where you can generate one and has the commands to run.
 
 :::note
 You'll also need a [Moderne CLI license](./moderne-cli-license.md) to run recipes against private repositories.
