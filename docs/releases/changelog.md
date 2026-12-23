@@ -1,4 +1,9 @@
 # Platform changelog
+### UI v15.22.0 (2026/12/23)
+
+- show on the tile that a campaign is paused
+- show in the rail that a conversation is still working
+
 ### UI v15.21.0 (2026/12/23)
 
 - open long chats on their latest messages, and show only artifacts
