@@ -6,7 +6,7 @@ description: Instructions for ingesting a large number of repositories with Mode
 
 # Mass ingest
 
-One of the first steps of integrating your code with Moderne is setting up a pipeline that builds and publishes [LST](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) artifacts to an artifact repository that you control. Moderne reads the LSTs from there. This pipeline is called mass ingest, and it typically runs once per day.
+One of the first steps of integrating your code with Moderne is setting up a pipeline that builds and publishes [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) artifacts to an artifact repository that you control. Moderne reads the LSTs from there. This pipeline is called mass ingest, and it typically runs once per day.
 
 Building LSTs on a schedule rather than in CI keeps every repository current. That includes the repositories that rarely build, and the ones whose code has not changed but whose dependencies have. To understand why we recommend this over building LSTs in CI, see [mass ingest vs CI-integrated LST builds](../references/mass-ingest-vs-ci.md).
 

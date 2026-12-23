@@ -73,6 +73,7 @@ const platform = {
           'user-documentation/moderne-platform/how-to-guides/create-api-access-tokens',
           'user-documentation/moderne-platform/how-to-guides/preconditions',
           'user-documentation/moderne-platform/how-to-guides/track-migrations',
+          'user-documentation/moderne-platform/how-to-guides/coordinating-parent-pom-migrations',
           'user-documentation/moderne-platform/how-to-guides/track-commits',
           'user-documentation/moderne-platform/how-to-guides/transitive-dependencies',
           'user-documentation/moderne-platform/how-to-guides/writing-and-installing-recipes',
@@ -431,6 +432,8 @@ const agentTools = {
     gemIcon: 'purple',
     megaMenu: true,
     homepageHref: '/user-documentation/agent-tools/prethink',
+    // Recipes pages belong to this section but keep their original URLs.
+    activePaths: ['/user-documentation/recipes'],
   },
   link: {
     type: 'generated-index' as const,
@@ -454,6 +457,7 @@ const agentTools = {
       },
       items: [
         'user-documentation/recipes/accessing-the-code-genome-project',
+        'user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees',
         {
           type: 'category' as const,
           label: 'Writing recipes with an agent',

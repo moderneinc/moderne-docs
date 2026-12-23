@@ -25,7 +25,9 @@ A good prompt includes:
 * Any cases the recipe should leave alone.
 * A link to the guide for the [language you want the recipe written in](#choosing-a-language-guide).
 
-The agent keeps the recipe's source in the `.moderne/recipes/` directory of your working set. The CLI builds the recipe from that source each time you run it there. You don't need to publish or install it first.
+The agent keeps the recipe's source in the `.moderne/recipes/` directory of your working set. The CLI builds Java, Kotlin, TypeScript, and Python recipes from that source when you run them there. You don't need to publish or install them first.
+
+C# recipes are the exception. You will need to [package and install a C# recipe](./authoring-recipes/writing-recipes/writing-a-csharp-refactoring-recipe.md#packaging-and-running-with-the-moderne-cli) before you can run it.
 
 ## Checking the recipe
 

@@ -15,7 +15,7 @@ Because of that, you can try DX out on your own machine first. Once you're happy
 
 DX doesn't build LSTs, and it doesn't run recipes on its own. Instead, it works alongside two things you already have:
 
-* **[Mass ingest](../how-to-guides/mass-ingest-dx.md)** builds an [LST](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) for every repository in your [`repos.csv` file](../how-to-guides/mass-ingest-dx.md#creating-the-reposcsv-file) and publishes it to your artifact repository. It also publishes a `repos-lock.csv` file that lists where each LST is.
+* **[Mass ingest](../how-to-guides/mass-ingest-dx.md)** builds an [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) for every repository in your [`repos.csv` file](../how-to-guides/mass-ingest-dx.md#creating-the-reposcsv-file) and publishes it to your artifact repository. It also publishes a `repos-lock.csv` file that lists where each LST is.
 * **The [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-intro.md)** runs recipes on your developers' machines. It runs them against LSTs that it downloads from your artifact repository.
 
 DX, in turn, reads the `repos-lock.csv` file that mass ingest publishes. It uses that file to build your organizations, and it indexes each LST so that your developers can search across all of your code.

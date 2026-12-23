@@ -31,7 +31,7 @@ This guide assumes that:
 
 Before we dive into how to write your own recipe, it's a good idea to take a few minutes to learn about Python recipes at a high level.
 
-OpenRewrite represents Python code as a [Lossless Semantic Tree (LST)](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees): a tree that preserves the code's exact formatting and is [type-attributed](https://docs.openrewrite.org/concepts-and-explanations/type-attribution), so every element carries its resolved type. Working against that tree instead of the raw text is what lets a recipe make precise, type-aware changes.
+OpenRewrite represents Python code as a [Lossless Semantic Tree (LST)](../concepts/lossless-semantic-trees.md): a tree that preserves the code's exact formatting and is [type-attributed](https://docs.openrewrite.org/concepts-and-explanations/type-attribution), so every element carries its resolved type. Working against that tree instead of the raw text is what lets a recipe make precise, type-aware changes.
 
 Every [recipe](https://docs.openrewrite.org/concepts-and-explanations/recipes) is a class that describes itself with a name, a display name, and a description, and that returns a [visitor](https://docs.openrewrite.org/concepts-and-explanations/visitors) from its `editor()` method. The visitor traverses the LST and returns modified nodes wherever it wants to make a change. Anything it returns unchanged is left exactly as it was, formatting included.
 

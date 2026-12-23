@@ -36,7 +36,7 @@ The easiest way to generate this file is with our [repository fetcher scripts](h
 
 ## Mass ingest
 
-You may want to plan for mass ingest early, even though it's typically set up after the initial POV rather than during it. Mass ingest builds all of your repositories and creates the [LST artifacts](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) that recipes run against. It runs as a container. You can host that container on a VM or in a Kubernetes cluster.
+You may want to plan for mass ingest early, even though it's typically set up after the initial POV rather than during it. Mass ingest builds all of your repositories and creates the [LST artifacts](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) that recipes run against. It runs as a container. You can host that container on a VM or in a Kubernetes cluster.
 
 | Resource | Minimum    | Recommended                                                                   |
 |----------|------------|-------------------------------------------------------------------------------|
