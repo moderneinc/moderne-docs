@@ -13,7 +13,7 @@ Code Search supports [Sourcegraph query syntax](https://sourcegraph.com/docs/cod
 
 You can also [save a search and run a recipe on just the repositories it matched](#using-search-as-a-prefilter-for-recipes), instead of every repository in the organization.
 
-You can use Code Search from the [Code search page](../moderne-platform/getting-started/code-search.md) in the Moderne Platform, the CLI's `mod search` command, or the search tools on the [remote](./mcp/remote-server.md) and [local](./mcp/overview.md) MCP servers. Agents can use it to find every call to a method or use of a library across an organization in a single search, instead of grepping and reading files one at a time.
+You can use Code Search from the [Code search page](../moderne-platform/getting-started/code-search.md) in the Moderne Platform, the CLI's `mod search` command, or the search tools on the [remote MCP server](./mcp/remote-server.md). Agents can use it to find every call to a method or use of a library across an organization in a single search, instead of grepping and reading files one at a time.
 
 <ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=jAJRUJHLtoo' controls="true" />
 

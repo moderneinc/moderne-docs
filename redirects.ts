@@ -48,7 +48,6 @@ const recipeDevelopmentPages: Record<string, string> = {
   'advanced-authoring/writing-recipes-over-multiple-source-file-types': 'authoring-recipes/writing-recipes-over-multiple-source-file-types',
   'concepts/cursors': 'concepts-and-explanations/cursors',
   'concepts/javatemplate': 'concepts-and-explanations/javatemplate',
-  'concepts/lossless-semantic-trees': 'concepts-and-explanations/lossless-semantic-trees',
   'concepts/lst-examples/java': 'concepts-and-explanations/lst-examples',
   'concepts/lst-examples/javascript': 'concepts-and-explanations/javascript-lst-examples',
   'concepts/lst-examples/yaml': 'concepts-and-explanations/yaml-lst-examples',
@@ -125,12 +124,12 @@ const redirects: RedirectRule[] = [
   { from: '/user-documentation/recipes/popular-recipe-guides/migrate-to-jakarta-ee-10', to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.jakarta.JakartaEE10' },
   {
     from: [
-      '/user-documentation/recipes/popular-recipe-guides',
       '/user-documentation/recipes/popular-recipe-guides/coordinating-parent-pom-migrations',
       '/user-documentation/recipes/coordinating-parent-pom-migrations',
     ],
-    to: '/user-documentation/recipes',
+    to: '/user-documentation/moderne-platform/how-to-guides/coordinating-parent-pom-migrations',
   },
+  { from: '/user-documentation/recipes/popular-recipe-guides', to: '/user-documentation/recipes' },
   {
     from: '/user-documentation/recipes/lists/latest-versions-of-every-openrewrite-module',
     to: '/releases/latest-versions-of-every-openrewrite-module',
@@ -165,7 +164,6 @@ const redirects: RedirectRule[] = [
   },
   { from: '/administrator-documentation/references/repos-csv', to: '/user-documentation/moderne-cli/references/repos-csv' },
   { from: '/hands-on-learning/moderne-cli-workshop', to: '/user-documentation/moderne-cli/getting-started/moderne-cli-workshop' },
-  { from: '/user-documentation/moderne-cli/how-to-guides/coding-agent-skills', to: '/user-documentation/agent-tools/skills' },
   { from: '/user-documentation/moderne-cli/getting-started/cli-dev-center', to: '/user-documentation/moderne-cli/how-to-guides/cli-dev-center' },
   { from: '/user-documentation/moderne-cli/faq', to: '/user-documentation/moderne-cli/references/faq' },
   { from: '/releases/cli-dx', to: '/releases/cli-releases' },
@@ -178,13 +176,13 @@ const redirects: RedirectRule[] = [
   { from: '/user-documentation/recipes/recipe-authoring/writing-python-recipes', to: '/user-documentation/recipes/authoring-recipes/writing-recipes/writing-python-recipes' },
   { from: '/administrator-documentation/moderne-platform/references/how-ast-artifacts-are-produced', to: '/administrator-documentation/moderne-platform/references/how-lst-artifacts-are-produced' },
   { from: '/user-documentation/recipes/managing-gradle-lock-files', to: '/user-documentation/moderne-cli/how-to-guides/managing-gradle-lock-files' },
-  { from: '/administrator-documentation/moderne-platform/references/lossless-semantic-trees', to: 'https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees' },
+  { from: '/administrator-documentation/moderne-platform/references/lossless-semantic-trees', to: '/user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees' },
   { from: '/user-documentation/moderne-platform/how-to-guides/categorize-recipes', to: '/administrator-documentation/moderne-platform/how-to-guides/categorize-recipes' },
   { from: '/user-documentation/recipes/moderne-trigrep', to: '/user-documentation/agent-tools/code-search' },
   { from: '/administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-strict-recipe-sources', to: '/administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-the-pom-cache' },
   { from: '/administrator-documentation/moderne-platform/how-to-guides/accessing-the-code-genome-project', to: '/user-documentation/recipes/accessing-the-code-genome-project' },
   { from: '/user-documentation/moderne-platform/how-to-guides/introduction-to-type-aware-code-search', to: '/user-documentation/moderne-platform/getting-started/code-search' },
-  { from: '/user-documentation/agent-tools/mcp/tool-browser', to: '/user-documentation/agent-tools/mcp/overview' },
+  { from: '/user-documentation/agent-tools/mcp', to: '/user-documentation/agent-tools/mcp/remote-server' },
   {
     from: [
       '/user-documentation/recipes/lists',

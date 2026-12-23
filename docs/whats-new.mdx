@@ -584,13 +584,13 @@ Up-to-date, estate-wide LSTs power your security response, initiative planning, 
 </WhatsNewEntry>
 
 <WhatsNewEntry
-  product="docs"
-  kind="Guide"
-  title="New guide: migrate to Jakarta EE 10"
+  product="openrewrite"
+  kind="Recipe"
+  title="Migrate to Jakarta EE 10"
   links={[{ label: 'Migrate to Jakarta EE 10 recipe', to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.jakarta.JakartaEE10' }]}
 >
 
-The javax to jakarta namespace shift breaks binary compatibility, so a find-and-replace across imports, POMs, and XML config almost always ends in compilation errors. The new guide walks through the composite recipe that updates packages, deprecated APIs, build plugins, and Faces/JSF namespaces across your codebase, then shows how to inspect the diff and finish anything that needs a human eye.
+The javax to jakarta namespace shift breaks binary compatibility, so a find-and-replace across imports, POMs, and XML config almost always ends in compilation errors. The composite recipe updates packages, deprecated APIs, build plugins, and Faces/JSF namespaces across your codebase. You can then inspect the diff and finish anything that needs a human eye.
 
 </WhatsNewEntry>
 
@@ -860,7 +860,6 @@ For help onboarding CLI 4.x in your automation workflows, contact support@modern
   product="agents"
   kind="Feature"
   title="Moderne MCP ready for your agents"
-  links={[{ label: 'MCP getting started guide', to: '/user-documentation/agent-tools/mcp/getting-started' }]}
 >
 
 Moderne exposes multi-repository search, transformation, and analysis as native agent tools through its Model Context Protocol (MCP) interface. Included with CLI v4, the Moderne MCP server gives agents direct access to recipes and Trigrep search across the entire codebase.
@@ -1121,7 +1120,6 @@ You can now see where AI models, libraries, and agents are used across your code
   product="agents"
   kind="Feature"
   title="New OpenRewrite Claude skills"
-  links={[{ label: 'Moderne skills guide', to: '/user-documentation/agent-tools/skills' }]}
 >
 
 The Moderne CLI now has first-class OpenRewrite skills that teach Claude Code how to work with recipes. With a single command, `mod config claude plugin update`, the CLI installs three skills that guide creating recipes, running them at scale, and analyzing the impact of what changed. The plugin version always matches the CLI, so instructions stay current as capabilities evolve. Try it in Claude Code with `/moderne:create-recipe`, `/moderne:run-recipe`, and `/moderne:analyze-impact`.
@@ -1173,7 +1171,7 @@ We're looking for feedback on a new timeline view in DevCenter that shows how mo
   links={[{ label: 'Migrate to Spring Boot 4.0 recipe', to: 'https://codegenomeproject.org/recipes/io.moderne.java.spring.boot4.UpgradeSpringBoot_4_0' }]}
 >
 
-Spring Boot 4.0 represents a leaner, more powerful framework and a new baseline across the Spring ecosystem. The migration guide covers the value of Spring Boot 4, technology dependencies, and recipe coverage.
+Spring Boot 4.0 represents a leaner, more powerful framework and a new baseline across the Spring ecosystem.
 
 </WhatsNewEntry>
 
@@ -1293,7 +1291,6 @@ We're developing new ways to help you share how Moderne is being used across you
   product="agents"
   kind="Recipe corner"
   title="Recipe authorship with AI and Claude skills"
-  links={[{ label: 'Moderne skills guide', to: '/user-documentation/agent-tools/skills' }]}
 >
 
 We've been exploring how to help AI write better OpenRewrite recipes, and Anthropic's Claude Skills is a strong step in that direction. These reusable knowledge modules let us embed best-practice guidance that Claude can pull in progressively, paving the way for more consistent, higher-quality AI-authored recipes.

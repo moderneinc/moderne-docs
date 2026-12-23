@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Validating recipes at scale
 
-Validating a recipe at scale means running it across many real repositories at once, so you can see how it behaves on real-world code before you roll it out. With the Moderne CLI, you can build [LSTs](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) for dozens or hundreds of repositories - and then run your in-development recipe against all of them in a single command. From there, you can see the aggregated results: what it changed, what it left alone, and where it errored.
+Validating a recipe at scale means running it across many real repositories at once, so you can see how it behaves on real-world code before you roll it out. With the Moderne CLI, you can build [LSTs](../concepts/lossless-semantic-trees.md) for dozens or hundreds of repositories - and then run your in-development recipe against all of them in a single command. From there, you can see the aggregated results: what it changed, what it left alone, and where it errored.
 
 This guide will walk you through everything you need to know to get started with this validation.
 
@@ -26,13 +26,9 @@ This guide expects that you have:
 * The Moderne CLI installed and connected to Moderne. If you don't have that, check out the [installation and configuration steps](../../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) in the CLI documentation.
 * The CLI configured for the language you're developing in. See the setup guides for [Java](../../../moderne-cli/how-to-guides/java.md), [C#](../../../moderne-cli/how-to-guides/csharp.md), [Python](../../../moderne-cli/how-to-guides/python.md), [JavaScript](../../../moderne-cli/how-to-guides/javascript.md), and [Go](../../../moderne-cli/how-to-guides/go.md).
 
-:::tip
-Haven't written your recipe yet? Moderne ships [skills for AI coding agents](../../../agent-tools/skills.md) that help you create, run, and refine recipes, automating much of the loop this guide covers by hand.
-:::
-
 ## Step 1: Assemble your repositories and LSTs
 
-To validate at scale, the CLI needs a set of repositories with their [LSTs](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) available. You can either download them from Moderne or build LSTs for your projects locally. Follow the below instructions depending on which one you'd prefer.
+To validate at scale, the CLI needs a set of repositories with their [LSTs](../concepts/lossless-semantic-trees.md) available. You can either download them from Moderne or build LSTs for your projects locally. Follow the below instructions depending on which one you'd prefer.
 
 ### Option A: Download existing LSTs from Moderne
 
@@ -61,15 +57,17 @@ A recipe skips any repository whose LST isn't built, so you don't need a perfect
 In order for the CLI to run your recipe, you'll need to let it know _where_ the recipe is. The command you'll need to run to let the CLI know this will change depending on the language your recipe is **written in**:
 
 <Tabs groupId="recipeLanguage">
-<TabItem value="java" label="Java / YAML">
+<TabItem value="java" label="Java / Kotlin / YAML">
 
-For Java and YAML recipes, you can take advantage of the *active recipe* feature in the CLI. This feature lets you run a recipe without needing to specify the name or location of it every time.
+For Java, Kotlin, and YAML recipes, you can take advantage of the *active recipe* feature in the CLI. This feature lets you run a recipe without needing to specify the name or location of it every time.
 
 To set the active recipe for the CLI, run the following command (make sure you specify the path to _your_ recipe):
 
 ```bash
 mod config recipes active set src/main/java/com/example/MyRecipe.java
 ```
+
+For a Kotlin recipe, compile it with `./gradlew classes` first, then point the command at the `.kt` file that declares it.
 
 If your file contains multiple recipes, you can add a `--recipe <recipeName>` flag to use a specific one.
 
@@ -121,7 +119,7 @@ The recipe is then available to run by its fully-qualified name. For more inform
 Now that you've pointed the CLI to your recipe, you can run it against every repository in your workspace at once:
 
 <Tabs groupId="recipeLanguage">
-<TabItem value="java" label="Java / YAML">
+<TabItem value="java" label="Java / Kotlin / YAML">
 
 ```bash
 mod run /path/to/your/workspace --active-recipe
@@ -185,7 +183,7 @@ mod study /path/to/your/workspace --last-recipe-run --data-table RecipeRunStats
 
 `RecipeRunStats` and `SourcesFileResults` are good places to start for a repository-by-repository view of how the recipe behaved.
 
-When the results don't match what you expected, tweak the recipe and run it again. For Java and YAML recipes, rebuild and re-run `mod run /path/to/your/workspace --active-recipe` (you only need to set the active recipe again if the file or its classpath moves). For C#, Python, and JavaScript recipes, rebuild and re-install the package first.
+When the results don't match what you expected, tweak the recipe and run it again. For Java, Kotlin, and YAML recipes, rebuild and re-run `mod run /path/to/your/workspace --active-recipe` (you only need to set the active recipe again if the file or its classpath moves). For C#, Python, and JavaScript recipes, rebuild and re-install the package first.
 
 ## Debug a recipe against real code
 
@@ -208,5 +206,5 @@ Set your breakpoints in the recipe source before you attach. If the recipe takes
 To iterate, edit and rebuild the recipe. Then run the same command again.
 
 :::note
-Breakpoint debugging attaches a JVM debugger, so it only applies to Java and YAML recipes. Debug C#, Python, and JavaScript recipes with your language's usual tooling.
+Breakpoint debugging attaches a JVM debugger, so it only applies to Java, Kotlin, and YAML recipes. Debug C#, Python, and JavaScript recipes with your language's usual tooling.
 :::

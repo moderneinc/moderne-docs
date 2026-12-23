@@ -7,7 +7,7 @@ description: How to author a prebuild tree so the Moderne CLI can parse a reposi
 
 The Moderne CLI natively supports Maven, Gradle, Bazel, and sbt. That being said, many companies have repositories that are built by other tools - such as a homegrown system that wraps `javac` with its own dependency resolution, or an internal tool that nobody outside your company has ever run.
 
-The CLI can still parse these repositories with full type attribution. To do so, you'll need to create a *prebuild*: a set of descriptor files, placed under `.moderne/prebuild/`, that lay out your source sets and the dependencies they are compiled against. The CLI reads those files and parses your source into a [Lossless Semantic Tree (LST)](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees), the same way it would for a build tool it supports natively.
+The CLI can still parse these repositories with full type attribution. To do so, you'll need to create a *prebuild*: a set of descriptor files, placed under `.moderne/prebuild/`, that lay out your source sets and the dependencies they are compiled against. The CLI reads those files and parses your source into a [Lossless Semantic Tree (LST)](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md), the same way it would for a build tool it supports natively.
 
 In this guide, you will learn what a prebuild is, how to author the descriptor files, and what each field means once the CLI reads it.
 

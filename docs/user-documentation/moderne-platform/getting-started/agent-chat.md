@@ -165,7 +165,7 @@ Agent chat also [works with Moderne DX](../../../administrator-documentation/mod
 :::
 
 :::warning
-Agent chat does not work together with the [Moderne skills](../../agent-tools/skills.md) or [local MCP server](../../agent-tools/mcp/overview.md). These tools are designed to steer the agent toward working on only one repository at a time instead.
+Agent chat does not work together with the Moderne skills or local MCP server. These tools are designed to steer the agent toward working on only one repository at a time instead.
 
 If you have them installed, remove them before you use agent chat:
 

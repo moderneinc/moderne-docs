@@ -75,6 +75,7 @@ const platform = {
           'user-documentation/moderne-platform/how-to-guides/create-api-access-tokens',
           'user-documentation/moderne-platform/how-to-guides/preconditions',
           'user-documentation/moderne-platform/how-to-guides/track-migrations',
+          'user-documentation/moderne-platform/how-to-guides/coordinating-parent-pom-migrations',
           'user-documentation/moderne-platform/how-to-guides/track-commits',
           'user-documentation/moderne-platform/how-to-guides/transitive-dependencies',
           'user-documentation/moderne-platform/how-to-guides/writing-and-installing-recipes',
@@ -433,13 +434,15 @@ const agentTools = {
     gemIcon: 'purple',
     megaMenu: true,
     homepageHref: '/user-documentation/agent-tools/prethink',
+    // Recipes pages belong to this section but keep their original URLs.
+    activePaths: ['/user-documentation/recipes'],
   },
   link: {
     type: 'generated-index' as const,
     title: 'Agent tools',
     description: 'Tools and context that make AI coding agents faster, more accurate, and more effective across enterprise codebases.',
     slug: '/user-documentation/agent-tools',
-    keywords: ['agent', 'tools', 'ai', 'prethink', 'trigrep', 'skills', 'mcp'],
+    keywords: ['agent', 'tools', 'ai', 'prethink', 'trigrep', 'mcp'],
   },
   items: [
     'user-documentation/agent-tools/prethink',
@@ -455,6 +458,7 @@ const agentTools = {
       },
       items: [
         'user-documentation/recipes/accessing-the-code-genome-project',
+        'user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees',
         {
           type: 'category' as const,
           label: 'Writing recipes with an agent',
@@ -480,35 +484,8 @@ const agentTools = {
     },
     'user-documentation/agent-tools/code-search',
     'user-documentation/agent-tools/code-navigation',
-    'user-documentation/agent-tools/skills',
-    {
-      type: 'category' as const,
-      label: 'MCP servers',
-      link: {
-        type: 'generated-index' as const,
-        title: 'MCP servers',
-        description: 'Give AI coding agents Moderne\'s tools through the Model Context Protocol. The remote server, hosted on the Moderne Platform, runs recipes and searches code across an entire organization. The Code Genome Project server searches the source of open source packages. An experimental local server runs through the CLI on repositories you have checked out.',
-        slug: '/user-documentation/agent-tools/mcp',
-        keywords: ['mcp', 'model context protocol', 'security', 'architecture', 'remote', 'local'],
-      },
-      items: [
-        'user-documentation/agent-tools/mcp/remote-server',
-        'user-documentation/agent-tools/mcp/code-genome-server',
-        {
-          type: 'category' as const,
-          label: 'Local server (CLI) [Experimental]',
-          link: {
-            type: 'doc' as const,
-            id: 'user-documentation/agent-tools/mcp/overview',
-          },
-          items: [
-            'user-documentation/agent-tools/mcp/getting-started',
-            'user-documentation/agent-tools/mcp/tool-routing-skills',
-            'user-documentation/agent-tools/mcp/security',
-          ],
-        },
-      ],
-    },
+    'user-documentation/agent-tools/mcp/remote-server',
+    'user-documentation/agent-tools/mcp/code-genome-server',
   ],
 };
 

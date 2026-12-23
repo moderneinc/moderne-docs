@@ -30,12 +30,15 @@ export const SecondaryNav: FunctionComponent<SecondaryNavProps> = ({
   const releasesRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
-  const isProductActive = (productHref: string) => {
+  const isPathActive = (href: string) => {
     // Case-insensitive: some category slugs differ in case from their doc routes — e.g. the DX
     // section slug is `/administrator-documentation/moderne-DX` but its pages live under
     // `…/moderne-dx/…`, so a case-sensitive match would never highlight DX.
-    return location.pathname.toLowerCase().startsWith(productHref.toLowerCase());
+    return location.pathname.toLowerCase().startsWith(href.toLowerCase());
   };
+
+  const isProductActive = (product: ProductItem) =>
+    [product.href, ...(product.activePaths ?? [])].some(isPathActive);
 
   const isDropdownItemActive = (itemHref: string) => {
     // Don't mark external links as active
@@ -96,9 +99,9 @@ export const SecondaryNav: FunctionComponent<SecondaryNavProps> = ({
               key={product.name}
               href={product.href}
               className={clsx(styles.productLink, {
-                [styles.productLinkActive]: isProductActive(product.href),
+                [styles.productLinkActive]: isProductActive(product),
               })}
-              aria-current={isProductActive(product.href) ? 'page' : undefined}
+              aria-current={isProductActive(product) ? 'page' : undefined}
             >
               {product.name}
             </Link>
@@ -109,9 +112,9 @@ export const SecondaryNav: FunctionComponent<SecondaryNavProps> = ({
         <Link
           href={whatsNewLink.href}
           className={clsx(styles.productLink, {
-            [styles.productLinkActive]: isProductActive(whatsNewLink.href),
+            [styles.productLinkActive]: isPathActive(whatsNewLink.href),
           })}
-          aria-current={isProductActive(whatsNewLink.href) ? 'page' : undefined}
+          aria-current={isPathActive(whatsNewLink.href) ? 'page' : undefined}
         >
           {whatsNewLink.name}
         </Link>
