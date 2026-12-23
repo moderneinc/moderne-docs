@@ -62,7 +62,7 @@ On its first run, the wrapper [downloads the CLI distribution for your platform 
 ```bash
 ➜ mod
 
-Moderne CLI 4.16.2
+Moderne CLI 4.16.3
 
 Usage:
 
