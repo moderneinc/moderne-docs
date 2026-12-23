@@ -1,5 +1,5 @@
 ---
-sidebar_label: Self-hosted workers
+sidebar_label: Self-hosted workers for DX
 description: How to run recipes from the Moderne DX UI on worker machines that you host.
 ---
 
@@ -164,4 +164,4 @@ To see the worker's logs, run `sudo journalctl -u moderne-dx-worker`.
 ## Next steps
 
 * Learn how developers [run recipes with the CLI and share the changes](./running-moderne-dx.md#running-a-recipe-and-sharing-the-changes) when you don't need a worker.
-* [Set up mass ingest](./mass-ingest-dx.md) to keep the LSTs your workers read up to date.
+* [Set up mass ingest](./mass-ingest.md) to keep the LSTs your workers read up to date.
