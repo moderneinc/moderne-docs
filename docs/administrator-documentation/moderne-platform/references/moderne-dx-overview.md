@@ -53,7 +53,8 @@ DX isn't a separate product. It's the Moderne Platform, configured to run a smal
 | CLI telemetry for usage reporting                   |                        Yes                         |                  Yes                   |
 | Recipe runs started from the UI                     |     On self-hosted workers, once you add them      |                  Yes                   |
 | Commits and pull requests made from the UI          |                         No                         |                  Yes                   |
-| Visualizations, DevCenter, and audit logs in the UI |                         No                         |                  Yes                   |
+| Visualizations and DevCenter in the UI              |                         No                         |                  Yes                   |
+| Audit logs                                          |         [Off until you turn them on](./moderne-yml-reference.md#audit-logging)         |                  Yes                   |
 | Moddy                                               |                         No                         |                  Yes                   |
 | Where it runs                                       |               A machine you control                | A single-tenant SaaS hosted by Moderne |
 

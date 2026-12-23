@@ -22,7 +22,7 @@ Every command except `init` will read the `moderne.yml` file in your current dir
 | Command                                  | What it does                                                                                     |
 |------------------------------------------|--------------------------------------------------------------------------------------------------|
 | `java -jar moderne-dx.jar init [<dir>]`  | Creates `moderne.yml` and `moderne.env` (with a new SCM token key). On Linux, it will also create a systemd unit file. It won't overwrite any of these files if they already exist. If the Moderne CLI on this machine has your license key, CGP username, or CGP token, the new `moderne.yml` will read them from the CLI. |
-| `java -jar moderne-dx.jar doctor`        | Checks that DX has what it needs to start. This includes your `moderne.yml` settings, Java, the Moderne CLI, disk space, your certificate, and your organization sources. If DX is running, it will also check each of DX's host names through the proxy. |
+| `java -jar moderne-dx.jar doctor`        | Checks that DX has what it needs to start. This includes your `moderne.yml` settings, Java, the Moderne CLI, disk space, your certificate, your organization sources, and whether audit logging is on. If DX is running, it will also check each of DX's host names through the proxy. |
 | `java -jar moderne-dx.jar start`         | Starts DX in the foreground. It will keep every service running until DX stops.                  |
 | `java -jar moderne-dx.jar status`        | Tells you whether DX is running and which services are up.                                       |
 | `java -jar moderne-dx.jar stop`          | Stops DX if it's running.                                                                        |
@@ -226,6 +226,17 @@ We recommend storing CLI telemetry in an Amazon S3 bucket or an Azure Blob Stora
 
 If you don't set any of these, DX will store telemetry in `<permanent-dir>/telemetry`.
 
+## Audit logging
+
+Audit logging is off by default. When you turn it on, DX will record what users and admins do, including when they sign in. Admins can then view the [audit log](./audit-logging.md) on the **Audit logs** page and export it as CSV or CEF.
+
+| Setting                              | Default | Description                                                                   |
+|--------------------------------------|---------|-------------------------------------------------------------------------------|
+| `moderne.audit.enabled`              | `false` | Set this to `true` to turn on audit logging.                                  |
+| `moderne.audit.retention.retention`  | `365d`  | How long DX will keep audit events. It needs to be at least one day.          |
+
+DX keeps the audit log in `<permanent-dir>/audit`. To keep audit events for longer than the retention period, you'll need to export them or [back up the permanent directory](../how-to-guides/running-moderne-dx.md#backing-up).
+
 ## Memory
 
 You can use `moderne.dx.memory.<service>` to set how much heap memory a service gets. The value is a size such as `2g` or `1536m`. The defaults below are sized to fit on a laptop:
@@ -241,6 +252,7 @@ You can use `moderne.dx.memory.<service>` to set how much heap memory a service 
 | `organization`         | `512m`  |
 | `changeset-git`        | `512m`  |
 | `atlas`                | `512m`  |
+| `audit-reader`         | `512m`  |
 | `repository-converter` | `512m`  |
 | `conversions`          | `4g`    |
 
@@ -260,6 +272,7 @@ Each DX process listens on the machine's loopback address, on a port of its own.
 | `organization`         | 8081 |
 | `recipe-marketplace`   | 8082 |
 | `authorization`        | 8085 |
+| `audit-reader`         | 8086 |
 | `changeset-reader`     | 8088 |
 | `repository-converter` | 8089 |
 | `proxy-health`         | 8094 |
