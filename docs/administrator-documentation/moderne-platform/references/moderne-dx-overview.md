@@ -13,12 +13,12 @@ Because of that, you can try DX out on your own machine first. Once you're happy
 
 ## How DX fits with mass ingest and the CLI
 
-DX doesn't build LSTs, and it doesn't run recipes on its own. Instead, it works alongside two things you already have:
+By default, DX doesn't build LSTs or run recipes. Instead, it works alongside two things you already have:
 
 * **[Mass ingest](../how-to-guides/mass-ingest.md)** builds an [LST](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) for every repository in your [`repos.csv` file](../how-to-guides/mass-ingest.md#creating-the-reposcsv-file) and publishes it to your artifact repository. It also publishes a `repos-lock.csv` file that lists where each LST is.
 * **The [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-installation.md)** runs recipes on your developers' machines. It runs them against LSTs that it downloads from your artifact repository.
 
-DX, in turn, reads the `repos-lock.csv` file that mass ingest publishes. It uses that file to build your organizations, and it indexes each LST so that your developers can search across all of your code.
+DX, in turn, reads the `repos-lock.csv` file that mass ingest publishes. It uses that file to build your organizations, and it indexes each LST so that your developers can search across all of your code. If you don't have mass ingest yet, DX can [build the LSTs itself](../getting-started/installing-moderne-dx.md#building-lsts-with-the-ingest-service).
 
 Your developers will then [point their CLI at DX](../how-to-guides/running-moderne-dx.md#pointing-the-cli-at-dx). From there, they can find recipes in the marketplace and sync repositories to their machine. When a recipe makes changes, they can push those changes to DX as a changeset for others to review in the UI.
 
