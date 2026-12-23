@@ -1,4 +1,10 @@
 # Platform changelog
+### UI v15.18.0 (2026/12/23)
+
+- let an app commit and open pull requests as an SCM app
+- keep unsent drafts per conversation
+- let people see and end snoozed chats
+
 ### UI v15.17.0 (2026/12/22)
 
 - show the shift+enter hint in the composer only while it helps
