@@ -99,7 +99,7 @@ The example queries on the search page are the best place to learn the syntax. W
 
 | Query                              | What it finds                                                     |
 |------------------------------------|-------------------------------------------------------------------|
-| `call:List.add`                    | Every call to `List.add`, even if you don't know the package      |
+| `call:*..List.add`                 | Every call to `List.add`, even if you don't know the package      |
 | `dependency:junit:junit:4.x`       | Every use of any JUnit 4 release                                  |
 | `repo:payments ref:java.util.Date` | Every use of `Date` in repositories with `payments` in their name |
 
