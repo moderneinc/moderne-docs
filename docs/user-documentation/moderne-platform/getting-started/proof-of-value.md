@@ -39,9 +39,9 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 
 4. **Install the Moderne CLI** - Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-installation.md#installation-and-configuration) to install the CLI and log in to your tenant. You'll need the CLI to start the agent chats in the rest of this guide.
 
-5. **Set up your coding agent** - Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
+5. **Set up your coding agent** - Install one of the [agents that agent chat supports](../../moderne-cli/getting-started/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../moderne-cli/getting-started/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
-6. **Try the prompts** - Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you. Create an empty directory, copy the command into a terminal there, and replace `<your organization>` with the name of your organization in Moderne. The agent will then find the recipes it needs, or write new ones if none fit. Once it has them, it will run them against every repository in that organization.
+6. **Try the prompts** - Each recipe in the sections below comes with a command that starts an [agent chat](../../moderne-cli/getting-started/agent-chat.md) with a prompt. Pick one that matters to you. Create an empty directory, copy the command into a terminal there, and replace `<your organization>` with the name of your organization in Moderne. The agent will then find the recipes it needs, or write new ones if none fit. Once it has them, it will run them against every repository in that organization.
 
 </TabItem>
 <TabItem value="cli" label="Moderne CLI">
@@ -89,9 +89,9 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 
     * **Note**: This updates your local marketplace with all available recipes. It does not download the recipe modules yet. The CLI installs each module the first time you run one of its recipes.
 
-6. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
+6. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../moderne-cli/getting-started/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../moderne-cli/getting-started/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
 
-7. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. Before you run each command, remove `--org "<your organization>"` from it. Without that option, the agent will [work on the LSTs you built in step 3](../../agent-tools/agent-chat.md#without-a-moderne-platform-organization).
+7. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../moderne-cli/getting-started/agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. Before you run each command, remove `--org "<your organization>"` from it. Without that option, the agent will [work on the LSTs you built in step 3](../../moderne-cli/getting-started/agent-chat.md#without-a-moderne-platform-organization).
 
 </TabItem>
 </Tabs>
@@ -104,7 +104,7 @@ Some prompts will finish in a few minutes. Others will take hours, because the a
 
 If you're working through the POV with teammates, it's a good idea for each of you to pick different prompts. That way, you'll see more of what Moderne can do, and you can compare what each of you found.
 
-Each recipe below links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can read what it does. The commands use Claude Code. If you use a [different agent](../../agent-tools/agent-chat.md#supported-agents), replace `claude` with its name. For example, `mod copilot chat` will start GitHub Copilot, and `mod codex chat` will start OpenAI Codex.
+Each recipe below links to its page in the [recipe catalog](https://codegenomeproject.org/recipes), where you can read what it does. The commands use Claude Code. If you use a [different agent](../../moderne-cli/getting-started/agent-chat.md#supported-agents), replace `claude` with its name. For example, `mod copilot chat` will start GitHub Copilot, and `mod codex chat` will start OpenAI Codex.
 
 :::warning
 Agent chat lets the agent work without asking for your approval first. It will run commands and edit files on its own.

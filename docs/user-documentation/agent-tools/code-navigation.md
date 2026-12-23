@@ -1,6 +1,6 @@
 ---
 sidebar_label: Code navigation
-description: Learn how your agents can go from a symbol to its definition, across repositories and into the sources of your dependencies, and how to do the same in the Moderne Platform.
+description: Learn how your agents can go from a symbol to its definition, across repositories and into the sources of your dependencies.
 ---
 
 # Code navigation
@@ -9,11 +9,11 @@ Imagine you ask your coding agent why a payment fails on a 4xx response. Your ag
 
 With code navigation, your agent can go from any symbol to where it's declared, even when that's in another repository or inside a library. From there, it can follow the calls until it has the answer.
 
-In this guide, we will walk you through how your agents navigate code and how you can do the same in the Moderne Platform or with the Moderne CLI.
+In this guide, we will walk you through how your agents navigate code and how you can do the same with the Moderne CLI. You can also [navigate code yourself in the Moderne Platform](../moderne-platform/getting-started/code-navigation.md).
 
 ## Connecting your agent
 
-Your agent will be able to navigate code once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](./agent-chat.md).
+Your agent will be able to navigate code once it's connected to Moderne. To connect it, you can use the [remote MCP server](./mcp/remote-server.md) or start the agent with [`mod <agent> chat`](../moderne-cli/getting-started/agent-chat.md).
 
 ## Interacting with your agent
 
@@ -32,30 +32,6 @@ When you ask something like this, your agent will usually follow this flow:
 3. If those methods or classes depend on code in other repositories or libraries, the agent will keep tracing through them until it arrives at the answer.
 
 All of this happens inside Moderne. Your agent won't need to clone other repositories or download a library's source.
-
-## Code navigation in the Moderne Platform
-
-You may find it useful to look at code yourself - maybe to check an answer your agent gave you, or to see how a method is used before you change it. To do so, head over to the [Code search page](../moderne-platform/getting-started/code-search.md) and search for some code.
-
-On the results page, you can hold `Cmd` (or `Ctrl` on Windows and Linux) and click on a method call or a type name. Moderne will then take you to its definition. If you click on the definition itself, Moderne will find everything in your organization that uses it instead.
-
-You can also right-click on a symbol and select **Go to definition** or **Find references**:
-
-<figure style={{maxWidth: '800px'}}>
-  ![Right-clicking a logger.debug call in the Code search results and choosing from a menu with Go to definition and Find references](./assets/code-navigation-right-click.gif)
-  <figcaption>_Right-clicking a symbol in the search results_</figcaption>
-</figure>
-
-The results page only shows the lines around each match. If you want to see the whole file, click on any line:
-
-<figure style={{maxWidth: '800px'}}>
-  ![Clicking a line in the Code search results to open the whole file at that line](./assets/code-navigation-line-click.gif)
-  <figcaption>_Clicking a line to open the whole file_</figcaption>
-</figure>
-
-If a definition is in another repository or a dependency, Moderne will open that file at the version your build uses. The definition will open in the same tab and replace what you were looking at, including your search results. Click the tab's back arrow to return to them.
-
-To keep your results open, [double-click the results tab](../moderne-platform/getting-started/code-search.md#working-with-tabs) before you click on a symbol. You can also middle-click the symbol to open its definition in a new tab.
 
 ## Code navigation with the Moderne CLI
 
