@@ -26,7 +26,6 @@ While this quickstart guide uses Claude Code, you are free to use [any of our su
 You will need to:
 
 * Have the ability to access [app.moderne.io](https://app.moderne.io), so your agent can work on the sample organization.
-* [Disable Moderne skills or the local Moderne MCP server](../../agent-tools/agent-chat.md#requirements) if you've enabled those in the past.
 * Ensure a supported coding agent is installed on your `PATH` (we'll use [Claude Code](https://code.claude.com/docs/en/overview) in our examples below).
   * Please make sure you have a current version of whatever agent you pick as the agent needs the ability to read an `AGENTS.md` file the CLI writes (for Claude Code, you'll need version `2.1.286` or later).
 * Have JDKs 8, 11, 17, and 25 installed, so the agent can test and verify the sample repositories we'll use.

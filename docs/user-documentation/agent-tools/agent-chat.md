@@ -164,18 +164,6 @@ You will need:
 Agent chat also [works with Moderne DX](../../administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx.md#using-a-coding-agent-with-dx).
 :::
 
-:::warning
-Agent chat does not work together with the Moderne skills or local MCP server. These tools are designed to steer the agent toward working on only one repository at a time instead.
-
-If you have them installed, remove them before you use agent chat:
-
-```bash
-mod config agent-tools uninstall
-```
-
-You can always reinstall them later with `mod config agent-tools install`. The same applies to global instruction files, plugins, and other MCP servers the agent loads at startup.
-:::
-
 ## How a session works
 
 1. You run `mod <agent> chat` with a directory, an organization, and a prompt.
