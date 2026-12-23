@@ -29,7 +29,7 @@ On the Moderne Platform, access control also protects the Lossless Semantic Tree
 Keep in mind that access control doesn't hide the names of repositories. Every user will still be able to see which repositories each organization contains.
 
 :::note
-On the Moderne Platform, administrators skip some of these checks by default. You can see [which actions are checked for each role](../references/user-roles.md#scm-access) and change them on the **Permissions** page.
+Administrators skip some of these checks by default. You can see [which actions are checked for each role](../references/user-roles.md#scm-access) and change them on the **Permissions** page.
 :::
 
 ## Which repositories Moderne checks access for
