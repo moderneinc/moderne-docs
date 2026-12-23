@@ -82,10 +82,10 @@ For more details, see the [sensitive data flow](./flow.md) reference documentati
 
 ## Audit logging in Moderne DX
 
-Moderne DX records the same audit events once you [turn on audit logging](../../moderne-dx/references/moderne-yml-reference.md#audit-logging). It's off by default.
+Moderne DX records the same audit events once you [turn on audit logging](./moderne-yml-reference.md#audit-logging). It's off by default.
 
 Since you host DX yourself, there are a few things you should consider when you maintain its audit log:
 
 * **Retention.** DX keeps audit events for one year by default. You can change this with `moderne.audit.retention.retention`.
-* **Backups.** Audit events live in DX's permanent directory. You'll need to [back it up](../../moderne-dx/how-to-guides/running-moderne-dx.md#backing-up) to keep them through a disk failure.
+* **Backups.** Audit events live in DX's permanent directory. You'll need to [back it up](../how-to-guides/running-moderne-dx.md#backing-up) to keep them through a disk failure.
 * **Time synchronization.** Timestamps come from the machine's clock. You should keep it synchronized with an NTP server.

@@ -37,7 +37,7 @@ Only administrators have these scopes by default. An administrator can [grant th
 
 | Scope                          | Allows you to                                                                                                                                                                         |
 |--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `moddy:chat`                   | Chat with [Moddy](../../../user-documentation/moddy/moddy-platform.md)                                                                                                                |
+| `moddy:chat`                   | Chat with Moddy                                                                                                                                                                       |
 | `audit:read`                   | Download the [audit log](./audit-logging.md)                                                                                                                                          |
 | `user:read`                    | List users and see their SCM connections. Without it, other users' email addresses are partly hidden.                                                                                 |
 | `user:write`                   | Delete users, and revoke their access tokens and SCM tokens                                                                                                                           |
@@ -57,10 +57,10 @@ By default, administrators can also view diffs and Code Search results for [repo
 
 A [Moderne App](../how-to-guides/moderne-apps.md) is an account that a CI pipeline or a coding agent can use instead of a person's account. An app can have most of the scopes above - but not `scm:commit` or `scm:pull-request`. Furthermore, apps can have two scopes that people can't:
 
-| Scope              | Allows the app to                                                                                                                                    |
-|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `token:long-lived` | Get tokens that last longer than one hour                                                                                                            |
-| `recipe:worker`    | Act as a [self-hosted worker](../../moderne-dx/how-to-guides/self-hosted-workers-dx.md). A worker picks up recipe runs and sends back their results. |
+| Scope              | Allows the app to                                                                                                                      |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| `token:long-lived` | Get tokens that last longer than one hour                                                                                              |
+| `recipe:worker`    | Act as a [self-hosted worker](../how-to-guides/self-hosted-workers-dx.md). A worker picks up recipe runs and sends back their results. |
 
 ### Tasks without a scope
 
@@ -138,5 +138,7 @@ Some scopes also need your SCM account to be able to read a repository. Moderne 
 If you can't read a repository, recipe results will still show its file and change counts. You won't see its diffs. Code Search and the changelog will leave that repository out.
 
 A commit will only succeed for repositories you can push to. That's true for administrators too.
+
+These checks only apply to repositories in an SCM that has an OAuth app configured. To set one up, follow our guide on [user-level repository access control](../how-to-guides/repository-access-control.md).
 
 An administrator can turn the check on or off for a role with the **SCM access check** box on the [**Permissions** page](#changing-a-roles-scopes).

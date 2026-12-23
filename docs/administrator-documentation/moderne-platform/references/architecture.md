@@ -200,7 +200,7 @@ Moddy is Moderne's AI-powered assistant that helps you discover and execute reci
 
 If your organization uses an LLM provider, the [Connector](#moderne-connector) can proxy requests to your LLM endpoint so that Moddy operates within your infrastructure's security boundaries.
 
-For more details, see the [Moddy documentation](../../../user-documentation/moddy/moddy-platform.md) and the [AI architecture reference](./ai-architecture.md).
+For more details, see the [AI architecture reference](./ai-architecture.md).
 
 **Setup requirements**
 

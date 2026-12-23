@@ -40,7 +40,7 @@ Unlike other agents, Claude Code does not need this scope, since it gets a fresh
 
 ### Scopes for agent chats
 
-To run [`mod <agent> chat`](../../../user-documentation/agent-tools/agent-chat.md), an app will need these scopes:
+To run [`mod <agent> chat`](../../../user-documentation/moderne-cli/getting-started/agent-chat.md), an app will need these scopes:
 
 * `recipe:run`
 * `recipe:upload`
@@ -82,7 +82,7 @@ The new app will now appear under **Apps** in the left panel. Select it to see i
 A Moderne App doesn't do anything by itself. To use the app you created, you will need to configure the Moderne CLI to sign in as that app. Your CI job or agent will then run its CLI commands as the app. You should set this up on the machine where the automation runs, such as your CI runner.
 
 :::note
-You will need [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-intro.md) version 4.14.0 or later on the machine that runs your automation.
+You will need [Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-installation.md) version 4.14.0 or later on the machine that runs your automation.
 :::
 
 To sign in to the CLI as your app, run the following command:

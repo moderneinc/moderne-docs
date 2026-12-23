@@ -16,8 +16,8 @@ As of CLI v4.5.0, the CLI parses Go out of the box, so most users don't need any
 
 This guide assumes that:
 
-* You have [installed and configured the Moderne CLI](../getting-started/cli-intro.md) (version `4.3.7` or higher)
-* You are familiar with running Moderne CLI commands (if not, work through our [CLI workshop](../getting-started/moderne-cli-workshop.md))
+* You have [installed and configured the Moderne CLI](../getting-started/cli-installation.md) (version `4.3.7` or higher)
+* You are familiar with running Moderne CLI commands
 * You have [Go installed](https://go.dev/doc/install) on your machine
 
 ## Step 1: (Optionally) Configure your Go installation
@@ -162,7 +162,7 @@ Many recipes will also produce useful data tables that you can access via the `m
 mod study . --last-recipe-run --data-table SourcesFileResults
 # highlight-end
 
-Moderne CLI 4.14.9
+Moderne CLI 4.16.3
 
 ⏺ Reading organization
 

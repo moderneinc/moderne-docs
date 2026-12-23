@@ -11,7 +11,7 @@ Across a large codebase, you often need to make the same change many times over:
 While we've done our best to provide you with [a wide variety of C# recipes](https://codegenomeproject.org/recipes?q=csharp), you may find it useful to write your own. In this guide, we will walk you through everything you need to know to get started with creating and publishing your own C# recipe.
 
 :::info
-This guide focuses on authoring recipes in **C#**. If you would rather write recipes in another language, there are companion guides for [writing a Java refactoring recipe](./writing-a-java-refactoring-recipe.md), [writing a JavaScript refactoring recipe](./writing-a-javascript-refactoring-recipe.md), [writing a Python refactoring recipe](./writing-python-recipes.md), and [writing Kotlin recipes](./writing-kotlin-recipes.md). The core concepts carry over closely, since C# recipes build on the same Java model those guides use.
+This guide focuses on authoring recipes in **C#**. If you would rather write recipes in another language, there are companion guides for [writing a Java refactoring recipe](https://docs.openrewrite.org/authoring-recipes/writing-a-java-refactoring-recipe), [writing a JavaScript refactoring recipe](https://docs.openrewrite.org/authoring-recipes/writing-a-javascript-refactoring-recipe), [writing a Python refactoring recipe](./writing-python-recipes.md), and [writing Kotlin recipes](https://docs.openrewrite.org/authoring-recipes/writing-kotlin-recipes). The core concepts carry over closely, since C# recipes build on the same Java model those guides use.
 :::
 
 ## Prerequisites
@@ -20,16 +20,16 @@ This guide assumes that:
 
 * You have the [.NET SDK](https://dotnet.microsoft.com/download) 10.0 or higher installed
 * You are comfortable writing and running C# unit tests (this guide uses [xUnit](https://xunit.net/))
-* You have [installed and configured the Moderne CLI](../../../moderne-cli/getting-started/cli-intro.md) so you can test your recipe against real repositories
+* You have [installed and configured the Moderne CLI](../../../moderne-cli/getting-started/cli-installation.md) so you can test your recipe against real repositories
 * You have [configured the Moderne CLI to work for C# projects](../../../moderne-cli/how-to-guides/csharp.md)
 
 ## How C# recipes work
 
 Before we dive into how to write your own recipe, it's a good idea to take a few minutes to learn about C# recipes at a high level.
 
-OpenRewrite represents C# code as a [Lossless Semantic Tree (LST)](../concepts/lossless-semantic-trees.md): a tree that preserves the code's exact formatting and is [type-attributed](../concepts/type-attribution.md), so every element carries its resolved type. Working against that tree instead of the raw text is what lets a recipe make precise, type-aware changes.
+OpenRewrite represents C# code as a [Lossless Semantic Tree (LST)](../concepts/lossless-semantic-trees.md): a tree that preserves the code's exact formatting and is [type-attributed](https://docs.openrewrite.org/concepts-and-explanations/type-attribution), so every element carries its resolved type. Working against that tree instead of the raw text is what lets a recipe make precise, type-aware changes.
 
-Every [recipe](../concepts/recipes.md) is a class that describes itself with a display name and a description, and that returns a [visitor](../concepts/visitors.md) from its `GetVisitor()` method. The visitor traverses the LST and returns modified nodes wherever it wants to make a change. Anything it returns unchanged is left exactly as it was, formatting included.
+Every [recipe](https://docs.openrewrite.org/concepts-and-explanations/recipes) is a class that describes itself with a display name and a description, and that returns a [visitor](https://docs.openrewrite.org/concepts-and-explanations/visitors) from its `GetVisitor()` method. The visitor traverses the LST and returns modified nodes wherever it wants to make a change. Anything it returns unchanged is left exactly as it was, formatting included.
 
 The C# LST builds on the [Java LST](https://github.com/openrewrite/rewrite/blob/main/rewrite-java/src/main/java/org/openrewrite/java/tree/J.java). Shared constructs such as method invocations, identifiers, literals, and blocks come from the Java model (the `J` namespace), while C#-specific constructs live in the C# model (the `Cs` namespace). Because of this, a C# visitor works with familiar `J` node types (`J.MethodInvocation`, `J.Binary`, `J.Identifier`, and so on) for most transformations.
 
@@ -375,7 +375,7 @@ mod run /path/to/your/repo --recipe=MyOrg.Recipes.UseStringContains
 
 If your recipe declares options, pass each one as a `-P` flag using the option property name, for example `-PMyOption=value`.
 
-To review and apply the results, use [`mod git apply`](../../../moderne-cli/getting-started/cli-intro.md):
+To review and apply the results, use [`mod git apply`](../../../moderne-cli/cli-reference.md#mod-git-apply):
 
 ```bash
 mod git apply /path/to/your/repo --last-recipe-run
@@ -413,6 +413,5 @@ If the feed requires credentials, register it with the CLI first using [`mod con
 Now that you've written your first C# recipe, you can go deeper:
 
 * Browse the [C# recipes in the Moderne recipe catalog](https://codegenomeproject.org/recipes?q=csharp) for real-world examples to learn from and build on
-* Read the [Java refactoring recipe guide](./writing-a-java-refactoring-recipe.md) and [JavaScript refactoring recipe guide](./writing-a-javascript-refactoring-recipe.md) for deeper coverage of visitors, preconditions, and templates that apply to the shared LST model
+* Read the [Java refactoring recipe guide](https://docs.openrewrite.org/authoring-recipes/writing-a-java-refactoring-recipe) and [JavaScript refactoring recipe guide](https://docs.openrewrite.org/authoring-recipes/writing-a-javascript-refactoring-recipe) for deeper coverage of visitors, preconditions, and templates that apply to the shared LST model
 * Learn more about [setting up and using C# LSTs with the Moderne CLI](../../../moderne-cli/how-to-guides/csharp.md)
-* Work through the [recipe authoring fundamentals workshop](../../../../hands-on-learning/fundamentals/workshop-overview.md) for a hands-on introduction to recipe development

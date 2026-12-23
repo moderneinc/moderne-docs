@@ -7,6 +7,8 @@ export type ProductItem = {
   icon: string;
   description: string;
   homepageHref?: string;
+  /** Paths outside `href` whose pages also belong to this product */
+  activePaths?: string[];
 };
 
 /**

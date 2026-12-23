@@ -1,4 +1,5 @@
 ---
+title: What's new
 sidebar_label: What's new
 description: A monthly digest of new features and improvements across the Moderne Platform, CLI, DX, agent tools, and recipes.
 toc_max_heading_level: 2
@@ -19,6 +20,77 @@ Monthly roundup of changes across Moderne, newest first. Version-level detail is
 
 <WhatsNewEntry
   product="platform"
+  kind="Preview"
+  title="Chat with Moderne about your code"
+  links={[
+    { label: 'Supported agents', to: '/user-documentation/moderne-cli/getting-started/agent-chat#supported-agents' },
+    { label: 'CLI v4.16.1 release notes', to: '/releases/cli-releases#v4.16.1' },
+  ]}
+>
+
+The Moderne Platform has a new interface, now in preview. You work in a conversation, whether you're searching your code, running a recipe, or opening pull requests.
+
+<WhatsNewFigure
+  src="/img/whats-new/chat-interface.png"
+  alt="The new Moderne chat interface with a conversation list on the left, suggested prompts in the center, and a box to type a question"
+  caption="Start a conversation with your own prompt or one of the suggestions."
+/>
+
+In a conversation, you can:
+
+* Ask about your code in plain language. Your agent searches every repository and follows calls to where they're declared, even inside your dependencies.
+* View recipe result diffs, pull requests, and data tables next to the conversation.
+* Zoom in to see every step your agent took, or zoom out to see only the highlights.
+* Ask for a Moderne Briefing, which is a deck or document about your code that you can share with your team or leadership.
+* Share the conversation so coworkers can follow along or join in.
+
+**Bring your own agent or model.** Run `mod <agent> chat` to connect Claude Code, GitHub Copilot, Codex, or any other agent the Moderne CLI supports. For longer jobs, admins can set up conversations that keep running after you log off. Moderne can host the agent using your own model, or you can run your approved agent on machines you manage. Reach out to your Technical Account Manager (TAM) for help setting this up.
+
+**Turn ongoing work into a campaign.** Some work is never really finished, like keeping your repositories on the latest Java version. Turn the conversation into a campaign, and your agent can restart the work daily, weekly, or monthly. With either of the setups above, it keeps running even after you shut down your computer.
+
+<WhatsNewFigure
+  src="/img/whats-new/campaigns.png"
+  alt="The Campaigns page in Moderne with a pinned Dependency health campaign and four more campaigns in sub-organizations"
+  caption="The Campaigns page, with a pinned campaign and campaigns from sub-organizations."
+/>
+
+To try the new interface, update to v4.16.1 or later of the Moderne CLI. Then open the account menu in the platform and choose **Preview the new experience**. You can still get to Code Search, Marketplace, DevCenter, Changelog, and Activity View from the menu. To switch back, select **Back to the classic experience**.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="platform"
+  kind="Preview"
+  title="Follow your code across repositories and into its dependencies"
+  links={[
+    { label: 'Code navigation in the Platform', to: '/user-documentation/moderne-platform/getting-started/code-navigation' },
+    { label: 'Code navigation for agents', to: '/user-documentation/agent-tools/code-navigation' },
+    { label: 'Code navigation blog post', to: 'https://moderne.ai/blog/moderne-code-navigation' },
+  ]}
+>
+
+Code navigation is now part of Code Search, in preview. It uses the same LST-based index, so it knows the exact type and library version that every symbol refers to. You can follow a call out of your repository, through your internal libraries, and into the open source code for the version your app uses.
+
+In the platform, you can work with any class or method in a search result:
+
+* Click it to see where it comes from.
+* Cmd-click or Ctrl-click it to jump to its definition.
+* Right-click it to find every reference across your organization.
+
+Each jump opens in a new tab, so you keep your place.
+
+<WhatsNewFigure
+  src="/img/whats-new/code-navigation-references.png"
+  alt="Code Search in the Moderne Platform with a right-click menu on logger.debug offering Go to definition and Find references"
+  caption="Right-click a symbol in a search result to go to its definition or find its references."
+/>
+
+Agents you start with `mod <agent> chat` can navigate code too. They don't have to clone repositories or decompile bytecode to work out what a dependency does. In [one example, an agent traced a phone number field from a web form down to mainframe COBOL](https://moderne.ai/videos/cobol-impact-analysis-github-copilot-moderne-code-search). It followed the field through Java services and shared libraries into COBOL and database columns. Then it flagged every place that needed to change to support international phone numbers.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="platform"
   kind="Feature"
   title="Control who can do what with scopes and Moderne Apps"
   links={[
@@ -36,7 +108,50 @@ Scopes also apply to automation. Admins can create Moderne Apps, which are non-h
 * Admins can revoke its tokens or disable it altogether.
 * As of v4.14.0, the Moderne CLI can act as a Moderne App, so a `mod <agent> chat` session runs with only the app's scopes, not yours.
 
-Admins manage scopes and apps on the new **Permissions** page. They can also script changes with the Moderne API.
+Admins manage scopes and apps on the new **Permissions** tab, where role and app scopes are edited in one grouped list. They can also script changes with the Moderne API.
+
+<WhatsNewFigure
+  src="/img/whats-new/permissions-tab.png"
+  alt="The Permissions tab in Moderne administration, listing the scopes granted to the Everyone role, such as recipe:run, changeset:read, and code-search:query"
+  caption="The Permissions tab, with the scopes granted to the Everyone role."
+/>
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="cli"
+  kind="Notice"
+  title="Get ready for LST v3"
+  links={[{ label: 'CLI v4.16.0 release notes', to: '/releases/cli-releases#v4.16.0' }]}
+>
+
+As of v4.16.0, the Moderne CLI builds LST v3 by default. LST v3 is what Code Search and code navigation are built on. There's nothing to opt into and no configuration to change.
+
+We recommend that you update your mass ingest to v4.16.0 or later. Let it run over the holiday break, so your LSTs move to v3 as they're rebuilt. Your Technical Account Manager (TAM) can tell you more.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="cli"
+  kind="Release"
+  title="Other recent improvements"
+  links={[{ label: 'CLI releases', to: '/releases/cli-releases' }]}
+>
+
+* **Pick up where you left off.** Add `--resume` to `mod claude chat`, `mod codex chat`, or `mod copilot chat` to continue your most recent session in that directory. You can also pass a session ID or name to pick a specific one.
+* **Switch between tenants or identities.** If you work across more than one tenant, or switch between your own login and a Moderne App, [CLI profiles](./user-documentation/moderne-cli/how-to-guides/cli-profiles.md) let one `moderne.yml` file hold a complete configuration for each.
+* **Find a recipe run by recipe ID.** Search recipe runs by recipe ID to find every run of a recipe.
+* **Revoke tokens from one place.** Admins can revoke a user's access tokens and SCM tokens from the **Users** page.
+
+</WhatsNewEntry>
+
+<WhatsNewEntry
+  product="moderne"
+  kind="Coming soon"
+  title="Formal program verification"
+>
+
+Formal program verification is coming for every layer of your code, from open source dependencies to your internal libraries and applications. First up is backpatches. When you install one, you'll get proof that it doesn't change your application's behavior, shown as a verified blue checkmark.
 
 </WhatsNewEntry>
 
@@ -108,7 +223,7 @@ Code Search is part of our approach to recursive self-improvement. An agent scop
   product="dx"
   kind="Feature"
   title="Moderne DX brings more of the platform to your environment"
-  links={[{ label: 'Moderne DX overview', to: '/administrator-documentation/moderne-dx/getting-started/overview' }]}
+  links={[{ label: 'Moderne DX overview', to: '/administrator-documentation/moderne-platform/references/moderne-dx-overview' }]}
 >
 
 DX now includes more platform features through a single JAR file that you deploy to a server on your own network. Until now, DX customers used the Moderne CLI for most of Moderne's capabilities, without the convenience and visibility of the SaaS.
@@ -217,7 +332,7 @@ Backpatch Alliance is a separate membership, priced by the patches produced rath
   product="agents"
   kind="Feature"
   title="Agent chat works across all of your repositories"
-  links={[{ label: 'Agent chat guide', to: '/user-documentation/agent-tools/agent-chat' }]}
+  links={[{ label: 'Agent chat guide', to: '/user-documentation/moderne-cli/getting-started/agent-chat' }]}
 >
 
 `mod <agent> chat` connects Claude Code, Codex, Copilot, or whatever agent your team uses to your tenant's remote MCP server. The agent has access to your whole estate without syncing repositories locally.
@@ -256,7 +371,7 @@ Everything in Moderne relies on your LSTs, so keeping them current means running
   product="agents"
   kind="Feature"
   title="Start your coding agent on a whole organization"
-  links={[{ label: 'Agent chat guide', to: '/user-documentation/agent-tools/agent-chat' }]}
+  links={[{ label: 'Agent chat guide', to: '/user-documentation/moderne-cli/getting-started/agent-chat' }]}
 >
 
 Coding agents usually work inside one repository at a time. The new `mod <agent> chat` command in the Moderne CLI (4.8.4 and later) starts your agent at the root of an organization you've synced, so a single prompt can cover every repository in it.
@@ -469,13 +584,13 @@ Up-to-date, estate-wide LSTs power your security response, initiative planning, 
 </WhatsNewEntry>
 
 <WhatsNewEntry
-  product="docs"
-  kind="Guide"
-  title="New guide: migrate to Jakarta EE 10"
-  links={[{ label: 'Jakarta EE 10 migration guide', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-jakarta-ee-10' }]}
+  product="openrewrite"
+  kind="Recipe"
+  title="Migrate to Jakarta EE 10"
+  links={[{ label: 'Migrate to Jakarta EE 10 recipe', to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.jakarta.JakartaEE10' }]}
 >
 
-The javax to jakarta namespace shift breaks binary compatibility, so a find-and-replace across imports, POMs, and XML config almost always ends in compilation errors. The new guide walks through the composite recipe that updates packages, deprecated APIs, build plugins, and Faces/JSF namespaces across your codebase, then shows how to inspect the diff and finish anything that needs a human eye.
+The javax to jakarta namespace shift breaks binary compatibility, so a find-and-replace across imports, POMs, and XML config almost always ends in compilation errors. The composite recipe updates packages, deprecated APIs, build plugins, and Faces/JSF namespaces across your codebase. You can then inspect the diff and finish anything that needs a human eye.
 
 </WhatsNewEntry>
 
@@ -745,7 +860,6 @@ For help onboarding CLI 4.x in your automation workflows, contact support@modern
   product="agents"
   kind="Feature"
   title="Moderne MCP ready for your agents"
-  links={[{ label: 'MCP getting started guide', to: '/user-documentation/agent-tools/mcp/getting-started' }]}
 >
 
 Moderne exposes multi-repository search, transformation, and analysis as native agent tools through its Model Context Protocol (MCP) interface. Included with CLI v4, the Moderne MCP server gives agents direct access to recipes and Trigrep search across the entire codebase.
@@ -1006,7 +1120,6 @@ You can now see where AI models, libraries, and agents are used across your code
   product="agents"
   kind="Feature"
   title="New OpenRewrite Claude skills"
-  links={[{ label: 'Moderne skills guide', to: '/user-documentation/agent-tools/skills' }]}
 >
 
 The Moderne CLI now has first-class OpenRewrite skills that teach Claude Code how to work with recipes. With a single command, `mod config claude plugin update`, the CLI installs three skills that guide creating recipes, running them at scale, and analyzing the impact of what changed. The plugin version always matches the CLI, so instructions stay current as capabilities evolve. Try it in Claude Code with `/moderne:create-recipe`, `/moderne:run-recipe`, and `/moderne:analyze-impact`.
@@ -1047,17 +1160,6 @@ We're looking for feedback on a new timeline view in DevCenter that shows how mo
 
 </WhatsNewEntry>
 
-<WhatsNewEntry
-  product="docs"
-  kind="Training"
-  title="Teaching AI to write better OpenRewrite recipes"
-  links={[{ label: 'OpenRewrite training hub', to: 'https://www.moderne.ai/moderne-openrewrite-training-hub' }]}
->
-
-While AI can generate recipe code, it doesn't inherently understand OpenRewrite best practices, recipe structure, or validation. Our training shows you how to guide your AI co-author to produce predictable, readable, and well-tested recipes.
-
-</WhatsNewEntry>
-
 </WhatsNewMonth>
 
 <WhatsNewMonth label="December 2025">
@@ -1066,13 +1168,10 @@ While AI can generate recipe code, it doesn't inherently understand OpenRewrite 
   product="openrewrite"
   kind="Recipe"
   title="Spring Boot 4.0 migration recipe is live"
-  links={[
-    { label: 'Spring Boot migration guide', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot' },
-    { label: 'Spring Boot migration workshop', to: '/hands-on-learning/spring-boot-migration/workshop-overview' },
-  ]}
+  links={[{ label: 'Migrate to Spring Boot 4.0 recipe', to: 'https://codegenomeproject.org/recipes/io.moderne.java.spring.boot4.UpgradeSpringBoot_4_0' }]}
 >
 
-Spring Boot 4.0 represents a leaner, more powerful framework and a new baseline across the Spring ecosystem. The migration guide covers the value of Spring Boot 4, technology dependencies, and recipe coverage. The workshop covers how to reduce friction and shorten the upgrade timeline, no matter your starting version.
+Spring Boot 4.0 represents a leaner, more powerful framework and a new baseline across the Spring ecosystem.
 
 </WhatsNewEntry>
 
@@ -1192,7 +1291,6 @@ We're developing new ways to help you share how Moderne is being used across you
   product="agents"
   kind="Recipe corner"
   title="Recipe authorship with AI and Claude skills"
-  links={[{ label: 'Moderne skills guide', to: '/user-documentation/agent-tools/skills' }]}
 >
 
 We've been exploring how to help AI write better OpenRewrite recipes, and Anthropic's Claude Skills is a strong step in that direction. These reusable knowledge modules let us embed best-practice guidance that Claude can pull in progressively, paving the way for more consistent, higher-quality AI-authored recipes.
@@ -1208,7 +1306,7 @@ We've been exploring how to help AI write better OpenRewrite recipes, and Anthro
   kind="Release"
   title="JavaScript/TypeScript support officially released"
   links={[
-    { label: 'JavaScript LST reference', to: '/user-documentation/recipes/authoring-recipes/concepts/lst-examples/javascript' },
+    { label: 'JavaScript LST reference', to: 'https://docs.openrewrite.org/concepts-and-explanations/javascript-lst-examples' },
     { label: 'JavaScript LSTs with the CLI', to: '/user-documentation/moderne-cli/how-to-guides/javascript' },
   ]}
 >
@@ -1342,7 +1440,7 @@ On October 14 we announced full JavaScript and TypeScript language support in th
   product="openrewrite"
   kind="Recipe"
   title="Java 25 migration recipe is ready"
-  links={[{ label: 'Java migration guide', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-java' }]}
+  links={[{ label: 'Migrate to Java 25 recipe', to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava25' }]}
 >
 
 This recipe applies changes commonly needed when migrating to Java 25. It replaces deprecated APIs with equivalents when there is a clear migration strategy, updates build files to use Java 25 as the target and source, and upgrades plugins to versions compatible with Java 25. The composite recipe currently includes:
@@ -1404,7 +1502,6 @@ Each organization and sub-organization can define its own dashboard to reflect i
   product="agents"
   kind="Recipe corner"
   title="Can you use AI for recipe authorship?"
-  links={[{ label: 'AI recipe authoring workshop', to: '/hands-on-learning/ai-recipes/workshop-overview' }]}
 >
 
 Yes. With AI assistants like Claude Code, developers can generate a first draft quickly, then use OpenRewrite's deterministic execution to ensure the transformation results are safe, testable, and repeatable. Recipes are an ideal use case for AI.
@@ -1499,7 +1596,6 @@ Have you had an auditor say, "We need SBOMs on all your repositories"? Before Mo
   product="cli"
   kind="Release v3.44"
   title="Moderne CLI v3.44"
-  links={[{ label: 'CLI 3.44.0 changes', to: '/user-documentation/moderne-cli/references/cli-3-44-0-changes' }]}
 >
 
 The Moderne CLI has evolved from multi-build to multi-repository to now multi-organization, becoming a solution for scaling code modernization across large codebases. This version brings significant new capabilities while maintaining the same command structure.
@@ -1554,22 +1650,6 @@ We've added several hundred C# recipes based on existing Roslyn analyzers from S
 
 </WhatsNewEntry>
 
-<WhatsNewEntry
-  product="docs"
-  kind="Documentation highlight"
-  title="Advanced program analysis"
-  links={[
-    { label: 'Control flow', to: '/openrewrite-advanced-program-analysis/control-flow/introduction' },
-    { label: 'Data flow', to: '/openrewrite-advanced-program-analysis/data-flow/introduction' },
-    { label: 'Taint analysis', to: '/openrewrite-advanced-program-analysis/taint-analysis/introduction' },
-    { label: 'Security', to: '/openrewrite-advanced-program-analysis/security/overview' },
-  ]}
->
-
-OpenRewrite's deep type attribution is breaking down traditional assumptions about performance versus precision tradeoffs in program analysis. Moderne enables deterministic, scalable detection of data flow, control flow, taint propagation, and more, across massive codebases.
-
-</WhatsNewEntry>
-
 </WhatsNewMonth>
 
 <WhatsNewMonth label="July 2025">
@@ -1603,7 +1683,6 @@ Moderne now supports C# transformations by adapting .NET analyzer and code fix t
   product="openrewrite"
   kind="Recipes"
   title="Post-quantum cryptography recipes"
-  links={[{ label: 'Post-quantum cryptography guide', to: '/openrewrite-advanced-program-analysis/security/post-quantum-cryptography' }]}
 >
 
 The security risk of quantum computing is already here with the "harvest now, decrypt later" threat. Moderne can help you prepare by identifying over 10 cryptographic anti-patterns in your code to target for updating with post-quantum cryptography (PQC) equivalents.
@@ -1660,7 +1739,7 @@ Backpatching services are available as part of Moderne's Technical Account Manag
   product="openrewrite"
   kind="Recipe"
   title="Spring Boot 3.5 upgrade"
-  links={[{ label: 'Spring Boot migration guide', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot' }]}
+  links={[{ label: 'Migrate to Spring Boot 3.5 recipe', to: 'https://codegenomeproject.org/recipes/io.moderne.java.spring.boot3.UpgradeSpringBoot_3_5' }]}
 >
 
 The Spring Boot 3.5 migration recipe is available. This release builds on 3.4 with minimal breaking changes.
@@ -1681,7 +1760,6 @@ You can upload repository changes from any source, including Jenkins pipelines, 
   product="moddy"
   kind="Beta"
   title="Moddy, Moderne's multi-repository AI agent"
-  links={[{ label: 'Moddy on the Moderne Platform', to: '/user-documentation/moddy/moddy-platform' }]}
 >
 
 Moddy is available as a beta for enterprise hybrid SaaS customers. Moddy is an optional AI add-on in the Moderne Platform and can only be turned on by providing a bring-your-own-model (BYOM) configuration in the agent.
