@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.19.0 (2026/12/23)
+
+- restart a chat's agent from its menu
+
 ### UI v15.18.1 (2026/12/23)
 
 - Bug fixes and other improvements.
