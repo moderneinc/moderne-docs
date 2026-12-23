@@ -106,7 +106,7 @@ You'll need to add your identity provider in Keycloak's admin console:
 2. Sign in as `admin`. You'll find the password in the `dx/secrets/keycloak-admin-password` file inside DX's permanent directory.
 3. Switch to the `dx` realm.
 4. Under **Identity providers**, add a **SAML v2.0** or **OpenID Connect v1.0** provider. Give it an alias (such as `corporate-sso`).
-5. Add the mappers listed in the [Keycloak IdP mapping table](../../moderne-platform/references/authentication.md#keycloak-idp-mapping). The `admin` mapper is the one that will make your administrators into DX administrators.
+5. Add the mappers listed in the [Keycloak IdP mapping table](../references/authentication.md#keycloak-idp-mapping). The `admin` mapper is the one that will make your administrators into DX administrators.
 
 :::info
 Keycloak's `admin` user and DX's first user are two different users, even though both are named `admin` by default. DX's first user can administer DX, but it can't sign in to Keycloak's admin console.
@@ -188,7 +188,7 @@ Each push will add to the changeset. Everyone who uses DX will then be able to r
 
 ### Using a coding agent with DX
 
-Developers can also point a coding agent at DX with [`mod <agent> chat`](../../../user-documentation/agent-tools/agent-chat.md). When they do, the agent's searches will run in DX rather than on the developer's machine. This lets it answer questions about every [repository you've ingested](./mass-ingest-dx.md) - including ones the developer has never cloned.
+Developers can also point a coding agent at DX with [`mod <agent> chat`](../../../user-documentation/agent-tools/agent-chat.md). When they do, the agent's searches will run in DX rather than on the developer's machine. This lets it answer questions about every [repository you've ingested](./mass-ingest.md) - including ones the developer has never cloned.
 
 ```bash
 mod copilot chat ./work --organization "Platform team" --prompt "How do login request payloads land in the database?"

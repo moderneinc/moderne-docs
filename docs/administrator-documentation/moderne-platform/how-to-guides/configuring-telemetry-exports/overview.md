@@ -11,6 +11,10 @@ Moderne emits structured usage telemetry for every recipe run, build, and commit
 2. How to receive a continuous copy of *your tenant's* telemetry in a bucket or storage account you own, with separate setup paths for [AWS](./aws-replication.md) and [Azure](./azure-replication.md).
 3. How to [query that data and build reports](./querying-and-bi.md).
 
+:::info
+If you run Moderne DX, your telemetry goes to DX instead of to Moderne. You will need to follow the guide on [configuring telemetry for Moderne DX](./configure-telemetry-dx.md) to choose where it's stored.
+:::
+
 ## What gets collected
 
 Moderne produces a single, uniform trace schema regardless of where the command ran. Each completed command writes one row to a `trace.csv`. Rows include only command metadata: repository identifiers, timings, tool versions, outcomes, and the user's git email. No source code, no recipe output, and no LST contents are emitted.
@@ -121,6 +125,7 @@ Pick the next page based on your environment:
 
 * **AWS tenant or destination** → [AWS replication setup](./aws-replication.md)
 * **Azure tenant or destination** → [Azure replication setup](./azure-replication.md)
+* **Moderne DX** → [Configuring telemetry for Moderne DX](./configure-telemetry-dx.md)
 * **Already replicating** → [Querying and BI](./querying-and-bi.md)
 
 For questions or to kick off replication setup, contact your CSM or [support@moderne.io](mailto:support@moderne.io).

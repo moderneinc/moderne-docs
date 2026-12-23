@@ -31,9 +31,7 @@ export const SecondaryNav: FunctionComponent<SecondaryNavProps> = ({
   const location = useLocation();
 
   const isPathActive = (href: string) => {
-    // Case-insensitive: some category slugs differ in case from their doc routes — e.g. the DX
-    // section slug is `/administrator-documentation/moderne-DX` but its pages live under
-    // `…/moderne-dx/…`, so a case-sensitive match would never highlight DX.
+    // Case-insensitive, so a category slug that differs in case from its doc routes still matches.
     return location.pathname.toLowerCase().startsWith(href.toLowerCase());
   };
 

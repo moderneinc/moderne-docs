@@ -1,9 +1,9 @@
 ---
-sidebar_label: moderne.yml reference
+sidebar_label: Moderne DX moderne.yml reference
 description: The settings in Moderne DX's moderne.yml file, their defaults, and the commands of the moderne-dx JAR.
 ---
 
-# `moderne.yml` reference
+# Moderne DX `moderne.yml` reference
 
 Moderne DX reads its configuration from a `moderne.yml` file. When you run `java -jar moderne-dx.jar init`, DX will create this file for you with comments that explain what to fill in.
 
@@ -115,7 +115,7 @@ If DX can't download these libraries, recipe pages in the marketplace won't show
 |------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `moderne.recipe.marketplace.repositories.code-genome-project.username` | Your Code Genome Project username.                                                                |
 | `moderne.recipe.marketplace.repositories.code-genome-project.token`    | Your Code Genome Project token. DX will use it to download recipes from the Code Genome Project. The CLI installer that DX serves at `/cli` will also use it to download the Moderne CLI. Without a token, the installer will download the CLI anonymously. |
-| `moderne.recipe.marketplace.repositories.maven`, `npm`, `pypi`, `nuget`, `go` | Your own recipe repositories. These use the same settings as the Moderne Connector's [recipe marketplace repositories](../../moderne-platform/how-to-guides/connector-configuration/configure-recipe-marketplace-repositories.md). |
+| `moderne.recipe.marketplace.repositories.maven`, `npm`, `pypi`, `nuget`, `go` | Your own recipe repositories. These use the same settings as the Moderne Connector's [recipe marketplace repositories](../how-to-guides/connector-configuration/configure-recipe-marketplace-repositories.md). |
 | `moderne.recipe.marketplace.starter.enabled` | Whether DX starts with the Code Genome Project's recipes in the marketplace. Defaults to `true`. It only affects a marketplace that has never had any recipes. |
 
 ## Organization sources
@@ -216,7 +216,7 @@ By default, Keycloak will keep its realm in a database file under the permanent 
 
 ## Telemetry
 
-We recommend storing CLI telemetry in an Amazon S3 bucket or an Azure Blob Storage container. For the credentials and permissions each one needs, check out our guide on [choosing where DX stores telemetry](../how-to-guides/configure-telemetry-dx.md#choosing-where-dx-stores-telemetry).
+We recommend storing CLI telemetry in an Amazon S3 bucket or an Azure Blob Storage container. For the credentials and permissions each one needs, check out our guide on [choosing where DX stores telemetry](../how-to-guides/configuring-telemetry-exports/configure-telemetry-dx.md#choosing-where-dx-stores-telemetry).
 
 | Setting                                          | Description                                                  |
 |--------------------------------------------------|--------------------------------------------------------------|

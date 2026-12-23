@@ -118,7 +118,7 @@ You can control the managed route with three settings in your `moderne.yml` file
 
 When you first start DX, it will show a set of public open-source repositories that Moderne has already built LSTs for. That gives you something to try DX out with before you add your own.
 
-To have DX show your own repositories instead, you'll need to add the `repos-lock.csv` file that your [mass ingest](../how-to-guides/mass-ingest-dx.md) publishes.
+To have DX show your own repositories instead, you'll need to add the `repos-lock.csv` file that your [mass ingest](../how-to-guides/mass-ingest.md) publishes.
 
 ### The first user
 
@@ -159,7 +159,7 @@ Open that URL and sign in.
 
 When you first sign in, the marketplace will already have recipes in it. DX will start with the recipes that the Code Genome Project publishes. Shortly after its first start, unless you have added or removed recipes by then, DX will also add any recipes published since your copy of DX was built.
 
-To add your own recipes, click **Deploy** in the left sidebar, then click **Add artifact**. The form works the same way as when you [import external recipes into the Moderne Platform](../../moderne-platform/how-to-guides/importing-external-recipes.md).
+To add your own recipes, click **Deploy** in the left sidebar, then click **Add artifact**. The form works the same way as when you [import external recipes into the Moderne Platform](../how-to-guides/importing-external-recipes.md).
 
 ## Connecting the CLI
 

@@ -154,13 +154,47 @@ const redirects: RedirectRule[] = [
   },
   // One-to-one moves.
   { from: '/user-documentation/moderne-ide-integration/how-to-guides/debugging-recipes', to: '/user-documentation/recipes/authoring-recipes/testing-and-best-practices/validating-recipes-at-scale#debug-a-recipe-against-real-code' },
+  // Moderne DX is part of the Platform administrator docs now, not its own section.
   {
-    from: '/administrator-documentation/moderne-dx/references/moderne-dx-architecture',
-    to: '/administrator-documentation/moderne-dx/getting-started/overview',
+    from: [
+      '/administrator-documentation/moderne-DX',
+      '/administrator-documentation/moderne-dx/getting-started/overview',
+      '/administrator-documentation/moderne-dx/references/moderne-dx-architecture',
+    ],
+    to: '/administrator-documentation/moderne-platform/references/moderne-dx-overview',
   },
   {
-    from: '/administrator-documentation/moderne-dx/how-to-guides/serving-dx-under-your-own-name',
-    to: '/administrator-documentation/moderne-dx/how-to-guides/configuring-dns-for-dx',
+    from: [
+      '/administrator-documentation/moderne-dx/getting-started',
+      '/administrator-documentation/moderne-dx/getting-started/installing-moderne-dx',
+      '/administrator-documentation/moderne-dx/getting-started/proof-of-value-prerequisites',
+    ],
+    to: '/administrator-documentation/moderne-platform/getting-started/installing-moderne-dx',
+  },
+  {
+    from: [
+      '/administrator-documentation/moderne-dx/how-to-guides',
+      '/administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx',
+    ],
+    to: '/administrator-documentation/moderne-platform/how-to-guides/running-moderne-dx',
+  },
+  {
+    from: [
+      '/administrator-documentation/moderne-dx/how-to-guides/configuring-dns-for-dx',
+      '/administrator-documentation/moderne-dx/how-to-guides/serving-dx-under-your-own-name',
+    ],
+    to: '/administrator-documentation/moderne-platform/how-to-guides/configuring-dns-for-dx',
+  },
+  { from: '/administrator-documentation/moderne-dx/how-to-guides/self-hosted-workers-dx', to: '/administrator-documentation/moderne-platform/how-to-guides/self-hosted-workers-dx' },
+  { from: '/administrator-documentation/moderne-dx/how-to-guides/repository-access-control', to: '/administrator-documentation/moderne-platform/how-to-guides/repository-access-control' },
+  { from: '/administrator-documentation/moderne-dx/how-to-guides/mass-ingest-dx', to: '/administrator-documentation/moderne-platform/how-to-guides/mass-ingest' },
+  { from: '/administrator-documentation/moderne-dx/how-to-guides/configure-telemetry-dx', to: '/administrator-documentation/moderne-platform/how-to-guides/configuring-telemetry-exports/configure-telemetry-dx' },
+  {
+    from: [
+      '/administrator-documentation/moderne-dx/references',
+      '/administrator-documentation/moderne-dx/references/moderne-yml-reference',
+    ],
+    to: '/administrator-documentation/moderne-platform/references/moderne-yml-reference',
   },
   { from: '/administrator-documentation/moderne-platform/references/standard-vs-enterprise-edition', to: '/administrator-documentation/moderne-platform/references/architecture' },
   { from: '/administrator-documentation/references/repos-csv', to: '/user-documentation/moderne-cli/references/repos-csv' },

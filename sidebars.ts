@@ -123,6 +123,7 @@ const platform = {
         },
         items: [
           'administrator-documentation/moderne-platform/getting-started/admin-pages',
+          'administrator-documentation/moderne-platform/getting-started/installing-moderne-dx',
         ],
       },
       {
@@ -151,6 +152,7 @@ const platform = {
               'administrator-documentation/moderne-platform/how-to-guides/configuring-telemetry-exports/overview',
               'administrator-documentation/moderne-platform/how-to-guides/configuring-telemetry-exports/aws-replication',
               'administrator-documentation/moderne-platform/how-to-guides/configuring-telemetry-exports/azure-replication',
+              'administrator-documentation/moderne-platform/how-to-guides/configuring-telemetry-exports/configure-telemetry-dx',
               'administrator-documentation/moderne-platform/how-to-guides/configuring-telemetry-exports/querying-and-bi',
             ],
           },
@@ -193,6 +195,20 @@ const platform = {
               'administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-variables',
             ],
           },
+          {
+            type: 'category' as const,
+            label: 'Running Moderne DX',
+            description: 'Serve Moderne DX to your organization from a machine you control.',
+            link: {
+              type: 'doc' as const,
+              id: 'administrator-documentation/moderne-platform/how-to-guides/running-moderne-dx',
+            },
+            items: [
+              'administrator-documentation/moderne-platform/how-to-guides/configuring-dns-for-dx',
+              'administrator-documentation/moderne-platform/how-to-guides/self-hosted-workers-dx',
+            ],
+          },
+          'administrator-documentation/moderne-platform/how-to-guides/repository-access-control',
           'administrator-documentation/moderne-platform/how-to-guides/moderne-apps',
           'administrator-documentation/moderne-platform/how-to-guides/restricting-network-access',
           'administrator-documentation/moderne-platform/how-to-guides/creating-a-devcenter-recipe',
@@ -221,6 +237,8 @@ const platform = {
           'administrator-documentation/moderne-platform/references/audit-logging',
           'administrator-documentation/moderne-platform/references/architecture',
           'administrator-documentation/moderne-platform/references/ai-architecture',
+          'administrator-documentation/moderne-platform/references/moderne-dx-overview',
+          'administrator-documentation/moderne-platform/references/moderne-yml-reference',
           'administrator-documentation/moderne-platform/references/flow',
           'administrator-documentation/moderne-platform/references/user-roles',
           'administrator-documentation/moderne-platform/references/github-permissions',
@@ -241,74 +259,6 @@ const platform = {
       'administrator-documentation/moderne-platform/faq',
     ],
   },
-};
-
-const dx = {
-  type: 'category' as const,
-  label: 'DX',
-  customProps: {
-    gemIcon: 'red-triangle',
-    megaMenu: true,
-    homepageHref: '/administrator-documentation/moderne-dx/getting-started/overview',
-  },
-  link: {
-    type: 'generated-index' as const,
-    title: 'Moderne DX',
-    description: 'The recipe marketplace, code search, and changesets on a machine you control, for the Moderne CLI.',
-    slug: '/administrator-documentation/moderne-DX',
-    keywords: ['guides'],
-  },
-  items: [
-    {
-      type: 'category' as const,
-      label: 'Getting started',
-      link: {
-        type: 'generated-index' as const,
-        title: 'Getting started',
-        description: 'Learn how to get started with Moderne DX as an administrator.',
-        slug: '/administrator-documentation/moderne-dx/getting-started',
-        keywords: ['guides'],
-      },
-      items: [
-        'administrator-documentation/moderne-dx/getting-started/overview',
-        'administrator-documentation/moderne-dx/getting-started/installing-moderne-dx',
-        'administrator-documentation/moderne-dx/getting-started/proof-of-value-prerequisites',
-      ],
-    },
-    {
-      type: 'category' as const,
-      label: 'How to guides',
-      link: {
-        type: 'generated-index' as const,
-        title: 'How to guides',
-        description: 'How to configure and use Moderne DX.',
-        slug: '/administrator-documentation/moderne-dx/how-to-guides',
-        keywords: ['guides'],
-      },
-      items: [
-        'administrator-documentation/moderne-dx/how-to-guides/running-moderne-dx',
-        'administrator-documentation/moderne-dx/how-to-guides/configuring-dns-for-dx',
-        'administrator-documentation/moderne-dx/how-to-guides/repository-access-control',
-        'administrator-documentation/moderne-dx/how-to-guides/mass-ingest-dx',
-        'administrator-documentation/moderne-dx/how-to-guides/self-hosted-workers-dx',
-        'administrator-documentation/moderne-dx/how-to-guides/configure-telemetry-dx',
-      ],
-    },
-    {
-      type: 'category' as const,
-      label: 'References',
-      link: {
-        type: 'generated-index' as const,
-        title: 'References',
-        description: 'Moderne DX reference docs.',
-        slug: '/administrator-documentation/moderne-dx/references',
-        keywords: ['reference'],
-      },
-      items: [
-        'administrator-documentation/moderne-dx/references/moderne-yml-reference',
-      ],
-    },
-  ],
 };
 
 const cli = {
@@ -567,7 +517,6 @@ const sidebars: SidebarsConfig = {
     cli,
     agentTools,
     platform.admin,
-    dx,
     releases,
     licensing,
   ]),

@@ -39,7 +39,6 @@ const secondaryNavOrder = [
   'Platform',
   'CLI',
   'Agent tools',
-  'DX',
 ];
 
 /**
@@ -49,7 +48,6 @@ const homepageCardOrder = [
   'Platform',
   'CLI',
   'Agent tools',
-  'DX',
 ];
 
 /**
