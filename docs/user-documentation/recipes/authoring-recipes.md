@@ -12,7 +12,7 @@ In this guide, we will walk you through how to ask an agent for a recipe, how to
 
 ## Asking an agent for a recipe
 
-Start an [agent chat](../agent-tools/agent-chat.md) on the organization you want to change. Then describe the change in your prompt:
+Start an [agent chat](../moderne-cli/getting-started/agent-chat.md) on the organization you want to change. Then describe the change in your prompt:
 
 ```bash
 mod claude chat ./work --org "Legacy Java Apps" \

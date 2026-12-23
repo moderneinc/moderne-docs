@@ -188,7 +188,7 @@ Each push will add to the changeset. Everyone who uses DX will then be able to r
 
 ### Using a coding agent with DX
 
-Developers can also point a coding agent at DX with [`mod <agent> chat`](../../../user-documentation/agent-tools/agent-chat.md). When they do, the agent's searches will run in DX rather than on the developer's machine. This lets it answer questions about every [repository you've ingested](./mass-ingest-dx.md) - including ones the developer has never cloned.
+Developers can also point a coding agent at DX with [`mod <agent> chat`](../../../user-documentation/moderne-cli/getting-started/agent-chat.md). When they do, the agent's searches will run in DX rather than on the developer's machine. This lets it answer questions about every [repository you've ingested](./mass-ingest-dx.md) - including ones the developer has never cloned.
 
 ```bash
 mod copilot chat ./work --organization "Platform team" --prompt "How do login request payloads land in the database?"

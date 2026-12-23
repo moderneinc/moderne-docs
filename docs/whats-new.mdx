@@ -23,7 +23,7 @@ Monthly roundup of changes across Moderne, newest first. Version-level detail is
   kind="Preview"
   title="Chat with Moderne about your code"
   links={[
-    { label: 'Supported agents', to: '/user-documentation/agent-tools/agent-chat#supported-agents' },
+    { label: 'Supported agents', to: '/user-documentation/moderne-cli/getting-started/agent-chat#supported-agents' },
     { label: 'CLI v4.16.1 release notes', to: '/releases/cli-releases#v4.16.1' },
   ]}
 >
@@ -63,7 +63,8 @@ To try the new interface, update to v4.16.1 or later of the Moderne CLI. Then op
   kind="Preview"
   title="Follow your code across repositories and into its dependencies"
   links={[
-    { label: 'Code navigation guide', to: '/user-documentation/agent-tools/code-navigation' },
+    { label: 'Code navigation in the Platform', to: '/user-documentation/moderne-platform/getting-started/code-navigation' },
+    { label: 'Code navigation for agents', to: '/user-documentation/agent-tools/code-navigation' },
     { label: 'Code navigation blog post', to: 'https://moderne.ai/blog/moderne-code-navigation' },
   ]}
 >
@@ -331,7 +332,7 @@ Backpatch Alliance is a separate membership, priced by the patches produced rath
   product="agents"
   kind="Feature"
   title="Agent chat works across all of your repositories"
-  links={[{ label: 'Agent chat guide', to: '/user-documentation/agent-tools/agent-chat' }]}
+  links={[{ label: 'Agent chat guide', to: '/user-documentation/moderne-cli/getting-started/agent-chat' }]}
 >
 
 `mod <agent> chat` connects Claude Code, Codex, Copilot, or whatever agent your team uses to your tenant's remote MCP server. The agent has access to your whole estate without syncing repositories locally.
@@ -370,7 +371,7 @@ Everything in Moderne relies on your LSTs, so keeping them current means running
   product="agents"
   kind="Feature"
   title="Start your coding agent on a whole organization"
-  links={[{ label: 'Agent chat guide', to: '/user-documentation/agent-tools/agent-chat' }]}
+  links={[{ label: 'Agent chat guide', to: '/user-documentation/moderne-cli/getting-started/agent-chat' }]}
 >
 
 Coding agents usually work inside one repository at a time. The new `mod <agent> chat` command in the Moderne CLI (4.8.4 and later) starts your agent at the root of an organization you've synced, so a single prompt can cover every repository in it.
