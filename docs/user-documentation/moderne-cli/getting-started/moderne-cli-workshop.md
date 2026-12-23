@@ -3,8 +3,6 @@ sidebar_label: Moderne CLI workshop
 description: Hands-on workshop for learning how to effectively use the Moderne CLI.
 ---
 
-import ReactPlayer from '@site/src/components/VideoPlayer';
-
 # Moderne CLI workshop
 
 In this hands-on workshop, you'll learn how to use the Moderne CLI to:
@@ -583,13 +581,3 @@ If you want to learn more about the Moderne CLI, we'd encourage you to check out
 
 * [Layered configuration in the CLI](../how-to-guides/layer-config-cli.md)
 * [Java configuration](../how-to-guides/java.md)
-
-### Video tutorials
-
-You may also find these videos useful:
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=ZHXqYhaB71k' controls="true" />
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=zHlVg9H_JRo' controls="true" />
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=cs-6FJ_mtro' controls="true" />
