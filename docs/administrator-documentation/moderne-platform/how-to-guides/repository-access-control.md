@@ -40,7 +40,7 @@ For example, let's say you only configure the OAuth app for your GitHub Enterpri
 
 ## Setting up access control on the Moderne Platform
 
-You will need to create an OAuth app in your SCM and add it to your Moderne Connector's configuration. The guide for your SCM covers both steps:
+If you've already configured your SCM in the Moderne Connector, access control is on and there's nothing more to do. If you haven't, the guide for your SCM will walk you through creating the OAuth app and adding it to the Connector:
 
 * [GitHub](./connector-configuration/configure-a-connector-with-github.md)
 * [GitLab](./connector-configuration/configure-a-connector-with-gitlab.md)
