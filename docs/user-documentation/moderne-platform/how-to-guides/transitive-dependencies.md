@@ -4,15 +4,11 @@ sidebar_label: Upgrading transitive dependencies
 description: How to upgrade transitive dependencies – especially useful for security fixes.
 ---
 
-import ReactPlayer from '@site/src/components/VideoPlayer';
-
 # How to upgrade transitive dependencies
 
 It's a good practice for developers to routinely check if there are any security vulnerabilities in their repositories and ensure that their dependencies are up-to-date. Unfortunately, many tools cannot see dependencies that are more than one level deep. If you have a dependency that has a dependency that has a dependency that is insecure, most tools will not warn you about it – let alone let you update it.
 
 Fortunately, Moderne offers the ability to find and fix dependencies that are many levels deep. Let's walk through how you might discover these problems and then how you could go about fixing them.
-
-<ReactPlayer className="reactPlayer" url='https://www.youtube.com/watch?v=xicPgKzgz-M' controls="true" />
 
 ## Finding vulnerable dependencies
 

@@ -23,7 +23,7 @@ See [Configuring telemetry exports and reports](../../../administrator-documenta
 
 This guide is for:
 
-* **Moderne DX customers** whose CLIs can't reach DX, and CLI-only deployments not connected to a Moderne tenant, which don't have the platform-native replication path. A CLI signed in to DX [uploads its telemetry to DX](../../../administrator-documentation/moderne-dx/how-to-guides/configure-telemetry-dx.md) instead.
+* **Moderne DX customers** whose CLIs can't reach DX, and CLI-only deployments not connected to a Moderne tenant, which don't have the platform-native replication path. A CLI signed in to DX [uploads its telemetry to DX](../../../administrator-documentation/moderne-platform/how-to-guides/configuring-telemetry-exports/configure-telemetry-dx.md) instead.
 * Anyone who wants to publish CLI telemetry directly from the CLI to a destination they control (their own object storage, a BI endpoint, or anywhere else) in addition to (or instead of) the platform replication. This guide uses AWS S3 as the worked example, but the same wrapper customization can target any destination.
 
 In either case, this is a one-time setup for a platform or admin team, done on behalf of the people who consume the telemetry. The CLI users generating the telemetry don't publish anything themselves - they keep running `mod` as usual.
@@ -113,7 +113,7 @@ get_trace_directory() {
     case "$1" in
         build) echo "build" ;;
         # "mod <agent> chat" writes to the "agent" directory.
-        amp|claude|codex|copilot|cursor|devin|grok|kiro|opencode|pi|vscode|windsurf)
+        amp|claude|codex|copilot|cursor|devin|grok|kilo|kiro|opencode|pi|vscode|windsurf)
             if [ "${2:-}" = "chat" ]; then echo "agent"; else echo "$1"; fi
             ;;
         git)
@@ -246,7 +246,7 @@ for /f "tokens=1,2" %%a in ("%_MOD_ARGS_%") do (
 if not defined CMD exit /b 0
 set "TRACE_DIR=!CMD!"
 rem "mod <agent> chat" writes to the "agent" directory.
-for %%g in (amp claude codex copilot cursor devin grok kiro opencode pi vscode windsurf) do if /i "!CMD!"=="%%g" set "TRACE_DIR=agent"
+for %%g in (amp claude codex copilot cursor devin grok kilo kiro opencode pi vscode windsurf) do if /i "!CMD!"=="%%g" set "TRACE_DIR=agent"
 if /i "!CMD!"=="git" (
     rem The deprecated "mod git clone" still writes to the "sync" directory.
     if /i "!SUB!"=="clone" (set "TRACE_DIR=sync") else (set "TRACE_DIR=!SUB!")

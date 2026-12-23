@@ -1,4 +1,75 @@
 # Platform changelog
+### UI v15.22.0 (2026/12/23)
+
+- show on the tile that a campaign is paused
+- show in the rail that a conversation is still working
+
+### UI v15.21.0 (2026/12/23)
+
+- open long chats on their latest messages, and show only artifacts
+
+### UI v15.20.0 (2026/12/23)
+
+- choose a briefing's edition from a page of their title slides
+
+### UI v15.19.0 (2026/12/23)
+
+- restart a chat's agent from its menu
+
+### UI v15.18.1 (2026/12/23)
+
+- Bug fixes and other improvements.
+
+### UI v15.18.0 (2026/12/23)
+
+- let an app commit and open pull requests as an SCM app
+- keep unsent drafts per conversation
+- let people see and end snoozed chats
+
+### UI v15.17.0 (2026/12/22)
+
+- show the shift+enter hint in the composer only while it helps
+
+### UI v15.16.0 (2026/12/22)
+
+- filters
+
+### UI v15.15.0 (2026/12/22)
+
+- infer first name and add preferred display name in Profile
+- filters
+- offer the CLI install command when connecting a local agent
+- replace the disabled composer with a view-only access bar
+- add a 'No campaigns yet' hero above the starter campaigns
+
+### UI v15.14.0 (2026/12/22)
+
+- list all chats on a page of their own, opened from the sidebar
+
+### UI v15.13.0 (2026/12/22)
+
+- show disabled read-only prompt box and clarify org-scoped sharing
+
+### UI v15.12.0 (2026/12/22)
+
+- show live starting progress for remote chat launchers
+
+### UI v15.11.0 (2026/12/22)
+
+- scope sub-org pins, stabilize campaign sort, render revision bursts, and polish chat UX
+
+### UI v15.10.0 (2026/12/22)
+
+- start a chat for security research, with its own models
+
+### UI v15.9.0 (2026/12/21)
+
+- swap the welcome screen's Java briefing for a dependency health campaign
+
+### UI v15.8.0 (2026/12/21)
+
+- five-step orientation tour of the new shell
+
 ### UI v15.7.0 (2026/12/21)
 
 - Bug fixes and other improvements.

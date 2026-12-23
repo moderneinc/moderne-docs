@@ -39,9 +39,6 @@ const secondaryNavOrder = [
   'Platform',
   'CLI',
   'Agent tools',
-  'Recipes',
-  'DX',
-  'Moddy',
 ];
 
 /**
@@ -51,9 +48,6 @@ const homepageCardOrder = [
   'Platform',
   'CLI',
   'Agent tools',
-  'Recipes',
-  'DX',
-  'Moddy',
 ];
 
 /**
@@ -97,21 +91,6 @@ export const businessItems: ProductItem[] = [
  * Displayed in the right column of the mega menu
  */
 export const learningItems: LearningItem[] = [
-  {
-    name: 'Code Remix',
-    href: '/user-documentation/code-remix-sessions/2026',
-    external: false,
-  },
-  {
-    name: 'Hands on Learning',
-    href: '/hands-on-learning',
-    external: false,
-  },
-  {
-    name: 'OpenRewrite Advanced Program Analysis',
-    href: '/openrewrite-advanced-program-analysis',
-    external: false,
-  },
   {
     name: "What's New",
     href: '/whats-new',
@@ -174,35 +153,6 @@ export const externalNavLinks: NavLink[] = [
 ];
 
 /**
- * Training dropdown items for secondary nav
- */
-export const trainingItems: NavLink[] = [
-  {
-    name: 'Hands on Learning',
-    href: '/hands-on-learning',
-  },
-  {
-    name: 'OpenRewrite Advanced Program Analysis',
-    href: '/openrewrite-advanced-program-analysis',
-  },
-  {
-    name: 'Code Remix',
-    href: '/user-documentation/code-remix-sessions/2026',
-    external: false,
-  },
-  {
-    name: 'Automated Software Refactoring with OpenRewrite and Generative AI',
-    href: 'https://www.linkedin.com/learning/automated-software-refactoring-with-openrewrite-and-generative-ai/modernizing-and-maintaining-large-codebases',
-    external: true,
-  },
-  {
-    name: 'Upcoming live OpenRewrite training',
-    href: 'https://www.moderne.ai/moderne-openrewrite-training-hub',
-    external: true,
-  },
-];
-
-/**
  * "What's New" link for the secondary nav, shown beside the Releases dropdown
  */
 export const whatsNewLink: NavLink = {
@@ -233,6 +183,10 @@ export const releasesItems: NavLink[] = [
   {
     name: 'Proprietary recipe changelog',
     href: '/releases/proprietary-recipe-changelog',
+  },
+  {
+    name: 'Latest recipe module versions',
+    href: '/releases/latest-versions-of-every-openrewrite-module',
   },
   {
     name: 'SaaS v2 changes',

@@ -2,11 +2,11 @@
 set -euo pipefail
 
 ORG="${GITHUB_ORG:-moderneinc}"
-PREFIXES="rewrite- recipes-"
+PREFIXES="rewrite- recipes- moderne-recipe-bom"
 DATA_FILE=".github/data/proprietary-repos.txt"
 
 # Repos to exclude (space-separated exact names)
-EXCLUDE_REPOS="rewrite-recipe-starter rewrite-module-template rewrite-kyndryl"
+EXCLUDE_REPOS="rewrite-recipe-starter rewrite-module-template"
 # Substrings that mark a repo for exclusion (any match excludes the repo)
 EXCLUDE_SUBSTRINGS="workshop"
 

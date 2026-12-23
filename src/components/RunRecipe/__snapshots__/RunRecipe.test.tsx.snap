@@ -6,7 +6,7 @@ exports[`RunRecipe > optional settings > renders a Go recipe unchanged without o
     <p>
       In order to run Go recipes, you will need to use the 
       <a
-        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro"
+        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation"
       >
         Moderne CLI
       </a>
@@ -40,7 +40,7 @@ exports[`RunRecipe > optional settings > renders a NuGet recipe unchanged withou
     <p>
       In order to run C# recipes, you will need to use the 
       <a
-        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro"
+        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation"
       >
         Moderne CLI
       </a>
@@ -68,7 +68,7 @@ exports[`RunRecipe > optional settings > renders a jar recipe unchanged without 
     <p>
       You will need to have configured the 
       <a
-        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro"
+        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation"
       >
         Moderne CLI
       </a>
@@ -131,7 +131,7 @@ exports[`RunRecipe > optional settings > renders a jar without options recipe un
     <p>
       You will need to have configured the 
       <a
-        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro"
+        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation"
       >
         Moderne CLI
       </a>
@@ -191,7 +191,7 @@ exports[`RunRecipe > optional settings > renders a npm recipe unchanged without 
     <p>
       In order to run JavaScript recipes, you will need to use the 
       <a
-        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro"
+        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation"
       >
         Moderne CLI
       </a>
@@ -225,7 +225,7 @@ exports[`RunRecipe > optional settings > renders a pip recipe unchanged without 
     <p>
       In order to run Python recipes, you will need to use the 
       <a
-        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-intro"
+        href="https://docs.moderne.io/user-documentation/moderne-cli/getting-started/cli-installation"
       >
         Moderne CLI
       </a>
