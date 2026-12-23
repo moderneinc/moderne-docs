@@ -14,7 +14,7 @@ This guide will walk you through everything you need to know to get started with
 
 ## Why validate at scale
 
-[Unit testing recipes](./recipe-testing.md) proves that a recipe does the right thing on a small, curated scale. While these provide a considerable amount of benefit, real-world code is far messier than any snippet. A recipe that passes its test suite can still miss variations you didn't anticipate, change code you didn't mean to touch, or throw on an unfamiliar construct.
+[Unit testing recipes](https://docs.openrewrite.org/authoring-recipes/recipe-testing) proves that a recipe does the right thing on a small, curated scale. While these provide a considerable amount of benefit, real-world code is far messier than any snippet. A recipe that passes its test suite can still miss variations you didn't anticipate, change code you didn't mean to touch, or throw on an unfamiliar construct.
 
 Running a recipe against a large, representative body of actual repositories is how you surface those cases while you're still iterating on the recipe.
 
@@ -22,7 +22,7 @@ Running a recipe against a large, representative body of actual repositories is 
 
 This guide expects that you have:
 
-* Started developing a recipe. If you haven't written one yet, check out our guides on [how to write recipes](../writing-recipes/).
+* Started developing a recipe. If you haven't written one yet, check out our guide on [writing recipes with an agent](../../authoring-recipes.md).
 * The Moderne CLI installed and connected to Moderne. If you don't have that, check out the [installation and configuration steps](../../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) in the CLI documentation.
 * The CLI configured for the language you're developing in. See the setup guides for [Java](../../../moderne-cli/how-to-guides/java.md), [C#](../../../moderne-cli/how-to-guides/csharp.md), [Python](../../../moderne-cli/how-to-guides/python.md), [JavaScript](../../../moderne-cli/how-to-guides/javascript.md), and [Go](../../../moderne-cli/how-to-guides/go.md).
 
@@ -57,15 +57,17 @@ A recipe skips any repository whose LST isn't built, so you don't need a perfect
 In order for the CLI to run your recipe, you'll need to let it know _where_ the recipe is. The command you'll need to run to let the CLI know this will change depending on the language your recipe is **written in**:
 
 <Tabs groupId="recipeLanguage">
-<TabItem value="java" label="Java / YAML">
+<TabItem value="java" label="Java / Kotlin / YAML">
 
-For Java and YAML recipes, you can take advantage of the *active recipe* feature in the CLI. This feature lets you run a recipe without needing to specify the name or location of it every time.
+For Java, Kotlin, and YAML recipes, you can take advantage of the *active recipe* feature in the CLI. This feature lets you run a recipe without needing to specify the name or location of it every time.
 
 To set the active recipe for the CLI, run the following command (make sure you specify the path to _your_ recipe):
 
 ```bash
 mod config recipes active set src/main/java/com/example/MyRecipe.java
 ```
+
+For a Kotlin recipe, compile it with `./gradlew classes` first, then point the command at the `.kt` file that declares it.
 
 If your file contains multiple recipes, you can add a `--recipe <recipeName>` flag to use a specific one.
 
@@ -107,7 +109,7 @@ npm run build
 mod config recipes npm install /path/to/your-recipe-repo/dist
 ```
 
-The recipe is then available to run by its fully-qualified name. For more information, check out our guide on [testing JavaScript recipes locally](../set-up/javascript-recipe-development-environment.md#testing-recipes-locally).
+The recipe is then available to run by its fully-qualified name. For more information, check out our guide on [testing JavaScript recipes locally](https://docs.openrewrite.org/authoring-recipes/javascript-recipe-development-environment#testing-recipes-locally).
 
 </TabItem>
 </Tabs>
@@ -117,7 +119,7 @@ The recipe is then available to run by its fully-qualified name. For more inform
 Now that you've pointed the CLI to your recipe, you can run it against every repository in your workspace at once:
 
 <Tabs groupId="recipeLanguage">
-<TabItem value="java" label="Java / YAML">
+<TabItem value="java" label="Java / Kotlin / YAML">
 
 ```bash
 mod run /path/to/your/workspace --active-recipe
@@ -181,7 +183,7 @@ mod study /path/to/your/workspace --last-recipe-run --data-table RecipeRunStats
 
 `RecipeRunStats` and `SourcesFileResults` are good places to start for a repository-by-repository view of how the recipe behaved.
 
-When the results don't match what you expected, tweak the recipe and run it again. For Java and YAML recipes, rebuild and re-run `mod run /path/to/your/workspace --active-recipe` (you only need to set the active recipe again if the file or its classpath moves). For C#, Python, and JavaScript recipes, rebuild and re-install the package first.
+When the results don't match what you expected, tweak the recipe and run it again. For Java, Kotlin, and YAML recipes, rebuild and re-run `mod run /path/to/your/workspace --active-recipe` (you only need to set the active recipe again if the file or its classpath moves). For C#, Python, and JavaScript recipes, rebuild and re-install the package first.
 
 ## Debug a recipe against real code
 
@@ -204,5 +206,5 @@ Set your breakpoints in the recipe source before you attach. If the recipe takes
 To iterate, edit and rebuild the recipe. Then run the same command again.
 
 :::note
-Breakpoint debugging attaches a JVM debugger, so it only applies to Java and YAML recipes. Debug C#, Python, and JavaScript recipes with your language's usual tooling.
+Breakpoint debugging attaches a JVM debugger, so it only applies to Java, Kotlin, and YAML recipes. Debug C#, Python, and JavaScript recipes with your language's usual tooling.
 :::

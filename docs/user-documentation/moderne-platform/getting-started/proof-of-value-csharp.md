@@ -96,7 +96,7 @@ The recipes below progress from simple to complex. Links go to the [public Moder
     mod config license edit <insert provided key here>
     ```
 
-6. **Install the recipes** – Copy and run the [Moderne CLI command under CLI installation](../../recipes/lists/latest-versions-of-every-openrewrite-module.md#cli-installation).
+6. **Install the recipes** – Copy and run the [Moderne CLI command under CLI installation](../../../releases/latest-versions-of-every-openrewrite-module.md#cli-installation).
     * The C# code quality and .NET migration recipes are distributed separately as NuGet packages. Install them with `mod config recipes nuget install`, following [Install recipes](../../moderne-cli/how-to-guides/csharp.md#step-4-install-recipes) in the C# configuration guide.
 
 7. **Try your first recipe** – Try a simple recipe to test that you can execute successfully against the LSTs you built in step 4. We recommend the C# code quality recipe, which will apply a curated set of code quality improvements across your repos. To run this recipe, run the following command:

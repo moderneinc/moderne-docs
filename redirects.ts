@@ -36,6 +36,51 @@ import recipeCatalogRedirects from './src/config/recipe-catalog-redirects.json';
 
 type RedirectRule = { from: string | string[]; to: string };
 
+// Recipe development pages that now live only in the OpenRewrite docs, keyed by their old path
+// under /user-documentation/recipes/authoring-recipes.
+const recipeDevelopmentPages: Record<string, string> = {
+  'advanced-authoring/automate-breaking-changes': 'authoring-recipes/automate-breaking-changes',
+  'advanced-authoring/data-tables': 'authoring-recipes/data-tables',
+  'advanced-authoring/estimated-time-saved': 'authoring-recipes/estimated-time-saved',
+  'advanced-authoring/modifying-methods-with-javatemplate': 'authoring-recipes/modifying-methods-with-javatemplate',
+  'advanced-authoring/multiple-versions': 'authoring-recipes/multiple-versions',
+  'advanced-authoring/multiple-visitors': 'authoring-recipes/multiple-visitors',
+  'advanced-authoring/writing-recipes-over-multiple-source-file-types': 'authoring-recipes/writing-recipes-over-multiple-source-file-types',
+  'concepts/cursors': 'concepts-and-explanations/cursors',
+  'concepts/javatemplate': 'concepts-and-explanations/javatemplate',
+  'concepts/lst-examples/java': 'concepts-and-explanations/lst-examples',
+  'concepts/lst-examples/javascript': 'concepts-and-explanations/javascript-lst-examples',
+  'concepts/lst-examples/yaml': 'concepts-and-explanations/yaml-lst-examples',
+  'concepts/markers': 'concepts-and-explanations/markers',
+  'concepts/quarks': 'concepts-and-explanations/quarks',
+  'concepts/recipes': 'concepts-and-explanations/recipes',
+  'concepts/styles': 'concepts-and-explanations/styles',
+  'concepts/traits': 'concepts-and-explanations/traits',
+  'concepts/tree-visiting-printer': 'concepts-and-explanations/tree-visiting-printer',
+  'concepts/type-attribution': 'concepts-and-explanations/type-attribution',
+  'concepts/visitors': 'concepts-and-explanations/visitors',
+  'references/dependency-version-selectors': 'reference/dependency-version-selectors',
+  'references/framework-provided-markers': 'reference/framework-provided-markers',
+  'references/jsonpath-and-jsonpathmatcher-reference': 'reference/jsonpath-and-jsonpathmatcher-reference',
+  'references/method-patterns': 'reference/method-patterns',
+  'references/type-attribution': 'reference/type-attribution',
+  'references/yaml-format-reference': 'reference/yaml-format-reference',
+  'set-up/javascript-recipe-development-environment': 'authoring-recipes/javascript-recipe-development-environment',
+  'set-up/recipe-development-environment': 'authoring-recipes/recipe-development-environment',
+  'testing-and-best-practices/recipe-conventions-and-best-practices': 'authoring-recipes/recipe-conventions-and-best-practices',
+  'testing-and-best-practices/recipe-testing': 'authoring-recipes/recipe-testing',
+  'writing-recipes/refaster-recipes': 'authoring-recipes/refaster-recipes',
+  'writing-recipes/types-of-recipes': 'authoring-recipes/types-of-recipes',
+  'writing-recipes/writing-a-java-refactoring-recipe': 'authoring-recipes/writing-a-java-refactoring-recipe',
+  'writing-recipes/writing-a-javascript-refactoring-recipe': 'authoring-recipes/writing-a-javascript-refactoring-recipe',
+  'writing-recipes/writing-kotlin-recipes': 'authoring-recipes/writing-kotlin-recipes',
+};
+
+const recipeDevelopmentRedirects: RedirectRule[] = Object.entries(recipeDevelopmentPages).map(([from, to]) => ({
+  from: `/user-documentation/recipes/authoring-recipes/${from}`,
+  to: `https://docs.openrewrite.org/${to}`,
+}));
+
 const redirects: RedirectRule[] = [
   // Several old paths that now share a single destination.
   {
@@ -59,13 +104,35 @@ const redirects: RedirectRule[] = [
     ],
     to: '/user-documentation/moderne-cli/how-to-guides/java',
   },
+  { from: '/user-documentation/recipes/popular-recipe-guides/migrate-to-java-17', to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava17' },
+  { from: '/user-documentation/recipes/popular-recipe-guides/migrate-to-java-21', to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava21' },
   {
     from: [
-      '/user-documentation/recipes/popular-recipe-guides/migrate-to-java-17',
-      '/user-documentation/recipes/popular-recipe-guides/migrate-to-java-21',
+      '/user-documentation/recipes/popular-recipe-guides/migrate-to-java',
       '/user-documentation/recipes/popular-recipe-guides/migrate-to-java-25',
     ],
-    to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-java',
+    to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava25',
+  },
+  {
+    from: [
+      '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot',
+      '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot-4',
+    ],
+    to: 'https://codegenomeproject.org/recipes/io.moderne.java.spring.boot4.UpgradeSpringBoot_4_0',
+  },
+  { from: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot-3', to: 'https://codegenomeproject.org/recipes/io.moderne.java.spring.boot3.UpgradeSpringBoot_3_5' },
+  { from: '/user-documentation/recipes/popular-recipe-guides/migrate-to-jakarta-ee-10', to: 'https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.jakarta.JakartaEE10' },
+  {
+    from: [
+      '/user-documentation/recipes/popular-recipe-guides/coordinating-parent-pom-migrations',
+      '/user-documentation/recipes/coordinating-parent-pom-migrations',
+    ],
+    to: '/user-documentation/moderne-platform/how-to-guides/coordinating-parent-pom-migrations',
+  },
+  { from: '/user-documentation/recipes/popular-recipe-guides', to: '/user-documentation/recipes' },
+  {
+    from: '/user-documentation/recipes/lists/latest-versions-of-every-openrewrite-module',
+    to: '/releases/latest-versions-of-every-openrewrite-module',
   },
   {
     from: [
@@ -76,7 +143,7 @@ const redirects: RedirectRule[] = [
       '/user-documentation/moderne-ide-integration/reference',
       '/user-documentation/moderne-ide-integration/reference/refactor-actions',
     ],
-    to: '/user-documentation/recipes/authoring-recipes/set-up/recipe-development-environment',
+    to: 'https://docs.openrewrite.org/authoring-recipes/recipe-development-environment',
   },
   {
     from: [
@@ -107,10 +174,7 @@ const redirects: RedirectRule[] = [
   { from: '/administrator-documentation/moderne-platform/getting-started/proof-of-value', to: '/user-documentation/moderne-platform/getting-started/proof-of-value' },
   { from: '/user-documentation/recipes/recipe-authoring/writing-python-recipes', to: '/user-documentation/recipes/authoring-recipes/writing-recipes/writing-python-recipes' },
   { from: '/administrator-documentation/moderne-platform/references/how-ast-artifacts-are-produced', to: '/administrator-documentation/moderne-platform/references/how-lst-artifacts-are-produced' },
-  { from: '/user-documentation/recipes/coordinating-parent-pom-migrations', to: '/user-documentation/recipes/popular-recipe-guides/coordinating-parent-pom-migrations' },
   { from: '/user-documentation/recipes/managing-gradle-lock-files', to: '/user-documentation/moderne-cli/how-to-guides/managing-gradle-lock-files' },
-  { from: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot-4', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot' },
-  { from: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot-3', to: '/user-documentation/recipes/popular-recipe-guides/migrate-to-spring-boot#coming-from-spring-boot-2x' },
   { from: '/administrator-documentation/moderne-platform/references/lossless-semantic-trees', to: '/user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees' },
   { from: '/user-documentation/moderne-platform/how-to-guides/categorize-recipes', to: '/administrator-documentation/moderne-platform/how-to-guides/categorize-recipes' },
   { from: '/user-documentation/recipes/moderne-trigrep', to: '/user-documentation/agent-tools/code-search' },
@@ -132,6 +196,23 @@ const redirects: RedirectRule[] = [
     ],
     to: 'https://codegenomeproject.org/recipes',
   },
+  // The section's category pages, which had no content of their own.
+  {
+    from: [
+      '/user-documentation/recipes/authoring-recipes/advanced-authoring',
+      '/user-documentation/recipes/authoring-recipes/concepts',
+      '/user-documentation/recipes/authoring-recipes/references',
+      '/user-documentation/recipes/authoring-recipes/set-up',
+      '/user-documentation/recipes/authoring-recipes/testing-and-best-practices',
+      '/user-documentation/recipes/authoring-recipes/writing-recipes',
+    ],
+    to: '/user-documentation/recipes/authoring-recipes',
+  },
+  {
+    from: '/user-documentation/recipes/authoring-recipes/concepts/lst-examples',
+    to: 'https://docs.openrewrite.org/concepts-and-explanations/lst-examples',
+  },
+  ...recipeDevelopmentRedirects,
   ...(recipeCatalogRedirects as RedirectRule[]),
 ];
 

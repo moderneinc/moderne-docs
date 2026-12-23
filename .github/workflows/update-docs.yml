@@ -39,7 +39,7 @@ jobs:
       # selected branch for a manual workflow_dispatch.
       - name: Commit and push
         run: |
-          git add docs/user-documentation/recipes/lists/latest-versions-of-every-openrewrite-module.md src/plugins/latest-versions.js
+          git add docs/releases/latest-versions-of-every-openrewrite-module.md src/plugins/latest-versions.js
           git diff --cached --quiet && exit 0
           git config user.email "team@moderne.io"
           git config user.name "team-moderne[bot]"

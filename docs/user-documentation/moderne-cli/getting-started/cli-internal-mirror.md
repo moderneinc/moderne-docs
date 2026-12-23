@@ -28,7 +28,7 @@ This guide assumes that you have:
 Before installing the CLI, ensure your internal artifact repository contains the following artifacts:
 
 * **The Moderne CLI distribution** — distributed as a platform-specific self-extracting installer that bundles the `modw` wrapper, a Java 25 runtime, and the CLI JAR. It's published under platform-specific artifact IDs: `moderne-cli-linux`, `moderne-cli-osx`, and `moderne-cli-windows`.
-* **Recipe modules** — see [the latest versions of every OpenRewrite module](../../recipes/lists/latest-versions-of-every-openrewrite-module.md) reference for the full list of recipe JARs and a ready-to-run CLI install command. The reference covers both the open-source OpenRewrite recipes (`org.openrewrite.*`) and Moderne's proprietary recipes (`io.moderne.recipe`).
+* **Recipe modules** — see [the latest versions of every OpenRewrite module](../../../releases/latest-versions-of-every-openrewrite-module.md) reference for the full list of recipe JARs and a ready-to-run CLI install command. The reference covers both the open-source OpenRewrite recipes (`org.openrewrite.*`) and Moderne's proprietary recipes (`io.moderne.recipe`).
 
 :::tip
 If your mirror is configured as a remote proxy of the upstream repositories (e.g., a virtual repository in Artifactory or a proxy repo in Nexus), configure it with the appropriate upstream credentials so it can authenticate. Artifacts are then fetched on demand and cached automatically. If your mirror requires explicit sync-on-approval, each version you intend to use must be synced before users can install or upgrade.
@@ -97,7 +97,7 @@ For more on how the wrapper works (auto-update behavior, distribution URLs, JDK 
 
 With the CLI installed, the final piece is to stock it with recipes. This assumes the recipe JARs you want are already available in your internal artifact repository (per Step 1) — either because your mirror proxies the upstream repositories or because an administrator has synced them explicitly.
 
-Run the `mod config recipes jar install` command and provide it with the JARs you wish to install. The latest version of every JAR, along with a ready-to-paste CLI install command, can be found at the bottom of [the latest versions of every OpenRewrite module doc](../../recipes/lists/latest-versions-of-every-openrewrite-module.md#cli-installation). This page is updated automatically with every release.
+Run the `mod config recipes jar install` command and provide it with the JARs you wish to install. The latest version of every JAR, along with a ready-to-paste CLI install command, can be found at the bottom of [the latest versions of every OpenRewrite module doc](../../../releases/latest-versions-of-every-openrewrite-module.md#cli-installation). This page is updated automatically with every release.
 
 ## Next steps
 
