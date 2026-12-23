@@ -10,6 +10,194 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 23, 2026
+
+#### moderne-recipe-bom - 0.96.0
+
+* Leave npm packages without a release out of the npm BOM
+
+#### recipes-csharp - 0.58.0
+
+* Add xUnit, NUnit, MSTest and FluentAssertions best-practice recipes
+* Bump OpenRewrite SDK to 8.140.1
+* Update Prethink context
+
+#### recipes-csharp-security - 0.28.0
+
+* Update Prethink context
+
+#### recipes-go - 0.61.0
+
+* Update Prethink context
+
+#### recipes-go-security - 0.30.0
+
+* Update Prethink context
+
+#### recipes-javascript - 0.51.0
+
+* Migrate npm-force-resolutions to npm overrides or Yarn resolutions
+* Register search and configurable recipes, unregister Solid 2-only steps and jQuery wrappers
+* align dependency versions across packages and fail the build when they drift
+* Read the root of an XML document from either Document shape
+
+#### recipes-javascript-security - 0.28.0
+
+* Update Prethink context
+
+#### recipes-kotlin - 0.57.0
+
+* Update Prethink context
+
+#### recipes-mainframe - 0.49.0
+
+* Suppress CVE-2026-137940 in Pillow until 13.1.0 is due
+* Update Prethink context
+
+#### recipes-python-security - 0.28.0
+
+* Update Prethink context
+
+#### rewrite-android - 0.69.0
+
+* Update Prethink context
+
+#### rewrite-angular - 1.63.0
+
+* Update Prethink context
+
+#### rewrite-camunda - 0.18.0
+
+* Remove unused dependencies
+
+#### rewrite-cassandra - 0.17.0
+
+* Shorten oversized Javadocs
+
+#### rewrite-circleci - 3.62.0
+
+* Update Prethink context
+
+#### rewrite-compiled-analysis - 0.65.0
+
+* Update Prethink context
+
+#### rewrite-concourse - 3.61.0
+
+* Update Prethink context
+
+#### rewrite-cryptography - 0.67.0
+
+* Update Prethink context
+
+#### rewrite-devcenter - 1.83.0
+
+* Remove unused dependencies
+* Count the lines of everything at the top level of an HTML or JSP page
+
+#### rewrite-dotnet - 0.67.0
+
+* Update Prethink context
+
+#### rewrite-dropwizard - 0.57.0
+
+* Update Prethink context
+
+#### rewrite-elastic - 0.58.0
+
+* Update Prethink context
+
+#### rewrite-hibernate - 0.79.0
+
+* Remove `@Id` generators redeclared from a `@MappedSuperclass` for Hibernate 7
+* Update Prethink context
+
+#### rewrite-java-application-server - 0.61.0
+
+* Update Prethink context
+
+#### rewrite-java-build-tool - 0.5.0
+
+* Fix migration crashes on Kotlin keyword task names and empty XML files
+* Run mica-auto and old Lombok as Gradle annotation processors
+* Keep Maven repositories in the project directory
+* Leave a TODO for resource plugins and compilers the migration leaves out
+* Version the JUnit launcher before JUnit 5.6
+
+#### rewrite-java-security - 3.94.0
+
+* GitHub advisories and endoflife.date data as of 2026-12-22T0925
+* Check declared pins in the Python vulnerability check when nothing is resolved, and report coverage per manifest
+* Keep runtime-only and classified dependencies in `RemoveUnusedDependencies`
+
+#### rewrite-kafka - 0.57.0
+
+* Update Prethink context
+
+#### rewrite-kubernetes - 3.69.0
+
+* Shorten oversized Javadocs
+* Update Prethink context
+
+#### rewrite-mainframe - 3.52.0
+
+* Update Prethink context
+
+#### rewrite-migrate-kotlin - 0.59.0
+
+* Update Prethink context
+
+#### rewrite-nextjs - 0.10.0
+
+* Remove unused dependencies
+
+#### rewrite-prethink - 0.68.0
+
+* Remove unneeded `TypeValidation.none()` from tests
+* Add WaveMaker applications, pages and variables to the Prethink context
+* Add imported API endpoints and procedure parameter direction to the WaveMaker context
+* Shorten oversized Javadocs
+* Check the path before reading file contents in WaveMaker recipes
+* Update Prethink context
+
+#### rewrite-program-analysis - 0.70.0
+
+* Apply OpenRewrite recipe best practices
+* Update Prethink context
+
+#### rewrite-reactive-streams - 0.70.0
+
+* Update Prethink context
+
+#### rewrite-spring - 0.95.0
+
+* Read `spring-websocket` from the test type table
+
+#### rewrite-sql - 2.69.0
+
+* Stop `--` comments from hiding the rest of a query reported on one line
+
+#### rewrite-static-analysis - 0.52.0
+
+* Remove unused dependencies
+
+#### rewrite-struts - 0.79.0
+
+* Support XmlParser's HTML and JSP trees in the Struts JSP recipes
+* Update Prethink context
+
+#### rewrite-tapestry - 0.56.0
+
+* Update Prethink context
+
+#### rewrite-terraform - 3.65.0
+
+* Update Prethink context
+
+#### rewrite-vertx - 0.18.0
+
+* Remove unused dependencies
+
 ## December 22, 2026
 
 #### recipes-csharp - 0.57.0
@@ -9984,12 +10172,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 * Expect vertx-5.0.7 in tests going forward
 * Add ignoredDependencies option to RemoveUnusedDependencies
 * Remove debug tracing from DependencyVulnerabilityCheckBase
-
-## January 14, 2026
-
-#### rewrite-java-security - v3.25.2
-
-* Allow debug tracing to explain why custom `DependencyVulnerabilityCheck` selects a particular dependency version
 
 ## January 13, 2026
 
