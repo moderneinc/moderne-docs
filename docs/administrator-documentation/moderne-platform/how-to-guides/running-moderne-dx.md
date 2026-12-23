@@ -144,29 +144,21 @@ Choose the database before you set up your identity provider. If you switch late
 
 ## Connecting your developers
 
-Your developers will use DX through the Moderne CLI. To get set up, each developer will need to install the CLI, point it at DX, and sign in.
+Your developers will use DX through the Moderne CLI. DX comes with its own installer for the CLI, which also points the CLI at DX and signs the developer in.
 
 ### Installing the CLI from DX
 
-DX comes with its own installer for the CLI. Developers can run it with this command:
-
-```bash
-curl -fsSL https://api.acme.moderne.direct/cli | bash
-```
-
-### Pointing the CLI at DX
-
-Next, each developer will need to tell the CLI where DX is and then sign in:
-
-```bash
-mod config moderne edit https://acme.moderne.direct
-mod login
-```
+Each developer should follow the **Platform** instructions for [installing the Moderne CLI](../../../user-documentation/moderne-cli/getting-started/cli-installation.md?edition=platform). When those instructions ask for a tenant host, they should use your DX host (e.g., `acme.moderne.direct`).
 
 When a developer signs in, the CLI will also download the recipes that are installed in DX. If you install more recipes in DX later on, developers can get them by running `mod config recipes moderne sync`.
 
 :::note
-The CLI already trusts the certificate that comes with a `moderne.direct` host name. If you [serve DX under your own host name](./configuring-dns-for-dx.md#trusting-a-private-certificate-authority) with a certificate from a private certificate authority (CA), each developer will need to add that CA to the CLI with [`mod config http trust-store`](../../../user-documentation/moderne-cli/cli-reference.md#mod-config-http-trust-store).
+The CLI already trusts the certificate that comes with a `moderne.direct` host name. If you [serve DX under your own host name](./configuring-dns-for-dx.md#trusting-a-private-certificate-authority) with a certificate from a private certificate authority (CA), each developer will need to add that CA to the CLI with [`mod config http trust-store`](../../../user-documentation/moderne-cli/cli-reference.md#mod-config-http-trust-store). They can then point the CLI at DX and sign in:
+
+```bash
+mod config moderne edit https://moderne.example.com
+mod login
+```
 :::
 
 ### Running a recipe and sharing the changes
