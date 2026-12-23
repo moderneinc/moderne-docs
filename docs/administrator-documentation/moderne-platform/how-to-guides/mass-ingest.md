@@ -177,4 +177,3 @@ If you use Moderne DX:
 
 * [Add your `repos-lock.csv` file to DX's organization sources](../references/moderne-yml-reference.md#organization-sources). That is how DX learns where each LST was published.
 * [Set up self-hosted workers](./self-hosted-workers-dx.md) to run recipes across your repositories from the DX UI.
-* [Send mass ingest's telemetry to DX](./configuring-telemetry-exports/configure-telemetry-dx.md#including-telemetry-from-mass-ingest). Without this, it is lost when each container stops.
