@@ -37,9 +37,6 @@ const platform = {
         },
         items: [
           'user-documentation/moderne-platform/getting-started/running-your-first-recipe',
-          'user-documentation/moderne-platform/getting-started/proof-of-value-prerequisites',
-          'user-documentation/moderne-platform/getting-started/proof-of-value',
-          'user-documentation/moderne-platform/getting-started/proof-of-value-csharp',
           'user-documentation/moderne-platform/getting-started/code-quality',
           'user-documentation/moderne-platform/getting-started/data-tables',
           'user-documentation/moderne-platform/getting-started/visualizations',
@@ -48,6 +45,7 @@ const platform = {
           'user-documentation/moderne-platform/getting-started/prethink',
           'user-documentation/moderne-platform/getting-started/activity-view',
           'user-documentation/moderne-platform/getting-started/code-search',
+          'user-documentation/moderne-platform/getting-started/code-navigation',
         ],
       },
       {
@@ -339,12 +337,9 @@ const cli = {
       },
       items: [
         'user-documentation/moderne-cli/getting-started/cli-getting-started',
+        'user-documentation/moderne-cli/getting-started/agent-chat',
         'user-documentation/moderne-cli/getting-started/cli-installation',
-        {
-          type: 'link' as const,
-          label: 'Proof of value process',
-          href: '/user-documentation/moderne-platform/getting-started/proof-of-value',
-        },
+        'user-documentation/moderne-cli/getting-started/proof-of-value',
         'user-documentation/moderne-cli/getting-started/moderne-cli-license',
         'user-documentation/moderne-cli/getting-started/cli-internal-tools',
       ],
@@ -436,10 +431,9 @@ const agentTools = {
     title: 'Agent tools',
     description: 'Tools and context that make AI coding agents faster, more accurate, and more effective across enterprise codebases.',
     slug: '/user-documentation/agent-tools',
-    keywords: ['agent', 'tools', 'ai', 'chat', 'prethink', 'trigrep', 'mcp'],
+    keywords: ['agent', 'tools', 'ai', 'prethink', 'trigrep', 'mcp'],
   },
   items: [
-    'user-documentation/agent-tools/agent-chat',
     'user-documentation/agent-tools/prethink',
     {
       type: 'category' as const,
@@ -480,6 +474,7 @@ const agentTools = {
     'user-documentation/agent-tools/code-search',
     'user-documentation/agent-tools/code-navigation',
     'user-documentation/agent-tools/mcp/remote-server',
+    'user-documentation/agent-tools/mcp/code-genome-server',
   ],
 };
 

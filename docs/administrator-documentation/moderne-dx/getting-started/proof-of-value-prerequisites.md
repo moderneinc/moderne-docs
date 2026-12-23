@@ -66,4 +66,4 @@ During the POV process, Moderne will provide:
 
 ## Next steps
 
-Once these prerequisites are in place, [install Moderne DX](./installing-moderne-dx.md), then proceed to the [proof of value process](../../../user-documentation/moderne-platform/getting-started/proof-of-value.md) to start running recipes against your code.
+Once these prerequisites are in place, [install Moderne DX](./installing-moderne-dx.md), then proceed to the [proof of value process](../../../user-documentation/moderne-cli/getting-started/proof-of-value.md) to start running recipes against your code.
