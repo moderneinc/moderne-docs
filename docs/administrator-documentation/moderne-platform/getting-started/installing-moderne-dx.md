@@ -223,7 +223,7 @@ You won't need to do anything to make the CLI trust DX's certificate. It already
 
 DX doesn't run recipes by itself. If you start a recipe from the DX UI, it will wait until a worker picks it up. A worker is a machine you host that runs recipes for DX.
 
-To set up your first worker, follow our [self-hosted workers guide](../how-to-guides/self-hosted-workers-dx.md). When you're trying DX out, the worker can run on the same machine as DX.
+To set up your first worker, follow our [self-hosted workers guide](../how-to-guides/self-hosted-workers-dx.md).
 
 ## Next steps
 
