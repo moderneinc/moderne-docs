@@ -110,14 +110,9 @@ If DX can't reach your bucket or container, it won't finish starting. You can fi
 
 ## Including telemetry from mass ingest
 
-By default, mass ingest containers don't upload their telemetry to DX. That means their telemetry is lost whenever a container stops.
+Your mass ingest containers will upload their telemetry to DX once you've [connected them to DX](../mass-ingest.md#running-the-image) with the `MOD_TENANT_HOST` and `MOD_TENANT_AUTHORIZATION` environment variables. If you don't set both, the containers will still publish LSTs, but their telemetry will be lost when they stop.
 
-If you'd like to keep this telemetry, you will need to set these two environment variables on the containers (alongside `MOD_LICENSE_KEY`):
-
-| Variable                   | Value                                                                                                                                 |
-|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| `MOD_TENANT_HOST`          | DX's public URL, such as `https://acme.moderne.direct`.                                                                                  |
-| `MOD_TENANT_AUTHORIZATION` | A [personal access token](../../../../user-documentation/moderne-platform/how-to-guides/create-api-access-tokens.md) you created in DX. |
+The containers also need to be able to reach DX over your network. If DX's certificate comes from your own certificate authority, you will need to [make the image trust it](https://github.com/moderneinc/mass-ingest-example/blob/main/docs/image.md#self-signed-certificates).
 
 If you're using the [mass ingest example](https://github.com/moderneinc/mass-ingest-example) image, it already waits up to 30 seconds for the upload to finish when a command ends. If you've built your own image, or you run the CLI on CI runners, you'll need to run `mod config telemetry wait-for-upload` there too.
 

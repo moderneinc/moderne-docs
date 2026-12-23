@@ -68,7 +68,7 @@ You will need to do three things to configure the container (via environment var
 * **Tell the container where to publish the LSTs.** Set the environment variables for your artifact repository. The example's [Artifact stores](https://github.com/moderneinc/mass-ingest-example/blob/main/docs/stores.md) page lists them for S3, Google Cloud Storage, Azure Blob Storage, Artifactory, and Nexus or other Maven repositories.
 * **Connect it to Moderne.** Set `MOD_TENANT_HOST` and `MOD_TENANT_AUTHORIZATION`. Their values depend on whether you use the Moderne Platform or Moderne DX:
   * **Moderne Platform**: Use your tenant's URL and an access token from your tenant.
-  * **Moderne DX**: Use DX's URL (e.g., `https://acme.moderne.direct`) and an access token you created in DX. The CLI won't send anything to Moderne.
+  * **Moderne DX**: Use DX's URL (e.g., `https://acme.moderne.direct`) and a [personal access token](../../../user-documentation/moderne-platform/how-to-guides/create-api-access-tokens.md) you created in DX. The CLI won't send anything to Moderne.
 * **Give it credentials for private repositories.** The CLI clones with Git, which reads credentials from a `.git-credentials` file in the home directory of the container's user. You will need to mount yours at `/home/moderne/.git-credentials`. The example's Kubernetes Job mounts it from a secret, and its single-machine script mounts it from your home directory. If every repository is public, an empty file is enough.
 
 :::warning
