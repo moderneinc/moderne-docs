@@ -198,6 +198,10 @@ The script also sets up tab completion for bash, zsh, and PowerShell. This means
 If your CLI already points to a different tenant, the script won't replace it. Instead, it will create a new [CLI profile](../how-to-guides/cli-profiles.md) for this tenant and make that profile active. The profile will be named after the tenant's host.
 :::
 
+:::note
+If your organization serves Moderne DX with a certificate from a private certificate authority (CA), the script may not be able to log you in. You will need to [add that CA to the CLI](../../../administrator-documentation/moderne-platform/how-to-guides/running-moderne-dx.md#connecting-your-developers) and then log in again.
+:::
+
 In a CI job or a container, there is no browser for the script to open. You can install and authorize the CLI unattended instead.
 
 <details>

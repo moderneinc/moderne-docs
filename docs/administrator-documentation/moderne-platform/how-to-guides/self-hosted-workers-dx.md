@@ -15,7 +15,7 @@ In this guide, we will walk you through everything you need to know to create an
 
 Before you can set up a worker, you will need:
 
-* The Moderne CLI installed on your machine. It should be [pointed at DX](./running-moderne-dx.md#pointing-the-cli-at-dx), and you should be [signed in as a DX administrator](../getting-started/installing-moderne-dx.md#the-first-user).
+* The Moderne CLI installed on your machine. It should be [pointed at DX](./running-moderne-dx.md#installing-the-cli-from-dx), and you should be [signed in as a DX administrator](../getting-started/installing-moderne-dx.md#the-first-user).
 * A machine for each worker. Each one will need Java 25 and the Moderne CLI (version 4.14.0 or later). You can [install the CLI from DX](./running-moderne-dx.md#installing-the-cli-from-dx).
 * HTTPS access from each worker's machine to DX.
 * [`jq`](https://jqlang.org/) on the machine you run the commands in this guide from.

@@ -18,7 +18,7 @@ In this guide, we will walk you through how uploads work, how to choose where DX
 This guide assumes you have:
 
 * [Installed Moderne DX](../../getting-started/installing-moderne-dx.md).
-* [Pointed your CLIs at DX](../running-moderne-dx.md#pointing-the-cli-at-dx).
+* [Pointed your CLIs at DX](../running-moderne-dx.md#installing-the-cli-from-dx).
 * Read the [full guide on CLI telemetry](../../../../user-documentation/moderne-cli/how-to-guides/cli-telemetry.md), which explains what the CLI records and the fields available for reporting.
 
 ## How CLIs upload telemetry

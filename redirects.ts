@@ -91,8 +91,11 @@ const redirects: RedirectRule[] = [
     to: '/licensing/overview',
   },
   {
+    from: '/user-documentation/moderne-cli/how-to-guides/air-gapped-cli-install',
+    to: '/user-documentation/moderne-cli/how-to-guides/cli-wrapper',
+  },
+  {
     from: [
-      '/user-documentation/moderne-cli/how-to-guides/air-gapped-cli-install',
       '/user-documentation/moderne-cli/getting-started/dx-cli-install',
       '/user-documentation/moderne-cli/getting-started/cli-internal-mirror',
       '/user-documentation/moderne-cli/getting-started/cli-intro',

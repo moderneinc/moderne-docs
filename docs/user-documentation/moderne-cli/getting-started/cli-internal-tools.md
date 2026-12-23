@@ -64,7 +64,7 @@ The command will prompt you for the connection details interactively.
 
 ## Pointing the CLI at the Code Genome Project for recipes
 
-If your CLI is logged in to app.moderne.io or your organization's tenant (including Moderne DX), it already gets the latest recipes from there, and you can skip this section.
+You can skip this section if your CLI is logged in to app.moderne.io or your organization's tenant (including Moderne DX). You'll get the latest recipes from there instead of from the Code Genome Project.
 
 Otherwise, the CLI looks for recipes in Maven Central, which doesn't get new releases. To get the latest recipes, add the Code Genome Project as a recipe artifact repository, authenticating with your credentials (the token is the password):
 
