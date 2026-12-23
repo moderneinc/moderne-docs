@@ -127,7 +127,7 @@ If DX's certificate comes from a private certificate authority, you will need to
 
 If a CLI can't reach DX, it will keep its telemetry on its own machine. To collect that telemetry, you can customize the [`modw` wrapper](../../../user-documentation/moderne-cli/how-to-guides/cli-wrapper.md) so that it uploads each new trace CSV file to storage you control after every command.
 
-Keep in mind that your platform team will need to maintain this customized wrapper and distribute it to your developers. They can distribute it [the same way you already distribute the CLI](../../../user-documentation/moderne-cli/getting-started/cli-internal-mirror.md). Once that's in place, nothing will change for your developers. They'll keep running `mod` like they always have.
+Keep in mind that your platform team will need to maintain this customized wrapper and distribute it to your developers. Once that's in place, nothing will change for your developers. They'll keep running `mod` like they always have.
 
 For the `modw` and `modw.cmd` edits you'll need (along with an example upload), check out our guide on [exporting CLI telemetry to Amazon S3](../../../user-documentation/moderne-cli/how-to-guides/cli-telemetry-s3-export.md). You can point the same wrapper hook at any object store or BI endpoint.
 
