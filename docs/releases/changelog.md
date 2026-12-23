@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.21.0 (2026/12/23)
+
+- open long chats on their latest messages, and show only artifacts
+
 ### UI v15.20.0 (2026/12/23)
 
 - choose a briefing's edition from a page of their title slides
