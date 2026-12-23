@@ -64,10 +64,12 @@ The command will prompt you for the connection details interactively.
 
 ## Pointing the CLI at the Code Genome Project for recipes
 
-New recipe releases are published to the Code Genome Project rather than Maven Central. Because the CLI resolves recipes from Maven Central by default, if you don't have an internal mirror in front of it you'll resolve stale releases. To pull the latest recipes directly, add the Code Genome Project as a recipe artifact repository, authenticating with your credentials (the token is the password):
+If your CLI is logged in to app.moderne.io or your organization's tenant (including Moderne DX), it already gets the latest recipes from there, and you can skip this section.
+
+Otherwise, the CLI looks for recipes in Maven Central, which doesn't get new releases. To get the latest recipes, add the Code Genome Project as a recipe artifact repository, authenticating with your credentials (the token is the password):
 
 ```bash
 mod config recipes artifacts maven add https://artifacts.codegenomeproject.org/maven --user <username> --password <token>
 ```
 
-See [Accessing the Code Genome Project](../../recipes/accessing-the-code-genome-project.md) for how to get credentials. If your organization already mirrors the Code Genome Project in an internal Artifactory or Nexus, you don't need this command - keep resolving through your internal repository.
+See [Accessing the Code Genome Project](../../recipes/accessing-the-code-genome-project.md) for how to get credentials.
