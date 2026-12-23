@@ -230,7 +230,6 @@ const platform = {
           'administrator-documentation/moderne-platform/references/code-genome-project-recipe-source',
           'administrator-documentation/moderne-platform/references/mass-ingest-vs-ci',
           'administrator-documentation/moderne-platform/references/supported-scms',
-          'administrator-documentation/moderne-platform/references/standard-vs-enterprise-edition',
           {
             type: 'link' as const,
             label: 'GraphQL API reference',
