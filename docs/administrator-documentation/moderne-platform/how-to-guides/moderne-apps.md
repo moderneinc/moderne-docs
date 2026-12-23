@@ -25,8 +25,8 @@ The first thing you need to do when creating a Moderne App is decide what [scope
 
 Moderne Apps can mostly have the same scopes a person can, with two exceptions:
 
-* An app can't commit code or open pull requests (so it can't have the `scm:commit` or `scm:pull-request` scopes).
-* Only an app can have `token:long-lived` or `recipe:worker`.
+* An app can only have `scm:commit` or `scm:pull-request` after an administrator links it to an SCM app, such as a GitHub App.
+* Only an app can have `token:long-lived`, `recipe:worker`, or `chat:worker`.
 
 ### When to use `token:long-lived`
 
@@ -58,6 +58,14 @@ A chat needs these authorization scopes:
   ✗ data-table:read
   ✗ code-search:query
 ```
+
+### When to use `chat:worker`
+
+If your app runs self-hosted chat sessions that people start in Moderne, it will need the `chat:worker` scope as well as the [scopes for agent chats](#scopes-for-agent-chats).
+
+:::warning
+An app with `chat:worker` can read and write to every chat in its organizations, including private ones. You should only give this scope to an app that runs self-hosted chats, and only select the organizations it needs.
+:::
 
 ## Creating a Moderne App
 
