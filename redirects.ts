@@ -176,7 +176,15 @@ const redirects: RedirectRule[] = [
   { from: '/user-documentation/recipes/prethink', to: '/user-documentation/agent-tools/prethink' },
   { from: '/administrator-documentation/moderne-platform/how-to-guides/agent-configuration/agent-config', to: '/administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-configuration' },
   { from: '/administrator-documentation/moderne-platform/how-to-guides/agent-configuration/agent-variables', to: '/administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-variables' },
-  { from: '/administrator-documentation/moderne-platform/getting-started/proof-of-value', to: '/user-documentation/moderne-platform/getting-started/proof-of-value' },
+  {
+    from: [
+      '/administrator-documentation/moderne-platform/getting-started/proof-of-value',
+      '/user-documentation/moderne-platform/getting-started/proof-of-value',
+      '/user-documentation/moderne-platform/getting-started/proof-of-value-csharp',
+    ],
+    to: '/user-documentation/moderne-cli/getting-started/proof-of-value',
+  },
+  { from: '/user-documentation/moderne-platform/getting-started/proof-of-value-prerequisites', to: '/administrator-documentation/moderne-dx/getting-started/proof-of-value-prerequisites' },
   { from: '/user-documentation/recipes/recipe-authoring/writing-python-recipes', to: '/user-documentation/recipes/authoring-recipes/writing-recipes/writing-python-recipes' },
   { from: '/administrator-documentation/moderne-platform/references/how-ast-artifacts-are-produced', to: '/administrator-documentation/moderne-platform/references/how-lst-artifacts-are-produced' },
   { from: '/user-documentation/recipes/managing-gradle-lock-files', to: '/user-documentation/moderne-cli/how-to-guides/managing-gradle-lock-files' },

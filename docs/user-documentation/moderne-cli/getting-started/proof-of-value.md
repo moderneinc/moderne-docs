@@ -4,13 +4,10 @@ sidebar_label: Proof of value process
 description: Describes what a typical proof of value process looks like.
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 # Proof of value (POV) process
 
 :::info
-Before starting the POV process, make sure your team has completed the [prerequisites checklist](./proof-of-value-prerequisites.md).
+Before starting the POV process, make sure your team has completed the [prerequisites checklist](../../../administrator-documentation/moderne-dx/getting-started/proof-of-value-prerequisites.md).
 :::
 
 A POV is your chance to see what Moderne can do across all of your repositories. In this guide, we will start by getting you set up with Moderne's tools. We'll then give you a series of prompts that you can run with a coding agent to try Moderne out.
@@ -28,45 +25,20 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 
 ## Proof of value steps
 
-<Tabs>
-<TabItem value="platform" label="Moderne Platform">
-
-1. **Platform provisioning** - Moderne provisions an isolated platform in your chosen cloud provider and region (takes ~1 hour).
-
-2. **Mass Ingest** - Your team [sets up an ingestion pipeline](../../../administrator-documentation/moderne-platform/how-to-guides/mass-ingest.md) to build and publish LST artifacts for your repositories. You should start with 100 or more diverse repositories for best results. This step does not require you to make any changes to the repositories themselves (such as installing build plugins).
-
-3. **Connector setup** - Your team sets up the Moderne Connector following our [Connector configuration doc](../../../administrator-documentation/moderne-platform/how-to-guides/connector-configuration/connector-config.md). The Connector runs as a Docker image or JAR and connects to your source code manager (SCM) and artifact repository using read-only service accounts (takes less than 1 hour with accounts ready).
-
-4. **Install the Moderne CLI** - Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-installation.md#installation-and-configuration) to install the CLI and log in to your tenant. You'll need the CLI to start the agent chats in the rest of this guide.
-
-5. **Set up your coding agent** - Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
-
-6. **Try the prompts** - Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you. Create an empty directory, copy the command into a terminal there, and replace `<your organization>` with the name of your organization in Moderne. The agent will then find the recipes it needs, or write new ones if none fit. Once it has them, it will run them against every repository in that organization.
-
-</TabItem>
-<TabItem value="cli" label="Moderne CLI">
-
-1. **Install the Moderne CLI** – Follow the [installation steps in the CLI documentation](../../moderne-cli/getting-started/cli-installation.md#installation-and-configuration) to install the CLI for your platform.
+1. **Install the Moderne CLI** – Follow the [installation steps in the CLI documentation](./cli-installation.md#installation-and-configuration) to install the CLI for your platform.
     * **Note:** You may experience a few speed bumps related to your internal nexus/scanners that block recipe JARs. For example, the Spring migrations recipes have migrations going back a few major versions. Those versions call out now vulnerable dependencies – but those calls may get blocked by your firewall as it doesn't recognize what the purpose of the recipe is. Ideally this is not an issue, but if it is, please let us know, and we'll work together with you to address it.
 
-2. **Clone repos to your local machine** – In order for the CLI to run recipes against your code, you will need to provide it with [a repos.csv file](../../moderne-cli/references/repos-csv.md).
-    * Once you've created the `repos.csv` file, create a directory somewhere on your machine and run the following command:
+2. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
+
+3. **Clone your repositories and build their LSTs** – Before you can run recipes, you will need to clone your repositories to your machine and build their [Lossless Semantic Trees (LSTs)](../../recipes/authoring-recipes/concepts/lossless-semantic-trees.md). Your agent can do both for you. All you need to tell it is where your repositories live.
+    * Create a directory somewhere on your machine and run the following command from it. Before you run it, replace `<where your repositories live>` with the place your team keeps its code, such as `the acme organization on github.com`.
+
         ```bash
-        mod git sync csv . repos.csv --with-sources
+        mod claude chat . \
+          --prompt "Make a repos.csv file that lists the repositories in <where your repositories live>. Then run mod git sync csv to clone them into this directory with their sources. Then build an LST for each one. If a build fails, find out why and try to fix it. When you are done, tell me which repositories still have no LST and why."
         ```
 
-3. **Build LSTs for the repos you cloned** – With all of the repositories cloned to your machine, you'll need to build the LSTs for them by running the following command:
-        ```bash
-        mod build .
-        ```
-    
-    * **Note**: All of your LSTs may not build successfully. This is a normal experience during initial ingestion as there are always unique configurations and environmental factors that need to be accounted for. We can work with you to investigate these issues on a call.
-      * The CLI stack trace will give some hints as to the issue. There is also a `build.log` file produced for every repo that will contain more context. You can also run the following command to aggregate the build logs:
-
-      ```bash
-      mod log builds add . logs.zip --last-build
-      ```
-      
+    * **Note**: All of your LSTs may not build successfully. This is a normal experience during initial ingestion as there are always unique configurations and environmental factors that need to be accounted for. The agent will fix what it can and tell you about the rest. We can work with you to investigate those on a call.
       * **Common reasons LSTs may fail to build:**
         * Using Java versions older than Java 8
         * Partially checked-in or outdated wrapper files that are not used in CI
@@ -89,12 +61,7 @@ During the POV, you'll get to see this for yourself, with your own agent and you
 
     * **Note**: This updates your local marketplace with all available recipes. It does not download the recipe modules yet. The CLI installs each module the first time you run one of its recipes.
 
-6. **Set up your coding agent** – Install one of the [agents that agent chat supports](../../agent-tools/agent-chat.md#supported-agents), such as Claude Code, and check that it meets the [agent chat requirements](../../agent-tools/agent-chat.md#requirements). Start the agent once on its own to make sure you are logged in to it.
-
-7. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. Before you run each command, remove `--org "<your organization>"` from it. Without that option, the agent will [work on the LSTs you built in step 3](../../agent-tools/agent-chat.md#without-a-moderne-platform-organization).
-
-</TabItem>
-</Tabs>
+6. **Try the prompts** – Each recipe in the sections below comes with a command that starts an [agent chat](../../agent-tools/agent-chat.md) with a prompt. Pick one that matters to you and run it from the directory that holds your repositories. The agent will [work on the LSTs it built in step 3](../../agent-tools/agent-chat.md#without-a-moderne-platform-organization).
 
 ## Choosing which prompts to run
 
@@ -109,7 +76,7 @@ Each recipe below links to its page in the [recipe catalog](https://codegenomepr
 :::warning
 Agent chat lets the agent work without asking for your approval first. It will run commands and edit files on its own.
 
-That being said, the agent _won't_ change your repositories unless you ask it to. If you're using the Moderne Platform, the agent will save its changes to a [changeset](../references/changesets.md). It will only open pull requests from that changeset if you tell it to. If you're only using the CLI, the changes will stay in the copies of your repositories on your machine.
+That being said, the agent _won't_ change your repositories unless you ask it to. If you're using the Moderne Platform, the agent will save its changes to a [changeset](../../moderne-platform/references/changesets.md). It will only open pull requests from that changeset if you tell it to. If you're only using the CLI, the changes will stay in the copies of your repositories on your machine.
 :::
 
 ## Code quality recipes
@@ -121,7 +88,7 @@ That being said, the agent _won't_ change your repositories unless you ask it to
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Fix the common static analysis issues across these repositories. Tell me how much time the fixes save."
 ```
 
@@ -144,7 +111,7 @@ One of the most powerful applications of search is **impact analysis** – under
 
 Imagine you wanted to find every place you used `StringUtils.isEmpty`. A text search would give you matches from Apache Commons, Spring, and whatever else happened to define a method with that name.
 
-A better way to search for code is with Moderne [Code Search](./code-search.md). Since it's built on an index of your LSTs, it knows which `isEmpty` is which - and it can answer questions about dependencies, inheritance, and annotations that text search can't.
+A better way to search for code is with Moderne [Code Search](../../moderne-platform/getting-started/code-search.md). Since it's built on an index of your LSTs, it knows which `isEmpty` is which - and it can answer questions about dependencies, inheritance, and annotations that text search can't.
 
 To try it in the Moderne Platform, navigate to your tenant and click on **Code search** in the left nav bar. Ensure you've selected the organization you want to search and type in a query (or select one of the examples).
 
@@ -153,14 +120,14 @@ To try it in the Moderne Platform, navigate to your tenant and click on **Code s
   <figcaption>_Navigating to Code Search and searching for code_</figcaption>
 </figure>
 
-By default, searches disappear once you leave the page. If you find something worth sharing (say, every call to a deprecated API), click **Save and export**. Moderne will run the search across the whole organization, save the matches to a data table, and list the search in the [activity view](./activity-view.md) next to your recipe runs.
+By default, searches disappear once you leave the page. If you find something worth sharing (say, every call to a deprecated API), click **Save and export**. Moderne will run the search across the whole organization, save the matches to a data table, and list the search in the [activity view](../../moderne-platform/getting-started/activity-view.md) next to your recipe runs.
 
-Since a saved search is also a changeset, you can use the CLI to [pull down exactly the repositories that matched](../../moderne-cli/cli-reference.md#mod-git-sync-moderne) when you're ready to make changes.
+Since a saved search is also a changeset, you can use the CLI to [pull down exactly the repositories that matched](../cli-reference.md#mod-git-sync-moderne) when you're ready to make changes.
 
 You can also ask an agent a question about your code. The agent will use Code Search to answer it:
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Which of these repositories still depend on JUnit 4?"
 ```
 
@@ -174,7 +141,7 @@ Here are some ideas for how you might use Code Search to gain insights about you
 | Which classes carry an annotation?               | `annotated:org.springframework.web.bind.annotation.RestController` |
 | Where does production code print to the console? | `System.out.println -file:src/test`                                |
 
-For more information on customizing queries, check out the [Code Search guide](./code-search.md#writing-queries) and the [Code Search query reference](../../agent-tools/code-search.md#query-reference).
+For more information on customizing queries, check out the [Code Search guide](../../moderne-platform/getting-started/code-search.md#writing-queries) and the [Code Search query reference](../../agent-tools/code-search.md#query-reference).
 
 Code Search isn't the answer to everything, though. It can't count lines or produce a structure report like a bill of materials. This is where recipes come into play - such as the ones listed below.
 
@@ -185,14 +152,14 @@ Code Search isn't the answer to everything, though. It can't count lines or prod
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Please identify what languages exist across these repositories and tell me how many lines of code there are for each language."
 ```
 
 #### Results
 
 <figure style={{maxWidth: '700px'}}>
-  ![Language composition visualization showing the breakdown of programming languages and data file formats across repositories](./assets/language-composition-example.png)
+  ![Language composition visualization showing the breakdown of programming languages and data file formats across repositories](../../moderne-platform/getting-started/assets/language-composition-example.png)
   <figcaption>_Understanding the language composition of your repositories_</figcaption>
 </figure>
 
@@ -203,7 +170,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Which REST API endpoints in these repositories handle personal data such as names and email addresses?"
 ```
 
@@ -226,7 +193,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Find every SQL statement in these repositories and tell me which tables and columns they use."
 ```
 
@@ -244,7 +211,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Which methods in these repositories are called from the most places?"
 ```
 
@@ -262,7 +229,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "What HTTP endpoints do the Spring applications in these repositories expose?"
 ```
 
@@ -280,7 +247,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Produce a software bill of materials for each of these repositories."
 ```
 
@@ -298,7 +265,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Are these repositories ready for post-quantum cryptography?"
 ```
 
@@ -316,7 +283,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Which versions of the Jackson libraries do these repositories use? Include transitive dependencies."
 ```
 
@@ -343,7 +310,7 @@ This prompt asks about Jackson as an example. You can replace it with any librar
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Change the SLF4J log statements in these repositories to use parameterized logging."
 ```
 
@@ -361,7 +328,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Fix the places in these repositories where an exception is logged without its stack trace."
 ```
 
@@ -379,7 +346,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Apply SLF4J logging best practices across these repositories."
 ```
 
@@ -389,8 +356,8 @@ A [DevCenter](https://codegenomeproject.org/recipes/io.moderne.devcenter.DevCent
 
 There are two ways to view a DevCenter:
 
-* **In the Moderne Platform** – organizations configured with a DevCenter display it via the `DevCenter` link in the left navigation. See [Understanding the Moderne DevCenter](./dev-center.md) for a walkthrough of each component.
-* **Locally with the CLI** – you can generate an HTML dashboard for any set of repositories you have cloned and built. See [Generating DevCenters locally](../../moderne-cli/how-to-guides/cli-dev-center.md) for the full guide.
+* **In the Moderne Platform** – organizations configured with a DevCenter display it via the `DevCenter` link in the left navigation. See [Understanding the Moderne DevCenter](../../moderne-platform/getting-started/dev-center.md) for a walkthrough of each component.
+* **Locally with the CLI** – you can generate an HTML dashboard for any set of repositories you have cloned and built. See [Generating DevCenters locally](../how-to-guides/cli-dev-center.md) for the full guide.
 
 ### [DevCenter starter](https://codegenomeproject.org/recipes/io.moderne.devcenter.DevCenterStarter)
 
@@ -399,14 +366,14 @@ There are two ways to view a DevCenter:
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "What's the status of Java versions, Spring versions, and JUnit versions across these repositories?"
 ```
 
 #### Results
 
 <figure style={{maxWidth: '800px'}}>
-  ![DevCenter dashboard showing organizational ownership, change campaigns, and security sections](./assets/large-devcenter.png)
+  ![DevCenter dashboard showing organizational ownership, change campaigns, and security sections](../../moderne-platform/getting-started/assets/large-devcenter.png)
   <figcaption>_Example DevCenter dashboard_</figcaption>
 </figure>
 
@@ -423,7 +390,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Update the Gradle wrapper in these repositories to the latest version."
 ```
 
@@ -441,7 +408,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Upgrade the Spring Boot Gradle plugin in these repositories to the latest 4.1 release."
 ```
 
@@ -459,7 +426,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Update the Maven wrapper in these repositories to the latest version."
 ```
 
@@ -477,7 +444,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Upgrade the Spring Boot Maven plugin in these repositories to the latest 4.1 release."
 ```
 
@@ -490,7 +457,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Find any passwords, API keys, or tokens committed to these repositories."
 ```
 
@@ -508,7 +475,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Replace java.util.Random with java.security.SecureRandom across these repositories."
 ```
 
@@ -526,7 +493,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Fix the common Java security weaknesses in these repositories."
 ```
 
@@ -544,7 +511,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Fix the OWASP Top Ten issues in these repositories."
 ```
 
@@ -574,7 +541,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Use patch-level upgrades to fix the vulnerable direct and transitive dependencies in these repositories."
 ```
 
@@ -606,7 +573,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Migrate the tests in these repositories to JUnit 6 and apply JUnit best practices."
 ```
 
@@ -624,7 +591,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Migrate the test assertions in these repositories to AssertJ."
 ```
 
@@ -646,7 +613,7 @@ Major migrations are complex transformations made up of many recipes. The recipe
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Upgrade these repositories to Java 25."
 ```
 
@@ -673,7 +640,7 @@ This prompt upgrades to Java 25 as an example. You can replace it with an earlie
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Apply Java best practices across these repositories."
 ```
 
@@ -684,7 +651,7 @@ mod claude chat . --org "<your organization>" \
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Migrate these repositories to Spring Boot 4 and apply Spring Boot best practices."
 ```
 
@@ -706,7 +673,7 @@ AI coding agents like Claude Code, Cursor, and GitHub Copilot work better when t
 #### Agent prompt
 
 ```bash
-mod claude chat . --org "<your organization>" \
+mod claude chat . \
   --prompt "Generate Moderne Prethink context for these repositories."
 ```
 
