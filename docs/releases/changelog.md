@@ -1,4 +1,42 @@
 # Platform changelog
+### UI v15.20.0 (2026/12/23)
+
+- choose a briefing's edition from a page of their title slides
+
+### UI v15.19.0 (2026/12/23)
+
+- restart a chat's agent from its menu
+
+### UI v15.18.1 (2026/12/23)
+
+- Bug fixes and other improvements.
+
+### UI v15.18.0 (2026/12/23)
+
+- let an app commit and open pull requests as an SCM app
+- keep unsent drafts per conversation
+- let people see and end snoozed chats
+
+### UI v15.17.0 (2026/12/22)
+
+- show the shift+enter hint in the composer only while it helps
+
+### UI v15.16.0 (2026/12/22)
+
+- filters
+
+### UI v15.15.0 (2026/12/22)
+
+- infer first name and add preferred display name in Profile
+- filters
+- offer the CLI install command when connecting a local agent
+- replace the disabled composer with a view-only access bar
+- add a 'No campaigns yet' hero above the starter campaigns
+
+### UI v15.14.0 (2026/12/22)
+
+- list all chats on a page of their own, opened from the sidebar
+
 ### UI v15.13.0 (2026/12/22)
 
 - show disabled read-only prompt box and clarify org-scoped sharing

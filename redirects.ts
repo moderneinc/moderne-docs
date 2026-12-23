@@ -165,7 +165,6 @@ const redirects: RedirectRule[] = [
   },
   { from: '/administrator-documentation/references/repos-csv', to: '/user-documentation/moderne-cli/references/repos-csv' },
   { from: '/hands-on-learning/moderne-cli-workshop', to: '/user-documentation/moderne-cli/getting-started/moderne-cli-workshop' },
-  { from: '/user-documentation/moderne-cli/how-to-guides/coding-agent-skills', to: '/user-documentation/agent-tools/skills' },
   { from: '/user-documentation/moderne-cli/getting-started/cli-dev-center', to: '/user-documentation/moderne-cli/how-to-guides/cli-dev-center' },
   { from: '/user-documentation/moderne-cli/faq', to: '/user-documentation/moderne-cli/references/faq' },
   { from: '/releases/cli-dx', to: '/releases/cli-releases' },
@@ -183,7 +182,7 @@ const redirects: RedirectRule[] = [
   { from: '/administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-a-connector-with-strict-recipe-sources', to: '/administrator-documentation/moderne-platform/how-to-guides/connector-configuration/configure-the-pom-cache' },
   { from: '/administrator-documentation/moderne-platform/how-to-guides/accessing-the-code-genome-project', to: '/user-documentation/recipes/accessing-the-code-genome-project' },
   { from: '/user-documentation/moderne-platform/how-to-guides/introduction-to-type-aware-code-search', to: '/user-documentation/moderne-platform/getting-started/code-search' },
-  { from: '/user-documentation/agent-tools/mcp/tool-browser', to: '/user-documentation/agent-tools/mcp/overview' },
+  { from: '/user-documentation/agent-tools/mcp', to: '/user-documentation/agent-tools/mcp/remote-server' },
   {
     from: [
       '/user-documentation/recipes/lists',

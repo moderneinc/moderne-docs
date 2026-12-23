@@ -1,5 +1,5 @@
 ---
-sidebar_label: Remote server (Platform)
+sidebar_label: Remote MCP server
 description: Connect AI coding agents to the hosted Moderne MCP server on the Moderne Platform.
 ---
 
@@ -670,5 +670,4 @@ Since none of its tools commits code or opens pull requests, the server never ne
 
 ## Next steps
 
-* [Try the experimental local MCP server](./overview.md), which runs through the CLI on repositories you have checked out.
 * [Get started with code search](../../moderne-platform/getting-started/code-search.md) to learn the query syntax the search tools take.

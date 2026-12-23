@@ -26,10 +26,6 @@ This guide expects that you have:
 * The Moderne CLI installed and connected to Moderne. If you don't have that, check out the [installation and configuration steps](../../../moderne-cli/getting-started/cli-intro.md#installation-and-configuration) in the CLI documentation.
 * The CLI configured for the language you're developing in. See the setup guides for [Java](../../../moderne-cli/how-to-guides/java.md), [C#](../../../moderne-cli/how-to-guides/csharp.md), [Python](../../../moderne-cli/how-to-guides/python.md), [JavaScript](../../../moderne-cli/how-to-guides/javascript.md), and [Go](../../../moderne-cli/how-to-guides/go.md).
 
-:::tip
-Haven't written your recipe yet? Moderne ships [skills for AI coding agents](../../../agent-tools/skills.md) that help you create, run, and refine recipes, automating much of the loop this guide covers by hand.
-:::
-
 ## Step 1: Assemble your repositories and LSTs
 
 To validate at scale, the CLI needs a set of repositories with their [LSTs](https://docs.openrewrite.org/concepts-and-explanations/lossless-semantic-trees) available. You can either download them from Moderne or build LSTs for your projects locally. Follow the below instructions depending on which one you'd prefer.
