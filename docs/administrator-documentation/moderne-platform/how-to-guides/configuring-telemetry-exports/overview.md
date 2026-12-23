@@ -12,7 +12,7 @@ Moderne emits structured usage telemetry for every recipe run, build, and commit
 3. How to [query that data and build reports](./querying-and-bi.md).
 
 :::info
-If you run Moderne DX, your telemetry goes to DX instead of to Moderne. You will need to follow the guide on [configuring telemetry for Moderne DX](./configure-telemetry-dx.md) to choose where it's stored.
+If you run Moderne DX, your telemetry goes to DX instead of to Moderne. To choose where DX stores it, follow our guide on [configuring telemetry for Moderne DX](./configure-telemetry-dx.md).
 :::
 
 ## What gets collected
