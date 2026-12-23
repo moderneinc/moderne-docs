@@ -5,7 +5,9 @@ description: How Moderne DX collects telemetry from the Moderne CLI, where it st
 
 # Configuring telemetry for Moderne DX
 
-If you run Moderne DX, your telemetry stays with you from the start. Once a developer signs in to DX from their CLI, the CLI will upload its telemetry to DX automatically. None of it is sent to Moderne, so you won't need to set up the replication that [Moderne Platform tenants use](./overview.md#how-telemetry-flows-into-your-environment).
+Every time someone builds an LST, runs a recipe, or performs a git operation with the Moderne CLI, the CLI records telemetry about it. Each record shows what ran, how many repositories it touched, and how much developer effort it saved. If you send that data to your BI tools, you can track things like CLI adoption and the impact of your migrations.
+
+Moderne DX will collect this telemetry for you. Once a developer signs in to DX from their CLI, the CLI will start uploading its telemetry automatically. None of it is sent to Moderne. You won't need the [replication that Moderne Platform tenants set up](./overview.md#how-telemetry-flows-into-your-environment).
 
 Out of the box, DX will keep this telemetry on its own disk. We recommend storing it in an Amazon S3 bucket or an Azure Blob Storage container instead, since that's where your BI tools will be able to query it.
 
