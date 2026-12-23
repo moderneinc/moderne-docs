@@ -15,6 +15,15 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.16.3 (2026-12-23) {/* #v4.16.3 */}
+
+_Based on [OpenRewrite 8.141.1](https://github.com/openrewrite/rewrite/releases/tag/v8.141.1)_
+
+#### What's Changed
+* Build the JCL expander from a LibraryMapping in the search indexing test
+* Resolve Backpatch Alliance releases from Code Genome
+* Check only the modules that can see what an edit changed
+
 ### CLI v4.16.2 (2026-12-23) {/* #v4.16.2 */}
 
 _Based on [OpenRewrite 8.141.0](https://github.com/openrewrite/rewrite/releases/tag/v8.141.0)_
