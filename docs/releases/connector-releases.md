@@ -7,13 +7,19 @@ description: The current version of the Moderne Connector and where to download 
 
 | Component | Current version |
 | --------- | --------------- |
-| Connector | 0.151.633 |
+| Connector | 0.151.651 |
 
-[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.633/connector-0.151.633.jar)
+[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.651/connector-0.151.651.jar)
 
 ## Changelog
 
 ## December 2026
+
+### v0.151.651 – 2026-12-24
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.651/connector-0.151.651.jar)
+
+* Clear Jackson and JJWT CVEs from the connector (#3708)
 
 ### v0.151.633 – 2026-12-22
 
