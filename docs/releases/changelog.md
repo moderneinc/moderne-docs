@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.24.0 (2026/12/24)
+
+- replace campaign popover with toggle and show check-in loop
+
 ### UI v15.23.0 (2026/12/24)
 
 - let admins give an app the chat:worker scope
