@@ -10,6 +10,145 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 24, 2026
+
+#### moderne-recipe-bom - 0.97.0
+
+* Leave listed npm packages whose latest is a snapshot out of the npm BOM
+* Add new recipes-javascript packages to the npm BOM
+
+#### recipes-csharp - 0.59.0
+
+* Move the .NET upgrade recipes onto the shared upgrade plan
+* UseConditionalAccess: regression tests for prefix of mid-chain null checks
+
+#### recipes-javascript - 0.52.0
+
+* Update Prethink context
+* Migrate HTML and JSP pages parsed as XML in the Bootstrap, PrimeNG and UI5 recipes
+* Rollup: migrate `rollup-plugin-node-builtins` to `rollup-plugin-polyfill-node`
+* Add a recipe to migrate url-parse to the built-in WHATWG URL API
+* WHATWG URL: coerce helper inputs to strings and move the recipe to `io.moderne.javascript`
+* Add `recipes-vite` with the Vite 5 to 8 upgrades
+
+#### recipes-mainframe - 0.49.1
+
+* Take procedure and INCLUDE members from the parser's resolution
+* Keep record shapes rather than full layouts until one is compared
+
+#### recipes-scala - 0.56.0
+
+* Update Prethink context
+
+#### rewrite-ai - 0.55.0
+
+* Update Prethink context
+
+#### rewrite-axon - 0.18.0
+
+* Update Prethink context
+
+#### rewrite-bazel - 0.11.0
+
+* Update Prethink context
+
+#### rewrite-camunda - 0.19.0
+
+* Update Prethink context
+
+#### rewrite-cassandra - 0.18.0
+
+* Update Prethink context
+
+#### rewrite-devcenter - 1.84.0
+
+* Update Prethink context
+
+#### rewrite-ehcache - 0.18.0
+
+* Update Prethink context
+
+#### rewrite-feature-flags - 0.8.0
+
+* Update Prethink context
+
+#### rewrite-jasperreports - 0.57.0
+
+* Update Prethink context
+
+#### rewrite-java-application-server - 0.62.0
+
+* Resolve backpatches from CGP in the sample Gradle project
+
+#### rewrite-java-build-tool - 0.6.0
+
+* Update Prethink context
+
+#### rewrite-java-security - 3.95.0
+
+* Update Prethink context
+* Find a Maven parent's modules by their poms in DependencyVulnerabilityCheck
+* Keep a platform's dependencies on the platform's line in DependencyVulnerabilityCheck
+* Don't move a dependency to a version built for a newer Spring Boot major in DependencyVulnerabilityCheck
+
+#### rewrite-migrate-python - 0.66.0
+
+* Update Prethink context
+
+#### rewrite-mybatis - 0.18.0
+
+* Update Prethink context
+
+#### rewrite-nextjs - 0.11.0
+
+* Update Prethink context
+
+#### rewrite-nodejs - 0.102.0
+
+* Update Prethink context
+
+#### rewrite-nullability - 0.59.0
+
+* Update Prethink context
+
+#### rewrite-primefaces - 0.40.0
+
+* Update Prethink context
+
+#### rewrite-program-analysis - 0.71.0
+
+* Follow one value from a line of code, a step at a time
+* Say where on its line a followed value is
+* Leave out an empty string that is only a piece of a value
+
+#### rewrite-react - 0.58.0
+
+* Update Prethink context
+* Remove only the `propTypes` React 19 makes redundant
+
+#### rewrite-reactive-streams - 0.71.0
+
+* Migrate `subscriberContext` to `contextWrite` for Reactor 3.5
+
+#### rewrite-spring - 0.96.0
+
+* Update Prethink context
+* Migrate more methods removed in Spring 6 and 7, Spring Data 3, Spring Security 6 and Tomcat 10
+* Check the main type table in review-recipe-pr
+* Drop stale Gradle version pins on Spring in the Spring Boot 4 migrations
+
+#### rewrite-sql - 2.70.0
+
+* Update Prethink context
+
+#### rewrite-static-analysis - 0.53.0
+
+* Update Prethink context
+
+#### rewrite-vertx - 0.19.0
+
+* Update Prethink context
+
 ## December 23, 2026
 
 #### moderne-recipe-bom - 0.96.0
@@ -138,6 +277,10 @@ This changelog is automatically generated from GitHub releases and only contains
 
 * Shorten oversized Javadocs
 * Update Prethink context
+
+#### rewrite-mainframe - 3.52.1
+
+* Resolve JCL procedures and INCLUDE groups through the job's JCLLIB libraries
 
 #### rewrite-mainframe - 3.52.0
 
@@ -10163,15 +10306,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 #### rewrite-terraform - 3.11.5
 
 * Updated repository to use OpenRewrite version v8.72.0
-
-## January 15, 2026
-
-#### rewrite-java-security - v3.25.3
-
-* OpenRewrite recipe best practices
-* Expect vertx-5.0.7 in tests going forward
-* Add ignoredDependencies option to RemoveUnusedDependencies
-* Remove debug tracing from DependencyVulnerabilityCheckBase
 
 ## January 13, 2026
 
