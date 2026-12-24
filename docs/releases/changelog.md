@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.25.0 (2026/12/24)
+
+- follow a value to where it comes from and where it goes
+
 ### UI v15.24.0 (2026/12/24)
 
 - replace campaign popover with toggle and show check-in loop
