@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.23.0 (2026/12/24)
+
+- let admins give an app the chat:worker scope
+
 ### UI v15.22.0 (2026/12/23)
 
 - show on the tile that a campaign is paused
