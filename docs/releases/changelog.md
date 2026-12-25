@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.26.0 (2026/12/25)
+
+- replace split tree with flat review stream and inline notes
+
 ### UI v15.25.4 (2026/12/24)
 
 - Bug fixes and other improvements.
