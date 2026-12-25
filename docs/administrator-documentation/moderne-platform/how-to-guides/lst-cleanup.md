@@ -1,325 +1,261 @@
 ---
-title: LST cleanup
+title: LST storage cleanup
 sidebar_label: Cleaning up LSTs
-description: How to clean up old or outdated LSTs.
+description: How to delete old LSTs from your artifact repository.
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# LST cleanup
+# LST storage cleanup
 
-As your team develops new code, LSTs will be created and added to your artifact repository. Over time, however, many of these LSTs will no longer be useful and should be removed to save space.
+Each time [mass ingest](./mass-ingest.md) rebuilds a repository, it will publish a new [Lossless Semantic Tree (LST)](../../../user-documentation/recipes/authoring-recipes/concepts/lossless-semantic-trees.md) to your artifact repository. That new LST is saved alongside the old one instead of overwriting it. Over time, these old LSTs will fill up your artifact repository if you don't stay on top of cleaning them up.
 
-There are two common scenarios where LSTs need to be manually cleaned up:
+But how do you know which LSTs are safe to delete? And how can you automate this cleanup process?
 
-1. When people work in feature branches that then get merged in or deleted – all LSTs for those branches serve no purpose as any changes made on them can't be merged in at that point.
-2. When people work in feature branches that are continuously updated – all old LSTs for those branches serve no purpose as they aren't accessible from Moderne anymore (as Moderne only grabs the latest ones).
+In this guide, we will explain when LSTs are safe to delete and how to automate their cleanup in Amazon S3, Google Cloud Storage, Azure Blob Storage, and Artifactory.
 
-While those two scenarios are similar, the behavior in Moderne and the cleanup process for the LSTs are slightly different. Let's walk through what you'll need to do in both of these situations.
+## Choosing a retention period
 
-## Cleaning up LSTs for merged/deleted branches
+An LST is safe to delete once a newer one has taken its place. That can take longer than you might expect, though. This is because the CLI [will skip creating a new LST](./mass-ingest.md#how-mass-ingest-works) when a repository has no new commits and the CLI version hasn't changed.
 
-In this scenario, when you go to run a recipe in Moderne, you will be able to run recipes against the repository + branch combination that no longer exists – which is a waste of time as you won't be able to merge in the results.
+Because of this, a repository that rarely changes won't get a new LST until your CLI version changes. The best way to decide how long to keep your LSTs (your retention period) is to look at how often that happens. Your retention period should be comfortably longer than the longest time you'd expect to go without a version change.
 
-To fix this, you will **first** need to remove the old LSTs from your artifact repository. [We strongly recommend setting up some form of automation for this](#automating-lst-cleanup-in-your-artifact-repository).
+So how often does the CLI version change? That depends on whether you've [pinned the CLI version](./mass-ingest.md#pinning-the-cli-version):
 
-**After the LSTs have been removed from your artifact repository**, you will need to perform some action to let Moderne know about these changes. This is because Moderne **does not** poll for artifacts being deleted. Once Moderne has downloaded an LST, it will continue to allow you to run recipes on it – even if those artifacts no longer exist in your artifact repository.
+* **If you haven't pinned it**, mass ingest will pick up each new CLI release on its own. Since those releases don't follow a fixed schedule, that could mean daily rebuilds some weeks - but it could also mean a week or two between rebuilds. A retention period of 21 days would cover a gap like that with room to spare.
+* **If you have pinned it**, the version will only change when you update the pin. For example, let's say you update the pin every two weeks. A retention period of 21 days would then give you a week to spare for a late update or a slow run.
 
-To address this issue, you have two main options:
-
-1. Run a GraphQL cleanup query to sync all LSTs
-2. Write custom, more targeted code to sync specific LSTs
-
-### GraphQL cleanup query
-
-:::danger
-Be very careful before running the GraphQL query mentioned in this section. Depending on the parameters provided, it can cause some LSTs to be unavailable for up to 24 hours. There is no way to cancel or stop this query once it has been started.
+:::warning
+If your retention period is too short, the cleanup will delete LSTs that your `repos-lock.csv` file still points to. Anything that tries to download one of those LSTs will fail until you [publish them again](#recovering-lsts-that-were-deleted-too-early).
 :::
-
-Moderne provides a [GraphQL reindex query that you can run to force a sync of all LSTs](https://app.moderne.io/graphql?url=https%253A%252F%252Fapi.app.moderne.io%252Fgraphql\&query=bXV0YXRpb24gcmVpbmRleCB7CiAgaW5kZXgoZm9yY2VVcGRhdGU6IHRydWUsIG1vZGlmaWVkQWZ0ZXI6ICIyMDIzLTAxLTAxVDAwOjAwWiIpIHsKICAgIGNvdW50CiAgfQp9).
-
-<Tabs>
-<TabItem value="reindex-mutation" label="Reindex mutation">
-
-```graphql
-mutation reindex {
-  index(forceUpdate: true, modifiedAfter: "2023-01-01T00:00Z") {
-    count
-  }
-}
-```
-</TabItem>
-
-<TabItem value="curl" label="cURL">
-
-
-```bash
-curl -X POST https://api.app.moderne.io/graphql \
-    -H 'Authorization: Bearer <session token or Moderne PAT here>' \
-    -H 'Content-Type: application/json' \
-    -d '{ "query": "mutation reindex {\n  index(forceUpdate: true, modifiedAfter: \"2023-01-01T00:00Z\") {\n    count\n  }\n}" }'
-```
-
-</TabItem>
-</Tabs>
-
-Running this `reindex` query will cause the Connector to reach out to your artifact repository and ask for all available LSTs. It will then download the metadata for each of these. After all of the metadata has been downloaded, the old LSTs will effectively be removed from the platform. Moderne will then begin downloading the latest LSTs for each repository. As this runs, you will see repositories begin appearing in the platform again.
-
-While you can still run recipes on the LSTs that are coming in, all of the LSTs won't be available for a significant amount of time (up to 24 hours depending on the number of repositories you have). Because of that, you should strongly consider only running this query during off-hours or on a weekend when there won't be much traffic.
-
-### More targeted, custom code
-
-If you want to ensure Moderne removes old LSTs without incurring any downtime, you can write custom code to interact with the Moderne GraphQL APIs. This code would probably take the form of:
-
-* Get the set of all artifacts for all repositories that exist in Moderne
-* Ask your artifact repository if those still exist over there
-* If they don't, make a request to remove those LSTs from the Moderne Platform
-
-You could then run this custom script once a week or so.
-
-## Cleaning up old LSTs for branches that still exist
-
-In this scenario, you won't notice any issues in Moderne. You will still be able to run recipes against the latest LSTs and commit the results from said recipes. However, your artifact repository will begin to fill up with old LSTs that are no longer needed.
-
-To fix this issue, we encourage you to write some form of automation that removes old LSTs from your artifact repository (perhaps by deleting all LSTs that haven't been updated in over a week). See [our examples below](#automating-lst-cleanup-in-your-artifact-repository) for what this might look like.
-
-Unlike the scenario where a branch is deleted, you **do not need to make any API calls to Moderne**.
 
 ## Automating LST cleanup in your artifact repository
 
-LST cleanup will look different depending on your artifact storage solution. Select the appropriate tab below for guidance based on your environment.
+Once you've picked a retention period, you should set up an automation in your artifact repository to clean up your older LSTs. For instructions on how to do this, select the tab below that corresponds to the type of artifact repository you use.
+
+:::note
+The examples default to 21 days for the retention period. You should replace `21` with your own retention period before you use them.
+:::
 
 <Tabs>
 <TabItem value="s3" label="Amazon S3">
 
-For most S3 users, we recommend using [AWS S3 Lifecycle Rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html) to automatically delete old LST versions. This approach requires no custom scripting.
+To clean up an S3 bucket, you should create a [lifecycle configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html) file and then apply it to the bucket. Your file should look like this:
 
-Due to how S3 handles different object types, we recommend creating three lifecycle rules:
-
-#### Rule 1: current-versions
-
-This rule handles all LST artifacts and build logs. Each of these is uploaded with a new object key, which means from an S3 standpoint they are all "current" versions.
-
-| Setting                        | Value                                        |
-|--------------------------------|----------------------------------------------|
-| **Rule name**                  | `current-versions`                           |
-| **Rule scope**                 | Apply to all objects in the bucket           |
-| **Lifecycle rule actions**     | Expire current versions of objects           |
-| **Days after object creation** | 3 (adjust based on your ingestion frequency) |
-
-#### Rule 2: noncurrent-versions
-
-This rule handles old versions of `repos.csv` and `repos-lock.csv`. These files will get overwritten when:
-
-* You store a new version directly on top of them
-* `mod publish` writes new changes into the `repos-lock.csv` file
-
-:::note
-This rule only applies if S3 versioning is enabled on your bucket. If versioning is not enabled, S3 will allow you to create the rule - but it will be skipped at evaluation time.
-:::
-
-| Setting                                  | Value                                                                                   |
-|------------------------------------------|-----------------------------------------------------------------------------------------|
-| **Rule name**                            | `noncurrent-versions`                                                                   |
-| **Rule scope**                           | Apply to all objects in the bucket                                                      |
-| **Lifecycle rule actions**               | * Permanently delete noncurrent versions of objects <br/> * Delete expired object delete markers |
-| **Days after objects become noncurrent** | 3 (adjust based on your ingestion frequency)                                            |
-
-#### Rule 3: cleanup
-
-This rule handles incomplete uploads from mass-ingest - which would occur if a node is terminated in the middle of uploading. This _should_ be rare, but it serves as a catch-all to prevent orphaned partial uploads from accumulating.
-
-| Setting                                 | Value                                                                |
-|-----------------------------------------|----------------------------------------------------------------------|
-| **Rule name**                           | `cleanup`                                                            |
-| **Rule scope**                          | Apply to all objects in the bucket                                   |
-| **Lifecycle rule actions**              | Delete expired object delete markers or incomplete multipart uploads |
-| **Delete incomplete multipart uploads** | Yes                                                                  |
-| **Number of days**                      | 1                                                                    |
-
-#### Retention period guidance
-
-The retention period (days) should at least match how often you build LSTs:
-
-* **Daily ingestion**: 3 days retention
-* **Weekly ingestion**: 10 days retention
-* **Less frequent ingestion**: Adjust accordingly, but ensure retention exceeds your build frequency
-
-#### Custom cleanup script
-
-For cases where lifecycle rules are insufficient (e.g., keeping LSTs for specific branches longer or targeting cleanup to specific date ranges), you can use the following script with the AWS CLI. It targets the date-based key structure used by `mod publish` when the CLI writes LST artifacts to S3:
-
-```
-s3://my-lst-bucket/
-└── YYYY/
-    └── MM/
-        └── DD/
-            └── HH/
-                └── <ULID>.jar
+```json title="s3.json"
+{
+  "Rules": [
+    {
+      "ID": "ExpirePublishedLSTs",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "20" },
+      "Expiration": { "Days": 21 }
+    },
+    {
+      "ID": "AbortIncompleteUploads",
+      "Status": "Enabled",
+      "Filter": {},
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    },
+    {
+      "ID": "DeleteNoncurrentVersions",
+      "Status": "Enabled",
+      "Filter": {},
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 1 }
+    },
+    {
+      "ID": "RemoveExpiredDeleteMarkers",
+      "Status": "Enabled",
+      "Filter": {},
+      "Expiration": { "ExpiredObjectDeleteMarker": true }
+    }
+  ]
+}
 ```
 
-The script only deletes objects whose keys match this `YYYY/MM/DD/HH/` prefix pattern, so files like `repos.csv` or `repos-lock.csv` at the bucket root are left alone.
+Let's go over what each of these rules does and why you'd want them:
+
+The first rule, `ExpirePublishedLSTs`, will delete every LST that is more than 21 days old. The `20` prefix limits it to paths that start with a year, such as `2026/12/21/`. The CLI publishes every LST under a path like that, whereas the `repos.csv` and `repos-lock.csv` files sit at the root of the bucket.
+
+The second rule, `AbortIncompleteUploads`, will delete the parts of any upload that is still unfinished after one day. S3 will keep those parts, and charge you for them, if a run is interrupted while it's publishing an LST.
+
+The last two rules only do something if [versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) is on for your bucket. With versioning on, S3 doesn't remove an expired LST right away. It will keep the LST as an old version and leave a delete marker in its place.
+
+* `DeleteNoncurrentVersions` will delete that old version a day later. It will also delete the old copies of the `repos.csv` and `repos-lock.csv` files that a versioned bucket keeps each time they are updated.
+* `RemoveExpiredDeleteMarkers` will delete the marker.
+
+Once you're happy with the rules, you can save the file and apply it to your bucket with the AWS CLI:
+
+```bash
+aws s3api put-bucket-lifecycle-configuration --bucket my-lst-bucket --lifecycle-configuration file://s3.json
+```
 
 :::warning
-Always run the script in dry run mode first (the default) to verify which objects will be deleted before performing actual deletion.
+This command will replace every lifecycle rule your bucket already has. Copy the rules you want to keep into the `s3.json` file before you run it.
 :::
 
-```bash title="s3-lst-cleanup.sh"
-#!/bin/bash
+</TabItem>
+<TabItem value="gcs" label="Google Cloud Storage">
 
-# S3 LST Cleanup Script
-# Deletes LST artifacts older than the specified retention period.
-# Only targets date-prefixed objects (YYYY/MM/DD/HH/); files like
-# repos.csv and repos-lock.csv at the bucket root are not affected.
+To clean up a Cloud Storage bucket, you will need to create a [lifecycle configuration](https://cloud.google.com/storage/docs/lifecycle) file and then apply it to the bucket. Your file should look like this:
 
-set -euo pipefail
-export AWS_PAGER=""
-
-# --- Configuration ---
-BUCKET="${BUCKET:-s3://my-lst-bucket}"
-RETENTION_DAYS="${RETENTION_DAYS:-3}"
-DRY_RUN="${DRY_RUN:-true}"
-
-# Strip the s3:// prefix for API calls
-BUCKET_NAME="${BUCKET#s3://}"
-
-# --- Validate bucket ---
-if ! aws s3api head-bucket --bucket "$BUCKET_NAME" 2>/dev/null; then
-  echo "Error: Bucket '$BUCKET' not found or not accessible."
-  exit 1
-fi
-
-# --- Calculate cutoff date ---
-if date -v -1d > /dev/null 2>&1; then
-  # macOS
-  CUTOFF_DATE=$(date -v "-${RETENTION_DAYS}d" +%Y/%m/%d)
-else
-  # Linux
-  CUTOFF_DATE=$(date -d "-${RETENTION_DAYS} days" +%Y/%m/%d)
-fi
-
-echo "Bucket:         $BUCKET"
-echo "Retention days: $RETENTION_DAYS"
-echo "Cutoff date:    $CUTOFF_DATE"
-echo "Dry run:        $DRY_RUN"
-echo "---"
-echo "Searching for objects older than $CUTOFF_DATE ..."
-
-# --- List and filter objects ---
-KEYS_TO_DELETE=()
-
-while read -r line; do
-  # Each line: 2024-03-15 14:22:01  12345678 2024/03/15/14/01ARZ3NDEKTSV4RRFFQ69G5FAV.jar
-  object_key=$(echo "$line" | awk '{print $4}')
-
-  # Only process date-prefixed keys (YYYY/MM/DD/)
-  if [[ ! "$object_key" =~ ^[0-9]{4}/[0-9]{2}/[0-9]{2}/ ]]; then
-    continue
-  fi
-
-  # Extract the date prefix (YYYY/MM/DD)
-  object_date="${object_key:0:10}"
-
-  # Compare dates lexicographically (works because of YYYY/MM/DD format)
-  if [[ "$object_date" < "$CUTOFF_DATE" ]]; then
-    KEYS_TO_DELETE+=("$object_key")
-  fi
-done < <(aws s3 ls "$BUCKET/" --recursive)
-
-TOTAL=${#KEYS_TO_DELETE[@]}
-echo "Found $TOTAL object(s) to delete."
-
-if [[ "$TOTAL" -eq 0 ]]; then
-  echo "Nothing to clean up."
-  exit 0
-fi
-
-# --- Delete objects in batches of 1000 (S3 API limit) ---
-BATCH_SIZE=1000
-DELETED=0
-
-for ((i = 0; i < TOTAL; i += BATCH_SIZE)); do
-  BATCH=("${KEYS_TO_DELETE[@]:i:BATCH_SIZE}")
-
-  if [[ "$DRY_RUN" == "true" ]]; then
-    for key in "${BATCH[@]}"; do
-      echo "[dry run] Would delete: $BUCKET/$key"
-    done
-  else
-    # Build the JSON delete request
-    OBJECTS_JSON=$(printf '{"Key":"%s"},' "${BATCH[@]}")
-    OBJECTS_JSON="{\"Objects\":[${OBJECTS_JSON%,}],\"Quiet\":true}"
-
-    aws s3api delete-objects \
-      --bucket "$BUCKET_NAME" \
-      --delete "$OBJECTS_JSON"
-
-    echo "Deleted batch of ${#BATCH[@]} object(s)."
-  fi
-
-  DELETED=$((DELETED + ${#BATCH[@]}))
-done
-
-echo "---"
-if [[ "$DRY_RUN" == "true" ]]; then
-  echo "Dry run complete. $TOTAL object(s) would be deleted."
-  echo "Set DRY_RUN=false to perform actual deletion."
-else
-  echo "Cleanup complete. $DELETED object(s) deleted."
-fi
+```json title="gcs.json"
+{
+  "rule": [
+    {
+      "action": { "type": "Delete" },
+      "condition": {
+        "age": 21,
+        "matchesSuffix": [".jar"]
+      }
+    },
+    {
+      "action": { "type": "Delete" },
+      "condition": {
+        "isLive": false,
+        "daysSinceNoncurrentTime": 1,
+        "matchesPrefix": ["repos.csv", "repos-lock.csv"]
+      }
+    }
+  ]
+}
 ```
 
-##### Usage
+The first rule will delete every LST that is more than 21 days old. The `.jar` suffix limits it to LSTs. They are the only `.jar` files the CLI puts in the bucket.
 
-First, do a dry run to preview what would be deleted:
+The second rule will delete an old version of the `repos.csv` or `repos-lock.csv` file one day after it was replaced. It only does something if [Object Versioning](https://cloud.google.com/storage/docs/object-versioning) is on for your bucket. With Object Versioning on, a deleted LST also stays behind as an old version. The first rule will remove that version too.
+
+Keep in mind that Cloud Storage has [soft delete](https://cloud.google.com/storage/docs/soft-delete) on by default. It will hold on to each deleted file for another 7 days, unless you've changed that period. You will be charged for the storage until then. If you want the space back sooner, you can shorten the period or turn soft delete off for your LST bucket.
+
+Once you're happy with the rules, you can save the file and apply it to your bucket with the Google Cloud CLI:
 
 ```bash
-BUCKET=s3://my-lst-bucket RETENTION_DAYS=3 ./s3-lst-cleanup.sh
+gcloud storage buckets update gs://my-lst-bucket --lifecycle-file=gcs.json
 ```
 
-When you are satisfied with the results, set `DRY_RUN=false` to perform the actual cleanup:
-
-```bash
-BUCKET=s3://my-lst-bucket RETENTION_DAYS=3 DRY_RUN=false ./s3-lst-cleanup.sh
-```
-
-##### Scheduling
-
-To run this cleanup automatically, add it to a cron job:
-
-```bash
-# Run daily at 2 AM, deleting LSTs older than 3 days
-0 2 * * * BUCKET=s3://my-lst-bucket RETENTION_DAYS=3 DRY_RUN=false /path/to/s3-lst-cleanup.sh >> /var/log/lst-cleanup.log 2>&1
-```
-
-:::note
-This script requires `s3:ListBucket`, `s3:DeleteObject`, and `s3:HeadBucket` permissions on the LST bucket. These are the credentials used to _run the cleanup script_ — they are separate from the credentials the Connector uses to fetch a CSV from S3 (covered in the [S3 organization source guide](./connector-configuration/configure-a-connector-with-s3-access.md)).
+:::warning
+This command will replace every lifecycle rule your bucket already has. Copy the rules you want to keep into the `gcs.json` file before you run it.
 :::
 
-:::tip
-This script only targets objects stored under date-prefixed keys (`YYYY/MM/DD/HH/`). Files at the bucket root such as `repos.csv` and `repos-lock.csv` are not affected.
+</TabItem>
+<TabItem value="azure" label="Azure Blob Storage">
+
+To clean up an Azure Blob Storage container, you will need to create a [lifecycle management policy](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview) file and then apply it to your storage account. Your file should look like the one below. You will need to replace `YOUR-CONTAINER` with the name of your LST container in all three places.
+
+```json title="azure.json"
+{
+  "rules": [
+    {
+      "name": "ExpirePublishedLSTs",
+      "enabled": true,
+      "type": "Lifecycle",
+      "definition": {
+        "filters": {
+          "blobTypes": ["blockBlob"],
+          "prefixMatch": ["YOUR-CONTAINER/20"]
+        },
+        "actions": {
+          "baseBlob": {
+            "delete": { "daysAfterCreationGreaterThan": 21 }
+          },
+          "version": {
+            "delete": { "daysAfterCreationGreaterThan": 21 }
+          },
+          "snapshot": {
+            "delete": { "daysAfterCreationGreaterThan": 21 }
+          }
+        }
+      }
+    },
+    {
+      "name": "ExpirePreviousCsvVersions",
+      "enabled": true,
+      "type": "Lifecycle",
+      "definition": {
+        "filters": {
+          "blobTypes": ["blockBlob"],
+          "prefixMatch": [
+            "YOUR-CONTAINER/repos.csv",
+            "YOUR-CONTAINER/repos-lock.csv"
+          ]
+        },
+        "actions": {
+          "version": {
+            "delete": { "daysAfterCreationGreaterThan": 1 }
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+The first rule, `ExpirePublishedLSTs`, will delete every LST that is more than 21 days old. The `20` after your container name limits it to paths that start with a year, such as `2026/12/21/`. The CLI publishes every LST under a path like that, whereas the `repos.csv` and `repos-lock.csv` files sit at the root of the container.
+
+The second rule, `ExpirePreviousCsvVersions`, will delete old versions of the `repos.csv` and `repos-lock.csv` files once they are more than a day old. It only does something if [blob versioning](https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-overview) is on for your storage account. With versioning on, a deleted LST also stays behind as a previous version. The `version` action in the first rule will remove it.
+
+If [blob soft delete](https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-blob-overview) is on for your storage account, deleted LSTs and CSV versions will stay recoverable for its retention period. You will be charged for them until that period ends.
+
+You don't need a rule for failed uploads. They can leave uncommitted blocks behind, but Azure will remove those on its own after a week.
+
+Once you're happy with the rules, you can save the file and apply it to your storage account with the Azure CLI:
+
+```bash
+az storage account management-policy create --account-name myaccount --resource-group my-resource-group --policy @azure.json
+```
+
+:::warning
+A storage account has a single lifecycle policy. This command will replace it. Copy the rules you want to keep into the `azure.json` file before you run it.
 :::
 
 </TabItem>
 <TabItem value="artifactory" label="Artifactory">
 
-For Artifactory, you can use AQL (Artifactory Query Language) queries to find and clean up old LSTs. Below are example queries to help you get started.
+For Artifactory, you can find old LSTs with an Artifactory Query Language (AQL) query and then delete them with the JFrog CLI.
 
-#### Example AQL queries for finding old LSTs
+The following file spec selects every LST in the `moderne-ingest` repository that was created more than 21 days ago. It matches LSTs by name. Every LST the CLI publishes ends in `-ast.jar`. You should replace `moderne-ingest` with the name of your LST repository.
 
-```aql
-items.find({
-    "repo":{"$match":"ingest-repo"},
-    "path":{"$match":"some-org/some-repo*"},
-    "created":{"$last" : "1d"}
-}).limit(10000)
+```json title="artifactory-cleanup.json"
+{
+  "files": [
+    {
+      "aql": {
+        "items.find": {
+          "repo": "moderne-ingest",
+          "name": { "$match": "*-ast.jar" },
+          "created": { "$before": "21d" }
+        }
+      }
+    }
+  ]
+}
 ```
+
+You should do a dry run first. It will list the files the spec matches without deleting them:
 
 ```bash
-curl -X POST -H 'Content-Type: text/plain' -u user:password <artifactory url>/api/search/aql -d 'items.find({"repo":{"$match":"ingest-repo"},"modified":{"$gt":"2023-06-16T18:00:00.000000-04:00"}  ,"modified":{"$gt":"2024-04-17T16:48:50.00860443Z"}}).include("name","repo","path","modified").limit(100)'
+jf rt del --spec artifactory-cleanup.json --dry-run
 ```
+
+When the list looks right, run the same command without `--dry-run`. To run the cleanup every day, you can add it to a cron job with the `--quiet` flag. That flag skips the confirmation prompt.
+
+```bash
+# Run daily at 2 AM, deleting LSTs older than 21 days
+0 2 * * * jf rt del --spec /path/to/artifactory-cleanup.json --quiet >> /var/log/lst-cleanup.log 2>&1
+```
+
+:::note
+If the Artifactory Trash Can is turned on, deleted LSTs will move there first. They will still use storage until the Trash Can's retention period ends.
+:::
 
 </TabItem>
 </Tabs>
 
+## Recovering LSTs that were deleted too early
+
+If you've accidentally deleted LSTs you still need (either via an automation or manually), you can get them back by running `mod publish` with the [`--full` option](../../../user-documentation/moderne-cli/cli-reference.md#mod-publish). This will force the CLI to rebuild every repository and publish a new LST for each one that builds.
+
+If a repository's build is failing, `--full` won't bring its LST back. You will need to [fix the build](./analyzing-build-failures.md) first.
+
+You should also raise your retention period to keep this from happening again.
