@@ -15,6 +15,25 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.16.4 (2026-12-25) {/* #v4.16.4 */}
+
+_Based on [OpenRewrite 8.142.2](https://github.com/openrewrite/rewrite/releases/tag/v8.142.2)_
+
+#### What's Changed
+* Let idle remote chat sessions exit cleanly after --idle-timeout
+* Keep configuration exclusions and plugin-declared dependencies in Gradle LSTs
+* Suggest the right group when installing recipe JARs
+* Emit per-file verification diagnostics and persist changeset review fields
+* Simplify hunk features and fix tokenizer/search-span edge cases
+* Download the C# language server from the Code Genome Project
+* Keep Gradle module files in the on-disk Maven cache
+* Record the coordinate a module is published under in LSTs
+* Build Gradle repositories when the local Maven repository lacks some of a module's files
+* Remember why a pom is missing, and refused jars, for a whole mod run
+* Update Gradle wrapper to 9.9.4
+* Match the release gate's packages against NVD too
+* Let a repository name the generic JVM build step
+
 ### CLI v4.16.3 (2026-12-23) {/* #v4.16.3 */}
 
 _Based on [OpenRewrite 8.141.1](https://github.com/openrewrite/rewrite/releases/tag/v8.141.1)_
