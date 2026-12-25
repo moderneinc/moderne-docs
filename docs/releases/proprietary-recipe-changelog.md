@@ -10,6 +10,170 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 25, 2026
+
+#### moderne-recipe-bom - 0.98.0
+
+* Add new recipes-javascript packages to the npm BOM
+
+#### recipes-csharp - 0.60.0
+
+* Apply OpenRewrite recipe best practices
+
+#### recipes-javascript - 0.53.0
+
+* Leave `engines.node` alone in the Vite rungs
+* Add `recipes-svelte` with the Svelte 4, Svelte 5 and SvelteKit 2 upgrades
+* Add `recipes-vue` with the Vue 3 and Vue Router 4 upgrades
+* Add `recipes-webpack` with the webpack 5 migration
+* Add `recipes-nestjs` with the NestJS 10 and 11 upgrades
+* Add `recipes-fs-extra` with the fs-extra to Node.js `fs` migration
+* Port the hpagent, source-map-support and `path` dependency migrations to `recipes-nodejs`
+
+#### recipes-kotlin - 0.59.0
+
+* Add `@DocumentExample` to recipe tests
+
+#### recipes-mainframe - 0.51.0
+
+* Apply OpenRewrite recipe best practices
+
+#### recipes-scala - 0.57.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-angular - 1.65.0
+
+* Handle templates parsed as XML in all recipes that read .html files
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-axon - 0.19.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-bazel - 0.12.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-camunda - 0.20.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-cassandra - 0.19.0
+
+* Apply OpenRewrite recipe best practices
+* Expect added Gradle dependencies in the block's own quotes
+
+#### rewrite-cryptography - 0.69.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-devcenter - 1.85.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-dropwizard - 0.59.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-ehcache - 0.19.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-elastic - 0.60.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-feature-flags - 0.9.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-hibernate - 0.81.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-jasperreports - 0.58.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-java-build-tool - 0.7.0
+
+* Compile with a toolchain of the JDK Maven ran on, without downloading it
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-java-security - 3.96.0
+
+* Look up a handler's module by its build file in FindMissingSpringAuthorization
+* Describe "Detect security vulnerabilities" and "Fix security vulnerabilities" in plain words
+* Describe 60 more recipes in plain, short sentences
+* Expect added Gradle dependencies in the block's own quotes
+
+#### rewrite-kafka - 0.59.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-kubernetes - 3.71.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-mainframe - 3.54.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-migrate-kotlin - 0.61.0
+
+* Skip ambiguous AutoValue declarations and classes that rely on Segment’s generated Gson adapter
+
+#### rewrite-migrate-python - 0.67.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-nullability - 0.60.0
+
+* Judge ternary arms under the ternary's condition
+* Stop NullSafety from producing Java that doesn't compile
+* Recognize calls to generic methods that return a nullable value
+* Mark more parameters that accept null
+* Count nullable variables, fields and library results as null arguments
+
+#### rewrite-prethink - 0.70.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-primefaces - 0.41.0
+
+* Accept four-part versions and the block's own quotes in PrimeFaces upgrade tests
+
+#### rewrite-react - 0.59.0
+
+* Migrate Create React App projects whose index.html parsed as XML
+* Generate the root `index.html` as XML in the Create React App migration
+
+#### rewrite-spring - 0.97.0
+
+* Pass `Instant` and `Duration` to `TaskScheduler`
+* Relocate `SystemHealth` and the Jetty WebSocket customizers to their Spring Boot 4 names
+* Migrate JSP pages when upgrading to Spring Security 4.0
+* Find Apache Tiles usage when upgrading to Spring Framework 6.0
+* Apply OpenRewrite recipe best practices
+* Expect added Gradle dependencies in the block's own quotes
+
+#### rewrite-sql - 2.71.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-static-analysis - 0.54.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-terraform - 3.67.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-vertx - 0.20.0
+
+* Apply OpenRewrite recipe best practices
+
 ## December 24, 2026
 
 #### moderne-recipe-bom - 0.97.0
@@ -10251,12 +10415,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 #### rewrite-jasperreports - 0.3.1
 
 * Updated repository to use OpenRewrite version v8.72.0
-
-#### rewrite-java-security - 3.26.0
-
-* Mark VulnerabilityReport columns as nullable for use in DevCenter
-* Enrich Maven advisories with optional EPSS scores
-* Resolve fixedVersion from Maven Central for lastAffectedVersion vulnerabilities
 
 #### rewrite-kafka - 0.4.5
 
