@@ -1,4 +1,9 @@
 # Platform changelog
+### UI v15.27.0 (2026/12/25)
+
+- show two changesets side by side
+- add Moderne bean illustrations for empty, error, and first-time semantic diff loading states
+
 ### UI v15.26.0 (2026/12/25)
 
 - replace split tree with flat review stream and inline notes
