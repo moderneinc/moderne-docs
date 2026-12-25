@@ -115,6 +115,14 @@ This changelog is automatically generated from GitHub releases and only contains
 
 * Update Prethink context
 
+#### rewrite-program-analysis - 0.71.1
+
+* Judge a ternary's arms under its condition in the null analysis
+* Apply OpenRewrite recipe best practices
+* Use Markdown documentation comments in recipe tests
+* Stop traces leaving out callers, additions and self-assignments, and shorten long recipe descriptions
+* Say in each exploitability question how the data gets there and where else it comes from
+
 #### rewrite-program-analysis - 0.71.0
 
 * Follow one value from a line of code, a step at a time
