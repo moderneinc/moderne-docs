@@ -1,4 +1,9 @@
 # Platform changelog
+### UI v15.29.0 (2026/12/26)
+
+- show the semantic diff of a pull request or commit beside the list
+- redraw the Architecture page as a flat left-to-right diagram
+
 ### UI v15.28.0 (2026/12/26)
 
 - polish semantic diffs, search diagnostics, changelog, campaigns, and activity
