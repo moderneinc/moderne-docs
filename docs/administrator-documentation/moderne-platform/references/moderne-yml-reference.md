@@ -164,6 +164,19 @@ If your LSTs are on a host that none of your organization sources use, you can a
 | `password`     |          | That user's password.                                  |
 | `bearer-token` |          | A token to send instead of a username and password.    |
 
+## Ingest service
+
+The ingest service builds the LSTs of your repositories on the DX machine. It only runs if you set `moderne.build.repos-csv`. The install guide explains [how to turn it on](../getting-started/installing-moderne-dx.md#building-lsts-with-the-ingest-service).
+
+| Setting                   | Default                     | Description                                                                                      |
+|---------------------------|-----------------------------|--------------------------------------------------------------------------------------------------|
+| `moderne.build.repos-csv` |                             | The repositories to build. This can be the full path or the URL of a `repos.csv` file. To build every repository in a GitHub organization, use `github://github.com/<organization>` instead. |
+| `moderne.build.exclude`   |                             | A list of repositories to leave out of a `github://` organization. You can list each one by name or as `<organization>/<name>`. Use `*` to match any characters. |
+| `moderne.build.schedule`  | `0 0 2 * * *`               | When to start a run, as a six-field cron expression (seconds first) in the machine's time zone. The default is 2:00 AM each day. Set it to `-` to turn off scheduled runs. |
+| `moderne.build.lsts`      | `lsts` in `permanent-dir`   | The folder for the LSTs and their `repos-lock.csv` file. This can be a full path or a path relative to the folder that holds `moderne.yml`. |
+| `moderne.build.workspace` | `ingest` in `ephemeral-dir` | The folder to clone and build repositories in. You should use a full path.                       |
+| `moderne.build.timeout`   | `1d`                        | How long a run can take before DX stops it.                                                      |
+
 ## Repository access control
 
 By default, every user can read every repository. Once you configure an OAuth app for your source control management (SCM) system under `moderne.scm`, DX will only show that SCM's repositories to the users who can read them.
