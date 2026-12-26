@@ -10267,14 +10267,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 
 ## February 5, 2026
 
-#### rewrite-java-security - 3.26.1
-
-* Fix InputStream closure / IOException issue + cache advisories between FFVD runs
-* Inline deprecated constructors
-* Filter out pre-release versions when selecting vulnerability fix
-* Add recipe to promote transitive dependencies to direct
-* Fix NPE and StringIndexOutOfBoundsException in RemoveUnusedDependencies
-
 #### rewrite-spring - v0.24.0
 
 * Remove Spring Pulsar Reactive dependencies in Boot 4.0 migration
