@@ -176,7 +176,7 @@ You won't need to do anything to make the CLI trust DX's certificate. It already
 
 * [Serve DX to your organization](../how-to-guides/running-moderne-dx.md#serving-dx-to-your-organization).
 * [Serve DX under your own host name](../how-to-guides/configuring-dns-for-dx.md#choosing-a-route), with your own certificate or behind a load balancer.
-* [Connect your identity provider](../how-to-guides/running-moderne-dx.md#connecting-your-identity-provider).
+* [Connect your identity provider](../how-to-guides/connecting-your-identity-provider-dx.md).
 * [Show each user only the repositories they can read](../how-to-guides/repository-access-control.md).
 * [Connect your developers](../how-to-guides/running-moderne-dx.md#connecting-your-developers).
 * [Upgrade](../how-to-guides/running-moderne-dx.md#upgrading) and [back up](../how-to-guides/running-moderne-dx.md#backing-up) DX.

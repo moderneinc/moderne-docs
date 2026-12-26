@@ -203,6 +203,7 @@ const platform = {
             },
             items: [
               'administrator-documentation/moderne-platform/how-to-guides/configuring-dns-for-dx',
+              'administrator-documentation/moderne-platform/how-to-guides/connecting-your-identity-provider-dx',
               'administrator-documentation/moderne-platform/how-to-guides/self-hosted-workers-dx',
             ],
           },
