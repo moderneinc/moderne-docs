@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.28.0 (2026/12/26)
+
+- polish semantic diffs, search diagnostics, changelog, campaigns, and activity
+
 ### UI v15.27.0 (2026/12/25)
 
 - show two changesets side by side
