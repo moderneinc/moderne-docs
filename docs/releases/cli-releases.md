@@ -15,6 +15,25 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.16.5 (2026-12-26) {/* #v4.16.5 */}
+
+_Based on [OpenRewrite 8.144.0](https://github.com/openrewrite/rewrite/releases/tag/v8.144.0)_
+
+#### What's Changed
+* Add PreReview to emit ZSTD Parquet (results.parquet) during mod run
+* Upgrade sqlite-jdbc to 3.55.0.0
+* Add LST-native GumTree semantic diff engine (:core:diff) and wire into mod run
+* Add self-hosted 24-language Tree-sitter native library (:core:tree-sitter) and semantic diff refinements
+* Show every changed line of a semantic diff, and describe an edit the same way everywhere
+* Describe a dependency update by its package and versions
+* Know the scopes to approve, merge and close pull requests
+* Prepend enclosing declaration headers on formatting-only and search-only diffs
+* Upgrade GumTree matcher (TSE '23 / ICSE '24 / symbolFqn) and fix formatting diff alignment
+* Let the Windows tests run on Wine, and run them on Windows itself nightly
+* Skip the tree-sitter tests on Windows on Arm
+* Mark only what changed in semantic diffs of moved, wrapped and replaced code
+* Recognize searchPullRequestsAndCommits, the new name of searchChangelog
+
 ### CLI v4.16.4 (2026-12-25) {/* #v4.16.4 */}
 
 _Based on [OpenRewrite 8.142.2](https://github.com/openrewrite/rewrite/releases/tag/v8.142.2)_
