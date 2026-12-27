@@ -10,6 +10,16 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 27, 2026
+
+#### rewrite-java-security - 3.98.0
+
+* Upgrade Java base images given by a build argument
+
+#### rewrite-migrate-python - 0.69.0
+
+* Upgrade Python Docker images given by a build argument
+
 ## December 25, 2026
 
 #### moderne-recipe-bom - 0.98.0
@@ -10201,10 +10211,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 #### rewrite-jasperreports - 0.4.0
 
 * Add MigratePrintServiceExporterConfiguration recipe
-
-#### rewrite-java-security - 3.26.2
-
-* Updated repository to use OpenRewrite version v8.73.0
 
 #### rewrite-kafka - 0.4.6
 
