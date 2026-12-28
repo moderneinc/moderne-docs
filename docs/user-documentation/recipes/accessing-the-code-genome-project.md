@@ -63,6 +63,11 @@ Use the repository URL exactly as shown. Do not append a storage prefix such as 
 
 ![Artifactory new remote repository form with the repository key set to code-genome-project, the URL set to the Code Genome Project Maven repository, and a username and access token filled in](./assets/artifactory-remote-repository.png)
 
+If you limit the remote repository to certain groups, let backpatches through as well. OpenRewrite and Moderne artifacts can depend on a [backpatch](https://backpatch.moderne.io/), which is a release of a third-party library with a security fix added. A backpatch keeps the library's own group, such as `org.jetbrains.kotlin`, and only the Code Genome Project repository has it, not Maven Central. Its version always contains `-backpatch-`, so you can allow every backpatch with one pattern:
+
+* **Artifactory**: set **Include Patterns** to `org/openrewrite/**`, `io/moderne/**`, and `**/*-backpatch-*/**`.
+* **Nexus**: add `.*-backpatch-.*` as a matcher to the routing rule that allows `org/openrewrite` and `io/moderne`.
+
 Once the remote repository is in place, your developers install and run the CLI and recipes through your internal repository exactly as before, with no per-developer changes. Gradle builds that apply OpenRewrite plugins also need the mirror wherever their plugins resolve from, typically `pluginManagement` in `settings.gradle(.kts)`, since those plugins are distributed through the Code Genome Project. To have the CLI download its own releases through the mirror too, see [air-gapped or restricted environments](../moderne-cli/how-to-guides/cli-wrapper.md#air-gapped-or-restricted-environments).
 
 ### The connection test returns a 404
@@ -165,5 +170,6 @@ pluginManagement {
 ## Troubleshooting
 
 * **`404 Not Found` from a connection test**: expected. See [The connection test returns a 404](#the-connection-test-returns-a-404).
+* **`Could not find` a version that contains `-backpatch-`**: your mirror only passes on requests for some groups. Add the pattern for backpatches from [Onboarding the repository](#onboarding-the-repository-in-artifactory-or-nexus). If it still fails, clear your mirror's cached 404 for that artifact.
 * **`401 Unauthorized`**: your request had no credentials, the token is invalid or revoked, or the username does not match the token. Confirm your mirror is sending the token with your Moderne-provided username. If you are not sure which username the token was issued to, try `cgp`. Generate a new token if the request still fails.
 * **`403 Forbidden`**: your request is authenticated, but your identity is not entitled to that artifact. Open-source recipes and the CLI are available to any authenticated user. MSAL and proprietary recipes require a customer entitlement. Confirm your mirror is configured with your Moderne-provided credentials rather than a personal account.
