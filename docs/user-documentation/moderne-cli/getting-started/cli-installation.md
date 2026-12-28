@@ -148,10 +148,6 @@ mod config recipes moderne sync -y
 
 Without `-y`, the command asks for confirmation before replacing the recipes you already have.
 
-:::info
-Occasionally, a few of the recipes may fail to sync properly and return the message `! Failed to install`. If the majority of the recipes installed successfully, however, you will see the `MOD PARTIALLY SUCCEEDED` message when the command completes. Feel free to ignore that and continue.
-:::
-
 </TabItem>
 <TabItem value="platform" label="Platform">
 
@@ -232,10 +228,6 @@ mod config recipes moderne sync -y
 ```
 
 Without `-y`, the command asks for confirmation before replacing the recipes you already have.
-
-:::info
-Occasionally, a few of the recipes may fail to sync properly and return the message `! Failed to install`. If the majority of the recipes installed successfully, however, you will see the `MOD PARTIALLY SUCCEEDED` message when the command completes. Feel free to ignore that and continue.
-:::
 
 </TabItem>
 <TabItem value="cgp" label="Code Genome Project (CGP)">
