@@ -10,6 +10,239 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 28, 2026
+
+#### recipes-csharp - 0.63.0
+
+* Write the search-result descriptions as plain sentences
+* Fix what sixteen code quality checks match
+* Fix 35 style recipes that marked the wrong code or nothing
+* Fix migration and cryptography recipes that marked the wrong code
+* Fix two C# recipes that could break the code they rewrite
+* Fix what eight code quality recipes match
+* Keep fixtures disposable when moving to TUnit, and fix seven migration recipes
+* Automatically format Java code
+
+#### recipes-go - 0.66.0
+
+* Rewrite the search result descriptions as plain sentences
+* Fix three search recipes that mark the wrong code or lose their mark
+
+#### recipes-go-security - 0.35.0
+
+* Expect the plain sentence for a SQL injection finding
+* Automatically format Java code
+
+#### recipes-javascript - 0.56.0
+
+* Write the search-result descriptions as plain sentences
+* Only mark the `Cypress.backend()` commands that Cypress 14 removed
+
+#### recipes-kotlin - 0.62.0
+
+* Write search result descriptions as plain sentences
+* Automatically format Java code
+
+#### recipes-mainframe - 0.54.0
+
+* Describe mainframe findings in plain sentences instead of codes and labels
+
+#### recipes-scala - 0.60.0
+
+* Rewrite the search result descriptions as plain sentences
+
+#### rewrite-ai - 0.59.0
+
+* Expect dependency insight matches as a tree
+
+#### rewrite-android - 0.74.0
+
+* Automatically format Java code
+
+#### rewrite-angular - 1.68.0
+
+* Write the search-result descriptions as plain sentences
+* Mark calls to methods Angular 18 removed instead of class imports
+* Don't tell people to add the import they already have
+* Automatically format Java code
+
+#### rewrite-axon - 0.22.0
+
+* Automatically format Java code
+
+#### rewrite-bazel - 0.15.0
+
+* Describe Bazel findings in plain sentences and correct the flags
+* Remove only .bazelrc flags that make no difference, and fix wrong matches
+* Correct what the Bazel recipes say about removed APIs, and report line numbers
+
+#### rewrite-camunda - 0.23.0
+
+* Automatically format Java code
+
+#### rewrite-cassandra - 0.22.0
+
+* Write the search-result descriptions as plain sentences
+
+#### rewrite-circleci - 3.67.0
+
+* Automatically format Java code
+
+#### rewrite-compiled-analysis - 0.70.0
+
+* Automatically format Java code
+
+#### rewrite-concourse - 3.66.0
+
+* Automatically format Java code
+
+#### rewrite-cryptography - 0.72.0
+
+* Describe search results in plain sentences instead of type names and rule ids
+* Let the runtime classpath hold libraries built for Java 11
+
+#### rewrite-devcenter - 1.88.0
+
+* Let the runtime classpath hold libraries built for Java 11
+* Automatically format Java code
+
+#### rewrite-dotnet - 0.72.0
+
+* Automatically format Java code
+
+#### rewrite-dropwizard - 0.62.0
+
+* Write the search-result descriptions as plain sentences
+
+#### rewrite-ehcache - 0.22.0
+
+* Automatically format Java code
+
+#### rewrite-elastic - 0.63.0
+
+* Automatically format Java code
+
+#### rewrite-feature-flags - 0.12.0
+
+* Automatically format Java code
+
+#### rewrite-hibernate - 0.84.0
+
+* Automatically format Java code
+
+#### rewrite-jasperreports - 0.61.0
+
+* Automatically format Java code
+
+#### rewrite-java-application-server - 0.66.0
+
+* Let the runtime classpath hold libraries built for Java 11
+
+#### rewrite-java-build-tool - 0.10.0
+
+* Automatically format Java code
+
+#### rewrite-java-security - 3.99.0
+
+* Describe search results in plain sentences that say what was found and what to do about it
+
+#### rewrite-kafka - 0.62.0
+
+* Automatically format Java code
+
+#### rewrite-kubernetes - 3.74.0
+
+* Describe Kubernetes findings in plain sentences
+* Only check the label, annotation or image tag that was asked for
+* Find resources that have no labels or annotations at all
+
+#### rewrite-mainframe - 3.57.0
+
+* Automatically format Java code
+
+#### rewrite-migrate-kotlin - 0.64.0
+
+* Automatically format Java code
+
+#### rewrite-migrate-python - 0.70.0
+
+* Write the search-result descriptions as plain sentences
+* Say that Python 3.15 withdrew the deprecation of `locale.getdefaultlocale()`
+* Stop marking `locale.getdefaultlocale()` in the Python upgrades
+
+#### rewrite-mybatis - 0.22.0
+
+* Automatically format Java code
+
+#### rewrite-nextjs - 0.15.0
+
+* Write the search-result descriptions as plain sentences
+
+#### rewrite-nodejs - 0.106.0
+
+* Write the search-result descriptions as plain sentences
+* Only mark the `Cypress.backend()` commands that Cypress 14 removed
+* Automatically format Java code
+
+#### rewrite-nullability - 0.63.0
+
+* Describe nullability changes in plain sentences
+
+#### rewrite-prethink - 0.73.0
+
+* Let the runtime classpath hold libraries built for Java 11
+
+#### rewrite-primefaces - 0.44.0
+
+* Rewrite the migration warnings as plain sentences
+
+#### rewrite-program-analysis - 0.75.0
+
+* Describe search results in plain sentences instead of taint type names
+
+#### rewrite-react - 0.62.0
+
+* Write the search-result descriptions as plain sentences
+* Automatically format Java code
+
+#### rewrite-reactive-streams - 0.75.0
+
+* Automatically format Java code
+
+#### rewrite-spring - 0.100.0
+
+* Write the search-result descriptions as plain sentences
+* Expect the new text of ModuleHasDependency
+* Show every DynamoDB finding, and mark Kafka keys and removed APIs correctly
+
+#### rewrite-sql - 2.74.0
+
+* Describe SQL findings in plain sentences instead of rule ids and fragments
+* Use the JSqlParser maintainer's builds, pinned to 5.4.371
+* Report the Oracle constraint states a migration leaves
+* Fix what the JSqlParser switch to 5.4.371 changed for the recipes
+
+#### rewrite-static-analysis - 0.57.0
+
+* Describe static analysis findings in plain sentences
+* Don't mark collections and other types that can be equal
+
+#### rewrite-struts - 0.84.0
+
+* Automatically format Java code
+
+#### rewrite-tapestry - 0.61.0
+
+* Automatically format Java code
+
+#### rewrite-terraform - 3.70.0
+
+* Describe AWS provider changes in plain sentences
+
+#### rewrite-vertx - 0.23.0
+
+* Automatically format Java code
+
 ## December 27, 2026
 
 #### rewrite-java-security - 3.98.0
@@ -10079,19 +10312,6 @@ First release.
 #### rewrite-terraform - 3.13.0
 
 * Update Prethink context
-
-## February 24, 2026
-
-#### rewrite-java-security - 3.26.3
-
-* Add OWASP A01:2025 Broken Access Control recipe
-* Add OWASP A02:2025 Security Misconfiguration recipe
-* Migrate CookieSetHttpOnly to rewrite-program-analysis dataflow
-* Fixing test for dependency vulnerability check version upgrading.
-* Add Directory.Packages.props support to csharp UpgradeDependencyVersion recipe
-* Add Python/PyPI dependency vulnerability check recipe
-* Fix transitive dependencies and standalone scripts
-* Skip uv test when uv is not installed
 
 ## February 23, 2026
 
