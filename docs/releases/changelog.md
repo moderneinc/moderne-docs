@@ -1,4 +1,11 @@
 # Platform changelog
+### UI v15.30.0 (2026/12/28)
+
+- use path variable /activity/<id> for changesets
+- polish presets, strip org from chat/activity entity URLs, remove share-link plumbing
+- render search descriptions as markdown and clear the gutter
+- clean URLs, NYC subway presets, and short share link unfurling
+
 ### UI v15.29.0 (2026/12/26)
 
 - show the semantic diff of a pull request or commit beside the list
