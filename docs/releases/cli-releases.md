@@ -15,6 +15,19 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.16.6 (2026-12-28) {/* #v4.16.6 */}
+
+_Based on [OpenRewrite 8.146.0](https://github.com/openrewrite/rewrite/releases/tag/v8.146.0)_
+
+#### What's Changed
+* Keep line breaks and list levels in the terminal diff's descriptions
+* Add incubating mod agent changeset import/link commands and remove mod agent record
+* Find a snapshot dependency's version without waiting for HTTPS on an HTTP-only repository
+* Spend less of the build waiting: packaging, one long test class and idle processors
+* Keep AgentChangeset import records in ProGuard rules
+* Download the Python RPC's wheels once per platform, and drop the slow pip recipe tests
+* Move log4j-api to 2.25.6 for sonatype-2026-006746
+
 ### CLI v4.16.5 (2026-12-26) {/* #v4.16.5 */}
 
 _Based on [OpenRewrite 8.144.0](https://github.com/openrewrite/rewrite/releases/tag/v8.144.0)_
