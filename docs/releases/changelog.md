@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.31.1 (2026/12/28)
+
+- Bug fixes and other improvements.
+
 ### UI v15.31.0 (2026/12/28)
 
 - show Update or Redeploy only when it applies, and controls in the title bar like the changelog
