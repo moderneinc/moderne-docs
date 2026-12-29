@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.33.0 (2026/12/29)
+
+- say when a chat reuses earlier work, and show app accounts as Moderne
+
 ### UI v15.32.0 (2026/12/29)
 
 - start a new chat fresh with Option+Enter
