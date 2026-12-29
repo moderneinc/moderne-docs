@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.34.1 (2026/12/29)
+
+- Bug fixes and other improvements.
+
 ### UI v15.34.0 (2026/12/29)
 
 - add a Select menu to Changelog and Deploy, and drop Deploy's column header
