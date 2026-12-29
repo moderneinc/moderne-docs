@@ -1,4 +1,13 @@
 # Platform changelog
+### UI v15.32.0 (2026/12/29)
+
+- start a new chat fresh with Option+Enter
+- drop the artifact count badge and make Add artifact a plus icon
+- hide approve, merge, close and reopen without the matching scope
+- show whether a chat's agent is still connected
+- Commits & PRs fleet mosaic, unified Changelog diff, and review sessions with GARBAGE stamp
+- three-pane page, grouped results, and code beside a chat
+
 ### UI v15.31.4 (2026/12/29)
 
 - Bug fixes and other improvements.
