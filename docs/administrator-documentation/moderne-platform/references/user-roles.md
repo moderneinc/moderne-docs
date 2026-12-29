@@ -28,8 +28,12 @@ Some of these scopes are limited to [the organizations you have access to](#orga
 | `data-table:read`   | Browse, query, and download data tables in the organizations you have access to. Also, lets you run [visualizations](../../../user-documentation/moderne-platform/getting-started/visualizations.md) on them.                                                                                                                                                                                                                     |
 | `code-search:query` | Search code with [Code Search](../../../user-documentation/moderne-platform/getting-started/code-search.md), open files, and go to definitions in the organizations you have access to. You will only see results from repositories your SCM account can read.                                                                                                                                                                    |
 | `changelog:read`    | Read the [changelog](../../../user-documentation/moderne-platform/getting-started/changelog.md) for the organizations you have access to. You will only see repositories your SCM account can read.                                                                                                                                                                                                                               |
-| `scm:commit`        | Commit recipe results and open pull requests. Commits use your own SCM credentials and only work on repositories you can push to.                                                                                                                                                                                                                                                                                                 |
-| `scm:pull-request`  | Approve, merge, or close pull requests in bulk                                                                                                                                                                                                                                                                                                                                                                                    |
+| `scm:commit`        | Commit recipe results. Commits use your own SCM credentials and only work on repositories you can push to.                                                                                                                                                                                                                                                                                                                        |
+| `scm:pull-request`  | Open pull requests with your recipe results. You will also need `scm:commit`, since Moderne commits the results first.                                                                                                                                                                                                                                                                                                            |
+| `scm:approve`       | Approve pull requests                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `scm:merge`         | Merge pull requests                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `scm:close`         | Close pull requests                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `scm:reopen`        | Reopen closed pull requests                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 ### Administrators only
 
@@ -53,7 +57,11 @@ By default, administrators can also view diffs and Code Search results for [repo
 
 ### Moderne Apps only
 
-A [Moderne App](../how-to-guides/moderne-apps.md) is an account that a CI pipeline or a coding agent can use instead of a person's account. An app can have any of the scopes above, but it can only have `scm:commit` or `scm:pull-request` after an administrator links it to an SCM app, such as a GitHub App. Furthermore, apps can have three scopes that people can't:
+A [Moderne App](../how-to-guides/moderne-apps.md) is an account that a CI pipeline or a coding agent can use instead of a person's account. An app can have any of the scopes above.
+
+The scopes that start with `scm:` have one extra requirement. An app can only have them after an administrator links it to an SCM app, such as a GitHub App.
+
+Apps can also have three scopes that people can't:
 
 | Scope              | Allows the app to                                                                                                                                             |
 |--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -107,6 +115,15 @@ Administrators always have every scope that everyone has. That leads to a few ru
   ![The Permissions page with Admin users selected, where the scopes everyone has are greyed out and the SCM access check for data-table:read can't be changed](./assets/permissions-admin-users.png)
   <figcaption>_The scopes administrators have_</figcaption>
 </figure>
+
+### Example: turning off approving and merging
+
+You may want people to open pull requests from Moderne, but approve and merge them in your SCM. To set that up:
+
+1. Select **Everyone** and uncheck `scm:approve` and `scm:merge`.
+2. Select **Admin users** and uncheck the same two scopes.
+3. Leave `scm:commit` and `scm:pull-request` checked for both roles, so people can still commit and open pull requests.
+4. Click **Save changes**.
 
 ## Organization access
 
