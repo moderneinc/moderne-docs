@@ -15,6 +15,13 @@ The Moderne CLI previously followed a two-track release model with separate "sta
 
 ## December 2026
 
+### CLI v4.16.7 (2026-12-28) {/* #v4.16.7 */}
+
+_Based on [OpenRewrite 8.146.1](https://github.com/openrewrite/rewrite/releases/tag/v8.146.1)_
+
+#### What's Changed
+* Skip the tree-sitter native build when generating the CLI reference
+
 ### CLI v4.16.6 (2026-12-28) {/* #v4.16.6 */}
 
 _Based on [OpenRewrite 8.146.0](https://github.com/openrewrite/rewrite/releases/tag/v8.146.0)_
