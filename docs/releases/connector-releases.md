@@ -7,13 +7,21 @@ description: The current version of the Moderne Connector and where to download 
 
 | Component | Current version |
 | --------- | --------------- |
-| Connector | 0.151.651 |
+| Connector | 0.151.674 |
 
-[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.651/connector-0.151.651.jar)
+[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.674/connector-0.151.674.jar)
 
 ## Changelog
 
 ## December 2026
+
+### v0.151.674 – 2026-12-25
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.674/connector-0.151.674.jar)
+
+* Run the changelog for every tenant (#3745)
+* Read pull requests and commits from a customer's own API (#3731)
+* Block connector and DX releases that ship a CVE scoring 5.0 or higher (#3713)
 
 ### v0.151.651 – 2026-12-24
 
