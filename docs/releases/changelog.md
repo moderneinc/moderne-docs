@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.31.4 (2026/12/29)
+
+- Bug fixes and other improvements.
+
 ### UI v15.31.3 (2026/12/29)
 
 - Bug fixes and other improvements.
