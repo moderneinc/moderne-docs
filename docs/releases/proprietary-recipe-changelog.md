@@ -10,6 +10,177 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 29, 2026
+
+#### moderne-recipe-bom - 0.102.0
+
+* Remove the OWASP dependency-check plugin
+
+#### recipes-csharp - 0.64.0
+
+* Delete `all-recipes.csv`
+* Revert automatic Java formatting
+
+#### recipes-go-security - 0.36.0
+
+* Revert automatic Java formatting
+
+#### recipes-javascript-security - 0.34.0
+
+* Bump vite from 8.3.6 to 8.4.4
+
+#### recipes-kotlin - 0.63.0
+
+* Revert automatic Java formatting
+
+#### recipes-python-security - 0.34.0
+
+* Upgrade openrewrite and docutils to fix reported vulnerabilities
+
+#### rewrite-android - 0.75.0
+
+* Revert automatic Java formatting
+
+#### rewrite-angular - 1.69.0
+
+* Upgrade projects using `platform-browser-dynamic` to Angular 20
+* Mark HammerJS usage in the upgrade to Angular 22 instead of 9
+* Revert automatic Java formatting
+* Upgrade dependencies only in projects that declare `@angular/core`
+
+#### rewrite-axon - 0.23.0
+
+* Revert automatic Java formatting
+
+#### rewrite-camunda - 0.24.0
+
+* Revert automatic Java formatting
+
+#### rewrite-circleci - 3.68.0
+
+* Revert automatic Java formatting
+
+#### rewrite-compiled-analysis - 0.71.0
+
+* Revert automatic Java formatting
+
+#### rewrite-concourse - 3.67.0
+
+* Revert automatic Java formatting
+
+#### rewrite-cryptography - 0.73.0
+
+* Remove the OWASP dependency-check plugin
+
+#### rewrite-devcenter - 1.89.0
+
+* Revert automatic Java formatting
+
+#### rewrite-dotnet - 0.73.0
+
+* Revert automatic Java formatting
+
+#### rewrite-ehcache - 0.23.0
+
+* Revert automatic Java formatting
+
+#### rewrite-elastic - 0.64.0
+
+* Revert automatic Java formatting
+
+#### rewrite-feature-flags - 0.13.0
+
+* Revert automatic Java formatting
+
+#### rewrite-hibernate - 0.85.0
+
+* Revert automatic Java formatting
+* Complete the Hibernate 4.x steps: `MigrateToHibernate40` to 4.0.x and new `MigrateToHibernate41`, `42` and `43`
+* Restore the Hibernate 4 checks left out of the 4.x rework
+* Replace the Hibernate 4 find recipes with migrations
+
+#### rewrite-jasperreports - 0.62.0
+
+* Revert automatic Java formatting
+
+#### rewrite-java-build-tool - 0.11.0
+
+* Revert automatic Java formatting
+
+#### rewrite-java-security - 3.100.0
+
+* Suppress CVE-2026-124077 for commons-codec 1.20.0
+
+#### rewrite-kafka - 0.63.0
+
+* Revert automatic Java formatting
+
+#### rewrite-mainframe - 3.58.0
+
+* Revert automatic Java formatting
+
+#### rewrite-migrate-kotlin - 0.65.0
+
+* Revert automatic Java formatting
+
+#### rewrite-migrate-python - 0.71.0
+
+* Upgrade openrewrite and docutils to fix reported vulnerabilities
+
+#### rewrite-mybatis - 0.23.0
+
+* Revert automatic Java formatting
+
+#### rewrite-nextjs - 0.16.0
+
+* Bump vite from 8.3.5 to 8.4.4 in /recipes-nextjs
+
+#### rewrite-nodejs - 0.107.0
+
+* Find `module.register()` and `stream.Duplex.toWeb()` calls made through the module
+* Revert automatic Java formatting
+
+#### rewrite-nullability - 0.64.0
+
+* Remove the OWASP dependency-check plugin
+
+#### rewrite-primefaces - 0.45.0
+
+* Warn about a PrimeFaces version in a Gradle variable only when it did not move
+
+#### rewrite-react - 0.63.0
+
+* Revert automatic Java formatting
+* Upgrade vite to fix CVE-2026-140097
+
+#### rewrite-reactive-streams - 0.76.0
+
+* Revert automatic Java formatting
+
+#### rewrite-spring - 0.101.0
+
+* Fix the Spring ORM 5 test for the current rewrite-hibernate and give tests more memory
+* Expect `&lt;sec:authorize&gt;` to be migrated on JSP pages that can now be parsed
+
+#### rewrite-sql - 2.75.0
+
+* Convert parenthesized fractions of a day, and report date arithmetic that is left
+* Convert the difference of two Oracle dates, and report those that are left
+* Report more of the Oracle SQL that a migration leaves
+* Convert Oracle's `UPDATE`, `DELETE` and recursive `WITH` syntax to PostgreSQL
+
+#### rewrite-struts - 0.85.0
+
+* Revert automatic Java formatting
+
+#### rewrite-tapestry - 0.62.0
+
+* Revert automatic Java formatting
+
+#### rewrite-vertx - 0.24.0
+
+* Revert automatic Java formatting
+
 ## December 28, 2026
 
 #### recipes-csharp - 0.63.0
@@ -163,6 +334,15 @@ This changelog is automatically generated from GitHub releases and only contains
 #### rewrite-migrate-kotlin - 0.64.0
 
 * Automatically format Java code
+
+#### rewrite-migrate-python - 0.70.1
+
+* Add Conan 1 to 2 migration: renames and TODO markers
+* Add Conan 1 to 2 migration: restructured methods and attributes
+* Add Conan 1 to 2 migration: cpp_info properties
+* Add Conan 1 to 2 migration: CMakeToolchain and CMakeDeps
+* Inline the stages of the Conan 1 to 2 migration
+* Regenerate recipes.csv to fix the Conan recipe's category
 
 #### rewrite-migrate-python - 0.70.0
 
@@ -10209,10 +10389,6 @@ First release.
 
 * Add Jetty migration recipes
 * OpenRewrite recipe best practices
-
-#### rewrite-java-security - 3.26.4
-
-* Updated repository to use OpenRewrite version v8.74.1
 
 #### rewrite-kafka - 0.4.7
 
