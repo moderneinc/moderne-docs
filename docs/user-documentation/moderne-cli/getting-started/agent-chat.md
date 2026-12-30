@@ -194,7 +194,7 @@ When the agent is working on a [changeset](../../moderne-platform/references/cha
 | `--unattended`       | Run the prompt to completion and exit. Requires `--prompt`. Not available for VS Code.                                                                         |
 | `--resume [SESSION]` | Continue your most recent session, or the one you name. Available for Claude Code, Codex, Copilot, and OpenCode.                                               |
 | `--model <MODEL>`    | The model the agent runs with. Available for Claude Code, Codex, Copilot, Devin, Grok Build, Kiro, and OpenCode.                                               |
-| `--effort <EFFORT>`  | How hard the model reasons, such as `medium` or `high`. Available for Claude Code, Codex, Copilot, and Kiro.                                                   |
+| `--effort <EFFORT>`  | How hard the model reasons, such as `medium` or `high`. Available for Claude Code, Codex, Copilot, Kiro, and OpenCode.                                         |
 | `--security`         | Have the agent find vulnerabilities, judge whether each one can be exploited, and fix them.                                                                    |
 | `--remote <ID>`      | Attach the session to an existing chat in Moderne. Available for Claude Code, Codex, Copilot, and OpenCode.                                                    |
 | `--no-preflight`     | Skip the readiness check. The check only stops the launch for a refused token, an unreachable tenant, or a failing `codex doctor`. Anything else is a warning. |
