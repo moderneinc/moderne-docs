@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.36.1 (2026/12/30)
+
+- Bug fixes and other improvements.
+
 ### UI v15.36.0 (2026/12/30)
 
 - add a quarantine button that shows while Option is held
