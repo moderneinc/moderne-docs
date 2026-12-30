@@ -10,6 +10,49 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 30, 2026
+
+#### recipes-csharp - 0.65.0
+
+* Parenthesize UseXorForBooleanInequality result where ^ would regroup
+* Make UseXorForBooleanInequality match Roslynator RCS1195
+* Block Framework projects only for unmodelled projects they connect to
+* Keep UpgradeToDotNet project-file steps off frameworks the migration does not retarget
+* Move recipes to .NET 11; gate UseCharOverload on the new .NET 11 overloads
+* Make the sources of the CodeQuality tests compile
+
+#### recipes-go - 0.68.0
+
+* Use the resolved module list directly in the AWS compile tests
+
+#### recipes-javascript - 0.58.0
+
+* Upgrade `@types/express-serve-static-core` in `MigrateToExpress5` where `express` is declared
+* Port the 11 dependency insight recipes to recipes-nodejs
+
+#### rewrite-angular - 1.70.0
+
+* Keep `ng generate` file names when upgrading to Angular 20
+* Pass `BootstrapContext` to `bootstrapApplication` on the server
+
+#### rewrite-devcenter - 1.90.0
+
+* Harden Apache Maven best practices
+
+#### rewrite-java-build-tool - 0.12.0
+
+* Apply versions managed by an external parent to transitive dependencies
+* Support the short form of compilerArgs
+
+#### rewrite-java-security - 3.101.0
+
+* GitHub advisories and endoflife.date data as of 2026-12-29T0927
+* Check replaced Go modules as their replacement
+
+#### rewrite-primefaces - 0.46.0
+
+* Test the PrimeFaces upgrades where a Gradle version variable is shared
+
 ## December 29, 2026
 
 #### moderne-recipe-bom - 0.102.0
@@ -10239,10 +10282,6 @@ First release.
 * Add Jetty migration integration tests
 * Produce self-contained runnable JAR for JBoss-to-Jetty migration
 
-#### rewrite-java-security - 3.26.5
-
-* Update tests for GHSA-72hv-8253-57qq jackson-core advisory
-
 #### rewrite-kafka - 0.4.8
 
 * Updated repository to use OpenRewrite version v8.75.0
@@ -10960,20 +10999,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 #### rewrite-reactive-streams - 0.18.4
 
 * Updated repository to use OpenRewrite version v8.71.0
-
-#### rewrite-spring - 0.20.0
-
-* Modularize Spring Securtiy 7
-* Migrate `HibernateDaoSupport#getSession(boolean)`
-* Migrate Spring Cloud `webflux.metrics.tags.path.enabled` property
-* Spring Framework to Spring Boot should add modular starters
-* Add or update recipe category descriptors
-* Ensure `spring-boot-jackson` is added to Maven submodules too
-* Include `MigrateToHibernate72` with `UpgradeSpringBoot_4_0`
-* Remove `spring-boot-starter-reactor`
-* Corrected the order of the recipe stack so 3.5 no longer overwrites 4.0
-* Improve precondition for `MigrateDefaultResponseErrorHandler`
-* Add Spring Cloud 2025.1 recipes to Spring Boot 4 migration
 
 #### rewrite-sql - 2.9.0
 
