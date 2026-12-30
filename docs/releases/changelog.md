@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.39.0 (2026/12/30)
+
+- Bug fixes and other improvements.
+
 ### UI v15.38.0 (2026/12/30)
 
 - merge with each repository's own setting by default
