@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.40.0 (2026/12/31)
+
+- illustrated starter cards and a Start from scratch dialog
+
 ### UI v15.39.1 (2026/12/30)
 
 - Bug fixes and other improvements.
