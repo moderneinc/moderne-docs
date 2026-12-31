@@ -10,6 +10,92 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## December 31, 2026
+
+#### moderne-recipe-bom - 0.104.0
+
+* Manage rewrite-cxf
+* Add new recipes-javascript packages to the npm BOM
+
+#### recipes-csharp - 0.66.0
+
+* Make the sources of the Core, TUnit and Dotnet tests compile
+* Skip the C# tests when CGP publishes a commit it has tested
+* Fix uncompilable output of the NotNull and ApiController migrations
+* Run the C# test suites at the same time
+* Shorten the queue of RPC tests in the Dotnet suite
+* Check the method types that recipes write without RPC
+* Update the C# recipe skill for compiled test sources and in-process tests
+* Correct the C# recipe skill and explain matching by type
+* Clear the prefix of captured arguments whose comments two crypto recipes place themselves
+* Migrate commented calls and remove framework workarounds
+* Keep null checks that call a user-defined == or != out of null-pattern rewrites
+* Migrate calls that contain comments, and fix FindMissingStructLayout
+* Match the type of what seven searches report, not its name
+* Warn once about a comparison with NaN
+* Let the framework import the types that templates introduce
+* Look for #if in the tree instead of parsing the file again
+* Apply templates with the visitor, so that the types they write are imported
+* Write short type names in the .NET Core 3 and .NET 5 migration recipes
+* Write short type names in the .NET 6 and later migration recipes
+* Keep null-conditional calls and older C# versions working in migration recipes
+* Keep `new Guid()` as a parameter default, and test recipes on target-typed `new`
+* Don't mark `var` in searches for obsolete types
+* Keep three recipes working when the parser types every C# expression
+* Recognise open generic types and method groups by their syntax
+* Give the code that recipes change the types the compiler resolves
+
+#### recipes-go - 0.69.0
+
+* Keep imports still in use when a recipe cleans up after its rewrite
+
+#### recipes-javascript - 0.59.0
+
+* Replace `clean-webpack-plugin` with webpack 5's `output.clean`
+* Upgrade `@types/express-serve-static-core` wherever it is declared
+* Categorize recipes as `JavaScript` &gt; library &gt; `Migrate` or `Search`
+* Add `recipes-aws-sdk` with the AWS SDK v2 to v3 and Smithy migrations
+* Port `FindNodeProjects` to `recipes-nodejs`
+
+#### rewrite-angular - 1.71.0
+
+* Write `input()` declarations that compile in `MigrateInputToSignal`
+* Keep `@Input()` where `MigrateInputToSignal` cannot write an equivalent signal
+
+#### rewrite-camunda - 0.26.0
+
+* Simplify the `Duration` unit of a migrated retry backoff
+
+#### rewrite-cassandra - 0.25.0
+
+* Simplify `Duration` units when migrating to Cassandra driver 4
+
+#### rewrite-hibernate - 0.87.0
+
+* Keep line breaks and comments when passing the session to Hibernate type calls
+
+#### rewrite-java-build-tool - 0.13.0
+
+* Migrate Kotlin sources of Maven builds to Gradle
+
+#### rewrite-java-security - 3.102.0
+
+* Keep line breaks and comments when fixing ProcessBuilder.command
+
+#### rewrite-kafka - 0.65.0
+
+* Simplify `Duration` units when migrating client close and window sizes
+
+#### rewrite-spring - 0.103.0
+
+* Ask for the narrowest `JavaTemplate` coordinate in review-recipe-pr
+* Keep line breaks and comments when replacing method calls
+* Simplify `Duration` units when migrating Spring Retry
+
+#### rewrite-vertx - 0.26.0
+
+* Keep line breaks and comments when migrating DeploymentOptions.setWorker
+
 ## December 30, 2026
 
 #### recipes-csharp - 0.65.0
@@ -10147,10 +10233,6 @@ First release.
 
 * Add Maven integration test and touch up configuration
 
-#### rewrite-java-security - 3.26.6
-
-* Updated repository to use OpenRewrite version v8.75.5
-
 #### rewrite-kafka - 0.4.9
 
 * Updated repository to use OpenRewrite version v8.75.5
@@ -10550,14 +10632,6 @@ First release.
 
 ## February 19, 2026
 
-#### rewrite-prethink - v0.3.0
-
-* Extending the config file path into `UpdatePrethinkContextNoAiStarter` / `UpdatePrethinkContextStarter` and generating the `recipes.csv`
-* FindCalmRelationships fails to detect inherited method calls and chained invocations
-* Handle jtokkit initialization failure in ComprehendCodeTokenCounter
-* Fix ProjectMetadata extracting wrong data from nested POM elements
-* Add Node.js discovery recipes to Prethink pipeline
-
 #### rewrite-tapestry - v0.2.0
 
 * Address Tapestry 4→5 migration gaps
@@ -10906,15 +10980,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 
 * Updated repository to use OpenRewrite version v8.72.0
 
-## January 13, 2026
-
-#### rewrite-spring - v0.20.1
-
-* Do not remove `spring-boot-starter-test` just yet
-* Bump spring ws when moving to spring boot 4
-* Fixing tests to consistently use the same line endings, as it was mixing `CRLF` and `LF` on Windows previously and failing the tests
-* Downstream fixes in `org.openrewrite:rewrite-spring`
-
 ## January 7, 2026
 
 #### moderne-recipe-bom - 0.26.0
@@ -10948,11 +11013,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 #### rewrite-cryptography - 0.12.0
 
 * Expect a second cycle following upstream changes
-
-#### rewrite-devcenter - 1.14.0
-
-* Skip all the version resolution work and just report vulnerabilities
-* Adding rows with null source compatibility should not throw exception
 
 #### rewrite-dotnet - 0.14.4
 
