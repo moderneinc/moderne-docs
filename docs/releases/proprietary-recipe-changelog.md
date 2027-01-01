@@ -12,7 +12,58 @@ This changelog is automatically generated from GitHub releases and only contains
 
 ## January 1, 2027
 
+#### recipes-csharp - 0.67.0
+
+* Apply OpenRewrite recipe best practices
+* Give all code that recipes write the types the compiler resolves
+* Replace hand-written type binding in recipes with shared helpers
+* Explain in the C# recipe skill how to keep a recipe's output typed
+* Stop 13 code quality recipes from breaking the code they clean up
+* Stop 15 more code quality recipes from writing code that doesn't compile
+* Keep #if blocks, overloads and boxed types in ten more code quality recipes
+* Keep names resolving in four code quality recipes
+* Check the conditions eight more code quality recipes rely on
+* Leave code alone in four more recipes where the edit would break it
+* Keep UseStringLengthComparison from throwing on a null string
+
+#### recipes-mainframe - 0.58.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-ai - 0.63.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-axon - 0.26.0
+
+* Apply OpenRewrite recipe best practices
+* Leave out Axon pre-releases, which a release can't depend on
+
 #### rewrite-bazel - 0.19.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-camunda - 0.27.0
+
+* Use `VersionSelector.upgrade(..)` instead of the deprecated `MavenDependency.findNewerVersion(..)`
+
+#### rewrite-devcenter - 1.92.0
+
+* Inline calls to deprecated OpenRewrite methods
+
+#### rewrite-dropwizard - 0.66.0
+
+* Record migrated Maven properties without the deprecated `getMadeChangesInThisCycle()`
+
+#### rewrite-feature-flags - 0.16.0
+
+* Remove the flag client field along with its last flag check
+
+#### rewrite-hibernate - 0.88.0
+
+* Inline calls to deprecated OpenRewrite methods
+
+#### rewrite-java-build-tool - 0.14.0
 
 * Apply OpenRewrite recipe best practices
 
@@ -20,10 +71,26 @@ This changelog is automatically generated from GitHub releases and only contains
 
 * Inline calls to deprecated OpenRewrite methods
 
+#### rewrite-migrate-python - 0.74.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-nullability - 0.67.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-prethink - 0.77.0
+
+* Apply OpenRewrite recipe best practices
+
 #### rewrite-program-analysis - 0.79.0
 
 * Apply OpenRewrite recipe best practices
 * Let the initializer of a Kotlin local read the outer variable of its name
+
+#### rewrite-spring - 0.104.0
+
+* Apply OpenRewrite recipe best practices
 
 #### rewrite-sql - 2.78.0
 
@@ -36,6 +103,14 @@ This changelog is automatically generated from GitHub releases and only contains
 * Convert Oracle DDL to PostgreSQL
 * Convert Oracle `RAW(16)` keys that Java maps as `UUID`
 * Convert the rest of a script when one statement does not parse
+
+#### rewrite-static-analysis - 0.61.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-vertx - 0.27.0
+
+* Apply OpenRewrite recipe best practices
 
 ## December 31, 2026
 
@@ -10636,11 +10711,6 @@ First release.
 * Add data tables to search recipes for CLI output
 * Fixing the copybook being output with potentially an absolute path rather than the standard relative one we expect everywhere else.
 
-#### rewrite-prethink - v0.3.1
-
-* Rebuild recipe catalog
-* Fix getTableRows to aggregate rows from all DataTable instances
-
 ## February 20, 2026
 
 #### rewrite-mainframe - 2.14.1
@@ -10917,15 +10987,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 
 * Updated repository to use OpenRewrite version v8.72.0
 
-#### rewrite-devcenter - 1.15.0
-
-* Add a VulnerabilitiesDevCenter in yaml
-* Add EPSS measure to DependencyVulnerabilityCheck
-* Detect JUnit 3 class `junit.framework.TestCase`
-* Tweak DependencyVulnerabilityCheck measure names, inserted rows, and data table wrangling
-* Add a BuildToolCard to show versions of Maven/Gradle/Bazel/CLI
-* Make BuildToolCard more like LibraryUpgrade
-
 #### rewrite-dotnet - 0.14.5
 
 * Updated repository to use OpenRewrite version v8.72.0
@@ -10970,17 +11031,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 #### rewrite-reactive-streams - 0.18.5
 
 * Updated repository to use OpenRewrite version v8.72.0
-
-#### rewrite-spring - 0.21.0
-
-* JSF 2.3 Migration base
-* Migrating Spring Kafka error handlers that were deprecated in `2.8.x` and fully removed by `3.3.x` to non-deprecated versions
-* RichFace 4 migration
-* Handle drop-in replacement of OAuth2AccessTokenResponseClient API
-* Add io.moderne.java.spring.framework.MigrateDeprecatedBeanXmlProperties
-* Fix relocations for `MultipartConfigFactory` and `AutoConfigureMetrics`
-* Acegi to Spring Security 2
-* Revert "Acegi to Spring Security 2"
 
 #### rewrite-sql - 2.10.0
 
