@@ -158,7 +158,7 @@ The Connector will not start if the list is empty or contains a misspelled metho
 When a recipe sends a request that is not allowed, it gets a `403` response. The response body says why the request was refused.
 
 :::info
-Older versions of the Connector do not have the `methods` setting. You will need to upgrade the Connector before you can use it. Until then, recipes can only read from your tools.
+The `methods` setting requires version `0.151.733` or later of the Connector. With an older version, recipes can only read from your tools.
 :::
 
 ### Limits for package repositories
