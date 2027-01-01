@@ -10,6 +10,33 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## January 1, 2027
+
+#### rewrite-bazel - 0.19.0
+
+* Apply OpenRewrite recipe best practices
+
+#### rewrite-java-security - 3.103.0
+
+* Inline calls to deprecated OpenRewrite methods
+
+#### rewrite-program-analysis - 0.79.0
+
+* Apply OpenRewrite recipe best practices
+* Let the initializer of a Kotlin local read the outer variable of its name
+
+#### rewrite-sql - 2.78.0
+
+* Apply OpenRewrite recipe best practices
+* Upgrade JSqlParser to 5.4.405 and drop the workarounds it makes unnecessary
+* Add `MigrateOracleDatabaseToPostgres` to move the JDBC driver and settings too
+* Convert Oracle's JDBC API to standard JDBC in the PostgreSQL migration
+* Convert JDBC calls that PostgreSQL's driver handles differently
+* Convert SQL that Java builds by concatenation
+* Convert Oracle DDL to PostgreSQL
+* Convert Oracle `RAW(16)` keys that Java maps as `UUID`
+* Convert the rest of a script when one statement does not parse
+
 ## December 31, 2026
 
 #### moderne-recipe-bom - 0.104.0
@@ -10135,14 +10162,6 @@ First release.
 * Skip uv-dependent tests when uv is not installed
 
 ## March 19, 2026
-
-#### rewrite-java-security - 3.26.7
-
-* Add RSPEC tags to XmlParserXXEVulnerability and FindSecrets
-* Add OWASP A03:2025 Software Supply Chain recipe
-* Run CI after automated advisory commits
-* Skip direct dependency upgrade when transitive is managed
-* Update tests for CVE-2026-24734 tomcat-embed-core advisory
 
 #### rewrite-spring - 0.28.3
 
