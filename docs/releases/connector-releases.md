@@ -7,11 +7,20 @@ description: The current version of the Moderne Connector and where to download 
 
 | Component | Current version |
 | --------- | --------------- |
-| Connector | 0.151.674 |
+| Connector | 0.151.733 |
 
-[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.674/connector-0.151.674.jar)
+[Download latest](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.733/connector-0.151.733.jar)
 
 ## Changelog
+
+## January 2027
+
+### v0.151.733 – 2027-01-01
+
+[Download](https://artifacts.codegenomeproject.org/maven/io/moderne/connector/0.151.733/connector-0.151.733.jar)
+
+* Let recipes only read repositories through the connector (#3853)
+* Speed up CI: cache connector and gateway tests, share one Keycloak, drop RunApiTest's waits (#3748)
 
 ## December 2026
 
