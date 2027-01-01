@@ -1,4 +1,11 @@
 # Platform changelog
+### UI v15.42.0 (2027/01/01)
+
+- read long diffs a part at a time, and rerun recipes from Activity
+- choose what the organization selector searches from a menu
+- search everything in Moderne with ⌘K
+- commit a changeset's repositories from the changelog
+
 ### UI v15.41.0 (2026/12/31)
 
 - Bug fixes and other improvements.
