@@ -525,8 +525,12 @@ Older CLIs did not record which dependency a reference came from. If an LST was 
 
 For example, `author:Alex call:*..ImmutableList.of` finds the calls to `ImmutableList.of` on lines Alex changed. `after:2026-01-01 TODO` finds the TODOs added or edited since the start of 2026. With no search term, `author:Alex lang:java` lists every Java line Alex changed.
 
-:::warning[Requires line history in the LST]
-These filters only find matches if the LST was built from a repository with its full git history. By default, `mod git sync` doesn't download that history. To include it, run `mod config features build git-blame` before you sync. A repository you cloned yourself with `git clone` already has it.
+:::warning[Matching exact lines needs full file contents in the LST]
+By default, `mod git sync` downloads up to 1,000 commits but leaves out the old contents of each file. An LST built from that clone knows who changed each file, but not each line. These filters then match whole files instead of single lines.
+
+To match exact lines, run `mod git sync` with `--filter=none`. Add `--depth=0` to download every commit, not just the last 1,000. A repository you cloned yourself with `git clone` already has its full history.
+
+The `mod config features build git-blame` setting is deprecated and no longer does anything.
 :::
 
 ### Mainframe filters

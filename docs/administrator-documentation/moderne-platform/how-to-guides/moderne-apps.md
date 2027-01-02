@@ -25,8 +25,12 @@ The first thing you need to do when creating a Moderne App is decide what [scope
 
 Moderne Apps can mostly have the same scopes a person can, with two exceptions:
 
-* An app can only have `scm:commit` or `scm:pull-request` after an administrator links it to an SCM app, such as a GitHub App.
+* An app can only have a scope that starts with `scm:` after an administrator links it to an SCM app, such as a GitHub App.
 * Only an app can have `token:long-lived`, `recipe:worker`, or `chat:worker`.
+
+:::note
+An app with `scm:pull-request` can only open pull requests. To let it approve, merge, or close them, you will need to give it `scm:approve`, `scm:merge`, or `scm:close` as well.
+:::
 
 ### When to use `token:long-lived`
 
