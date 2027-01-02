@@ -121,15 +121,18 @@ When migrating from Nexus 2 to 3, the default URL path changes and that may resu
 
 ## Failed to enrich RepoKey after LST purge
 
-If you see log lines like the following on the Connector, it usually means `repos-lock.csv` still references an LST that has been purged from S3 by a lifecycle policy, and the repository has not been re-published since (typically because the repo's build has been failing):
+If you see log lines like the following on the Connector, it usually means that your `repos-lock.csv` file still points to an LST that has since been deleted from your artifact repository:
 
 ```text
 Failed to enrich RepoKey[...] from s3://.../repos-lock.csv: The specified key does not exist
 ```
 
-The Connector is attempting to enrich the stale entry against an S3 object that no longer exists.
+This happens when a repository's newest LST is older than your [retention period](./lst-cleanup.md#choosing-a-retention-period). Your cleanup will delete it, even though no newer LST has taken its place. There are two common reasons for that:
 
-These messages are logged at `WARN`, not `ERROR`, because they are not fatal to the Connector. Treat them as a signal to investigate the build failure on the affected repository — see [Analyzing build failures](./analyzing-build-failures.md) for diagnosis steps.
+* **If the repository's build has been failing**, the lock file will still point to the last LST that built successfully. You will need to [fix the build](./analyzing-build-failures.md) before the CLI can publish a new one.
+* **If the repository has no new commits and your CLI version hasn't changed**, mass ingest will skip it on every run. You can [publish its LST again](./lst-cleanup.md#recovering-lsts-that-were-deleted-too-early) with the `--full` option.
+
+These messages are logged at `WARN`, not `ERROR`, because they are not fatal to the Connector.
 
 :::info
 As of Connector `0.148.100`, the Connector no longer attempts enrichment until it has actually connected to the API gateway. This makes upstream gateway misconfigurations much easier to spot in logs.
