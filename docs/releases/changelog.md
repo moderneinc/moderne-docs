@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.45.1 (2027/01/02)
+
+- Bug fixes and other improvements.
+
 ### UI v15.45.0 (2027/01/02)
 
 - drag to select rows, ease out the ones that leave, and keep the selection bar in place
