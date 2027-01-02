@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.44.0 (2027/01/02)
+
+- mark drafts ready for review in bulk
+
 ### UI v15.43.0 (2027/01/02)
 
 - show commits and pull request actions as they run, and offer each only where it applies
