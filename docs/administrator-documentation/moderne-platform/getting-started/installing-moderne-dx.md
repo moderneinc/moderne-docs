@@ -7,7 +7,7 @@ description: How to install and start Moderne DX on your own machine and connect
 
 If you'd like to try Moderne DX out, the quickest way is to run it on your own machine. You won't need to set up a domain name or a certificate to do that. The Code Genome Project (CGP) will give your DX a host name under `moderne.direct` (such as `https://acme.moderne.direct:8443`) and a certificate for that host name. Browsers and the Moderne CLI will trust that certificate without any extra setup.
 
-In this guide, we will walk you through how to download DX, configure it, start it, and connect the Moderne CLI to it.
+In this guide, we will walk you through how to download DX, configure it, start it, and connect the Moderne CLI to it. We will also cover how to have DX build Lossless Semantic Trees (LSTs) for your own repositories.
 
 Once you're ready to serve DX to your whole organization, check out our guide on [running Moderne DX for your organization](../how-to-guides/running-moderne-dx.md).
 
@@ -118,7 +118,54 @@ You can control the managed route with three settings in your `moderne.yml` file
 
 When you first start DX, it will show a set of public open-source repositories that Moderne has already built LSTs for. That gives you something to try DX out with before you add your own.
 
-To have DX show your own repositories instead, you'll need to add the `repos-lock.csv` file that your [mass ingest](../how-to-guides/mass-ingest.md) publishes.
+There are two ways to have DX show your own repositories instead:
+
+* You can point DX at the `repos-lock.csv` file that your [mass ingest](../how-to-guides/mass-ingest.md) publishes.
+* You can have DX build the LSTs itself with its optional ingest service. You won't need a mass ingest pipeline or an artifact repository for this.
+
+### Building LSTs with the ingest service
+
+The ingest service works through a `repos.csv` file that lists your repositories. For each one, it will clone the repository, build its LST, and make that LST available in DX.
+
+Before you turn the service on, you will need:
+
+* **A `repos.csv` file that lists the repositories to build.** The [mass ingest guide](../how-to-guides/mass-ingest.md#creating-the-reposcsv-file) explains how to create one. You can keep the file anywhere on this machine.
+* **Git access from this machine to those repositories.** The service clones them as the user that runs DX. It uses the same credentials that `git clone` uses for that user, such as a `~/.git-credentials` file or an SSH key.
+* **The build tools your repositories need.** For example, Java projects will need the JDK versions they build with.
+
+Once you have those, open your `moderne.yml` file. Delete the whole `organization` section, and add a `build` section that points at your `repos.csv` file:
+
+```yaml title="moderne.yml"
+moderne:
+  build:
+    repos-csv: /Users/you/moderne/repos.csv
+```
+
+You'll need to use the full path to the file (a path that starts with `~` won't work).
+
+:::warning
+Make sure you remove any `file` source from the `organization` section. If you leave one in, DX will read that source instead of the LSTs that the ingest service builds. If you only leave an `http` source in, DX will show its repositories next to your own.
+:::
+
+:::tip
+If you haven't run `init` yet, you can run `java -jar moderne-dx.jar init --repos-csv /Users/you/moderne/repos.csv` instead. That will write a `moderne.yml` file that already has the `build` section.
+:::
+
+The first time DX starts with this setting, the service will build every repository in the list. Each repository will show up in DX a few minutes after its LST is built.
+
+After that, the service will run each night at 2:00 AM in the machine's time zone. It will only rebuild the repositories that have changed. You can change the schedule, along with where the files are stored, in the [ingest service settings](../references/moderne-yml-reference.md#ingest-service).
+
+Once you've [connected the CLI](#connecting-the-cli) and signed in as an administrator, you can start a run at any time:
+
+```bash
+mod graphql 'mutation { startIngest { id state } }'
+```
+
+To check on the current run, or see how the last one went, run:
+
+```bash
+mod graphql '{ ingest { state total succeeded failed skipped } }'
+```
 
 ### The first user
 
@@ -171,6 +218,12 @@ mod login
 ```
 
 You won't need to do anything to make the CLI trust DX's certificate. It already trusts certificates from Let's Encrypt.
+
+## Running recipes
+
+DX doesn't run recipes by itself. If you start a recipe from the DX UI, it will wait until a worker picks it up. A worker is a machine you host that runs recipes for DX.
+
+To set up your first worker, follow our [self-hosted workers guide](../how-to-guides/self-hosted-workers-dx.md).
 
 ## Next steps
 
