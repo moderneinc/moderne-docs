@@ -98,33 +98,7 @@ DX signs people in through [Keycloak](https://www.keycloak.org/) (an open-source
 
 Once you connect your identity provider, people will be able to sign in with their company accounts. Keycloak can talk to your identity provider over Security Assertion Markup Language (SAML) or OpenID Connect (OIDC).
 
-### Adding your identity provider to Keycloak
-
-You'll need to add your identity provider in Keycloak's admin console:
-
-1. Open `https://login.acme.moderne.direct/auth/admin/`. Replace `acme.moderne.direct` with your DX's host name, and add the port if your route has one.
-2. Sign in as `admin`. You'll find the password in the `dx/secrets/keycloak-admin-password` file inside DX's permanent directory.
-3. Switch to the `dx` realm.
-4. Under **Identity providers**, add a **SAML v2.0** or **OpenID Connect v1.0** provider. Give it an alias (such as `corporate-sso`).
-5. Add the mappers listed in the [Keycloak IdP mapping table](../references/authentication.md#keycloak-idp-mapping). The `admin` mapper is the one that will make your administrators into DX administrators.
-
-:::info
-Keycloak's `admin` user and DX's first user are two different users, even though both are named `admin` by default. DX's first user can administer DX, but it can't sign in to Keycloak's admin console.
-:::
-
-### Setting up DX in your identity provider
-
-When you set up DX as an application in your identity provider, it will ask you for some of these URLs:
-
-| Protocol | Field                       | Value                                                                            |
-|----------|-----------------------------|----------------------------------------------------------------------------------|
-| SAML     | Single sign-on URL          | `https://login.acme.moderne.direct/auth/realms/dx/broker/corporate-sso/endpoint` |
-| SAML     | Audience URI (SP Entity ID) | `https://login.acme.moderne.direct/auth/realms/dx`                               |
-| OIDC     | Redirect URI                | `https://login.acme.moderne.direct/auth/realms/dx/broker/corporate-sso/endpoint` |
-
-In each URL, replace `acme.moderne.direct` with your DX's host name and `corporate-sso` with the alias you gave your provider.
-
-Once your administrators can sign in through your identity provider, you should disable DX's first user. You can do that under **Users** in Keycloak's admin console.
+To set this up, follow our guide on [connecting your identity provider to Moderne DX](./connecting-your-identity-provider-dx.md).
 
 ### Keeping Keycloak's data in PostgreSQL
 

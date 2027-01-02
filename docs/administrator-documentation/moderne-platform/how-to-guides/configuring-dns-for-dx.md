@@ -170,7 +170,7 @@ After the restart, each of these needs the new URL:
 * Users need to sign in again at the new URL.
 * Developers need to point their CLIs at the new URL with `mod config moderne edit`.
 * Your source control management (SCM) system's OAuth app, if `moderne.yml` names one, needs the new public URL as its callback URL.
-* An identity provider you connected needs [DX's new `login.` URLs](./running-moderne-dx.md#connecting-your-identity-provider) in its settings.
+* An identity provider you connected needs [DX's new `login.` URLs](./connecting-your-identity-provider-dx.md) in its settings.
 
 ## Settings that routes replaced
 
