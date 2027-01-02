@@ -1,4 +1,8 @@
 # Platform changelog
+### UI v15.43.0 (2027/01/02)
+
+- show commits and pull request actions as they run, and offer each only where it applies
+
 ### UI v15.42.0 (2027/01/01)
 
 - read long diffs a part at a time, and rerun recipes from Activity
