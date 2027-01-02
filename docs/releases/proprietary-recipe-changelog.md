@@ -10,6 +10,36 @@ This page contains release notes for [Moderne proprietary OpenRewrite recipes](h
 This changelog is automatically generated from GitHub releases and only contains information from the past year.
 :::
 
+## January 2, 2027
+
+#### recipes-csharp - 0.68.0
+
+* Migrate the DisplayName of xUnit tests to TUnit's attribute
+* Await the external authentication schemes the ASP.NET Core 2.0 migration gets
+* Type what the ASP.NET Core migrations write for loggers and authentication
+* Give the code the TUnit recipes write its types, and fail tests whose recipe output doesn't compile
+* Let templates spell the types that recipes write, instead of doing it by hand
+
+#### rewrite-devcenter - 1.93.0
+
+* Count heredoc lines once in Dockerfiles with Windows line endings
+
+#### rewrite-java-security - 3.104.0
+
+* Don't cast what a JwtHandler returns when migrating to JJWT 0.12
+* Expect single imports where a file uses four types of a star import
+
+#### rewrite-program-analysis - 0.80.0
+
+* Add an `Evaluation` trait for the effects of evaluating an expression
+* Recognize constants read from their class in Kotlin and Groovy
+
+#### rewrite-spring - 0.105.0
+
+* Keep Anthropic sampling options whose removal would change the code around them
+* Evaluate the value of `HttpHeaders#addIfAbsent` even if the header is present
+* Expect no blank line between the `ChunkListener` comment and its method
+
 ## January 1, 2027
 
 #### recipes-csharp - 0.67.0
@@ -10115,16 +10145,6 @@ First release.
 * Fix the try-resource in `JBossToJettyMigrationCard`
 * `JBossToJettyMigrationCard`  - Move data table handling to generate()
 
-#### rewrite-java-security - 3.27.0
-
-* Update tests for tomcat-embed-core 9.0.116 advisory
-* Fix NPE in FindSensitiveApiEndpoints when fieldNames is null
-* Fix CI: update tests for RecipeRun data table API change
-* Fix missing version prefixes in GenerateSecurityConfig classpath
-* Fix CI: update test expectations for spring-webmvc CVEs
-* Use pattern matching in tests to avoid version drift failures
-* Add OWASP A04:2025 Cryptographic Failures recipe
-
 #### rewrite-kafka - 0.4.10
 
 * Updated repository to use OpenRewrite version v8.77.0
@@ -10655,10 +10675,6 @@ First release.
 * Fixing generation of `test-mapping.csv` and `test-coverage.md` for the no-AI update prethink context starter
 * Fixing the `recipes.csv`
 
-#### rewrite-prethink - 0.3.2
-
-* Update Prethink context
-
 #### rewrite-program-analysis - 0.10.0
 
 * Add missing InlineDeprecatedMethods to recipes.csv
@@ -10785,13 +10801,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 #### rewrite-cryptography - 0.12.2
 
 * Updated repository to use OpenRewrite version v8.73.0
-
-#### rewrite-devcenter - 1.16.0
-
-* Use OR existing methods in ScanningRecipe to obtain/maintain Accumulator reference
-* Fix SemverRowBuilder class initialization failure
-* Update JUnit 6 card to return JUnit 5 to 6 migration
-* Increasing the memory to 6G for tests
 
 #### rewrite-dotnet - 0.14.6
 
@@ -10945,13 +10954,6 @@ Incorporates the latest versions of OpenRewrite (v8.73.0), the rewrite-gradle-pl
 * Add recipe to migrate date tag format patterns for Struts 6
 * Add MigrateStaticOgnlMethodAccess for Struts 6 migration
 * Add recipe to remove deprecated Freemarker ?html built-in
-
-## January 23, 2026
-
-#### rewrite-spring - v0.22.0
-
-* Acegi to Spring Security 5.0 migration recipe
-* Add Spring Kafka search recipes
 
 ## January 20, 2026
 
